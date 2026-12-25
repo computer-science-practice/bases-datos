@@ -1,0 +1,27 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- deshacer-y-rehacer
+- punto-de-control
+enunciado:
+  es: ¿Cuántas transacciones se rehacen al arrancar?
+  en: How many transactions are redone on starting?
+figura:
+  codigo:
+    es: "1  T1 empieza\n2  T1: A, 8 → 9\n3  T2 empieza\n4  T2: B, 1 → 2\n5  PUNTO DE CONTROL\n6  T1: A,\
+      \ 9 → 10\n7  T3 empieza\n8  T3: C, 4 → 5\n9  T3 COMMIT\n10 T2 COMMIT\n   (se va la luz)\n"
+    en: "1  T1 starts\n2  T1: A, 8 → 9\n3  T2 starts\n4  T2: B, 1 → 2\n5  CHECKPOINT\n6  T1: A, 9 → 10\n\
+      7  T3 starts\n8  T3: C, 4 → 5\n9  T3 COMMIT\n10 T2 COMMIT\n   (the power goes out)"
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Cuenta los COMMIT posteriores al punto de control.
+  en: Count the COMMITs after the checkpoint.
+explicacion:
+  es: T3 y T2 confirmaron después. T2 empezó antes del [[punto-de-control|punto de control]], pero lo
+    que cuenta es cuándo confirmó.
+  en: T3 and T2 committed after. T2 started before the [[punto-de-control|checkpoint]], but what counts
+    is when it committed.

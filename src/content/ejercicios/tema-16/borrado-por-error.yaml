@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- recuperar-un-momento
+enunciado:
+  es: A las 11:32 alguien borra por error todas las inscripciones y confirma. Hay copia de las 3:00 y
+    el diario completo. ¿Qué se hace?
+  en: At 11:32 someone deletes all the entries by mistake and commits. There is a backup from 3:00 and
+    the full log. What is done?
+opciones:
+- texto:
+    es: Hacer `ROLLBACK` de la transacción que borró las inscripciones
+    en: Do `ROLLBACK` of the transaction that deleted the entries
+  porque:
+    es: Ya está confirmada.
+    en: It is already committed.
+- texto:
+    es: Restaurar solo la copia, porque el diario tiene el error
+    en: Restore only the backup, because the log has the mistake
+  porque:
+    es: Se perdería toda la mañana.
+    en: The whole morning would be lost.
+- texto:
+    es: Restaurar la copia y rehacer el diario hasta el final
+    en: Restore the backup and redo the log to the end
+  porque:
+    es: Volvería a borrarlas.
+    en: It would delete them again.
+- texto:
+    es: Restaurar la copia y rehacer el diario hasta justo antes de las 11:32
+    en: Restore the backup and redo the log up to just before 11:32
+  correcta: true
+  porque:
+    es: Se recupera todo menos el error.
+    en: Everything is recovered except the mistake.
+pistas:
+- es: ¿Hasta dónde interesa rehacer?
+  en: Up to where is it worth redoing?
+explicacion:
+  es: El diario se puede rehacer [[recuperar-un-momento|solo hasta un momento dado]].
+  en: The log can be redone [[recuperar-un-momento|only up to a given moment]].

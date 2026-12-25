@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- deshacer-y-rehacer
+enunciado:
+  es: ¿Qué hace el SGBD al volver a arrancar?
+  en: What does the DBMS do on starting again?
+figura:
+  codigo:
+    es: "1  T1 empieza\n2  T1: A, 10 → 20\n3  T2 empieza\n4  T1 COMMIT\n5  PUNTO DE CONTROL\n6  T2: B,\
+      \ 5 → 7\n7  T3 empieza\n8  T3: C, 1 → 2\n9  T2 COMMIT\n   (se va la luz)\n"
+    en: "1  T1 starts\n2  T1: A, 10 → 20\n3  T2 starts\n4  T1 COMMIT\n5  CHECKPOINT\n6  T2: B, 5 → 7\n\
+      7  T3 starts\n8  T3: C, 1 → 2\n9  T2 COMMIT\n   (the power goes out)"
+opciones:
+- texto:
+    es: Rehace T2 y T3 y no toca T1
+    en: Redoes T2 and T3 and does not touch T1
+  porque:
+    es: T3 no llegó a confirmar.
+    en: T3 did not get to commit.
+- texto:
+    es: Rehace T1 y deshace T2 y T3
+    en: Redoes T1 and undoes T2 and T3
+  porque:
+    es: T2 confirmó en el paso 9.
+    en: T2 committed at step 9.
+- texto:
+    es: Rehace T1 y T2, y deshace T3
+    en: Redoes T1 and T2, and undoes T3
+  porque:
+    es: Lo de T1 lo llevó al disco el punto de control.
+    en: T1's changes were taken to the disk by the checkpoint.
+- texto:
+    es: Rehace T2, deshace T3 y no toca T1
+    en: Redoes T2, undoes T3 and does not touch T1
+  correcta: true
+  porque:
+    es: T1 ya estaba en el disco, T2 confirmó después y T3 no confirmó.
+    en: T1 was already on the disk, T2 committed later and T3 did not commit.
+pistas:
+- es: Mira qué COMMIT hay, y si van antes o después del punto de control.
+  en: See which COMMITs there are, and whether they come before or after the checkpoint.
+explicacion:
+  es: 'Confirmada antes del punto de control: nada. Después: [[deshacer-y-rehacer|rehacer]]. Sin confirmar:
+    deshacer.'
+  en: 'Committed before the checkpoint: nothing. After: [[deshacer-y-rehacer|redo]]. Uncommitted: undo.'

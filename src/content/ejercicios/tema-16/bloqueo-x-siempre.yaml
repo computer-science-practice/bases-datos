@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- niveles-con-bloqueos
+enunciado:
+  es: Con bloqueos, ¿hasta cuándo se guarda un bloqueo X en `READ COMMITTED`?
+  en: With locks, until when is an X lock kept in `READ COMMITTED`?
+opciones:
+- texto:
+    es: Hasta que acaba la escritura
+    en: Until the write ends
+  porque:
+    es: Otra leería algo sin confirmar.
+    en: Another would read something uncommitted.
+- texto:
+    es: No se pide
+    en: It is not asked for
+  porque:
+    es: Sin X, dos podrían escribir a la vez.
+    en: Without X, two could write at once.
+- texto:
+    es: Hasta el final de la transacción
+    en: Until the end of the transaction
+  correcta: true
+  porque:
+    es: En todos los niveles es así.
+    en: It is so at every level.
+- texto:
+    es: Hasta que otra lo pide
+    en: Until another asks for it
+  porque:
+    es: La otra espera.
+    en: The other one waits.
+pistas:
+- es: Lo que cambia entre niveles es el otro bloqueo.
+  en: What changes between levels is the other lock.
+explicacion:
+  es: Lo que distingue a los [[niveles-con-bloqueos|niveles]] es cuánto dura el S.
+  en: What distinguishes the [[niveles-con-bloqueos|levels]] is how long the S lasts.

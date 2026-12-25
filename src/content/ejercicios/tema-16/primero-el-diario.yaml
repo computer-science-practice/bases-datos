@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- escribir-antes-en-el-diario
+enunciado:
+  es: ¿Qué se escribe primero en el disco?
+  en: What is written to the disk first?
+opciones:
+- texto:
+    es: Los dos a la vez
+    en: Both at once
+  porque:
+    es: No se pueden escribir dos cosas en el mismo instante con garantías.
+    en: Two things cannot be written at the same instant with guarantees.
+- texto:
+    es: Los datos de la tabla
+    en: The table's data
+  porque:
+    es: Si se cae entre medias, no se sabría deshacer.
+    en: If it goes down in between, there would be no way of undoing.
+- texto:
+    es: La copia de seguridad
+    en: The backup
+  porque:
+    es: Se hace de vez en cuando, no con cada cambio.
+    en: It is made from time to time, not with each change.
+- texto:
+    es: El apunte del diario
+    en: The log record
+  correcta: true
+  porque:
+    es: Después, cuando convenga, los datos.
+    en: Then, when convenient, the data.
+pistas:
+- es: WAL quiere decir *write-ahead logging*.
+  en: WAL stands for *write-ahead logging*.
+explicacion:
+  es: 'Es la regla [[escribir-antes-en-el-diario|WAL]]: el diario va por delante.'
+  en: 'It is the [[escribir-antes-en-el-diario|WAL]] rule: the log goes ahead.'

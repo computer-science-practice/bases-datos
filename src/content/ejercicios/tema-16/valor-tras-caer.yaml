@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- deshacer-y-rehacer
+enunciado:
+  es: ¿Cuánto vale B después de recuperarse?
+  en: What is B worth after recovery?
+figura:
+  codigo:
+    es: "1  T1 empieza\n2  T1: A, 10 → 20\n3  T2 empieza\n4  T1 COMMIT\n5  PUNTO DE CONTROL\n6  T2: B,\
+      \ 5 → 7\n7  T3 empieza\n8  T3: C, 1 → 2\n9  T2 COMMIT\n   (se va la luz)\n"
+    en: "1  T1 starts\n2  T1: A, 10 → 20\n3  T2 starts\n4  T1 COMMIT\n5  CHECKPOINT\n6  T2: B, 5 → 7\n\
+      7  T3 starts\n8  T3: C, 1 → 2\n9  T2 COMMIT\n   (the power goes out)"
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: ¿Confirmó la transacción que cambió B?
+  en: Did the transaction that changed B commit?
+explicacion:
+  es: T2 confirmó, así que su cambio [[deshacer-y-rehacer|se rehace]] aunque no hubiera llegado al disco.
+  en: T2 committed, so its change [[deshacer-y-rehacer|is redone]] even if it had not reached the disk.

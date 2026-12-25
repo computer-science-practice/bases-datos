@@ -1,0 +1,64 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- niveles-con-bloqueos
+enunciado:
+  es: 'A = 30 y B = 50 son inscritos. T2 pasa a 5 personas de A a B. T1 suma los dos con `READ COMMITTED`
+    y bloqueos. ¿Qué total obtiene?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | W(A) |
+
+    | 4 |   | R(B) |
+
+    | 5 |   | W(B) |
+
+    | 6 |   | COMMIT |
+
+    | 7 | R(B) |   |
+
+    | 8 | COMMIT |   |'
+  en: 'A = 30 and B = 50 are people entered. T2 moves 5 people from A to B. T1 adds the two with `READ
+    COMMITTED` and locks. What total does it get?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | W(A) |
+
+    | 4 |   | R(B) |
+
+    | 5 |   | W(B) |
+
+    | 6 |   | COMMIT |
+
+    | 7 | R(B) |   |
+
+    | 8 | COMMIT |   |'
+respuestas:
+  es:
+  - '85'
+  en:
+  - '85'
+pistas:
+- es: ¿Cuándo suelta T1 el S de A?
+  en: When does T1 release the S of A?
+explicacion:
+  es: T1 suelta A al acabar de leerla, T2 cambia las dos y confirma, y T1 lee B = 55. Con [[niveles-con-bloqueos|REPEATABLE
+    READ]] T2 habría esperado y saldría 80.
+  en: T1 releases A when it finishes reading it, T2 changes both and commits, and T1 reads B = 55. With
+    [[niveles-con-bloqueos|REPEATABLE READ]] T2 would have waited and it would be 80.

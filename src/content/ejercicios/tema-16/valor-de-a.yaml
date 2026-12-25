@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- deshacer-y-rehacer
+enunciado:
+  es: ¿Cuánto vale A después de recuperarse?
+  en: What is A worth after recovery?
+figura:
+  codigo:
+    es: "1  T1 empieza\n2  T1: A, 8 → 9\n3  T2 empieza\n4  T2: B, 1 → 2\n5  PUNTO DE CONTROL\n6  T1: A,\
+      \ 9 → 10\n7  T3 empieza\n8  T3: C, 4 → 5\n9  T3 COMMIT\n10 T2 COMMIT\n   (se va la luz)\n"
+    en: "1  T1 starts\n2  T1: A, 8 → 9\n3  T2 starts\n4  T2: B, 1 → 2\n5  CHECKPOINT\n6  T1: A, 9 → 10\n\
+      7  T3 starts\n8  T3: C, 4 → 5\n9  T3 COMMIT\n10 T2 COMMIT\n   (the power goes out)"
+respuestas:
+  es:
+  - '8'
+  en:
+  - '8'
+pistas:
+- es: ¿Confirmó T1? ¿Hasta dónde hay que deshacer?
+  en: Did T1 commit? How far back must it be undone?
+explicacion:
+  es: 'T1 no confirmó: se [[deshacer-y-rehacer|deshacen]] sus dos cambios, también el que ya estaba en
+    el disco por el punto de control.'
+  en: 'T1 did not commit: both its changes are [[deshacer-y-rehacer|undone]], including the one already
+    on the disk because of the checkpoint.'

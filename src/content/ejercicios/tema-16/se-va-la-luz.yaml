@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipos-de-fallo
+- memoria-y-disco
+enunciado:
+  es: Se va la luz en el servidor. ¿Qué se pierde?
+  en: The power goes out in the server. What is lost?
+opciones:
+- texto:
+    es: Las transacciones confirmadas
+    en: The committed transactions
+  porque:
+    es: Se recuperan con el diario.
+    en: They are recovered with the log.
+- texto:
+    es: El diario
+    en: The log
+  porque:
+    es: Se escribe en el disco.
+    en: It is written to the disk.
+- texto:
+    es: Lo que estaba en el disco
+    en: What was on the disk
+  porque:
+    es: Eso sería un fallo del disco.
+    en: That would be a disk failure.
+- texto:
+    es: Lo que estaba en la memoria
+    en: What was in memory
+  correcta: true
+  porque:
+    es: El disco conserva lo escrito.
+    en: The disk keeps what was written.
+pistas:
+- es: ¿Qué necesita corriente para no borrarse?
+  en: What needs power so as not to be erased?
+explicacion:
+  es: Es un [[tipos-de-fallo|fallo del sistema]].
+  en: It is a [[tipos-de-fallo|system failure]].

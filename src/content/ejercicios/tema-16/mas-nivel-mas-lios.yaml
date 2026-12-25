@@ -1,0 +1,76 @@
+tipo: test
+dificultad: alta
+conceptos:
+- niveles-con-bloqueos
+- niveles-de-aislamiento
+enunciado:
+  es: 'Con bloqueos, ¿qué pasa en `READ COMMITTED` y qué en `REPEATABLE READ`?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(B) |
+
+    | 3 | W(B) |   |
+
+    | 4 |   | W(A) |
+
+    | 5 | COMMIT |   |
+
+    | 6 |   | COMMIT |'
+  en: 'With locks, what happens in `READ COMMITTED` and what in `REPEATABLE READ`?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(B) |
+
+    | 3 | W(B) |   |
+
+    | 4 |   | W(A) |
+
+    | 5 | COMMIT |   |
+
+    | 6 |   | COMMIT |'
+opciones:
+- texto:
+    es: En el primero se interbloquean; en el segundo, no
+    en: In the first they deadlock; in the second, they do not
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+- texto:
+    es: En los dos se interbloquean en el paso 4
+    en: In both they deadlock at step 4
+  porque:
+    es: En `READ COMMITTED` los S ya se han soltado.
+    en: In `READ COMMITTED` the S have already been released.
+- texto:
+    es: En el primero nadie espera; en el segundo se interbloquean
+    en: In the first nobody waits; in the second they deadlock
+  correcta: true
+  porque:
+    es: Cada una guarda el S de lo que la otra quiere escribir.
+    en: Each keeps the S of what the other wants to write.
+- texto:
+    es: En los dos acaban sin esperas
+    en: In both they end without waits
+  porque:
+    es: En `REPEATABLE READ` los S duran hasta el final.
+    en: In `REPEATABLE READ` the S last until the end.
+pistas:
+- es: ¿Qué bloqueos quedan puestos tras el paso 2 en cada nivel?
+  en: Which locks remain after step 2 at each level?
+explicacion:
+  es: 'Más [[niveles-de-aislamiento|aislamiento]] cuesta más esperas y más abortos. Sin él, este horario
+    no es seriable: hay un ciclo.'
+  en: 'More [[niveles-de-aislamiento|isolation]] costs more waits and more aborts. Without it, this schedule
+    is not serialisable: there is a cycle.'

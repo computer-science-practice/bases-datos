@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- niveles-en-postgresql
+- reintentar-la-transaccion
+enunciado:
+  es: En PostgreSQL, dos transacciones `REPEATABLE READ` leen las plazas de `NOC` y las dos hacen un `UPDATE`
+    de esa fila. La primera confirma. ¿Qué le pasa a la segunda?
+  en: In PostgreSQL, two `REPEATABLE READ` transactions read the places of `NOC` and both do an `UPDATE`
+    of that row. The first commits. What happens to the second?
+opciones:
+- texto:
+    es: Vuelve a leer la fila sola y calcula con el valor nuevo
+    en: It reads the row again by itself and calculates with the new value
+  porque:
+    es: No puede salir de su foto.
+    en: It cannot leave its snapshot.
+- texto:
+    es: Escribe encima y se pierde el cambio de la primera
+    en: It writes over it and the first one's change is lost
+  porque:
+    es: Eso pasa en `READ COMMITTED`.
+    en: That happens in `READ COMMITTED`.
+- texto:
+    es: Recibe un error y tiene que repetir la transacción
+    en: It receives an error and has to repeat the transaction
+  correcta: true
+  porque:
+    es: La fila ha cambiado después de su foto.
+    en: The row has changed after its snapshot.
+- texto:
+    es: Crea una segunda versión, y las dos quedan guardadas
+    en: It creates a second version, and both are kept
+  porque:
+    es: Solo puede haber una versión buena.
+    en: There can be only one good version.
+pistas:
+- es: ¿Puede cambiar algo que ya no es como en su foto?
+  en: Can it change something that is no longer as in its snapshot?
+explicacion:
+  es: Es la actualización perdida, que en este [[niveles-en-postgresql|nivel de PostgreSQL]] se convierte
+    en el error `40001`.
+  en: It is the lost update, which at this [[niveles-en-postgresql|PostgreSQL level]] becomes error `40001`.

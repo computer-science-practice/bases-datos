@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- control-con-versiones
+enunciado:
+  es: ¿Verdadero o falso? En PostgreSQL, un `SELECT` normal tiene que esperar si otra transacción está
+    cambiando esa fila.
+  en: True or false? In PostgreSQL, an ordinary `SELECT` has to wait if another transaction is changing
+    that row.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué se conserva al cambiar una fila?
+  en: What is kept when a row changes?
+explicacion:
+  es: Lee la [[control-con-versiones|versión]] confirmada anterior, sin esperar.
+  en: It reads the previous committed [[control-con-versiones|version]], without waiting.

@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- niveles-en-postgresql
+- control-con-versiones
+enunciado:
+  es: En PostgreSQL, T1 empieza con `REPEATABLE READ` y cuenta 4 inscripciones en `PUE`. T2 inserta otra
+    y confirma. T1 vuelve a contar. ¿Cuántas ve?
+  en: In PostgreSQL, T1 starts with `REPEATABLE READ` and counts 4 entries in `PUE`. T2 inserts another
+    and commits. T1 counts again. How many does it see?
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: T1 trabaja con una foto.
+  en: T1 works with a snapshot.
+explicacion:
+  es: Toda la transacción ve lo confirmado en su primera consulta. En [[niveles-en-postgresql|PostgreSQL]]
+    ese nivel tampoco deja ver fantasmas.
+  en: The whole transaction sees what was committed at its first query. In [[niveles-en-postgresql|PostgreSQL]]
+    that level does not let phantoms be seen either.

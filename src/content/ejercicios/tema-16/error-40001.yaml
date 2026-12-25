@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- reintentar-la-transaccion
+enunciado:
+  es: Una transacción `SERIALIZABLE` recibe el error `40001`. ¿Qué tiene que hacer el programa?
+  en: A `SERIALIZABLE` transaction receives error `40001`. What must the program do?
+opciones:
+- texto:
+    es: Volver a lanzar solo la instrucción que ha fallado
+    en: Launch again only the statement that failed
+  porque:
+    es: La transacción ya está anulada.
+    en: The transaction is already cancelled.
+- texto:
+    es: Bajar a `READ UNCOMMITTED` y seguir donde estaba
+    en: Go down to `READ UNCOMMITTED` and go on where it was
+  porque:
+    es: No se puede cambiar a mitad, y perdería la protección.
+    en: It cannot be changed halfway, and it would lose the protection.
+- texto:
+    es: Avisar de un fallo de programación y no intentarlo más
+    en: Report a programming mistake and not try again
+  porque:
+    es: 'No es un fallo: es lo normal en ese nivel.'
+    en: 'It is not a mistake: it is normal at that level.'
+- texto:
+    es: Hacer `ROLLBACK` y repetir la transacción desde el principio
+    en: Do `ROLLBACK` and repeat the transaction from the beginning
+  correcta: true
+  porque:
+    es: Lo que leyó puede haber cambiado.
+    en: What it read may have changed.
+pistas:
+- es: Es como ser víctima de un interbloqueo.
+  en: It is like being the victim of a deadlock.
+explicacion:
+  es: Usar ese nivel obliga a [[reintentar-la-transaccion|saber repetir]].
+  en: Using that level forces you to [[reintentar-la-transaccion|know how to repeat]].

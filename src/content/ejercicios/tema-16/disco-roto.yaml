@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- copia-mas-diario
+enunciado:
+  es: Se rompe el disco del servidor. ¿Qué hace falta para no perder casi nada?
+  en: The server's disk breaks. What is needed to lose almost nothing?
+opciones:
+- texto:
+    es: Una copia de seguridad y el diario posterior, en otro sitio
+    en: A backup and the later log, somewhere else
+  correcta: true
+  porque:
+    es: Se restaura la copia y se rehace el diario.
+    en: The backup is restored and the log is redone.
+- texto:
+    es: Un punto de control hecho hace un minuto
+    en: A checkpoint made a minute ago
+  porque:
+    es: Dejó los datos en el disco roto.
+    en: It left the data on the broken disk.
+- texto:
+    es: Solo el diario, guardado en el mismo disco
+    en: Only the log, kept on the same disk
+  porque:
+    es: Se ha roto con él.
+    en: It broke with it.
+- texto:
+    es: Solo la última copia de seguridad, hecha anoche
+    en: Only the last backup, made last night
+  porque:
+    es: Se perdería todo lo de hoy.
+    en: Everything from today would be lost.
+pistas:
+- es: ¿Dónde estaban los datos, el diario y la copia?
+  en: Where were the data, the log and the backup?
+explicacion:
+  es: '[[copia-mas-diario|Copia y diario]], y los dos fuera de ese disco.'
+  en: '[[copia-mas-diario|Backup and log]], and both outside that disk.'

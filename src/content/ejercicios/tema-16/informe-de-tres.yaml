@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- que-nivel-elegir
+enunciado:
+  es: Un informe hace tres consultas seguidas, y los totales tienen que cuadrar entre sí. No escribe nada.
+    ¿Qué nivel conviene en PostgreSQL?
+  en: A report makes three queries in a row, and the totals must match one another. It writes nothing.
+    Which level is best in PostgreSQL?
+opciones:
+- texto:
+    es: Tres transacciones, una por cada consulta
+    en: Three transactions, one for each query
+  porque:
+    es: Cada una vería su propio momento.
+    en: Each would see its own moment.
+- texto:
+    es: '`READ COMMITTED`: las tres ven cosas confirmadas'
+    en: '`READ COMMITTED`: all three see committed things'
+  porque:
+    es: Pero confirmadas en momentos distintos.
+    en: But committed at different moments.
+- texto:
+    es: '`READ UNCOMMITTED`: así no molesta a las demás'
+    en: '`READ UNCOMMITTED`: that way it does not disturb the others'
+  porque:
+    es: En PostgreSQL leer no molesta nunca.
+    en: In PostgreSQL reading never disturbs.
+- texto:
+    es: '`REPEATABLE READ`: las tres ven la misma foto'
+    en: '`REPEATABLE READ`: all three see the same snapshot'
+  correcta: true
+  porque:
+    es: Y sin hacer esperar a nadie.
+    en: And without making anyone wait.
+pistas:
+- es: ¿De qué momento tienen que ser los datos?
+  en: From which moment must the data be?
+explicacion:
+  es: Es el caso típico de [[que-nivel-elegir|una foto para toda la transacción]].
+  en: It is the typical case for [[que-nivel-elegir|one snapshot for the whole transaction]].

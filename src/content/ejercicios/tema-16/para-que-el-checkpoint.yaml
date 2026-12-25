@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- punto-de-control
+enunciado:
+  es: ¿Para qué sirve un punto de control?
+  en: What is a checkpoint for?
+opciones:
+- texto:
+    es: Para confirmar las transacciones que estén a medias
+    en: To commit the transactions that are halfway
+  porque:
+    es: Siguen a medias.
+    en: They are still halfway.
+- texto:
+    es: Para hacer una copia de seguridad en otro sitio
+    en: To make a backup somewhere else
+  porque:
+    es: Lleva cambios al disco del propio servidor.
+    en: It takes changes to the server's own disk.
+- texto:
+    es: Para tener que rehacer menos después de una caída
+    en: To have less to redo after going down
+  correcta: true
+  porque:
+    es: Lo anterior ya está en los datos del disco.
+    en: What came before is already in the data on the disk.
+- texto:
+    es: Para que las lecturas no tengan que esperar
+    en: So that reads do not have to wait
+  porque:
+    es: Eso lo hacen las versiones.
+    en: That is what versions do.
+pistas:
+- es: ¿Qué hay que leer del diario al arrancar?
+  en: What must be read from the log on starting?
+explicacion:
+  es: Con un [[punto-de-control|punto de control]] reciente, el arranque es más rápido.
+  en: With a recent [[punto-de-control|checkpoint]], starting is faster.

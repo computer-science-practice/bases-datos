@@ -1,0 +1,67 @@
+tipo: test
+dificultad: media
+conceptos:
+- niveles-con-bloqueos
+enunciado:
+  es: 'Con bloqueos, ¿en cuál de los niveles lee T2 un valor que nunca se confirma?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | W(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | COMMIT |
+
+    | 4 | ROLLBACK |   |'
+  en: 'With locks, at which of the levels does T2 read a value that is never committed?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | W(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | COMMIT |
+
+    | 4 | ROLLBACK |   |'
+opciones:
+- texto:
+    es: Solo en `READ UNCOMMITTED`
+    en: Only in `READ UNCOMMITTED`
+  correcta: true
+  porque:
+    es: No pide S, así que no se entera del X de T1.
+    en: It does not ask for S, so it does not notice T1's X.
+- texto:
+    es: En ninguno
+    en: In none
+  porque:
+    es: El nivel más bajo lo permite.
+    en: The lowest level allows it.
+- texto:
+    es: En todos menos `SERIALIZABLE`
+    en: In all but `SERIALIZABLE`
+  porque:
+    es: Basta con pedir S para evitarlo.
+    en: Asking for S is enough to avoid it.
+- texto:
+    es: En `READ UNCOMMITTED` y `READ COMMITTED`
+    en: In `READ UNCOMMITTED` and `READ COMMITTED`
+  porque:
+    es: '`READ COMMITTED` pide S y espera.'
+    en: '`READ COMMITTED` asks for S and waits.'
+pistas:
+- es: ¿Qué nivel no pide bloqueo para leer?
+  en: Which level does not ask for a lock to read?
+explicacion:
+  es: T1 tiene X hasta el final. Quien [[niveles-con-bloqueos|pide S]] espera; quien no lo pide lee el
+    valor a medias.
+  en: T1 holds X until the end. Whoever [[niveles-con-bloqueos|asks for S]] waits; whoever does not reads
+    the halfway value.

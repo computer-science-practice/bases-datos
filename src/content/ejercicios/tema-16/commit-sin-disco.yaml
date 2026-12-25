@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- escribir-antes-en-el-diario
+- memoria-y-disco
+enunciado:
+  es: Un SGBD responde "confirmado" en cuanto el `COMMIT` está en la memoria, sin esperar al disco. Va
+    mucho más rápido. ¿Qué se pierde?
+  en: A DBMS replies "committed" as soon as the `COMMIT` is in memory, without waiting for the disk. It
+    is much faster. What is lost?
+opciones:
+- texto:
+    es: 'La durabilidad: una caída puede borrar algo ya confirmado'
+    en: 'Durability: going down can erase something already committed'
+  correcta: true
+  porque:
+    es: Ni siquiera quedaría en el diario.
+    en: It would not even remain in the log.
+- texto:
+    es: 'La atomicidad: las transacciones se pueden quedar a medias'
+    en: 'Atomicity: transactions can be left halfway'
+  porque:
+    es: Lo que no esté en el diario se deshace entero.
+    en: Whatever is not in the log is undone entirely.
+- texto:
+    es: 'El aislamiento: las demás verían los datos sin confirmar'
+    en: 'Isolation: the others would see uncommitted data'
+  porque:
+    es: No cambia lo que ven las demás.
+    en: It does not change what the others see.
+- texto:
+    es: Nada, porque los datos llegarán al disco un poco después
+    en: Nothing, because the data will reach the disk a little later
+  porque:
+    es: No, si se va la luz antes.
+    en: Not if the power goes out before.
+pistas:
+- es: ¿Qué letra de ACID habla de las caídas?
+  en: Which letter of ACID is about going down?
+explicacion:
+  es: Por eso un `COMMIT` espera a que [[escribir-antes-en-el-diario|su apunte esté en el disco]].
+  en: That is why a `COMMIT` waits for [[escribir-antes-en-el-diario|its record to be on the disk]].

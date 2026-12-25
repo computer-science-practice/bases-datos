@@ -1,0 +1,70 @@
+tipo: test
+dificultad: media
+conceptos:
+- niveles-con-bloqueos
+- niveles-de-aislamiento
+enunciado:
+  es: '¿Cuál es el nivel más bajo en el que T1 lee dos veces el mismo valor?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | W(A) |
+
+    | 3 |   | COMMIT |
+
+    | 4 | R(A) |   |
+
+    | 5 | COMMIT |   |'
+  en: 'What is the lowest level at which T1 reads the same value twice?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | W(A) |
+
+    | 3 |   | COMMIT |
+
+    | 4 | R(A) |   |
+
+    | 5 | COMMIT |   |'
+opciones:
+- texto:
+    es: '`SERIALIZABLE`'
+    en: '`SERIALIZABLE`'
+  porque:
+    es: También vale, pero basta con uno más bajo.
+    en: It also works, but a lower one is enough.
+- texto:
+    es: '`READ UNCOMMITTED`'
+    en: '`READ UNCOMMITTED`'
+  porque:
+    es: Ni siquiera pide S.
+    en: It does not even ask for S.
+- texto:
+    es: '`REPEATABLE READ`'
+    en: '`REPEATABLE READ`'
+  correcta: true
+  porque:
+    es: Guarda su S hasta el final y T2 espera.
+    en: It keeps its S until the end and T2 waits.
+- texto:
+    es: '`READ COMMITTED`'
+    en: '`READ COMMITTED`'
+  porque:
+    es: Suelta el S en el paso 1 y T2 escribe.
+    en: It releases the S at step 1 and T2 writes.
+pistas:
+- es: Es una lectura no repetible.
+  en: It is a non-repeatable read.
+explicacion:
+  es: '[[niveles-de-aislamiento|REPEATABLE READ]] está hecho justo para eso.'
+  en: '[[niveles-de-aislamiento|REPEATABLE READ]] is made exactly for that.'

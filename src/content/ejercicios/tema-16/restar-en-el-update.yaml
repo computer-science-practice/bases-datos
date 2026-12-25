@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- read-committed-y-la-actualizacion-perdida
+enunciado:
+  es: En PostgreSQL, con `READ COMMITTED`, dos transacciones hacen a la vez `UPDATE carrera SET plazas
+    = plazas - 1 WHERE codigo = 'NOC'`. Había 500. ¿Cuántas quedan cuando confirman las dos?
+  en: In PostgreSQL, with `READ COMMITTED`, two transactions do `UPDATE race SET places = places - 1 WHERE
+    code = 'NOC'` at once. There were 500. How many are left when both commit?
+respuestas:
+  es:
+  - '498'
+  en:
+  - '498'
+pistas:
+- es: La segunda espera por la fila y después la vuelve a leer.
+  en: The second waits for the row and then reads it again.
+explicacion:
+  es: El `UPDATE` lee y escribe en un solo paso, y la segunda parte del valor ya confirmado. Así [[read-committed-y-la-actualizacion-perdida|no
+    se pierde nada]].
+  en: The `UPDATE` reads and writes in one step, and the second starts from the value already committed.
+    That way [[read-committed-y-la-actualizacion-perdida|nothing is lost]].

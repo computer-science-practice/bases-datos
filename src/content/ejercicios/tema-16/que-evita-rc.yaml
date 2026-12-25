@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- niveles-de-aislamiento
+enunciado:
+  es: ¿Qué interferencia evita `READ COMMITTED`?
+  en: Which interference does `READ COMMITTED` avoid?
+opciones:
+- texto:
+    es: La lectura no confirmada
+    en: The dirty read
+  correcta: true
+  porque:
+    es: 'Lo dice su nombre: leer lo confirmado.'
+    en: 'Its name says it: read what is committed.'
+- texto:
+    es: La lectura no repetible
+    en: The non-repeatable read
+  porque:
+    es: Para esa hace falta `REPEATABLE READ`.
+    en: That one needs `REPEATABLE READ`.
+- texto:
+    es: Todas
+    en: All of them
+  porque:
+    es: Ese es `SERIALIZABLE`.
+    en: That is `SERIALIZABLE`.
+- texto:
+    es: El fantasma
+    en: The phantom
+  porque:
+    es: En el estándar solo la evita `SERIALIZABLE`.
+    en: In the standard only `SERIALIZABLE` avoids it.
+pistas:
+- es: Traduce el nombre del nivel.
+  en: Think about the name of the level.
+explicacion:
+  es: Cada [[niveles-de-aislamiento|nivel]] evita una interferencia más que el anterior.
+  en: Each [[niveles-de-aislamiento|level]] avoids one more interference than the previous one.

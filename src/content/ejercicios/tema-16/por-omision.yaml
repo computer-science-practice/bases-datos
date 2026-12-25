@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-el-nivel-en-sql
+enunciado:
+  es: ¿Qué nivel usa PostgreSQL si no se dice nada?
+  en: Which level does PostgreSQL use if nothing is said?
+opciones:
+- texto:
+    es: '`SERIALIZABLE`'
+    en: '`SERIALIZABLE`'
+  porque:
+    es: Hay que pedirlo.
+    en: It must be asked for.
+- texto:
+    es: '`REPEATABLE READ`'
+    en: '`REPEATABLE READ`'
+  porque:
+    es: Es el de otros SGBD.
+    en: It is the one in other DBMSs.
+- texto:
+    es: '`READ COMMITTED`'
+    en: '`READ COMMITTED`'
+  correcta: true
+  porque:
+    es: Es un término medio.
+    en: It is a middle ground.
+- texto:
+    es: '`READ UNCOMMITTED`'
+    en: '`READ UNCOMMITTED`'
+  porque:
+    es: En PostgreSQL ni siquiera se comporta como tal.
+    en: In PostgreSQL it does not even behave as such.
+pistas:
+- es: No es ninguno de los extremos.
+  en: It is neither of the extremes.
+explicacion:
+  es: Si necesitas otro, [[elegir-el-nivel-en-sql|dilo al empezar]] la transacción.
+  en: If you need another, [[elegir-el-nivel-en-sql|say so when starting]] the transaction.

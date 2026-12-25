@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- niveles-de-aislamiento
+enunciado:
+  es: Según el estándar, ¿cuál es el único nivel que garantiza que no hay fantasmas?
+  en: According to the standard, which is the only level that guarantees there are no phantoms?
+respuestas:
+  es:
+  - SERIALIZABLE
+  en:
+  - SERIALIZABLE
+pistas:
+- es: Es el más alto.
+  en: It is the highest.
+explicacion:
+  es: Los demás [[niveles-de-aislamiento|niveles]] los permiten, aunque algún SGBD proteja más de lo que
+    se le pide.
+  en: The other [[niveles-de-aislamiento|levels]] allow them, although some DBMSs protect more than they
+    are asked to.

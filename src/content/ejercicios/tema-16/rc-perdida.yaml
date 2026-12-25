@@ -1,0 +1,75 @@
+tipo: test
+dificultad: media
+conceptos:
+- read-committed-y-la-actualizacion-perdida
+enunciado:
+  es: 'Se ejecuta con bloqueos y `READ COMMITTED`. ¿Qué pasa?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 | W(A) |   |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | W(A) |
+
+    | 6 |   | COMMIT |'
+  en: 'It runs with locks and `READ COMMITTED`. What happens?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 | W(A) |   |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | W(A) |
+
+    | 6 |   | COMMIT |'
+opciones:
+- texto:
+    es: T1 espera en el paso 3 a que T2 confirme
+    en: T1 waits at step 3 for T2 to commit
+  porque:
+    es: T2 ya no tiene ningún bloqueo.
+    en: T2 no longer holds any lock.
+- texto:
+    es: Se interbloquean, porque las dos tienen S
+    en: They deadlock, because both hold S
+  porque:
+    es: Eso pasa si el S dura hasta el final.
+    en: That happens if the S lasts until the end.
+- texto:
+    es: Nadie espera y se pierde la escritura de T1
+    en: Nobody waits and T1's write is lost
+  correcta: true
+  porque:
+    es: Los S se sueltan al acabar de leer.
+    en: The S are released when the read ends.
+- texto:
+    es: T2 espera en el paso 2 a que T1 confirme
+    en: T2 waits at step 2 for T1 to commit
+  porque:
+    es: S con S es compatible, y T1 ya lo ha soltado.
+    en: S with S is compatible, and T1 has already released it.
+pistas:
+- es: ¿Quién tiene bloqueos sobre A en el paso 3?
+  en: Who holds locks on A at step 3?
+explicacion:
+  es: 'Es el fallo más común con el nivel por omisión: [[read-committed-y-la-actualizacion-perdida|leer,
+    calcular y escribir]] sin `FOR UPDATE`.'
+  en: 'It is the most common mistake with the default level: [[read-committed-y-la-actualizacion-perdida|reading,
+    calculating and writing]] without `FOR UPDATE`.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- diario
+enunciado:
+  es: ¿Qué lleva un apunte del diario sobre un cambio?
+  en: What does a log record about a change hold?
+opciones:
+- texto:
+    es: La transacción, el dato y solo el valor nuevo, para ahorrar
+    en: The transaction, the data and only the new value, to save space
+  porque:
+    es: Sin el de antes no se podría deshacer.
+    en: Without the previous one it could not be undone.
+- texto:
+    es: El programa que ha pedido el cambio y su código fuente
+    en: The program that asked for the change and its source code
+  porque:
+    es: Al SGBD eso no le hace falta para recuperar.
+    en: The DBMS does not need that to recover.
+- texto:
+    es: La transacción, el dato y sus valores de antes y de después
+    en: The transaction, the data and its values before and after
+  correcta: true
+  porque:
+    es: Con uno se deshace y con el otro se rehace.
+    en: With one you undo and with the other you redo.
+- texto:
+    es: Una copia completa de la tabla en la que está el dato
+    en: A full copy of the table the data is in
+  porque:
+    es: Sería enorme para un solo cambio.
+    en: It would be huge for a single change.
+pistas:
+- es: Tiene que servir para ir hacia atrás y hacia delante.
+  en: It must work for going backwards and forwards.
+explicacion:
+  es: El [[diario|diario]] permite [[deshacer-y-rehacer|deshacer y rehacer]].
+  en: The [[diario|log]] allows [[deshacer-y-rehacer|undoing and redoing]].

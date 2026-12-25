@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- escrituras-cruzadas
+enunciado:
+  es: Una regla pide al menos un capitán por club. Dos transacciones con `REPEATABLE READ` en PostgreSQL
+    cuentan 2 capitanes cada una y quitan a uno distinto. ¿Qué pasa?
+  en: A rule asks for at least one captain per club. Two `REPEATABLE READ` transactions in PostgreSQL
+    count 2 captains each and remove a different one. What happens?
+opciones:
+- texto:
+    es: Confirman las dos y el club queda sin capitán
+    en: Both commit and the club is left without a captain
+  correcta: true
+  porque:
+    es: 'Cambian filas distintas: nadie choca.'
+    en: 'They change different rows: nobody clashes.'
+- texto:
+    es: La segunda ve 1 capitán y no quita a nadie
+    en: The second sees 1 captain and removes nobody
+  porque:
+    es: Ve su foto, con 2.
+    en: It sees its snapshot, with 2.
+- texto:
+    es: Se interbloquean y una aborta
+    en: They deadlock and one aborts
+  porque:
+    es: Ninguna espera a la otra.
+    en: Neither waits for the other.
+- texto:
+    es: La segunda espera y después recibe el error `40001`
+    en: The second waits and then receives error `40001`
+  porque:
+    es: Eso ocurre si las dos cambian la misma fila.
+    en: That happens if both change the same row.
+pistas:
+- es: ¿Tocan la misma fila?
+  en: Do they touch the same row?
+explicacion:
+  es: Es una [[escrituras-cruzadas|escritura cruzada]]. Con `SERIALIZABLE`, la segunda daría un error.
+  en: It is a [[escrituras-cruzadas|write skew]]. With `SERIALIZABLE`, the second would give an error.

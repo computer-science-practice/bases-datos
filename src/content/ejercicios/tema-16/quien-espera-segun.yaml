@@ -1,0 +1,73 @@
+tipo: test
+dificultad: alta
+conceptos:
+- niveles-con-bloqueos
+enunciado:
+  es: 'Con bloqueos, ¿en qué niveles espera T2 en el paso 3?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | W(A) |   |
+
+    | 2 |   | R(B) |
+
+    | 3 |   | R(A) |
+
+    | 4 | R(B) |   |
+
+    | 5 | COMMIT |   |
+
+    | 6 |   | COMMIT |'
+  en: 'With locks, at which levels does T2 wait at step 3?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | W(A) |   |
+
+    | 2 |   | R(B) |
+
+    | 3 |   | R(A) |
+
+    | 4 | R(B) |   |
+
+    | 5 | COMMIT |   |
+
+    | 6 |   | COMMIT |'
+opciones:
+- texto:
+    es: En los cuatro
+    en: In all four
+  porque:
+    es: El más bajo no pide nada para leer.
+    en: The lowest asks for nothing to read.
+- texto:
+    es: En todos menos en `READ UNCOMMITTED`
+    en: In all but `READ UNCOMMITTED`
+  correcta: true
+  porque:
+    es: Los otros tres piden S para leer A.
+    en: The other three ask for S to read A.
+- texto:
+    es: 'En ninguno: T1 ya ha acabado de escribir'
+    en: 'In none: T1 has already finished writing'
+  porque:
+    es: El X dura hasta el COMMIT.
+    en: The X lasts until the COMMIT.
+- texto:
+    es: Solo en `REPEATABLE READ` y `SERIALIZABLE`
+    en: Only in `REPEATABLE READ` and `SERIALIZABLE`
+  porque:
+    es: '`READ COMMITTED` también pide S, aunque lo suelte pronto.'
+    en: '`READ COMMITTED` also asks for S, even if it releases it early.'
+pistas:
+- es: ¿Qué niveles piden S?
+  en: Which levels ask for S?
+explicacion:
+  es: '`READ COMMITTED` suelta el S pronto, pero [[niveles-con-bloqueos|antes tiene que conseguirlo]].'
+  en: '`READ COMMITTED` releases the S early, but [[niveles-con-bloqueos|first it has to get it]].'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- escrituras-cruzadas
+- que-nivel-elegir
+enunciado:
+  es: ¿Cómo se evita que un club se quede sin capitán, con `READ COMMITTED`?
+  en: How is a club prevented from being left without a captain, with `READ COMMITTED`?
+opciones:
+- texto:
+    es: Bloqueando con `FOR UPDATE` solo la fila del capitán que se quita
+    en: Locking with `FOR UPDATE` only the row of the captain being removed
+  porque:
+    es: 'Son filas distintas: no se verían.'
+    en: 'They are different rows: they would not see each other.'
+- texto:
+    es: Contando después del `COMMIT` y avisando si no queda ninguno
+    en: Counting after the `COMMIT` and giving a warning if none is left
+  porque:
+    es: El daño ya estaría confirmado.
+    en: The damage would already be committed.
+- texto:
+    es: Contando los capitanes dos veces antes de quitar a uno
+    en: Counting the captains twice before removing one
+  porque:
+    es: Las dos cuentas pueden dar 2 en las dos transacciones.
+    en: Both counts can give 2 in both transactions.
+- texto:
+    es: Bloqueando antes la fila del club con `FOR UPDATE` y contando después
+    en: Locking the club's row first with `FOR UPDATE` and counting afterwards
+  correcta: true
+  porque:
+    es: 'Las dos pasan por la misma fila: van en fila.'
+    en: 'Both go through the same row: they go one after the other.'
+pistas:
+- es: ¿Qué fila es común a los que compiten?
+  en: Which row is common to those competing?
+explicacion:
+  es: 'Es [[bloquear-la-fila-comun|bloquear una fila común]]: sirve cuando no se quiere subir de [[que-nivel-elegir|nivel]].'
+  en: 'It is [[bloquear-la-fila-comun|locking a common row]]: it works when you do not want to go up a
+    [[que-nivel-elegir|level]].'
