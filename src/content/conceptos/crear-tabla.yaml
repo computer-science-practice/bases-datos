@@ -1,0 +1,6 @@
+nombre: { es: "CREATE TABLE", en: "CREATE TABLE" }
+tipo: teorema
+definicion:
+  es: "Crea una tabla vacía con sus columnas, sus tipos y sus reglas."
+  en: "Creates an empty table with its columns, their types and their rules."
+relacionados: [tipos-de-datos, primary-key-y-unique, drop-table]

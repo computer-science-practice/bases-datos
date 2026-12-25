@@ -1,0 +1,275 @@
+---
+title: 'Topic 5. Creating tables and changing data'
+description: "Creating tables with their types, keys and constraints, and adding, changing and deleting rows in SQL."
+sidebar:
+  label: '5. Creating tables and changing data'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Until now the tables for the races only existed on paper. It is time to really create them: to say which columns they have, which rules they follow, and to put rows in them.
+
+It must be done calmly. A rule set when the table is created protects the data for ever; one that is forgotten means cleaning up later.
+
+## How SQL is written
+
+<Explica concepto="escribir-sql">
+
+A few habits that are useful for everything to come:
+
+- Each statement ends with a semicolon.
+- It makes no difference whether you write `SELECT` or `select`. Here we put SQL's words in capitals and our own names in lower case.
+- Texts go in **single** quotes: `'Alba'`. Inside them, capitals do matter: `'Alba'` is not `'ALBA'`.
+- Decimals are written with a **point**: `21.1`.
+- Dates are written `'2026-03-08'`: year, month and day.
+- Whatever follows `--` is a comment.
+
+Names of tables and columns are best without accents or spaces. When a name has two words, they are joined with an underscore, as in `birth_year`.
+
+</Explica>
+
+## Creating a table
+
+<Explica concepto="crear-tabla">
+
+`CREATE TABLE` gives the name of the table and, in brackets, its columns separated by commas. Each one has its name, its type and, if needed, its rules:
+
+```sql
+CREATE TABLE club (
+  code  char(3) PRIMARY KEY,
+  name  varchar(40) NOT NULL UNIQUE,
+  city  varchar(30) NOT NULL
+);
+```
+
+The table starts out empty. There is no comma after the last column.
+
+</Explica>
+
+<Explica concepto="tipos-de-datos">
+
+The type is the column's domain: which values it accepts. These are enough for almost everything:
+
+| Type | What for | Example |
+|---|---|---|
+| `integer` | Whole numbers | `1990` |
+| `numeric(5, 2)` | Exact decimals: 5 digits in all, 2 of them decimals | `120.50` |
+| `char(3)` | Texts of fixed length | `'TRO'` |
+| `varchar(40)` | Texts of up to 40 letters | `'Trotamontes'` |
+| `text` | Texts with no limit | |
+| `date` | Dates | `'2026-03-08'` |
+| `timestamp` | Date and time | `'2026-03-08 09:30'` |
+| `boolean` | True or false | `true` |
+
+For money, `numeric`. Types with approximate decimals, such as `real`, do not store values like 0,1 properly.
+
+</Explica>
+
+## The rules of a table
+
+<Explica concepto="not-null-y-default">
+
+**`NOT NULL`** forbids nulls: the value is mandatory. **`DEFAULT`** gives the value used when none is given:
+
+```sql
+paid  boolean NOT NULL DEFAULT false
+```
+
+A column without `NOT NULL` accepts nulls. For each one, ask yourself whether the data can really be missing.
+
+</Explica>
+
+<Explica concepto="primary-key-y-unique">
+
+**`PRIMARY KEY`** marks the primary key: it is not repeated and cannot be null. There is only one per table.
+
+**`UNIQUE`** is for the other candidate keys: they are not repeated either. Unlike the primary key, it accepts nulls unless `NOT NULL` is added, and in PostgreSQL there can be several, because one null is not equal to another.
+
+If the key has **several columns**, it is written at the end, as a rule of the table:
+
+```sql
+PRIMARY KEY (race, runner),
+UNIQUE (race, bib)
+```
+
+It is not the same as putting `UNIQUE` on each column. That would forbid repeating the race, and only one person could enter.
+
+</Explica>
+
+<Explica concepto="restriccion-check">
+
+**`CHECK`** requires a condition to be met in each row:
+
+```sql
+distance  numeric(4, 1) NOT NULL CHECK (distance > 0),
+CHECK (finish >= start)
+```
+
+The second one, written at the end, compares two columns of the same row. It cannot look at other rows or other tables.
+
+One detail: `CHECK` only rejects what is false. If the value is null, the condition is neither true nor false, and the row **gets in**.
+
+</Explica>
+
+<Explica concepto="foreign-key-en-sql">
+
+The foreign key is set with **`REFERENCES`** on the column, or with `FOREIGN KEY` at the end:
+
+```sql
+club  char(3) REFERENCES club (code)
+
+FOREIGN KEY (club) REFERENCES club (code)
+```
+
+The column it points to must be `PRIMARY KEY` or `UNIQUE`, and the types must be compatible. The table pointed to is created first.
+
+</Explica>
+
+<Explica concepto="on-delete">
+
+After it, you say what happens when the row it points to is deleted. They are the actions you already know:
+
+| SQL | What it does |
+|---|---|
+| `ON DELETE NO ACTION` | Rejects the deletion. It is what happens if nothing is said |
+| `ON DELETE RESTRICT` | Rejects it too, and without being able to wait for the end of the transaction |
+| `ON DELETE CASCADE` | Deletes the rows that point |
+| `ON DELETE SET NULL` | Sets null |
+| `ON DELETE SET DEFAULT` | Sets the default value |
+
+With `ON UPDATE` the same is chosen for when the key **changes**.
+
+</Explica>
+
+<Explica concepto="tabla-de-inscripciones">
+
+Putting it all together, this is the table that relates runners and races:
+
+```sql
+CREATE TABLE entry (
+  race     char(3) REFERENCES race (code) ON DELETE CASCADE,
+  runner   integer REFERENCES runner (number),
+  bib      integer NOT NULL CHECK (bib > 0),
+  minutes  numeric(5, 1),
+  PRIMARY KEY (race, runner),
+  CONSTRAINT unique_bib UNIQUE (race, bib)
+);
+```
+
+`race` and `runner` have no `NOT NULL` because they are already in the primary key. `CONSTRAINT` gives a rule a name, and that name appears in the error message: it helps to know what has failed.
+
+</Explica>
+
+## Adding rows
+
+<Explica concepto="insert">
+
+`INSERT` adds rows. You give the table, the columns and the values, in the same order:
+
+```sql
+INSERT INTO runner (number, name, birth_year, club)
+VALUES (1, 'Alba', 1990, 'TRO'),
+       (2, 'Bruno', 1985, 'RIB');
+
+INSERT INTO runner (number, name, birth_year)
+VALUES (3, 'Carla', 2001);
+```
+
+The columns that are not named receive their default value or, if they have none, a null. Carla is left without a club.
+
+The list of columns can be left out, giving all the values in the table's order. It is shorter and more fragile: if a column is added one day, it may stop working.
+
+</Explica>
+
+<Explica concepto="columna-identidad">
+
+So as not to have to look for the next free number, the DBMS can set it itself:
+
+```sql
+number  integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+```
+
+When inserting, that column is not named, and the rows receive 1, 2, 3… There may be gaps: if an insertion fails, its number is not used again.
+
+</Explica>
+
+## Changing and deleting rows
+
+<Explica concepto="update-de-filas">
+
+`UPDATE` changes values in the rows that meet the condition of `WHERE`:
+
+```sql
+UPDATE race
+SET price = price + 2, places = 200
+WHERE code = 'PIN';
+```
+
+On the right of the `=` is the old value: the new one can be calculated from it.
+
+</Explica>
+
+<Explica concepto="delete-de-filas">
+
+`DELETE` deletes whole rows:
+
+```sql
+DELETE FROM runner
+WHERE number = 6;
+```
+
+**Without `WHERE`, both affect the whole table.** `DELETE FROM runner;` empties it without asking. A good habit is to write a `SELECT` with the same condition first and look at which rows come out.
+
+</Explica>
+
+<Explica concepto="error-de-restriccion">
+
+If a statement breaks a rule, the DBMS gives an error and **changes nothing**, not even the rows that were fine. An `INSERT` of three rows with one repeated adds none.
+
+| Broken rule | When doing this |
+|---|---|
+| `NOT NULL` | Inserting without a mandatory value, or setting it to null |
+| `PRIMARY KEY`, `UNIQUE` | Repeating a key |
+| `CHECK` | Giving a value that does not meet the condition |
+| `FOREIGN KEY` | Pointing to something that does not exist, or deleting something that is pointed to |
+
+</Explica>
+
+## Changing and deleting tables
+
+<Explica concepto="alter-table">
+
+`ALTER TABLE` changes a table that already exists, without losing the rows:
+
+```sql
+ALTER TABLE runner ADD COLUMN phone varchar(15);
+ALTER TABLE runner DROP COLUMN phone;
+ALTER TABLE race ADD CONSTRAINT positive_price CHECK (price >= 0);
+```
+
+A new rule is also checked against the rows there are. If any does not meet it, it cannot be added. That is why a `NOT NULL` column without a default value cannot be added to a table with rows.
+
+</Explica>
+
+<Explica concepto="drop-table">
+
+`DROP TABLE` deletes the whole table, with its rows and its description. `DELETE` empties it, but the table is still there.
+
+If another table points to it, the DBMS refuses. You must first delete the one that points, or write `CASCADE`, which removes that foreign key.
+
+```sql
+DROP TABLE entry;
+```
+
+To create them, first the ones that point to nobody: `club`, `runner`, `race`, `entry`. To delete them, the other way round.
+
+</Explica>
+
+## To practise
+
+1. Write the `CREATE TABLE` of a table of volunteers with a number set by the DBMS, a mandatory name and a phone number that is not repeated.
+2. Add a rule to `runner` so that the year of birth is between 1900 and 2025.
+3. Raise the price of the races in Soria by 10%.
+4. What happens if you delete Alba from `runner`, with the tables of this topic? And if you delete race `PUE`?
+5. Write the statements to delete the four tables in an order that works.

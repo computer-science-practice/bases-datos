@@ -39,7 +39,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ### SQL
 
-5. Crear tablas y cambiar datos
+5. [Crear tablas y cambiar datos](temario/tema-5/) · [resumen](resumen/tema-5/) · [ejercicios](ejercicios/tema-5/) · [examen](ejercicios/tema-5/examen/)
 6. Consultar una tabla
 7. Agrupar y resumir
 8. Combinar tablas

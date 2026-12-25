@@ -1,0 +1,6 @@
+nombre: { es: "CHECK", en: "CHECK" }
+tipo: teorema
+definicion:
+  es: "Condición que tiene que cumplir cada fila. Si con un nulo no se puede saber, la fila entra."
+  en: "Condition each row must meet. If a null makes it impossible to tell, the row gets in."
+relacionados: [restriccion-de-dominio, not-null-y-default, { id: diseno-bases-datos/restriccion-check, nombre: { es: "CHECK en el diseño", en: "CHECK in design" } }]

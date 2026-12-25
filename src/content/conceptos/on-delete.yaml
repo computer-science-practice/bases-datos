@@ -1,0 +1,9 @@
+nombre: { es: "ON DELETE y ON UPDATE", en: "ON DELETE and ON UPDATE" }
+tipo: teorema
+definicion:
+  es: "Qué pasa con las filas que apuntan al borrar o cambiar su destino: `NO ACTION`, `RESTRICT`, `CASCADE`, `SET NULL` o `SET DEFAULT`."
+  en: "What happens to the rows that point when their target is deleted or changed: `NO ACTION`, `RESTRICT`, `CASCADE`, `SET NULL` or `SET DEFAULT`."
+relacionados: [acciones-referenciales, foreign-key-en-sql]
+errores:
+  - es: "Creer que sin `ON DELETE` se borra todo: se rechaza."
+    en: "Believing that without `ON DELETE` everything is deleted: it is rejected."

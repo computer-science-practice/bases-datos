@@ -1,0 +1,10 @@
+nombre: { es: "Tipos de datos de SQL", en: "SQL data types" }
+tipo: teorema
+definicion:
+  es: "`integer`, `numeric`, `char`, `varchar`, `text`, `date`, `timestamp` y `boolean`. Fijan qué valores admite una columna."
+  en: "`integer`, `numeric`, `char`, `varchar`, `text`, `date`, `timestamp` and `boolean`. They set which values a column accepts."
+ejemplo:
+  es: "`numeric(5, 2)` llega hasta 999.99."
+  en: "`numeric(5, 2)` goes up to 999.99."
+alias: { es: ["numeric", "varchar", "integer", "date"], en: ["numeric", "varchar", "integer", "date"] }
+relacionados: [dominio, crear-tabla]

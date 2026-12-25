@@ -1,0 +1,7 @@
+nombre: { es: "Una tabla que relaciona otras dos", en: "A table that relates two others" }
+tipo: teorema
+definicion:
+  es: "Tiene una clave foránea a cada una y, como clave primaria, las dos juntas. `CONSTRAINT` pone nombre a sus reglas."
+  en: "It has a foreign key to each one and, as its primary key, both together. `CONSTRAINT` names its rules."
+alias: { es: ["CONSTRAINT", "tabla intermedia"], en: ["CONSTRAINT", "junction table"] }
+relacionados: [foreign-key-en-sql, primary-key-y-unique]

@@ -1,0 +1,275 @@
+---
+title: 'Tema 5. Crear tablas y cambiar datos'
+description: "Crear tablas con sus tipos, claves y restricciones, y añadir, cambiar y borrar filas en SQL."
+sidebar:
+  label: '5. Crear tablas y cambiar datos'
+  order: 5
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Hasta ahora las tablas de las carreras solo existían en el papel. Es hora de crearlas de verdad: decir qué columnas tienen, qué reglas cumplen y meterles filas.
+
+Hay que hacerlo con calma. Una regla que se pone al crear la tabla protege los datos para siempre; una que se olvida obliga a limpiar después.
+
+## Cómo se escribe SQL
+
+<Explica concepto="escribir-sql">
+
+Unas pocas costumbres que sirven para todo lo que viene:
+
+- Cada instrucción termina en punto y coma.
+- Da igual escribir `SELECT` que `select`. Aquí ponemos en mayúsculas las palabras de SQL y en minúsculas los nombres nuestros.
+- Los textos van entre comillas **simples**: `'Alba'`. Dentro sí importan las mayúsculas: `'Alba'` no es `'ALBA'`.
+- Los decimales se escriben con **punto**: `21.1`.
+- Las fechas van como `'2026-03-08'`: año, mes y día.
+- Lo que sigue a `--` es un comentario.
+
+Los nombres de tablas y columnas, mejor sin tildes, espacios ni eñes. Por eso el año de nacimiento se llama `anio`.
+
+</Explica>
+
+## Crear una tabla
+
+<Explica concepto="crear-tabla">
+
+`CREATE TABLE` da el nombre de la tabla y, entre paréntesis, sus columnas separadas por comas. De cada una se dice el nombre, el tipo y, si hace falta, sus reglas:
+
+```sql
+CREATE TABLE club (
+  codigo  char(3) PRIMARY KEY,
+  nombre  varchar(40) NOT NULL UNIQUE,
+  ciudad  varchar(30) NOT NULL
+);
+```
+
+La tabla nace vacía. Después de la última columna no se pone coma.
+
+</Explica>
+
+<Explica concepto="tipos-de-datos">
+
+El tipo es el dominio de la columna: qué valores admite. Estos bastan para casi todo:
+
+| Tipo | Para qué | Ejemplo |
+|---|---|---|
+| `integer` | Números enteros | `1990` |
+| `numeric(5, 2)` | Decimales exactos: 5 cifras en total, 2 de ellas decimales | `120.50` |
+| `char(3)` | Textos de longitud fija | `'TRO'` |
+| `varchar(40)` | Textos de hasta 40 letras | `'Trotamontes'` |
+| `text` | Textos sin límite | |
+| `date` | Fechas | `'2026-03-08'` |
+| `timestamp` | Fecha y hora | `'2026-03-08 09:30'` |
+| `boolean` | Verdadero o falso | `true` |
+
+Para el dinero, `numeric`. Los tipos con decimales aproximados, como `real`, no guardan bien valores como 0,1.
+
+</Explica>
+
+## Las reglas de una tabla
+
+<Explica concepto="not-null-y-default">
+
+**`NOT NULL`** prohíbe el nulo: el valor es obligatorio. **`DEFAULT`** da el valor que se pone cuando no se dice ninguno:
+
+```sql
+pagado  boolean NOT NULL DEFAULT false
+```
+
+Una columna sin `NOT NULL` admite nulos. Pregúntate en cada una si el dato puede faltar de verdad.
+
+</Explica>
+
+<Explica concepto="primary-key-y-unique">
+
+**`PRIMARY KEY`** marca la clave primaria: no se repite y no puede ser nula. Solo hay una por tabla.
+
+**`UNIQUE`** es para las demás claves candidatas: tampoco se repiten. A diferencia de la primaria, admite nulos si no se añade `NOT NULL`, y en PostgreSQL puede haber varios, porque un nulo no es igual a otro.
+
+Si la clave tiene **varias columnas**, se escribe al final, como una regla de la tabla:
+
+```sql
+PRIMARY KEY (carrera, corredor),
+UNIQUE (carrera, dorsal)
+```
+
+No es lo mismo que poner `UNIQUE` en cada columna. Eso prohibiría repetir la carrera, y solo se podría apuntar una persona.
+
+</Explica>
+
+<Explica concepto="restriccion-check">
+
+**`CHECK`** pide que se cumpla una condición en cada fila:
+
+```sql
+distancia  numeric(4, 1) NOT NULL CHECK (distancia > 0),
+CHECK (fin >= inicio)
+```
+
+La segunda, escrita al final, compara dos columnas de la misma fila. No puede mirar otras filas ni otras tablas.
+
+Un detalle: `CHECK` solo rechaza lo que es falso. Si el valor es nulo, la condición no es ni verdadera ni falsa, y la fila **entra**.
+
+</Explica>
+
+<Explica concepto="foreign-key-en-sql">
+
+La clave foránea se pone con **`REFERENCES`** en la columna, o con `FOREIGN KEY` al final:
+
+```sql
+club  char(3) REFERENCES club (codigo)
+
+FOREIGN KEY (club) REFERENCES club (codigo)
+```
+
+La columna a la que apunta tiene que ser `PRIMARY KEY` o `UNIQUE`, y los tipos tienen que ser compatibles. La tabla a la que se apunta se crea antes.
+
+</Explica>
+
+<Explica concepto="on-delete">
+
+Detrás se dice qué pasa al borrar la fila a la que apunta. Son las acciones que ya conoces:
+
+| SQL | Qué hace |
+|---|---|
+| `ON DELETE NO ACTION` | Rechaza el borrado. Es lo que ocurre si no se dice nada |
+| `ON DELETE RESTRICT` | También lo rechaza, y sin poder esperar al final de la transacción |
+| `ON DELETE CASCADE` | Borra las filas que apuntan |
+| `ON DELETE SET NULL` | Pone nulo |
+| `ON DELETE SET DEFAULT` | Pone el valor por defecto |
+
+Con `ON UPDATE` se elige lo mismo para cuando **cambia** la clave.
+
+</Explica>
+
+<Explica concepto="tabla-de-inscripciones">
+
+Con todo junto, así queda la tabla que relaciona corredores y carreras:
+
+```sql
+CREATE TABLE inscripcion (
+  carrera   char(3) REFERENCES carrera (codigo) ON DELETE CASCADE,
+  corredor  integer REFERENCES corredor (numero),
+  dorsal    integer NOT NULL CHECK (dorsal > 0),
+  minutos   numeric(5, 1),
+  PRIMARY KEY (carrera, corredor),
+  CONSTRAINT dorsal_unico UNIQUE (carrera, dorsal)
+);
+```
+
+`carrera` y `corredor` no llevan `NOT NULL` porque ya están en la clave primaria. Con `CONSTRAINT` se le pone nombre a una regla, y ese nombre sale en el mensaje de error: ayuda a saber qué ha fallado.
+
+</Explica>
+
+## Añadir filas
+
+<Explica concepto="insert">
+
+`INSERT` añade filas. Se dicen la tabla, las columnas y los valores, en el mismo orden:
+
+```sql
+INSERT INTO corredor (numero, nombre, anio, club)
+VALUES (1, 'Alba', 1990, 'TRO'),
+       (2, 'Bruno', 1985, 'RIB');
+
+INSERT INTO corredor (numero, nombre, anio)
+VALUES (3, 'Carla', 2001);
+```
+
+Las columnas que no se nombran reciben su valor por defecto o, si no tienen, un nulo. Carla se queda sin club.
+
+La lista de columnas se puede omitir y dar todos los valores en el orden de la tabla. Es más corto y más frágil: si un día se añade una columna, puede dejar de funcionar.
+
+</Explica>
+
+<Explica concepto="columna-identidad">
+
+Para no tener que buscar el siguiente número libre, el SGBD puede ponerlo él:
+
+```sql
+numero  integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+```
+
+Al insertar no se nombra esa columna, y las filas reciben 1, 2, 3… Puede haber huecos: si una inserción falla, su número no se vuelve a usar.
+
+</Explica>
+
+## Cambiar y borrar filas
+
+<Explica concepto="update-de-filas">
+
+`UPDATE` cambia valores en las filas que cumplen la condición del `WHERE`:
+
+```sql
+UPDATE carrera
+SET precio = precio + 2, plazas = 200
+WHERE codigo = 'PIN';
+```
+
+A la derecha del `=` va el valor antiguo: se puede calcular el nuevo a partir de él.
+
+</Explica>
+
+<Explica concepto="delete-de-filas">
+
+`DELETE` borra filas enteras:
+
+```sql
+DELETE FROM corredor
+WHERE numero = 6;
+```
+
+**Sin `WHERE`, las dos afectan a toda la tabla.** `DELETE FROM corredor;` la vacía sin preguntar. Una buena costumbre es escribir antes un `SELECT` con la misma condición y mirar qué filas salen.
+
+</Explica>
+
+<Explica concepto="error-de-restriccion">
+
+Si una instrucción rompe una regla, el SGBD da un error y **no cambia nada**, tampoco las filas que estaban bien. Un `INSERT` de tres filas con una repetida no añade ninguna.
+
+| Se rompe | Al hacer |
+|---|---|
+| `NOT NULL` | Insertar sin un valor obligatorio, o ponerlo a nulo |
+| `PRIMARY KEY`, `UNIQUE` | Repetir una clave |
+| `CHECK` | Dar un valor que no cumple la condición |
+| `FOREIGN KEY` | Apuntar a algo que no existe, o borrar algo a lo que apuntan |
+
+</Explica>
+
+## Cambiar y borrar tablas
+
+<Explica concepto="alter-table">
+
+`ALTER TABLE` cambia una tabla que ya existe, sin perder las filas:
+
+```sql
+ALTER TABLE corredor ADD COLUMN telefono varchar(15);
+ALTER TABLE corredor DROP COLUMN telefono;
+ALTER TABLE carrera ADD CONSTRAINT precio_positivo CHECK (precio >= 0);
+```
+
+Una regla nueva también se comprueba con las filas que hay. Si alguna no la cumple, no se puede añadir. Por eso no se puede añadir una columna `NOT NULL` sin valor por defecto a una tabla con filas.
+
+</Explica>
+
+<Explica concepto="drop-table">
+
+`DROP TABLE` borra la tabla entera, con sus filas y su descripción. `DELETE` la vacía, pero la tabla sigue ahí.
+
+Si otra tabla apunta a ella, el SGBD se niega. Hay que borrar antes la que apunta, o escribir `CASCADE`, que quita esa clave foránea.
+
+```sql
+DROP TABLE inscripcion;
+```
+
+Para crearlas, primero las que no apuntan a nadie: `club`, `corredor`, `carrera`, `inscripcion`. Para borrarlas, al revés.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe el `CREATE TABLE` de una tabla de voluntarios con un número que ponga el SGBD, un nombre obligatorio y un teléfono que no se repita.
+2. Añade a `corredor` una regla para que el año de nacimiento esté entre 1900 y 2025.
+3. Sube un 10 % el precio de las carreras de Soria.
+4. ¿Qué ocurre si borras a Alba de `corredor`, con las tablas de este tema? ¿Y si borras la carrera `PUE`?
+5. Escribe las instrucciones para borrar las cuatro tablas en un orden que funcione.

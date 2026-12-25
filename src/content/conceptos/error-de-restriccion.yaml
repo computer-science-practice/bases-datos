@@ -1,0 +1,6 @@
+nombre: { es: "Cuando se rompe una regla", en: "When a rule is broken" }
+tipo: regla
+definicion:
+  es: "La instrucción entera falla y no cambia nada, tampoco las filas que estaban bien."
+  en: "The whole statement fails and changes nothing, not even the rows that were fine."
+relacionados: [insert, update-de-filas, restriccion-check]

@@ -1,0 +1,6 @@
+nombre: { es: "ALTER TABLE", en: "ALTER TABLE" }
+tipo: teorema
+definicion:
+  es: "Añade o quita columnas y reglas de una tabla que ya existe, si las filas que hay las cumplen."
+  en: "Adds or removes columns and rules in an existing table, if the rows there are meet them."
+relacionados: [crear-tabla, drop-table]

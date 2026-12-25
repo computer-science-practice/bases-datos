@@ -1,0 +1,9 @@
+nombre: { es: "DELETE", en: "DELETE" }
+tipo: teorema
+definicion:
+  es: "Borra las filas que cumplen el `WHERE`. Sin `WHERE`, vacía la tabla, que sigue existiendo."
+  en: "Deletes the rows that meet the `WHERE`. Without `WHERE`, it empties the table, which still exists."
+relacionados: [update-de-filas, drop-table, on-delete]
+errores:
+  - es: "Olvidar el `WHERE`."
+    en: "Forgetting the `WHERE`."
