@@ -1,0 +1,43 @@
+---
+title: Lessons
+description: Databases lessons, topic by topic.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+A full explanation of each topic in the subject.
+
+## The relational model
+
+1. [Databases and DBMSs](tema-1/)
+2. Relations, keys and integrity
+3. Relational algebra: sets, selection and projection
+4. Relational algebra: joins
+
+## SQL
+
+5. Creating tables and changing data
+6. Querying one table
+7. Grouping and summarising
+8. Joining tables
+9. Subqueries, and from algebra to SQL
+
+## Programming in the database
+
+10. Stored procedures
+11. Triggers
+12. Constraint, trigger or procedure?
+
+## Transactions
+
+13. Transactions and interference
+14. Serialisability and recoverability
+15. Locks and deadlocks
+16. Isolation levels and recovery
+
+## From a program and beyond
+
+17. JDBC: connecting and querying
+18. JDBC: parameters, SQL injection, errors and transactions
+19. Beyond the relational model

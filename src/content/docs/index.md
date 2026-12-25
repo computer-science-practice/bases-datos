@@ -1,0 +1,66 @@
+---
+title: Bases de Datos
+description: Material de refuerzo para aprender bases de datos relacionales (tablas y claves, álgebra relacional, SQL, procedimientos y disparadores, transacciones y JDBC), para el Grado en Ingeniería Informática.
+tableOfContents: false
+---
+
+Casi todos los programas que usas guardan sus datos en una base de datos. Esta asignatura enseña a usarla
+bien: qué es una tabla y qué la mantiene coherente, cómo se pide exactamente lo que se busca con SQL, cómo se
+programan reglas que se cumplen siempre, qué pasa cuando dos personas cambian lo mismo a la vez y cómo se hace
+todo eso desde un programa en Java.
+
+Un mismo ejemplo recorre la asignatura: la base de datos de unas carreras populares, con sus corredores, sus
+clubes y sus inscripciones. El SQL es el de PostgreSQL, y muchos ejercicios lo ejecutan de verdad en el
+navegador, sin instalar nada.
+
+Cómo se diseñan las tablas a partir de un problema, los índices, las vistas y los permisos se explican en
+[Diseño de Bases de Datos](https://computer-science-practice.github.io/diseno-bases-datos/), que va después.
+
+Según la universidad, esta materia tiene otros nombres, como "Fundamentos de Bases de Datos" o "Introducción a
+las Bases de Datos". El contenido también puede variar: compáralo con la guía docente de tu asignatura.
+
+## Qué vas a encontrar
+
+- **Temario**: la explicación completa de cada tema, con ejemplos propios.
+- **Conceptos**: una ficha por definición, regla o método. Los términos enlazados del texto abren
+  una ventanita con la definición, sin salir de la página.
+- **Resumen**: cada tema en una página, para repasar.
+
+Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
+
+## Los temas
+
+### El modelo relacional
+
+1. [Bases de datos y SGBD](temario/tema-1/) · [resumen](resumen/tema-1/)
+2. Relaciones, claves e integridad
+3. Álgebra relacional: conjuntos, selección y proyección
+4. Álgebra relacional: combinaciones
+
+### SQL
+
+5. Crear tablas y cambiar datos
+6. Consultar una tabla
+7. Agrupar y resumir
+8. Combinar tablas
+9. Subconsultas, y del álgebra a SQL
+
+### Programar en la base de datos
+
+10. Procedimientos almacenados
+11. Disparadores
+12. ¿Restricción, disparador o procedimiento?
+
+### Transacciones
+
+13. Transacciones e interferencias
+14. Seriabilidad y recuperabilidad
+15. Bloqueos e interbloqueos
+16. Niveles de aislamiento y recuperación
+
+### Desde un programa y más allá
+
+17. JDBC: conectar y consultar
+18. JDBC: parámetros, inyección SQL, errores y transacciones
+19. Más allá del modelo relacional
+

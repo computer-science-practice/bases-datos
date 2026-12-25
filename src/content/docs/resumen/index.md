@@ -1,0 +1,43 @@
+---
+title: Resumen
+description: Resúmenes de Bases de Datos para repasar.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Versión condensada de cada tema, pensada para repasar.
+
+## El modelo relacional
+
+1. [Bases de datos y SGBD](tema-1/)
+2. Relaciones, claves e integridad
+3. Álgebra relacional: conjuntos, selección y proyección
+4. Álgebra relacional: combinaciones
+
+## SQL
+
+5. Crear tablas y cambiar datos
+6. Consultar una tabla
+7. Agrupar y resumir
+8. Combinar tablas
+9. Subconsultas, y del álgebra a SQL
+
+## Programar en la base de datos
+
+10. Procedimientos almacenados
+11. Disparadores
+12. ¿Restricción, disparador o procedimiento?
+
+## Transacciones
+
+13. Transacciones e interferencias
+14. Seriabilidad y recuperabilidad
+15. Bloqueos e interbloqueos
+16. Niveles de aislamiento y recuperación
+
+## Desde un programa y más allá
+
+17. JDBC: conectar y consultar
+18. JDBC: parámetros, inyección SQL, errores y transacciones
+19. Más allá del modelo relacional

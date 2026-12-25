@@ -1,0 +1,67 @@
+---
+title: Databases
+description: Study material for learning relational databases (tables and keys, relational algebra, SQL, procedures and triggers, transactions and JDBC), for Computer Science degree students.
+tableOfContents: false
+---
+
+Almost every program you use keeps its data in a database. This subject teaches how to use one well: what a
+table is and what keeps it consistent, how to ask for exactly what you are looking for with SQL, how to
+program rules that always hold, what happens when two people change the same thing at once, and how to do all
+of that from a Java program.
+
+A single example runs through the subject: the database of some local running races, with their runners, clubs
+and entries. The SQL is that of PostgreSQL, and many exercises really run it in the browser, with nothing to
+install.
+
+How tables are designed from a problem, indexes, views and permissions are explained in
+[Database Design](https://computer-science-practice.github.io/diseno-bases-datos/en/), which comes afterwards.
+
+Depending on the university, this subject has other names, such as "Fundamentos de Bases de Datos" or
+"Introducción a las Bases de Datos" in Spanish. The content may also vary: compare it with the syllabus of your
+own course.
+
+## What you will find
+
+- **Lessons**: the full explanation of each topic, with original examples.
+- **Concepts**: one card per definition, rule or method. Linked terms in the text open a small window
+  with the definition, without leaving the page.
+- **Summary**: each topic on one page, for revision.
+
+Each topic builds on the previous ones, so it is best to follow the order.
+
+## The topics
+
+### The relational model
+
+1. [Databases and DBMSs](temario/tema-1/) · [summary](resumen/tema-1/)
+2. Relations, keys and integrity
+3. Relational algebra: sets, selection and projection
+4. Relational algebra: joins
+
+### SQL
+
+5. Creating tables and changing data
+6. Querying one table
+7. Grouping and summarising
+8. Joining tables
+9. Subqueries, and from algebra to SQL
+
+### Programming in the database
+
+10. Stored procedures
+11. Triggers
+12. Constraint, trigger or procedure?
+
+### Transactions
+
+13. Transactions and interference
+14. Serialisability and recoverability
+15. Locks and deadlocks
+16. Isolation levels and recovery
+
+### From a program and beyond
+
+17. JDBC: connecting and querying
+18. JDBC: parameters, SQL injection, errors and transactions
+19. Beyond the relational model
+
