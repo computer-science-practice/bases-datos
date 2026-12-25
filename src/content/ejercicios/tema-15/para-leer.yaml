@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bloqueos-s-y-x
+enunciado:
+  es: ¿Qué bloqueo pide una transacción para leer una fila?
+  en: Which lock does a transaction ask for to read a row?
+opciones:
+- texto:
+    es: 'Ninguno: leer no molesta'
+    en: 'None: reading does not disturb'
+  porque:
+    es: Sin bloqueo, otra podría escribir a la vez.
+    en: Without a lock, another could write at the same time.
+- texto:
+    es: X, exclusivo
+    en: X, exclusive
+  porque:
+    es: Ese es para escribir.
+    en: That one is for writing.
+- texto:
+    es: Los dos, primero X y después S
+    en: Both, first X and then S
+  porque:
+    es: Con X ya se puede leer.
+    en: With X you can already read.
+- texto:
+    es: S, compartido
+    en: S, shared
+  correcta: true
+  porque:
+    es: Lo pueden tener varias a la vez.
+    en: Several can hold it at once.
+pistas:
+- es: Leer se puede compartir.
+  en: Reading can be shared.
+explicacion:
+  es: '[[bloqueos-s-y-x|S]] para leer y X para escribir.'
+  en: '[[bloqueos-s-y-x|S]] for reading and X for writing.'

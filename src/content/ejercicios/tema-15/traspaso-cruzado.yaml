@@ -1,0 +1,61 @@
+tipo: test
+dificultad: alta
+conceptos:
+- evitar-interbloqueos
+enunciado:
+  es: 'Dos personas ejecutan esto a la vez: una, de `PUE` a `PIN`; la otra, de `PIN` a `PUE`. ¿Cuál es
+    el mejor arreglo?'
+  en: 'Two people run this at once: one, from `PUE` to `PIN`; the other, from `PIN` to `PUE`. What is
+    the best fix?'
+figura:
+  codigo:
+    es: 'BEGIN;
+
+      UPDATE carrera SET plazas = plazas - 1 WHERE codigo = p_origen;
+
+      UPDATE carrera SET plazas = plazas + 1 WHERE codigo = p_destino;
+
+      COMMIT;
+
+      '
+    en: 'BEGIN;
+
+      UPDATE race SET places = places - 1 WHERE code = p_from;
+
+      UPDATE race SET places = places + 1 WHERE code = p_to;
+
+      COMMIT;'
+opciones:
+- texto:
+    es: 'Cambiar el orden: primero sumar al destino y luego restar al origen'
+    en: 'Change the order: first add to the destination and then subtract from the origin'
+  porque:
+    es: Siguen yendo en sentidos contrarios.
+    en: They still go in opposite directions.
+- texto:
+    es: Leer antes las dos filas con un `SELECT` normal, sin bloquearlas
+    en: First read both rows with an ordinary `SELECT`, without locking them
+  porque:
+    es: No cambia el orden en que se escriben.
+    en: It does not change the order in which they are written.
+- texto:
+    es: Hacer cada `UPDATE` en una transacción distinta, para soltar antes
+    en: Do each `UPDATE` in a different transaction, to release sooner
+  porque:
+    es: Podría quedarse a medias.
+    en: It could be left halfway.
+- texto:
+    es: Bloquear antes las dos filas con `FOR UPDATE`, por orden de código
+    en: First lock both rows with `FOR UPDATE`, in order of code
+  correcta: true
+  porque:
+    es: Las dos empiezan por la misma fila.
+    en: Both start with the same row.
+pistas:
+- es: ¿Por qué fila empieza cada una?
+  en: Which row does each one start with?
+explicacion:
+  es: El ciclo aparece porque van en sentidos contrarios. Con un [[evitar-interbloqueos|orden fijo]],
+    la segunda espera desde el principio.
+  en: The cycle appears because they go in opposite directions. With a [[evitar-interbloqueos|fixed order]],
+    the second waits from the start.

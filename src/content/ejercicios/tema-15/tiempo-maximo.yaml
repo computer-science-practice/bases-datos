@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- victima-de-un-interbloqueo
+enunciado:
+  es: Un SGBD aborta a toda transacción que espere más de 2 segundos. ¿Qué inconveniente tiene?
+  en: A DBMS aborts every transaction that waits more than 2 seconds. What drawback does it have?
+opciones:
+- texto:
+    es: Puede abortar a una que no está en ningún interbloqueo
+    en: It may abort one that is not in any deadlock
+  correcta: true
+  porque:
+    es: Quizá solo esperaba a una transacción lenta.
+    en: Perhaps it was only waiting for a slow transaction.
+- texto:
+    es: No rompe los interbloqueos, solo los descubre
+    en: It does not break deadlocks, it only discovers them
+  porque:
+    es: Al abortar a una se rompen.
+    en: They are broken when one is aborted.
+- texto:
+    es: Tiene que dibujar el grafo de esperas cada vez
+    en: It has to draw the wait-for graph each time
+  porque:
+    es: Justo lo que ahorra es el grafo.
+    en: The graph is exactly what it saves.
+- texto:
+    es: Deja a medias los cambios de la transacción abortada
+    en: It leaves the aborted transaction's changes halfway
+  porque:
+    es: Se deshacen todos.
+    en: They are all undone.
+pistas:
+- es: ¿Esperar mucho y estar interbloqueado son lo mismo?
+  en: Are waiting a long time and being deadlocked the same?
+explicacion:
+  es: Es más barato que buscar ciclos, pero se equivoca. El [[grafo-de-esperas|grafo]] no confunde una
+    espera larga con un interbloqueo.
+  en: It is cheaper than looking for cycles, but it makes mistakes. The [[grafo-de-esperas|graph]] does
+    not confuse a long wait with a deadlock.

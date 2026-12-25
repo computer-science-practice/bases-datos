@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- bloquear-la-fila-comun
+enunciado:
+  es: 'Regla: "un corredor no se apunta a dos carreras del mismo día". Se comprueba con un `SELECT` y
+    después se inserta. ¿Qué fila conviene bloquear antes con `FOR UPDATE`?'
+  en: 'Rule: "a runner does not enter two races on the same day". It is checked with a `SELECT` and then
+    inserted. Which row is it best to lock first with `FOR UPDATE`?'
+opciones:
+- texto:
+    es: La de la carrera
+    en: The race's
+  porque:
+    es: 'Son dos carreras distintas: no se verían.'
+    en: 'They are two different races: they would not see each other.'
+- texto:
+    es: La del corredor
+    en: The runner's
+  correcta: true
+  porque:
+    es: Las peticiones que compiten son del mismo corredor.
+    en: The competing requests are from the same runner.
+- texto:
+    es: La de su club
+    en: Their club's
+  porque:
+    es: Haría esperar a sus compañeros sin motivo, y hay corredores sin club.
+    en: It would make their teammates wait for no reason, and there are runners without a club.
+- texto:
+    es: La inscripción nueva
+    en: The new entry
+  porque:
+    es: Todavía no existe.
+    en: It does not exist yet.
+pistas:
+- es: ¿Qué tienen en común las dos peticiones que se estorban?
+  en: What do the two requests that clash have in common?
+explicacion:
+  es: Se bloquea una fila [[bloquear-la-fila-comun|común a quienes compiten]], y solo a ellos.
+  en: You lock a row [[bloquear-la-fila-comun|common to those competing]], and only to them.

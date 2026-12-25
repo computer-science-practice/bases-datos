@@ -1,0 +1,52 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- compatibilidad-de-bloqueos
+enunciado:
+  es: '¿Cuántas esperas hay en este horario con bloqueos en dos fases estrictos?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 | R(B) |   |
+
+    | 4 |   | R(B) |
+
+    | 5 | COMMIT |   |
+
+    | 6 |   | COMMIT |'
+  en: 'How many waits are there in this schedule with strict two-phase locking?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 | R(B) |   |
+
+    | 4 |   | R(B) |
+
+    | 5 | COMMIT |   |
+
+    | 6 |   | COMMIT |'
+respuestas:
+  es:
+  - '0'
+  en:
+  - '0'
+pistas:
+- es: Todas las peticiones son del mismo tipo.
+  en: All the requests are of the same type.
+explicacion:
+  es: Todos los bloqueos son S, y [[compatibilidad-de-bloqueos|S es compatible con S]].
+  en: All the locks are S, and [[compatibilidad-de-bloqueos|S is compatible with S]].

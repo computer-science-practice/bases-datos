@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- victima-de-un-interbloqueo
+enunciado:
+  es: Un programa recibe el error de que su transacción ha sido la víctima de un interbloqueo. ¿Qué tiene
+    que hacer?
+  en: A program receives the error that its transaction was the victim of a deadlock. What must it do?
+opciones:
+- texto:
+    es: Hacer `COMMIT` para guardar lo hecho
+    en: Do `COMMIT` to save what is done
+  porque:
+    es: Ya no hay nada que guardar.
+    en: There is nothing left to save.
+- texto:
+    es: Esperar a que el SGBD la continúe
+    en: Wait for the DBMS to continue it
+  porque:
+    es: El SGBD la ha abortado; no la sigue.
+    en: The DBMS has aborted it; it does not go on with it.
+- texto:
+    es: Repetir solo la última instrucción
+    en: Repeat only the last statement
+  porque:
+    es: Las anteriores también se han deshecho.
+    en: The earlier ones have also been undone.
+- texto:
+    es: Volver a hacer la transacción entera
+    en: Do the whole transaction again
+  correcta: true
+  porque:
+    es: Se ha deshecho todo lo que llevaba.
+    en: Everything it had done has been undone.
+pistas:
+- es: ¿Qué queda de una transacción abortada?
+  en: What is left of an aborted transaction?
+explicacion:
+  es: La [[victima-de-un-interbloqueo|víctima]] se aborta entera, y repetirla suele salir bien.
+  en: The [[victima-de-un-interbloqueo|victim]] is aborted entirely, and repeating it usually works.

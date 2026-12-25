@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dos-fases-estricto
+enunciado:
+  es: En la versión estricta, ¿cuándo se sueltan los bloqueos?
+  en: In the strict version, when are the locks released?
+opciones:
+- texto:
+    es: Después de un segundo
+    en: After one second
+  porque:
+    es: El tiempo no los suelta.
+    en: Time does not release them.
+- texto:
+    es: Al terminar la transacción
+    en: When the transaction ends
+  correcta: true
+  porque:
+    es: Con `COMMIT` o con `ROLLBACK`.
+    en: With `COMMIT` or with `ROLLBACK`.
+- texto:
+    es: Al acabar cada instrucción
+    en: When each statement ends
+  porque:
+    es: Otra podría cambiar el dato antes del final.
+    en: Another could change the data before the end.
+- texto:
+    es: Cuando otra los pide
+    en: When another asks for them
+  porque:
+    es: La otra espera.
+    en: The other one waits.
+pistas:
+- es: '"Estricto" también era un tipo de horario.'
+  en: '"Strict" was also a kind of schedule.'
+explicacion:
+  es: Se guardan [[dos-fases-estricto|hasta el final]], y por eso nadie ve nada sin confirmar.
+  en: They are kept [[dos-fases-estricto|until the end]], and that is why nobody sees anything uncommitted.

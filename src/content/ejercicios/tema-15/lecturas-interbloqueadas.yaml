@@ -1,0 +1,28 @@
+tipo: test
+dificultad: media
+conceptos:
+- interbloqueo
+- bloqueos-s-y-x
+enunciado:
+  es: ¿Verdadero o falso? Dos transacciones que solo leen pueden interbloquearse.
+  en: True or false? Two transactions that only read can deadlock.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Llega a esperar alguna?
+  en: Does either ever wait?
+explicacion:
+  es: Todos los bloqueos son [[bloqueos-s-y-x|S]], así que nadie espera, y sin esperas no hay [[interbloqueo|interbloqueo]].
+  en: All the locks are [[bloqueos-s-y-x|S]], so nobody waits, and without waits there is no [[interbloqueo|deadlock]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- bloqueo-en-dos-fases
+enunciado:
+  es: ¿Qué prohíbe el bloqueo en dos fases?
+  en: What does two-phase locking forbid?
+opciones:
+- texto:
+    es: Tener más de dos bloqueos a la vez
+    en: Holding more than two locks at once
+  porque:
+    es: El "dos" son las fases, no los bloqueos.
+    en: The "two" is the phases, not the locks.
+- texto:
+    es: Soltar un bloqueo antes de haber pedido otro
+    en: Releasing a lock before having asked for another
+  porque:
+    es: 'Al revés: lo que no vale es pedir después de soltar.'
+    en: 'The other way round: what is not allowed is asking after releasing.'
+- texto:
+    es: Pedir un bloqueo después de haber soltado otro
+    en: Asking for a lock after having released another
+  correcta: true
+  porque:
+    es: Primero se pide y después se suelta.
+    en: First you ask and then you release.
+- texto:
+    es: Que dos transacciones lean el mismo dato
+    en: Two transactions reading the same data
+  porque:
+    es: 'Eso se permite: S con S.'
+    en: 'That is allowed: S with S.'
+pistas:
+- es: ¿Cuáles son las dos fases?
+  en: What are the two phases?
+explicacion:
+  es: 'Fase de pedir y fase de soltar: así todos los horarios son [[bloqueo-en-dos-fases|seriables]].'
+  en: 'A phase of asking and a phase of releasing: that way all schedules are [[bloqueo-en-dos-fases|serialisable]].'

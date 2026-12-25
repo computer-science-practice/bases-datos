@@ -1,0 +1,55 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- compatibilidad-de-bloqueos
+- simular-con-bloqueos
+enunciado:
+  es: '¿A cuántas transacciones espera T3 en el paso 3?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | R(A) |   |   |
+
+    | 2 |   | R(A) |   |
+
+    | 3 |   |   | W(A) |
+
+    | 4 | COMMIT |   |   |
+
+    | 5 |   | COMMIT |   |
+
+    | 6 |   |   | COMMIT |'
+  en: 'How many transactions does T3 wait for at step 3?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | R(A) |   |   |
+
+    | 2 |   | R(A) |   |
+
+    | 3 |   |   | W(A) |
+
+    | 4 | COMMIT |   |   |
+
+    | 5 |   | COMMIT |   |
+
+    | 6 |   |   | COMMIT |'
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: ¿Quién tiene un bloqueo sobre A en ese momento?
+  en: Who holds a lock on A at that moment?
+explicacion:
+  es: T1 y T2 comparten el S. T3 quiere X, y no lo consigue hasta que [[compatibilidad-de-bloqueos|las
+    dos lo sueltan]].
+  en: T1 and T2 share the S. T3 wants X, and does not get it until [[compatibilidad-de-bloqueos|both release
+    it]].

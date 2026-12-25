@@ -1,0 +1,50 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- simular-con-bloqueos
+enunciado:
+  es: 'Con bloqueos en dos fases estrictos, ¿en qué paso se queda esperando T2?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | W(A) |   |
+
+    | 2 |   | R(B) |
+
+    | 3 |   | R(A) |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | COMMIT |'
+  en: 'With strict two-phase locking, at which step is T2 left waiting?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | W(A) |   |
+
+    | 2 |   | R(B) |
+
+    | 3 |   | R(A) |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | COMMIT |'
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: ¿Qué tiene T1 cuando T2 pide A?
+  en: What does T1 hold when T2 asks for A?
+explicacion:
+  es: 'En 2 lee B, que nadie tiene. En 3 pide S sobre A, y T1 tiene X: [[simular-con-bloqueos|espera]]
+    hasta el COMMIT de T1.'
+  en: 'In 2 it reads B, which nobody holds. In 3 it asks for S on A, and T1 holds X: it [[simular-con-bloqueos|waits]]
+    until T1''s COMMIT.'

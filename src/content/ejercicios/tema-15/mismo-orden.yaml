@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- evitar-interbloqueos
+enunciado:
+  es: Todas las transacciones que cambian varias carreras lo hacen por orden alfabético del código. ¿Qué
+    se consigue?
+  en: All the transactions that change several races do so in alphabetical order of the code. What is
+    achieved?
+opciones:
+- texto:
+    es: Que no se interbloqueen entre ellas por esas filas
+    en: That they do not deadlock with one another over those rows
+  correcta: true
+  porque:
+    es: Quien espera nunca tiene algo que necesite la de delante.
+    en: Whoever waits never holds something the one ahead needs.
+- texto:
+    es: Que no hagan falta bloqueos para escribir
+    en: That no locks are needed for writing
+  porque:
+    es: El bloqueo X se pide igual.
+    en: The X lock is asked for all the same.
+- texto:
+    es: Que ninguna tenga que esperar a otra
+    en: That none has to wait for another
+  porque:
+    es: Siguen esperando si coinciden en una carrera.
+    en: They still wait if they coincide on a race.
+- texto:
+    es: Que se ejecuten por orden alfabético
+    en: That they run in alphabetical order
+  porque:
+    es: El orden es el de las filas dentro de cada una.
+    en: The order is that of the rows within each one.
+pistas:
+- es: ¿Puede cerrarse un ciclo si todas van en el mismo sentido?
+  en: Can a cycle close if they all go in the same direction?
+explicacion:
+  es: Pedir [[evitar-interbloqueos|en el mismo orden]] deja esperas, pero no ciclos.
+  en: Asking [[evitar-interbloqueos|in the same order]] leaves waits, but no cycles.

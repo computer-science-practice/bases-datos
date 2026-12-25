@@ -1,0 +1,66 @@
+tipo: test
+dificultad: baja
+conceptos:
+- grafo-de-esperas
+- interbloqueo
+enunciado:
+  es: '¿Qué hay al final de este horario, con bloqueos en dos fases?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | W(A) |   |
+
+    | 2 |   | W(B) |
+
+    | 3 | R(B) |   |
+
+    | 4 |   | R(A) |'
+  en: 'What is there at the end of this schedule, with two-phase locking?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | W(A) |   |
+
+    | 2 |   | W(B) |
+
+    | 3 | R(B) |   |
+
+    | 4 |   | R(A) |'
+opciones:
+- texto:
+    es: T1 espera y T2 sigue
+    en: T1 waits and T2 goes on
+  porque:
+    es: T2 pide A, que tiene T1.
+    en: T2 asks for A, which T1 holds.
+- texto:
+    es: T2 espera y T1 sigue
+    en: T2 waits and T1 goes on
+  porque:
+    es: T1 ya estaba esperando desde el paso 3.
+    en: T1 had already been waiting since step 3.
+- texto:
+    es: Un interbloqueo
+    en: A deadlock
+  correcta: true
+  porque:
+    es: T1 espera por B a T2, y T2 por A a T1.
+    en: T1 waits for T2 because of B, and T2 for T1 because of A.
+- texto:
+    es: 'Nadie espera: solo son lecturas'
+    en: 'Nobody waits: they are only reads'
+  porque:
+    es: Piden S sobre algo que la otra tiene con X.
+    en: They ask for S on something the other holds with X.
+pistas:
+- es: Dibuja las flechas de quién espera a quién.
+  en: Draw the arrows of who waits for whom.
+explicacion:
+  es: '`T1 → T2` y `T2 → T1`: un ciclo en el [[grafo-de-esperas|grafo de esperas]].'
+  en: '`T1 → T2` and `T2 → T1`: a cycle in the [[grafo-de-esperas|wait-for graph]].'

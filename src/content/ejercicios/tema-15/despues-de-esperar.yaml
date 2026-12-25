@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-para-actualizar
+- bloquear-la-fila-comun
+enunciado:
+  es: Quedaba una plaza. Elsa hace `SELECT plazas … FOR UPDATE` y espera a que Diego confirme. ¿Cuándo
+    tiene que contar las inscripciones?
+  en: There was one place left. Elsa does `SELECT places … FOR UPDATE` and waits for Diego to commit.
+    When must the entries be counted?
+opciones:
+- texto:
+    es: Da igual, porque el bloqueo ya protege la cuenta
+    en: It does not matter, because the lock already protects the count
+  porque:
+    es: El bloqueo protege lo que se lee mientras se tiene.
+    en: The lock protects what is read while it is held.
+- texto:
+    es: Antes de pedir el bloqueo
+    en: Before asking for the lock
+  porque:
+    es: Contaría sin la de Diego y creería que hay sitio.
+    en: It would count without Diego's and believe there is room.
+- texto:
+    es: Después del `COMMIT`, para no alargar la transacción
+    en: After the `COMMIT`, so as not to lengthen the transaction
+  porque:
+    es: Ya se habría apuntado sin comprobar nada.
+    en: Elsa would already have entered without checking anything.
+- texto:
+    es: Después de conseguir el bloqueo
+    en: After getting the lock
+  correcta: true
+  porque:
+    es: Así ve la inscripción de Diego.
+    en: That way Diego's entry is seen.
+pistas:
+- es: ¿Qué ha cambiado mientras Elsa esperaba?
+  en: What has changed while Elsa was waiting?
+explicacion:
+  es: Primero se [[bloquear-la-fila-comun|bloquea]] y después se comprueba. Al revés, el bloqueo no sirve.
+  en: First you [[bloquear-la-fila-comun|lock]] and then you check. The other way round, the lock is useless.

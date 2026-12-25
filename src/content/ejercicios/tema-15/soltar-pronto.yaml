@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- bloqueo-en-dos-fases
+enunciado:
+  es: T1 bloquea A, la lee, la **suelta**, y después bloquea B y la lee. T2 escribe A y B entre medias.
+    ¿Qué ha fallado?
+  en: T1 locks A, reads it, **releases** it, and then locks B and reads it. T2 writes A and B in between.
+    What has failed?
+opciones:
+- texto:
+    es: T1 no ha pedido bloqueos para leer
+    en: T1 has not asked for locks to read
+  porque:
+    es: Los ha pedido, pero los suelta pronto.
+    en: It has asked for them, but releases them early.
+- texto:
+    es: 'Nada: los bloqueos evitan cualquier problema'
+    en: 'Nothing: locks prevent any problem'
+  porque:
+    es: Solo si se usan bien.
+    en: Only if used properly.
+- texto:
+    es: T2 no ha esperado cuando tenía que hacerlo
+    en: T2 has not waited when it had to
+  porque:
+    es: Cuando pidió A, ya estaba libre.
+    en: When it asked for A, it was already free.
+- texto:
+    es: T1 no ha respetado las dos fases
+    en: T1 has not respected the two phases
+  correcta: true
+  porque:
+    es: Ha pedido B después de soltar A.
+    en: It asked for B after releasing A.
+pistas:
+- es: ¿En qué orden pide y suelta?
+  en: In which order does it ask and release?
+explicacion:
+  es: Es un análisis inconsistente a pesar de los bloqueos. La regla de las [[bloqueo-en-dos-fases|dos
+    fases]] está para eso.
+  en: It is an inconsistent analysis despite the locks. The [[bloqueo-en-dos-fases|two-phase]] rule is
+    there for that.

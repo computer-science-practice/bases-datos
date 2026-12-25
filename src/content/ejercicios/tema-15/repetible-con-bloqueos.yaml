@@ -1,0 +1,70 @@
+tipo: test
+dificultad: media
+conceptos:
+- dos-fases-estricto
+enunciado:
+  es: 'Con bloqueos en dos fases estrictos, ¿qué pasa con esta lectura no repetible?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | W(A) |
+
+    | 3 |   | COMMIT |
+
+    | 4 | R(A) |   |
+
+    | 5 | COMMIT |   |'
+  en: 'With strict two-phase locking, what happens to this non-repeatable read?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | W(A) |
+
+    | 3 |   | COMMIT |
+
+    | 4 | R(A) |   |
+
+    | 5 | COMMIT |   |'
+opciones:
+- texto:
+    es: T2 escribe, y es T1 quien espera para leer en el paso 4
+    en: T2 writes, and it is T1 who waits to read at step 4
+  porque:
+    es: T1 ya tenía S cuando T2 pidió X.
+    en: T1 already held S when T2 asked for X.
+- texto:
+    es: T2 espera hasta que T1 confirma, y T1 lee dos veces lo mismo
+    en: T2 waits until T1 commits, and T1 reads the same twice
+  correcta: true
+  porque:
+    es: T1 guarda su S hasta el final.
+    en: T1 keeps its S until the end.
+- texto:
+    es: 'Nada cambia: T1 lee dos valores distintos'
+    en: 'Nothing changes: T1 reads two different values'
+  porque:
+    es: Para eso T2 tendría que haber conseguido el X.
+    en: For that T2 would have had to get the X.
+- texto:
+    es: Las dos esperan y una tiene que abortar
+    en: Both wait and one has to abort
+  porque:
+    es: T1 no espera a nadie.
+    en: T1 waits for nobody.
+pistas:
+- es: ¿Cuándo suelta T1 su bloqueo de A?
+  en: When does T1 release its lock on A?
+explicacion:
+  es: El S de T1 [[dos-fases-estricto|dura hasta su COMMIT]], así que T2 no puede escribir entre las dos
+    lecturas.
+  en: T1's S [[dos-fases-estricto|lasts until its COMMIT]], so T2 cannot write between the two reads.

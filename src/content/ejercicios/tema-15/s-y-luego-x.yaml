@@ -1,0 +1,51 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- conversion-peligrosa
+- simular-con-bloqueos
+enunciado:
+  es: '¿En qué paso se produce el interbloqueo?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | W(B) |
+
+    | 3 | W(A) |   |
+
+    | 4 |   | W(A) |
+
+    | 5 | W(B) |   |'
+  en: 'At which step does the deadlock occur?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | W(B) |
+
+    | 3 | W(A) |   |
+
+    | 4 |   | W(A) |
+
+    | 5 | W(B) |   |'
+respuestas:
+  es:
+  - '5'
+  en:
+  - '5'
+pistas:
+- es: T2 ya espera en el 4. ¿Qué hace falta para cerrar el ciclo?
+  en: T2 already waits at 4. What is needed to close the cycle?
+explicacion:
+  es: 'En 3, T1 convierte su S en X sin problema. En 4, T2 pide A y espera a T1. En 5, T1 pide B, que
+    tiene T2: [[interbloqueo|ciclo]].'
+  en: 'At 3, T1 converts its S into X without trouble. At 4, T2 asks for A and waits for T1. At 5, T1
+    asks for B, which T2 holds: [[interbloqueo|cycle]].'

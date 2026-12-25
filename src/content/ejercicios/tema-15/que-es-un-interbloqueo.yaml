@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- interbloqueo
+enunciado:
+  es: ¿Qué es un interbloqueo?
+  en: What is a deadlock?
+opciones:
+- texto:
+    es: Una transacción que aborta por un error de restricción
+    en: A transaction that aborts because of a constraint error
+  porque:
+    es: Eso no tiene que ver con esperar.
+    en: That has nothing to do with waiting.
+- texto:
+    es: Dos transacciones que leen a la vez el mismo dato
+    en: Two transactions reading the same data at once
+  porque:
+    es: S con S es compatible.
+    en: S with S is compatible.
+- texto:
+    es: Dos o más transacciones que se esperan entre sí
+    en: Two or more transactions waiting for one another
+  correcta: true
+  porque:
+    es: Ninguna soltará nada por su cuenta.
+    en: None will release anything on its own.
+- texto:
+    es: Una transacción que tarda mucho en confirmar
+    en: A transaction that takes a long time to commit
+  porque:
+    es: Hace esperar, pero acabará.
+    en: It makes others wait, but it will end.
+pistas:
+- es: Cada una tiene lo que la otra quiere.
+  en: Each holds what the other wants.
+explicacion:
+  es: 'Un [[interbloqueo|interbloqueo]] no se arregla esperando más: hay que abortar a alguna.'
+  en: 'A [[interbloqueo|deadlock]] is not fixed by waiting longer: one must be aborted.'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- granularidad-de-los-bloqueos
+enunciado:
+  es: ¿Qué se gana bloqueando filas en vez de la tabla entera?
+  en: What is gained by locking rows instead of the whole table?
+opciones:
+- texto:
+    es: Los interbloqueos ya no son posibles
+    en: Deadlocks are no longer possible
+  porque:
+    es: Pueden darse entre dos filas.
+    en: They can happen between two rows.
+- texto:
+    es: No hace falta esperar nunca
+    en: There is never any need to wait
+  porque:
+    es: Si es la misma fila, sí.
+    en: If it is the same row, there is.
+- texto:
+    es: Hay que apuntar menos bloqueos
+    en: Fewer locks have to be noted down
+  porque:
+    es: 'Al contrario: uno por fila.'
+    en: 'On the contrary: one per row.'
+- texto:
+    es: Más transacciones pueden trabajar a la vez
+    en: More transactions can work at once
+  correcta: true
+  porque:
+    es: Solo se estorban si tocan la misma fila.
+    en: They only get in each other's way if they touch the same row.
+pistas:
+- es: ¿Cuándo se molestan dos transacciones?
+  en: When do two transactions disturb each other?
+explicacion:
+  es: 'Es el equilibrio de la [[granularidad-de-los-bloqueos|granularidad]]: pequeño, más concurrencia
+    y más trabajo de control.'
+  en: 'It is the balance of [[granularidad-de-los-bloqueos|granularity]]: small, more concurrency and
+    more control work.'

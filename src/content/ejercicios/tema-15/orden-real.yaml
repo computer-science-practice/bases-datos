@@ -1,0 +1,91 @@
+tipo: test
+dificultad: alta
+conceptos:
+- simular-con-bloqueos
+enunciado:
+  es: 'Con bloqueos en dos fases estrictos, ¿en qué orden confirman las tres?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | R(A) |   |   |
+
+    | 2 |   | RU(B) |   |
+
+    | 3 |   |   | R(A) |
+
+    | 4 |   | W(B) |   |
+
+    | 5 | R(B) |   |   |
+
+    | 6 |   |   | W(C) |
+
+    | 7 |   | W(C) |   |
+
+    | 8 |   |   | COMMIT |
+
+    | 9 |   | COMMIT |   |
+
+    | 10 | COMMIT |   |   |'
+  en: 'With strict two-phase locking, in which order do the three commit?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | R(A) |   |   |
+
+    | 2 |   | RU(B) |   |
+
+    | 3 |   |   | R(A) |
+
+    | 4 |   | W(B) |   |
+
+    | 5 | R(B) |   |   |
+
+    | 6 |   |   | W(C) |
+
+    | 7 |   | W(C) |   |
+
+    | 8 |   |   | COMMIT |
+
+    | 9 |   | COMMIT |   |
+
+    | 10 | COMMIT |   |   |'
+opciones:
+- texto:
+    es: 'Ninguna: hay un interbloqueo'
+    en: 'None: there is a deadlock'
+  porque:
+    es: T3 no espera a nadie.
+    en: T3 waits for nobody.
+- texto:
+    es: T2, T1, T3
+    en: T2, T1, T3
+  porque:
+    es: En el paso 7, T2 pide C, que tiene T3.
+    en: At step 7, T2 asks for C, which T3 holds.
+- texto:
+    es: T3, T1, T2
+    en: T3, T1, T2
+  porque:
+    es: T1 no puede seguir hasta que T2 suelte B.
+    en: T1 cannot go on until T2 releases B.
+- texto:
+    es: T3, T2, T1
+    en: T3, T2, T1
+  correcta: true
+  porque:
+    es: T1 espera a T2 por B, y T2 a T3 por C.
+    en: T1 waits for T2 because of B, and T2 for T3 because of C.
+pistas:
+- es: 'Apunta los bloqueos: `RU` ya pide X.'
+  en: 'Write down the locks: `RU` already asks for X.'
+explicacion:
+  es: T1 se para en el paso 5 y T2 en el 7. T3 termina, suelta C, sigue T2 y después T1. [[simular-con-bloqueos|Petición
+    a petición]].
+  en: T1 stops at step 5 and T2 at 7. T3 finishes, releases C, T2 goes on and then T1. [[simular-con-bloqueos|Request
+    by request]].

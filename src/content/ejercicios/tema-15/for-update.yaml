@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- leer-para-actualizar
+enunciado:
+  es: ¿Qué dos palabras se añaden a un `SELECT` para bloquear las filas que se van a cambiar después?
+  en: Which two words are added to a `SELECT` to lock the rows that are going to be changed later?
+respuestas:
+  es:
+  - FOR UPDATE
+  en:
+  - FOR UPDATE
+pistas:
+- es: '"Para actualizar", en inglés.'
+  en: It says what the reading is for.
+explicacion:
+  es: '[[leer-para-actualizar|SELECT … FOR UPDATE]] lee pidiendo ya el bloqueo de escribir.'
+  en: '[[leer-para-actualizar|SELECT … FOR UPDATE]] reads while already asking for the lock for writing.'

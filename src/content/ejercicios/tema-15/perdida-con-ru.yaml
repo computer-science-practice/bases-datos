@@ -1,0 +1,73 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-para-actualizar
+enunciado:
+  es: '¿Y si las dos leen para actualizar?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | RU(A) |   |
+
+    | 2 |   | RU(A) |
+
+    | 3 | W(A) |   |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | W(A) |
+
+    | 6 |   | COMMIT |'
+  en: 'And if both read for update?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | RU(A) |   |
+
+    | 2 |   | RU(A) |
+
+    | 3 | W(A) |   |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | W(A) |
+
+    | 6 |   | COMMIT |'
+opciones:
+- texto:
+    es: T2 lee en el paso 2 y espera en el 5
+    en: T2 reads at step 2 and waits at 5
+  porque:
+    es: '`RU` no es compatible con otro `RU`.'
+    en: '`RU` is not compatible with another `RU`.'
+- texto:
+    es: Nadie espera, y se pierde una actualización
+    en: Nobody waits, and an update is lost
+  porque:
+    es: Dos X sobre A no caben.
+    en: Two X on A do not fit.
+- texto:
+    es: Se interbloquean en los pasos 3 y 5
+    en: They deadlock at steps 3 and 5
+  porque:
+    es: T2 no llega a tener ningún bloqueo.
+    en: T2 never gets to hold any lock.
+- texto:
+    es: T2 espera en el paso 2 y lee cuando T1 confirma
+    en: T2 waits at step 2 and reads when T1 commits
+  correcta: true
+  porque:
+    es: '`RU` pide X desde el principio.'
+    en: '`RU` asks for X from the start.'
+pistas:
+- es: ¿Qué bloqueo pide `RU`?
+  en: Which lock does `RU` ask for?
+explicacion:
+  es: 'Con [[leer-para-actualizar|RU]] van en fila: una espera, y nadie aborta.'
+  en: 'With [[leer-para-actualizar|RU]] they go in a row: one waits, and nobody aborts.'

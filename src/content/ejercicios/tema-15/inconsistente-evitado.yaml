@@ -1,0 +1,65 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- dos-fases-estricto
+- simular-con-bloqueos
+enunciado:
+  es: 'A = 30 y B = 50 son inscritos. T2 pasa a 5 personas de A a B, y T1 suma los dos. ¿Qué total obtiene
+    T1 con bloqueos en dos fases estrictos?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | RU(A) |
+
+    | 3 |   | W(A) |
+
+    | 4 |   | R(B) |
+
+    | 5 |   | W(B) |
+
+    | 6 |   | COMMIT |
+
+    | 7 | R(B) |   |
+
+    | 8 | COMMIT |   |'
+  en: 'A = 30 and B = 50 are people entered. T2 moves 5 people from A to B, and T1 adds the two. What
+    total does T1 get with strict two-phase locking?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | RU(A) |
+
+    | 3 |   | W(A) |
+
+    | 4 |   | R(B) |
+
+    | 5 |   | W(B) |
+
+    | 6 |   | COMMIT |
+
+    | 7 | R(B) |   |
+
+    | 8 | COMMIT |   |'
+respuestas:
+  es:
+  - '80'
+  en:
+  - '80'
+pistas:
+- es: ¿Qué consigue T2 en el paso 2?
+  en: What does T2 get at step 2?
+explicacion:
+  es: 'T2 pide X sobre A, que T1 tiene con S, y espera. T1 lee B = 50 y confirma; después trabaja T2.
+    El [[dos-fases-estricto|total es el bueno]]: 80.'
+  en: 'T2 asks for X on A, which T1 holds with S, and waits. T1 reads B = 50 and commits; then T2 works.
+    The [[dos-fases-estricto|total is right]]: 80.'

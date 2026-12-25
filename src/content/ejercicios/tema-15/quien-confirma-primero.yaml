@@ -1,0 +1,88 @@
+tipo: test
+dificultad: media
+conceptos:
+- simular-con-bloqueos
+- grafo-de-esperas
+enunciado:
+  es: 'Con bloqueos en dos fases estrictos, ¿en qué orden confirman?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | R(A) |   |   |
+
+    | 2 |   | W(B) |   |
+
+    | 3 |   |   | W(C) |
+
+    | 4 | R(B) |   |   |
+
+    | 5 |   | R(C) |   |
+
+    | 6 |   |   | R(D) |
+
+    | 7 |   |   | COMMIT |
+
+    | 8 |   | COMMIT |   |
+
+    | 9 | COMMIT |   |   |'
+  en: 'With strict two-phase locking, in which order do they commit?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | R(A) |   |   |
+
+    | 2 |   | W(B) |   |
+
+    | 3 |   |   | W(C) |
+
+    | 4 | R(B) |   |   |
+
+    | 5 |   | R(C) |   |
+
+    | 6 |   |   | R(D) |
+
+    | 7 |   |   | COMMIT |
+
+    | 8 |   | COMMIT |   |
+
+    | 9 | COMMIT |   |   |'
+opciones:
+- texto:
+    es: T3, T2, T1
+    en: T3, T2, T1
+  correcta: true
+  porque:
+    es: T1 espera a T2, que espera a T3.
+    en: T1 waits for T2, which waits for T3.
+- texto:
+    es: 'Ninguna: hay un interbloqueo'
+    en: 'None: there is a deadlock'
+  porque:
+    es: 'T3 no espera a nadie: no hay ciclo.'
+    en: 'T3 waits for nobody: there is no cycle.'
+- texto:
+    es: T1, T2, T3
+    en: T1, T2, T3
+  porque:
+    es: T1 espera a T2 desde el paso 4.
+    en: T1 has been waiting for T2 since step 4.
+- texto:
+    es: T2, T3, T1
+    en: T2, T3, T1
+  porque:
+    es: T2 espera a T3 desde el paso 5.
+    en: T2 has been waiting for T3 since step 5.
+pistas:
+- es: Sigue la cadena de esperas hasta quien no espera.
+  en: Follow the chain of waits to the one that is not waiting.
+explicacion:
+  es: '`T1 → T2 → T3` es una cadena, no un ciclo. En el [[grafo-de-esperas|grafo de esperas]], T3 está
+    libre y va soltando a las demás.'
+  en: '`T1 → T2 → T3` is a chain, not a cycle. In the [[grafo-de-esperas|wait-for graph]], T3 is free
+    and gradually releases the others.'

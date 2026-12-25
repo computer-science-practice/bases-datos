@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- dos-fases-estricto
+enunciado:
+  es: Con dos fases, pero soltando antes del `COMMIT`, los horarios son seriables. ¿Qué se gana esperando
+    al final?
+  en: With two phases, but releasing before the `COMMIT`, schedules are serialisable. What is gained by
+    waiting until the end?
+opciones:
+- texto:
+    es: Que nadie lea algo que después se deshaga
+    en: That nobody reads something that is later undone
+  correcta: true
+  porque:
+    es: Los horarios son también estrictos.
+    en: The schedules are also strict.
+- texto:
+    es: Que quepan más transacciones a la vez
+    en: That more transactions fit at once
+  porque:
+    es: Caben menos.
+    en: Fewer fit.
+- texto:
+    es: Que no pueda haber interbloqueos
+    en: That there can be no deadlocks
+  porque:
+    es: 'Sigue habiéndolos: hay más esperas, no menos.'
+    en: 'There still are: there are more waits, not fewer.'
+- texto:
+    es: Que las transacciones esperen menos
+    en: That transactions wait less
+  porque:
+    es: Esperan más, porque los bloqueos duran más.
+    en: They wait more, because locks last longer.
+pistas:
+- es: Seriable y recuperable eran dos preguntas.
+  en: Serialisable and recoverable were two questions.
+explicacion:
+  es: 'Es lo que separa un horario seriable de uno que además es [[horario-estricto|estricto]]: poder
+    abortar sin arrastrar a nadie.'
+  en: 'It is what separates a serialisable schedule from one that is also [[horario-estricto|strict]]:
+    being able to abort without dragging anyone.'

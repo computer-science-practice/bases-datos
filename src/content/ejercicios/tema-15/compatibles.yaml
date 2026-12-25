@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- compatibilidad-de-bloqueos
+enunciado:
+  es: T1 tiene S sobre A. ¿Qué petición de T2 sobre A se concede sin esperar?
+  en: T1 holds S on A. Which request by T2 on A is granted without waiting?
+opciones:
+- texto:
+    es: S y X
+    en: S and X
+  porque:
+    es: X no es compatible con S.
+    en: X is not compatible with S.
+- texto:
+    es: X
+    en: X
+  porque:
+    es: T2 escribiría mientras T1 lee.
+    en: T2 would write while T1 reads.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Leer a la vez sí se puede.
+    en: Reading at once is possible.
+- texto:
+    es: S
+    en: S
+  correcta: true
+  porque:
+    es: Dos lecturas no se molestan.
+    en: Two reads do not disturb each other.
+pistas:
+- es: ¿Cuándo hay conflicto entre dos operaciones?
+  en: When is there a conflict between two operations?
+explicacion:
+  es: La [[compatibilidad-de-bloqueos|tabla de compatibilidad]] solo dice que sí a S con S.
+  en: The [[compatibilidad-de-bloqueos|compatibility table]] only says yes to S with S.

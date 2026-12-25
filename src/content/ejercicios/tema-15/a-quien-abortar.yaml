@@ -1,0 +1,76 @@
+tipo: test
+dificultad: alta
+conceptos:
+- victima-de-un-interbloqueo
+- grafo-de-esperas
+enunciado:
+  es: 'Hay un interbloqueo. ¿Qué pasa si el SGBD elige a T1 como víctima?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | R(A) |   |   |
+
+    | 2 |   | W(B) |   |
+
+    | 3 |   |   | W(C) |
+
+    | 4 | R(B) |   |   |
+
+    | 5 |   | R(C) |   |
+
+    | 6 |   |   | R(B) |'
+  en: 'There is a deadlock. What happens if the DBMS chooses T1 as the victim?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | R(A) |   |   |
+
+    | 2 |   | W(B) |   |
+
+    | 3 |   |   | W(C) |
+
+    | 4 | R(B) |   |   |
+
+    | 5 |   | R(C) |   |
+
+    | 6 |   |   | R(B) |'
+opciones:
+- texto:
+    es: 'Nada mejora: T1 espera, pero no está en el ciclo'
+    en: 'Nothing improves: T1 waits, but is not in the cycle'
+  correcta: true
+  porque:
+    es: El ciclo es entre T2 y T3.
+    en: The cycle is between T2 and T3.
+- texto:
+    es: Se rompe el ciclo y las otras dos siguen
+    en: The cycle is broken and the other two go on
+  porque:
+    es: Nadie está esperando algo que tenga T1.
+    en: Nobody is waiting for something T1 holds.
+- texto:
+    es: No puede ser víctima quien solo lee
+    en: One that only reads cannot be a victim
+  porque:
+    es: Cualquier transacción se puede abortar.
+    en: Any transaction can be aborted.
+- texto:
+    es: Sigue T2, y T3 queda esperando
+    en: T2 goes on, and T3 is left waiting
+  porque:
+    es: T2 espera C, que tiene T3.
+    en: T2 waits for C, which T3 holds.
+pistas:
+- es: Dibuja las tres flechas y busca el ciclo.
+  en: Draw the three arrows and look for the cycle.
+explicacion:
+  es: '`T1 → T2`, `T2 → T3` y `T3 → T2`. La [[victima-de-un-interbloqueo|víctima]] tiene que ser una del
+    ciclo: T2 o T3.'
+  en: '`T1 → T2`, `T2 → T3` and `T3 → T2`. The [[victima-de-un-interbloqueo|victim]] must be one in the
+    cycle: T2 or T3.'

@@ -1,0 +1,55 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- leer-para-actualizar
+enunciado:
+  es: 'A vale 5 y cada transacción le resta 1. ¿Cuánto vale A al final, con bloqueos en dos fases estrictos?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | RU(A) |   |
+
+    | 2 |   | RU(A) |
+
+    | 3 | W(A) |   |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | W(A) |
+
+    | 6 |   | COMMIT |'
+  en: 'A is 5 and each transaction subtracts 1 from it. What is A worth at the end, with strict two-phase
+    locking?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | RU(A) |   |
+
+    | 2 |   | RU(A) |
+
+    | 3 | W(A) |   |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | W(A) |
+
+    | 6 |   | COMMIT |'
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: ¿Qué valor lee T2 cuando por fin puede?
+  en: What value does T2 read when it finally can?
+explicacion:
+  es: T1 deja 4 y confirma; T2 lee 4 y deja 3. [[leer-para-actualizar|Leer para actualizar]] evita la
+    actualización perdida.
+  en: T1 leaves 4 and commits; T2 reads 4 and leaves 3. [[leer-para-actualizar|Reading for update]] avoids
+    the lost update.

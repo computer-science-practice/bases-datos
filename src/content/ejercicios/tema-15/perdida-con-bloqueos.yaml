@@ -1,0 +1,74 @@
+tipo: test
+dificultad: media
+conceptos:
+- conversion-peligrosa
+enunciado:
+  es: 'Es una actualización perdida. ¿Qué ocurre con bloqueos en dos fases estrictos?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 | W(A) |   |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | W(A) |
+
+    | 6 |   | COMMIT |'
+  en: 'It is a lost update. What happens with strict two-phase locking?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 | W(A) |   |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | W(A) |
+
+    | 6 |   | COMMIT |'
+opciones:
+- texto:
+    es: T1 escribe, porque llegó antes, y T2 espera
+    en: T1 writes, because it arrived first, and T2 waits
+  porque:
+    es: T1 no puede escribir mientras T2 tenga S.
+    en: T1 cannot write while T2 holds S.
+- texto:
+    es: Se interbloquean y se aborta a una
+    en: They deadlock and one is aborted
+  correcta: true
+  porque:
+    es: Las dos tienen S y las dos quieren X.
+    en: Both hold S and both want X.
+- texto:
+    es: Se pierde la escritura de T1, como sin bloqueos
+    en: T1's write is lost, as without locks
+  porque:
+    es: Los bloqueos no dejan que ocurra.
+    en: The locks do not let it happen.
+- texto:
+    es: T2 espera en el paso 2 y todo acaba bien
+    en: T2 waits at step 2 and all ends well
+  porque:
+    es: 'S es compatible con S: T2 lee sin esperar.'
+    en: 'S is compatible with S: T2 reads without waiting.'
+pistas:
+- es: ¿Quién tiene S sobre A cuando T1 quiere escribirla?
+  en: Who holds S on A when T1 wants to write it?
+explicacion:
+  es: 'Las dos esperan a que la otra suelte su S: es la [[conversion-peligrosa|conversión]] de S en X.'
+  en: 'Both wait for the other to release its S: it is the [[conversion-peligrosa|conversion]] of S into
+    X.'

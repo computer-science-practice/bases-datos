@@ -1,0 +1,74 @@
+tipo: test
+dificultad: alta
+conceptos:
+- grafo-de-esperas
+- interbloqueo
+enunciado:
+  es: '¿Qué muestra el grafo de esperas al final?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | W(A) |   |   |
+
+    | 2 |   | W(B) |   |
+
+    | 3 |   |   | W(C) |
+
+    | 4 | R(B) |   |   |
+
+    | 5 |   | R(C) |   |
+
+    | 6 |   |   | R(A) |'
+  en: 'What does the wait-for graph show at the end?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | W(A) |   |   |
+
+    | 2 |   | W(B) |   |
+
+    | 3 |   |   | W(C) |
+
+    | 4 | R(B) |   |   |
+
+    | 5 |   | R(C) |   |
+
+    | 6 |   |   | R(A) |'
+opciones:
+- texto:
+    es: 'Nada: en los tres últimos pasos solo se lee'
+    en: 'Nothing: the last three steps only read'
+  porque:
+    es: Leen granos que otra tiene con X.
+    en: They read granules that another holds with X.
+- texto:
+    es: Un ciclo de dos, y una tercera que espera
+    en: A cycle of two, and a third that waits
+  porque:
+    es: No hay dos que se esperen directamente entre sí.
+    en: No two wait directly for each other.
+- texto:
+    es: 'Un ciclo de tres: `T1 → T2 → T3 → T1`'
+    en: 'A cycle of three: `T1 → T2 → T3 → T1`'
+  correcta: true
+  porque:
+    es: Cada una espera a la siguiente.
+    en: Each waits for the next.
+- texto:
+    es: 'Una cadena sin ciclo: `T1 → T2 → T3`'
+    en: 'A chain without a cycle: `T1 → T2 → T3`'
+  porque:
+    es: En el paso 6, T3 espera a T1 y lo cierra.
+    en: At step 6, T3 waits for T1 and closes it.
+pistas:
+- es: Apunta quién tiene cada grano y quién lo pide.
+  en: Write down who holds each granule and who asks for it.
+explicacion:
+  es: Un [[interbloqueo|interbloqueo]] puede tener más de dos participantes.
+  en: A [[interbloqueo|deadlock]] can have more than two participants.
