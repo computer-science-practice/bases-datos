@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- precedencia-and-or
+- operadores-de-comparacion
+enunciado:
+  es: ¿Qué hace `WHERE ciudad = 'Soria' OR 'Zamora'` en PostgreSQL?
+  en: What does `WHERE city = 'Soria' OR 'Zamora'` do in PostgreSQL?
+opciones:
+- texto:
+    es: Da solo las carreras de Soria
+    en: It gives only the races in Soria
+  porque:
+    es: No llega a ejecutarse.
+    en: It does not get to run.
+- texto:
+    es: Da todas las carreras
+    en: It gives all the races
+  porque:
+    es: Un texto no es verdadero ni falso.
+    en: A text is neither true nor false.
+- texto:
+    es: Da un error
+    en: It gives an error
+  correcta: true
+  porque:
+    es: A la derecha de `OR` hay un texto, no una condición.
+    en: On the right of `OR` there is a text, not a condition.
+- texto:
+    es: Da las carreras de las dos ciudades
+    en: It gives the races in both cities
+  porque:
+    es: Así se dice hablando, pero no en SQL.
+    en: That is how you say it in speech, but not in SQL.
+pistas:
+- es: ¿Qué tiene que haber a cada lado de `OR`?
+  en: What must there be on each side of `OR`?
+explicacion:
+  es: 'Hay que repetir la comparación o usar [[operadores-de-comparacion|IN]]: `ciudad IN (''Soria'',
+    ''Zamora'')`.'
+  en: 'The comparison must be repeated or [[operadores-de-comparacion|IN]] used: `city IN (''Soria'',
+    ''Zamora'')`.'

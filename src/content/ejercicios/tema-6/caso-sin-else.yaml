@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- case
+enunciado:
+  es: ¿Qué valor da `CASE WHEN precio < 10 THEN 'barata' WHEN precio < 20 THEN 'normal' END` en una carrera
+    de 20 €?
+  en: Which value does `CASE WHEN price < 10 THEN 'barata' WHEN price < 20 THEN 'normal' END` give for
+    a €20 race?
+opciones:
+- texto:
+    es: barata
+    en: barata
+  porque:
+    es: 20 no es menor que 10.
+    en: 20 is not less than 10.
+- texto:
+    es: Un nulo
+    en: A null
+  correcta: true
+  porque:
+    es: No cumple ninguna y no hay `ELSE`.
+    en: It meets none and there is no `ELSE`.
+- texto:
+    es: Da un error
+    en: It gives an error
+  porque:
+    es: '`ELSE` es opcional.'
+    en: '`ELSE` is optional.'
+- texto:
+    es: normal
+    en: normal
+  porque:
+    es: 20 no es menor que 20.
+    en: 20 is not less than 20.
+pistas:
+- es: Comprueba las dos condiciones con el 20.
+  en: Check both conditions with 20.
+explicacion:
+  es: Sin `ELSE`, [[case|CASE]] da un nulo cuando no se cumple nada.
+  en: Without `ELSE`, [[case|CASE]] gives a null when nothing is met.

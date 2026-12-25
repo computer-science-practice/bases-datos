@@ -1,0 +1,79 @@
+tipo: test
+dificultad: media
+conceptos:
+- distinct
+enunciado:
+  es: '¿Cuántas filas da `SELECT DISTINCT anio, club FROM corredor;`?
+
+
+    `corredor`:
+
+
+    | nombre | anio | club |
+
+    |---|---|---|
+
+    | Alba | 1990 | TRO |
+
+    | Bruno | 1985 | RIB |
+
+    | Carla | 2001 | NULL |
+
+    | Diego | 1990 | TRO |
+
+    | Elsa | 1978 | RIB |
+
+    | Fidel | 1996 | NULL |'
+  en: 'How many rows does `SELECT DISTINCT birth_year, club FROM runner;` give?
+
+
+    `runner`:
+
+
+    | name | birth_year | club |
+
+    |---|---|---|
+
+    | Alba | 1990 | TRO |
+
+    | Bruno | 1985 | RIB |
+
+    | Carla | 2001 | NULL |
+
+    | Diego | 1990 | TRO |
+
+    | Elsa | 1978 | RIB |
+
+    | Fidel | 1996 | NULL |'
+opciones:
+- texto:
+    es: '5'
+    en: '5'
+  correcta: true
+  porque:
+    es: Solo se repite la pareja 1990 y TRO.
+    en: Only the pair 1990 and TRO is repeated.
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: 'Carla y Fidel tienen años distintos: no se juntan.'
+    en: 'Carla and Fidel have different years: they are not merged.'
+- texto:
+    es: '3'
+    en: '3'
+  porque:
+    es: Mira la pareja, no solo el club.
+    en: It looks at the pair, not just the club.
+- texto:
+    es: '6'
+    en: '6'
+  porque:
+    es: Alba y Diego tienen el mismo año y el mismo club.
+    en: Alba and Diego have the same year and the same club.
+pistas:
+- es: ¿Qué filas son iguales en las dos columnas?
+  en: Which rows are equal in both columns?
+explicacion:
+  es: '[[distinct|DISTINCT]] compara la fila entera del resultado.'
+  en: '[[distinct|DISTINCT]] compares the whole row of the result.'

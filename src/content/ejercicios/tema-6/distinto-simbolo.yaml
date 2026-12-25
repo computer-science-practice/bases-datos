@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- operadores-de-comparacion
+enunciado:
+  es: ¿Con qué símbolo del estándar se escribe "distinto de" en SQL?
+  en: Which standard symbol means "not equal to" in SQL?
+respuestas:
+  es:
+  - <>
+  en:
+  - <>
+pistas:
+- es: Se forma con dos signos que ya conoces.
+  en: It is made of two signs you already know.
+explicacion:
+  es: '"Distinto de" es [[operadores-de-comparacion|<>]]. PostgreSQL también admite `!=`.'
+  en: '"Not equal to" is [[operadores-de-comparacion|<>]]. PostgreSQL also accepts `!=`.'

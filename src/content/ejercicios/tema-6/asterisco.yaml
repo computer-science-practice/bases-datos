@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- select-from-where
+enunciado:
+  es: ¿Qué significa el asterisco en `SELECT * FROM club`?
+  en: What does the asterisk mean in `SELECT * FROM club`?
+opciones:
+- texto:
+    es: Las filas sin nulos
+    en: The rows without nulls
+  porque:
+    es: Las filas las elige `WHERE`.
+    en: Rows are chosen by `WHERE`.
+- texto:
+    es: Todas las columnas
+    en: All the columns
+  correcta: true
+  porque:
+    es: En el orden en que se crearon.
+    en: In the order in which they were created.
+- texto:
+    es: Solo la clave
+    en: Only the key
+  porque:
+    es: La clave habría que nombrarla.
+    en: The key would have to be named.
+- texto:
+    es: Todas las tablas
+    en: All the tables
+  porque:
+    es: 'La tabla está después de `FROM`: solo `club`.'
+    en: 'The table is after `FROM`: only `club`.'
+pistas:
+- es: Va donde irían los nombres de las columnas.
+  en: It goes where the names of the columns would go.
+explicacion:
+  es: '[[select-from-where|SELECT *]] saca todas las columnas. Salen todas las filas porque no hay `WHERE`.'
+  en: '[[select-from-where|SELECT *]] gets all the columns. All the rows come out because there is no
+    `WHERE`.'

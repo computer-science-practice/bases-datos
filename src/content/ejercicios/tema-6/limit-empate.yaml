@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- limit
+enunciado:
+  es: Alba y Diego nacieron en 1990, y solo Carla (2001) y Fidel (1996) son más jóvenes. ¿Qué da `SELECT
+    nombre FROM corredor ORDER BY anio DESC LIMIT 3;`?
+  en: Alba and Diego were born in 1990, and only Carla (2001) and Fidel (1996) are younger. What does
+    `SELECT name FROM runner ORDER BY birth_year DESC LIMIT 3;` give?
+opciones:
+- texto:
+    es: Carla, Fidel y Alba, por orden alfabético
+    en: Carla, Fidel and Alba, in alphabetical order
+  porque:
+    es: Nadie ha pedido ordenar por el nombre.
+    en: Nobody has asked to sort by name.
+- texto:
+    es: Carla, Fidel y uno de los dos, no se sabe cuál
+    en: Carla, Fidel and one of the two, no knowing which
+  correcta: true
+  porque:
+    es: Están empatados, y nada dice quién va antes.
+    en: They are tied, and nothing says who goes first.
+- texto:
+    es: Carla y Fidel
+    en: Carla and Fidel
+  porque:
+    es: Da tres filas si las hay.
+    en: It gives three rows if there are that many.
+- texto:
+    es: Carla, Fidel, Alba y Diego
+    en: Carla, Fidel, Alba and Diego
+  porque:
+    es: '`LIMIT` corta en 3 aunque haya un empate.'
+    en: '`LIMIT` cuts at 3 even if there is a tie.'
+pistas:
+- es: ¿Qué dice la consulta sobre los que empatan?
+  en: What does the query say about those who tie?
+explicacion:
+  es: '[[limit|LIMIT]] no sabe nada de empates. Para que el resultado sea siempre el mismo hay que añadir
+    otra columna al orden.'
+  en: '[[limit|LIMIT]] knows nothing about ties. For the result to be always the same, another column
+    must be added to the order.'

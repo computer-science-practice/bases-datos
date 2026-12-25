@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- logica-de-tres-valores
+enunciado:
+  es: ¿Qué filas da `SELECT * FROM inscripcion WHERE minutos > 60 OR minutos <= 60;`?
+  en: Which rows does `SELECT * FROM entry WHERE minutes > 60 OR minutes <= 60;` give?
+opciones:
+- texto:
+    es: Ninguna, porque las dos condiciones se contradicen
+    en: None, because the two conditions contradict each other
+  porque:
+    es: Con `OR` basta una.
+    en: With `OR` one is enough.
+- texto:
+    es: Todas, porque una de las dos se cumple siempre
+    en: All of them, because one of the two is always met
+  porque:
+    es: Con un nulo las dos son desconocidas.
+    en: With a null both are unknown.
+- texto:
+    es: Las que no tienen tiempo
+    en: The ones that have no time
+  porque:
+    es: Son justo las que no salen.
+    en: Those are precisely the ones that do not come out.
+- texto:
+    es: Las que tienen tiempo
+    en: The ones that have a time
+  correcta: true
+  porque:
+    es: Un número siempre cumple una de las dos.
+    en: A number always meets one of the two.
+pistas:
+- es: Prueba con un tiempo nulo.
+  en: Try with a null time.
+explicacion:
+  es: Desconocido `OR` desconocido es [[logica-de-tres-valores|desconocido]]. Equivale a `minutos IS NOT
+    NULL`.
+  en: Unknown `OR` unknown is [[logica-de-tres-valores|unknown]]. It is equivalent to `minutes IS NOT
+    NULL`.

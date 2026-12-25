@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- order-by
+enunciado:
+  es: Una consulta no lleva `ORDER BY`. ¿En qué orden salen las filas?
+  en: A query has no `ORDER BY`. In which order do the rows come out?
+opciones:
+- texto:
+    es: Ordenadas por la primera columna
+    en: Sorted by the first column
+  porque:
+    es: Solo si se pide.
+    en: Only if you ask for it.
+- texto:
+    es: Ordenadas por la clave primaria
+    en: Sorted by the primary key
+  porque:
+    es: Tampoco está garantizado.
+    en: That is not guaranteed either.
+- texto:
+    es: En el orden en que se insertaron
+    en: In the order in which they were inserted
+  porque:
+    es: A veces coincide, pero nadie lo garantiza.
+    en: Sometimes it matches, but nobody guarantees it.
+- texto:
+    es: En cualquiera, y puede cambiar
+    en: In any, and it can change
+  correcta: true
+  porque:
+    es: El SGBD las da como le resulte más cómodo.
+    en: The DBMS gives them however is most convenient.
+pistas:
+- es: Una relación es un conjunto.
+  en: A relation is a set.
+explicacion:
+  es: Si el orden importa, hay que pedirlo con [[order-by|ORDER BY]].
+  en: If the order matters, you have to ask for it with [[order-by|ORDER BY]].

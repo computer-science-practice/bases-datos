@@ -1,0 +1,95 @@
+tipo: test
+dificultad: media
+conceptos:
+- precedencia-and-or
+enunciado:
+  es: '¿Qué nombres da esta consulta?
+
+
+    `corredor`:
+
+
+    | numero | nombre | anio | club |
+
+    |---|---|---|---|
+
+    | 1 | Alba | 1990 | TRO |
+
+    | 2 | Bruno | 1985 | RIB |
+
+    | 3 | Carla | 2001 | NULL |
+
+    | 4 | Diego | 1990 | TRO |
+
+    | 5 | Elsa | 1978 | RIB |
+
+    | 6 | Fidel | 1996 | NULL |'
+  en: 'Which names does this query give?
+
+
+    `runner`:
+
+
+    | number | name | birth_year | club |
+
+    |---|---|---|---|
+
+    | 1 | Alba | 1990 | TRO |
+
+    | 2 | Bruno | 1985 | RIB |
+
+    | 3 | Carla | 2001 | NULL |
+
+    | 4 | Diego | 1990 | TRO |
+
+    | 5 | Elsa | 1978 | RIB |
+
+    | 6 | Fidel | 1996 | NULL |'
+figura:
+  codigo:
+    es: 'SELECT nombre
+
+      FROM corredor
+
+      WHERE club = ''RIB'' OR club = ''TRO'' AND anio < 1985;
+
+      '
+    en: 'SELECT name
+
+      FROM runner
+
+      WHERE club = ''RIB'' OR club = ''TRO'' AND birth_year < 1985;'
+opciones:
+- texto:
+    es: Bruno, Elsa
+    en: Bruno, Elsa
+  correcta: true
+  porque:
+    es: Los del RIB, sin mirar el año; del TRO, ninguno es anterior a 1985.
+    en: Those from RIB, whatever the year; none from TRO is earlier than 1985.
+- texto:
+    es: Elsa
+    en: Elsa
+  porque:
+    es: El año solo se les pide a los del TRO.
+    en: The year is only required of those from TRO.
+- texto:
+    es: Alba, Bruno, Diego, Elsa
+    en: Alba, Bruno, Diego, Elsa
+  porque:
+    es: Alba y Diego son del TRO, pero de 1990.
+    en: Alba and Diego are from TRO, but from 1990.
+- texto:
+    es: Ninguno
+    en: None
+  porque:
+    es: Los del RIB pasan siempre.
+    en: Those from RIB always pass.
+pistas:
+- es: 'Pon los paréntesis que faltan: ¿qué se hace primero?'
+  en: 'Put in the missing brackets: what is done first?'
+explicacion:
+  es: Se lee como `club = 'RIB' OR (club = 'TRO' AND anio < 1985)`, porque [[precedencia-and-or|AND va
+    antes]].
+  en: It is read as `club = 'RIB' OR (club = 'TRO' AND birth_year < 1985)`, because [[precedencia-and-or|AND
+    comes first]].

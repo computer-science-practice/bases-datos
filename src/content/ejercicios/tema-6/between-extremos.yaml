@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- operadores-de-comparacion
+enunciado:
+  es: ¿Verdadero o falso? `precio BETWEEN 8 AND 20` deja pasar una carrera que cuesta justo 20 €.
+  en: True or false? `price BETWEEN 8 AND 20` lets through a race that costs exactly €20.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Escríbelo con >= y <=.
+  en: Write it with >= and <=.
+explicacion:
+  es: '[[operadores-de-comparacion|BETWEEN]] incluye los dos extremos.'
+  en: '[[operadores-de-comparacion|BETWEEN]] includes both ends.'

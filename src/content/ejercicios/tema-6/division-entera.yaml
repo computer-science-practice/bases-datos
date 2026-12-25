@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- expresiones-y-alias
+enunciado:
+  es: ¿Qué da `SELECT 9 / 4;` en PostgreSQL?
+  en: What does `SELECT 9 / 4;` give in PostgreSQL?
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Los dos números son enteros.
+  en: Both numbers are integers.
+explicacion:
+  es: Al dividir dos enteros se quitan los decimales. Con [[expresiones-y-alias|un decimal]], `9 / 4.0`,
+    saldría 2,25.
+  en: When dividing two integers the decimals are dropped. With [[expresiones-y-alias|a decimal]], `9
+    / 4.0`, it would give 2,25.

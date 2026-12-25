@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- expresiones-y-alias
+enunciado:
+  es: ¿Con qué palabra se le pone nombre a una columna calculada?
+  en: Which word gives a name to a calculated column?
+respuestas:
+  es:
+  - AS
+  en:
+  - AS
+pistas:
+- es: Tiene dos letras.
+  en: It has two letters.
+explicacion:
+  es: '`precio * 2 AS doble`: el nombre es un [[expresiones-y-alias|alias]].'
+  en: '`price * 2 AS double`: the name is an [[expresiones-y-alias|alias]].'

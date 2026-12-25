@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- like
+enunciado:
+  es: ¿Qué patrón encuentra los nombres que empiezan por "Al"?
+  en: Which pattern finds the names that start with "Al"?
+opciones:
+- texto:
+    es: '`LIKE ''Al_''`'
+    en: '`LIKE ''Al_''`'
+  porque:
+    es: Pide una letra más, ni una más ni una menos.
+    en: It requires exactly one more letter.
+- texto:
+    es: '`= ''Al%''`'
+    en: '`= ''Al%''`'
+  porque:
+    es: Con `=` busca ese texto tal cual, con el símbolo %.
+    en: With `=` it looks for that very text, with the % symbol.
+- texto:
+    es: '`LIKE ''%Al''`'
+    en: '`LIKE ''%Al''`'
+  porque:
+    es: Son los que acaban en "Al".
+    en: Those are the ones that end in "Al".
+- texto:
+    es: '`LIKE ''Al%''`'
+    en: '`LIKE ''Al%''`'
+  correcta: true
+  porque:
+    es: Al y, detrás, cualquier cosa.
+    en: Al and then anything.
+pistas:
+- es: El `%` va donde puede haber cualquier cosa.
+  en: The `%` goes where there can be anything.
+explicacion:
+  es: En [[like|LIKE]], `%` vale por cualquier trozo.
+  en: In [[like|LIKE]], `%` stands for any piece.

@@ -20,3 +20,4 @@ la primera vez que pulses "Ejecutar" se descarga.
 ## SQL
 
 5. [Crear tablas y cambiar datos](tema-5/) · [examen](tema-5/examen/)
+6. [Consultar una tabla](tema-6/) · [examen](tema-6/examen/)

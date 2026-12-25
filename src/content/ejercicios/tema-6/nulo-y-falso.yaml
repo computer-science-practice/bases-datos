@@ -1,0 +1,95 @@
+tipo: test
+dificultad: alta
+conceptos:
+- logica-de-tres-valores
+enunciado:
+  es: '¿Qué nombres da esta consulta?
+
+
+    `corredor`:
+
+
+    | numero | nombre | anio | club |
+
+    |---|---|---|---|
+
+    | 1 | Alba | 1990 | TRO |
+
+    | 2 | Bruno | 1985 | RIB |
+
+    | 3 | Carla | 2001 | NULL |
+
+    | 4 | Diego | 1990 | TRO |
+
+    | 5 | Elsa | 1978 | RIB |
+
+    | 6 | Fidel | 1996 | NULL |'
+  en: 'Which names does this query give?
+
+
+    `runner`:
+
+
+    | number | name | birth_year | club |
+
+    |---|---|---|---|
+
+    | 1 | Alba | 1990 | TRO |
+
+    | 2 | Bruno | 1985 | RIB |
+
+    | 3 | Carla | 2001 | NULL |
+
+    | 4 | Diego | 1990 | TRO |
+
+    | 5 | Elsa | 1978 | RIB |
+
+    | 6 | Fidel | 1996 | NULL |'
+figura:
+  codigo:
+    es: 'SELECT nombre
+
+      FROM corredor
+
+      WHERE club <> ''TRO'' AND anio > 1980;
+
+      '
+    en: 'SELECT name
+
+      FROM runner
+
+      WHERE club <> ''TRO'' AND birth_year > 1980;'
+opciones:
+- texto:
+    es: Bruno, Elsa
+    en: Bruno, Elsa
+  porque:
+    es: Elsa es de 1978.
+    en: Elsa is from 1978.
+- texto:
+    es: Carla, Fidel
+    en: Carla, Fidel
+  porque:
+    es: Son los que no pasan por el nulo.
+    en: They are the ones who do not pass because of the null.
+- texto:
+    es: Bruno
+    en: Bruno
+  correcta: true
+  porque:
+    es: Es el único que cumple las dos con seguridad.
+    en: He is the only one who certainly meets both.
+- texto:
+    es: Bruno, Carla, Fidel
+    en: Bruno, Carla, Fidel
+  porque:
+    es: Sin club, la primera comparación es desconocida, y verdadero `AND` desconocido es desconocido.
+    en: With no club, the first comparison is unknown, and true `AND` unknown is unknown.
+pistas:
+- es: Haz las dos comparaciones para cada fila, con tres respuestas posibles.
+  en: Do both comparisons for each row, with three possible answers.
+explicacion:
+  es: Para Carla y Fidel la condición es [[logica-de-tres-valores|desconocida]], y `WHERE` no las deja
+    pasar.
+  en: For Carla and Fidel the condition is [[logica-de-tres-valores|unknown]], and `WHERE` does not let
+    them through.

@@ -1,0 +1,81 @@
+tipo: test
+dificultad: media
+conceptos:
+- logica-de-tres-valores
+enunciado:
+  es: '¿Cuántas filas da `SELECT nombre FROM corredor WHERE NOT (club = ''RIB'');`?
+
+
+    `corredor`:
+
+
+    | nombre | club |
+
+    |---|---|
+
+    | Alba | TRO |
+
+    | Bruno | RIB |
+
+    | Carla | NULL |
+
+    | Diego | TRO |
+
+    | Elsa | RIB |
+
+    | Fidel | NULL |'
+  en: 'How many rows does `SELECT name FROM runner WHERE NOT (club = ''RIB'');` give?
+
+
+    `runner`:
+
+
+    | name | club |
+
+    |---|---|
+
+    | Alba | TRO |
+
+    | Bruno | RIB |
+
+    | Carla | NULL |
+
+    | Diego | TRO |
+
+    | Elsa | RIB |
+
+    | Fidel | NULL |'
+opciones:
+- texto:
+    es: '6'
+    en: '6'
+  porque:
+    es: Los del RIB no pasan.
+    en: Those from RIB do not pass.
+- texto:
+    es: '2'
+    en: '2'
+  correcta: true
+  porque:
+    es: Alba y Diego. Para Carla y Fidel no se sabe.
+    en: Alba and Diego. For Carla and Fidel it is not known.
+- texto:
+    es: '0'
+    en: '0'
+  porque:
+    es: Para Alba y Diego la condición es verdadera.
+    en: For Alba and Diego the condition is true.
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: La negación de "desconocido" sigue siendo "desconocido".
+    en: The negation of "unknown" is still "unknown".
+pistas:
+- es: ¿Qué da `NOT` cuando el resultado es desconocido?
+  en: What does `NOT` give when the result is unknown?
+explicacion:
+  es: Con un nulo la comparación es [[logica-de-tres-valores|desconocida]], y su negación también. `WHERE`
+    solo deja pasar lo verdadero.
+  en: With a null the comparison is [[logica-de-tres-valores|unknown]], and so is its negation. `WHERE`
+    only lets through what is true.

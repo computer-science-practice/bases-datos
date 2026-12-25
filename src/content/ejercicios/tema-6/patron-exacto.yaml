@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- like
+enunciado:
+  es: ¿Cuál de estos textos encaja con `LIKE '_a%a'`?
+  en: Which of these texts matches `LIKE '_a%a'`?
+opciones:
+- texto:
+    es: Carla
+    en: Carla
+  correcta: true
+  porque:
+    es: Una letra, una a, un trozo cualquiera y una a al final.
+    en: One letter, an a, any piece and an a at the end.
+- texto:
+    es: Alba
+    en: Alba
+  porque:
+    es: La segunda letra es una l.
+    en: The second letter is an l.
+- texto:
+    es: Ana
+    en: Ana
+  porque:
+    es: La segunda letra es una n.
+    en: The second letter is an n.
+- texto:
+    es: Pablo
+    en: Pablo
+  porque:
+    es: Acaba en o.
+    en: It ends in o.
+pistas:
+- es: El `_` es una letra exacta.
+  en: The `_` is exactly one letter.
+explicacion:
+  es: En [[like|LIKE]], `_` ocupa una posición y `%`, las que hagan falta.
+  en: In [[like|LIKE]], `_` takes one position and `%`, as many as needed.

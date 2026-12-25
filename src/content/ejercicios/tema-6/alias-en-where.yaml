@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- orden-de-las-partes
+- expresiones-y-alias
+enunciado:
+  es: ¿Por qué da error `SELECT nombre, precio * 2 AS doble FROM carrera WHERE doble > 30;`?
+  en: Why does `SELECT name, price * 2 AS double_price FROM race WHERE double_price > 30;` give an error?
+opciones:
+- texto:
+    es: Porque un alias solo puede llevar letras mayúsculas
+    en: Because an alias can only have capital letters
+  porque:
+    es: Las mayúsculas dan igual.
+    en: Capitals make no difference.
+- texto:
+    es: Porque falta un `ORDER BY` para usar el alias
+    en: Because an `ORDER BY` is missing to use the alias
+  porque:
+    es: '`ORDER BY` no es obligatorio.'
+    en: '`ORDER BY` is not mandatory.'
+- texto:
+    es: Porque no se puede multiplicar una columna `numeric`
+    en: Because a `numeric` column cannot be multiplied
+  porque:
+    es: Sí se puede.
+    en: It can.
+- texto:
+    es: Porque `WHERE` se hace antes de calcular las columnas
+    en: Because `WHERE` is done before calculating the columns
+  correcta: true
+  porque:
+    es: Cuando se mira la condición, el alias todavía no existe.
+    en: When the condition is checked, the alias does not exist yet.
+pistas:
+- es: ¿Qué parte de la consulta se hace primero?
+  en: Which part of the query is done first?
+explicacion:
+  es: '[[orden-de-las-partes|El orden]] es `FROM`, `WHERE`, `SELECT`… Hay que repetir el cálculo: `WHERE
+    precio * 2 > 30`.'
+  en: '[[orden-de-las-partes|The order]] is `FROM`, `WHERE`, `SELECT`… The calculation must be repeated:
+    `WHERE price * 2 > 30`.'
