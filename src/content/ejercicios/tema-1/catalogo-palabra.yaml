@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- esquema-y-datos
+enunciado:
+  es: ¿Cómo se llaman las tablas en las que el SGBD guarda el esquema? Escribe una palabra.
+  en: What are the tables where the DBMS keeps the schema called? Write one word.
+respuestas:
+  es:
+  - catálogo
+  - el catálogo
+  - catalogo
+  en:
+  - catalogue
+  - catalog
+  - the catalogue
+  - the catalog
+pistas:
+- es: También lo tienen las bibliotecas.
+  en: Libraries have one too.
+explicacion:
+  es: El [[esquema-y-datos|catálogo]] describe las tablas, sus columnas y sus reglas.
+  en: The [[esquema-y-datos|catalogue]] describes the tables, their columns and their rules.

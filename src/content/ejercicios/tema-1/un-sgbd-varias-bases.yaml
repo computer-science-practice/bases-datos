@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sistema-gestor-de-bases-de-datos
+enunciado:
+  es: ¿Verdadero o falso? Un mismo SGBD puede llevar varias bases de datos a la vez.
+  en: True or false? A single DBMS can look after several databases at once.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Piensa en un servidor que da servicio a dos asociaciones.
+  en: Think of a server that serves two associations.
+explicacion:
+  es: Un [[sistema-gestor-de-bases-de-datos|SGBD]] es un programa y puede manejar muchas bases de datos
+    separadas.
+  en: A [[sistema-gestor-de-bases-de-datos|DBMS]] is a program and can handle many separate databases.

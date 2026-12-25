@@ -1,0 +1,38 @@
+tipo: test
+dificultad: media
+conceptos:
+- lenguaje-sql
+enunciado:
+  es: ¿A qué grupo pertenece esta instrucción?
+  en: Which group does this statement belong to?
+figura:
+  codigo:
+    es: ALTER TABLE corredor ADD COLUMN telefono varchar(15);
+    en: ALTER TABLE runner ADD COLUMN phone varchar(15);
+opciones:
+- texto:
+    es: LMD, manipulación de datos
+    en: DML, data manipulation
+  porque:
+    es: El LMD consulta o cambia las filas.
+    en: DML queries or changes the rows.
+- texto:
+    es: LDD, definición de datos
+    en: DDL, data definition
+  correcta: true
+  porque:
+    es: 'Añade una columna: cambia el esquema.'
+    en: 'It adds a column: it changes the schema.'
+- texto:
+    es: LCD, control de datos
+    en: DCL, data control
+  porque:
+    es: El LCD da y quita permisos.
+    en: DCL grants and removes permissions.
+pistas:
+- es: ¿Cambia la tabla, sus filas o los permisos?
+  en: Does it change the table, its rows or the permissions?
+explicacion:
+  es: El [[lenguaje-sql|LDD]] define el esquema; el LMD consulta y cambia los datos; el LCD controla los
+    permisos.
+  en: '[[lenguaje-sql|DDL]] defines the schema; DML queries and changes the data; DCL controls permissions.'

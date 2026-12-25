@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- esquema-y-datos
+- sistema-gestor-de-bases-de-datos
+enunciado:
+  es: Marca todas las afirmaciones correctas.
+  en: Mark all the correct statements.
+opciones:
+- texto:
+    es: El esquema cambia menos a menudo que los datos
+    en: The schema changes less often than the data
+  correcta: true
+  porque:
+    es: Se decide al diseñar; los datos cambian cada día.
+    en: It is decided when designing; the data changes every day.
+- texto:
+    es: Una base de datos recién creada puede tener esquema y ningún dato
+    en: A newly created database can have a schema and no data
+  correcta: true
+  porque:
+    es: Tiene las tablas, pero sin filas.
+    en: It has the tables, but no rows.
+- texto:
+    es: Al insertar una fila cambia el esquema
+    en: Inserting a row changes the schema
+  porque:
+    es: Cambian los datos; las columnas y las reglas son las mismas.
+    en: The data changes; the columns and the rules are the same.
+- texto:
+    es: 'El esquema solo existe en papel: el SGBD no lo guarda'
+    en: 'The schema only exists on paper: the DBMS does not keep it'
+  porque:
+    es: Lo guarda en su catálogo.
+    en: It keeps it in its catalogue.
+pistas:
+- es: Separa la forma de las tablas de lo que tienen dentro.
+  en: Separate the shape of the tables from what is inside them.
+explicacion:
+  es: El [[esquema-y-datos|esquema]] es la forma y está en el catálogo; los datos son el contenido de
+    cada momento.
+  en: The [[esquema-y-datos|schema]] is the shape and it is in the catalogue; the data is the content
+    at each moment.

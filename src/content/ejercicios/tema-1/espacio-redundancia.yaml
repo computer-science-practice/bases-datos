@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- redundancia
+enunciado:
+  es: El disco es barato. ¿Por qué sigue siendo malo repetir la ciudad del club en cada socio?
+  en: Disk is cheap. Why is it still bad to repeat the club's city on every member?
+opciones:
+- texto:
+    es: Porque la ciudad es un dato del nivel interno
+    en: Because the city belongs to the internal level
+  porque:
+    es: El nivel interno trata del disco, no de las ciudades.
+    en: The internal level is about the disk, not about cities.
+- texto:
+    es: Porque al cambiarla se puede olvidar alguna copia
+    en: Because when it changes, some copy may be forgotten
+  correcta: true
+  porque:
+    es: Y entonces la base de datos dice dos cosas a la vez.
+    en: And then the database says two things at once.
+- texto:
+    es: Porque el SGBD no admite dos valores iguales
+    en: Because the DBMS does not allow two equal values
+  porque:
+    es: 'Sí los admite: muchos corredores nacieron el mismo año.'
+    en: 'It does: many runners were born in the same year.'
+- texto:
+    es: Porque las consultas con ciudades repetidas dan error
+    en: Because queries with repeated cities give an error
+  porque:
+    es: No dan ningún error.
+    en: They give no error.
+pistas:
+- es: El problema no está al guardar, sino después.
+  en: The problem is not when storing, but later.
+explicacion:
+  es: Lo grave de la [[redundancia|redundancia]] no es el espacio, sino que lleva a la inconsistencia.
+  en: The serious thing about [[redundancia|redundancy]] is not space, but that it leads to inconsistency.

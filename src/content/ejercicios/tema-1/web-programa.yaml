@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- usuarios-de-una-base-de-datos
+- arquitectura-cliente-servidor
+enunciado:
+  es: Una persona se apunta a una carrera desde la web. ¿Quién es el cliente del SGBD?
+  en: Someone enters a race from the website. Who is the DBMS's client?
+opciones:
+- texto:
+    es: La persona que se apunta a la carrera
+    en: The person who enters the race
+  porque:
+    es: 'Es un usuario final: no habla con el SGBD directamente.'
+    en: 'They are an end user: they do not talk to the DBMS directly.'
+- texto:
+    es: La tabla de inscripciones
+    en: The table of entries
+  porque:
+    es: Está dentro del servidor.
+    en: It is inside the server.
+- texto:
+    es: El programa de la web, que envía el SQL
+    en: The website's program, which sends the SQL
+  correcta: true
+  porque:
+    es: Es quien habla con el SGBD.
+    en: It is the one that talks to the DBMS.
+- texto:
+    es: El administrador de la base de datos
+    en: The database administrator
+  porque:
+    es: Lo mantiene, pero no interviene en cada inscripción.
+    en: They maintain it, but take no part in each entry.
+pistas:
+- es: ¿Quién envía el SQL?
+  en: Who sends the SQL?
+explicacion:
+  es: 'El [[arquitectura-cliente-servidor|cliente]] del SGBD es un programa: el que le envía SQL. La persona
+    es [[usuarios-de-una-base-de-datos|usuario final]] de ese programa.'
+  en: 'The DBMS''s [[arquitectura-cliente-servidor|client]] is a program: the one that sends it SQL. The
+    person is an [[usuarios-de-una-base-de-datos|end user]] of that program.'

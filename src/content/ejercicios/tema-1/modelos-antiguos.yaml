@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- modelo-de-datos
+enunciado:
+  es: ¿En qué mejoró el modelo relacional a los modelos jerárquico y en red?
+  en: How did the relational model improve on the hierarchical and network models?
+opciones:
+- texto:
+    es: Fue el primero que pudo guardar los datos en un disco
+    en: It was the first that could store data on a disk
+  porque:
+    es: Los anteriores ya usaban discos.
+    en: The earlier ones already used disks.
+- texto:
+    es: El programa ya no tiene que seguir punteros de un registro a otro
+    en: The program no longer has to follow pointers from one record to another
+  correcta: true
+  porque:
+    es: Las tablas se relacionan por sus valores y basta con pedir el resultado.
+    en: Tables are related by their values and it is enough to ask for the result.
+- texto:
+    es: Hizo innecesario tener un programa que manejara los datos
+    en: It made a program to handle the data unnecessary
+  porque:
+    es: Sigue haciendo falta un SGBD.
+    en: A DBMS is still needed.
+- texto:
+    es: Permitió guardar documentos y grafos además de tablas
+    en: It made it possible to store documents and graphs as well as tables
+  porque:
+    es: Esos modelos son otros, y llegaron después.
+    en: Those are other models, and they came later.
+pistas:
+- es: ¿Cómo se pasaba antes de un dato al siguiente?
+  en: How did you use to go from one piece of data to the next?
+explicacion:
+  es: En los modelos antiguos el programa recorría enlaces. En el [[modelo-de-datos|relacional]] las relaciones
+    son valores que coinciden.
+  en: In the old models the program went through links. In the [[modelo-de-datos|relational]] one, relationships
+    are values that match.

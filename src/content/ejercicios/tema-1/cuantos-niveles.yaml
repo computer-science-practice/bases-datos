@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- niveles-de-una-base-de-datos
+enunciado:
+  es: Una base de datos la usan tres aplicaciones, cada una con su forma de ver los datos. ¿Cuántos niveles
+    conceptuales tiene? Escribe un número.
+  en: A database is used by three applications, each with its own way of seeing the data. How many conceptual
+    levels does it have? Write a number.
+respuestas:
+  es:
+  - '1'
+  - uno
+  en:
+  - '1'
+  - one
+pistas:
+- es: Las formas de ver los datos son de otro nivel.
+  en: The ways of seeing the data belong to another level.
+explicacion:
+  es: Hay un solo [[niveles-de-una-base-de-datos|nivel conceptual]], el de todas las tablas. Lo que puede
+    haber tres veces es el externo.
+  en: There is only one [[niveles-de-una-base-de-datos|conceptual level]], that of all the tables. What
+    there can be three of is the external one.

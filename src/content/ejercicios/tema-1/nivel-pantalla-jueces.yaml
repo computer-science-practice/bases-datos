@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- niveles-de-una-base-de-datos
+enunciado:
+  es: Los jueces ven una lista con el dorsal y el tiempo, y nada más. ¿De qué nivel se habla?
+  en: The judges see a list with the bib number and the time, and nothing else. Which level is this about?
+opciones:
+- texto:
+    es: El interno
+    en: The internal one
+  porque:
+    es: El interno describe cómo se guardan los datos en el disco.
+    en: The internal one describes how the data is stored on disk.
+- texto:
+    es: El conceptual
+    en: The conceptual one
+  porque:
+    es: El conceptual describe todas las tablas, sus relaciones y sus reglas.
+    en: The conceptual one describes all the tables, their relationships and their rules.
+- texto:
+    es: El externo
+    en: The external one
+  correcta: true
+  porque:
+    es: Es la forma de ver los datos de un grupo de usuarios.
+    en: It is one group of users' way of seeing the data.
+pistas:
+- es: ¿Lo ve un grupo, es de todas las tablas o es del disco?
+  en: Is it seen by one group, does it concern all the tables, or the disk?
+explicacion:
+  es: El [[niveles-de-una-base-de-datos|nivel externo]] es lo que ve cada uno; el conceptual, todas las
+    tablas; el interno, cómo se guardan.
+  en: The [[niveles-de-una-base-de-datos|external level]] is what each one sees; the conceptual, all the
+    tables; the internal, how they are stored.

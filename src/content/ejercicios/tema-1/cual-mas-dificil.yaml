@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- independencia-de-los-datos
+enunciado:
+  es: ¿Por qué la independencia lógica cuesta más de conseguir que la física?
+  en: Why is logical independence harder to achieve than physical independence?
+opciones:
+- texto:
+    es: Porque el nivel interno no lo puede tocar nadie
+    en: Because nobody can touch the internal level
+  porque:
+    es: El administrador lo cambia, por ejemplo con un índice.
+    en: The administrator changes it, for example with an index.
+- texto:
+    es: Porque cambiar de disco es más caro que cambiar de tablas
+    en: Because changing the disk is more expensive than changing the tables
+  porque:
+    es: El precio no tiene que ver con la independencia.
+    en: Price has nothing to do with independence.
+- texto:
+    es: Porque solo puede haber un nivel externo
+    en: Because there can only be one external level
+  porque:
+    es: Puede haber muchos.
+    en: There can be many.
+- texto:
+    es: Porque los programas usan las tablas y las columnas por su nombre
+    en: Because programs use tables and columns by name
+  correcta: true
+  porque:
+    es: Si se quita una que usan, dejan de funcionar.
+    en: If one they use is removed, they stop working.
+pistas:
+- es: ¿Qué pasa si se borra una columna que usa un programa?
+  en: What happens if a column that a program uses is deleted?
+explicacion:
+  es: 'Los programas nombran las tablas y las columnas, no los archivos. Por eso los cambios en las tablas
+    se notan más que los del disco: la [[independencia-de-los-datos|independencia lógica]] es más difícil.'
+  en: 'Programs name the tables and columns, not the files. That is why changes to the tables are noticed
+    more than changes to the disk: [[independencia-de-los-datos|logical independence]] is harder.'

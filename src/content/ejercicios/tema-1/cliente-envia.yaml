@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- arquitectura-cliente-servidor
+enunciado:
+  es: En un SGBD cliente-servidor, ¿qué envía el cliente?
+  en: In a client-server DBMS, what does the client send?
+opciones:
+- texto:
+    es: Instrucciones SQL
+    en: SQL statements
+  correcta: true
+  porque:
+    es: Y recibe filas o un error.
+    en: And it receives rows or an error.
+- texto:
+    es: Una copia de la base de datos
+    en: A copy of the database
+  porque:
+    es: 'No hace falta: los datos están en el servidor.'
+    en: 'There is no need: the data is on the server.'
+- texto:
+    es: Los archivos de datos
+    en: The data files
+  porque:
+    es: Los archivos no salen del servidor.
+    en: The files do not leave the server.
+- texto:
+    es: El catálogo del SGBD
+    en: The DBMS's catalogue
+  porque:
+    es: El catálogo lo guarda el propio SGBD.
+    en: The catalogue is kept by the DBMS itself.
+pistas:
+- es: Es una petición en un lenguaje que ya conoces de nombre.
+  en: It is a request in a language you already know by name.
+explicacion:
+  es: El [[arquitectura-cliente-servidor|cliente]] envía SQL y el servidor contesta.
+  en: The [[arquitectura-cliente-servidor|client]] sends SQL and the server answers.

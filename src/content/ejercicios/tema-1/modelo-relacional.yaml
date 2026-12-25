@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- modelo-de-datos
+enunciado:
+  es: ¿Con qué se guarda todo en el modelo relacional?
+  en: What is everything stored with in the relational model?
+opciones:
+- texto:
+    es: Con punteros entre registros
+    en: With pointers between records
+  porque:
+    es: Así era en los modelos jerárquico y en red.
+    en: That is how the hierarchical and network models worked.
+- texto:
+    es: Con documentos
+    en: With documents
+  porque:
+    es: Eso es otro modelo, más reciente.
+    en: That is another, more recent model.
+- texto:
+    es: Con grafos
+    en: With graphs
+  porque:
+    es: También es otro modelo.
+    en: That is another model too.
+- texto:
+    es: Con tablas
+    en: With tables
+  correcta: true
+  porque:
+    es: Y las relaciones entre ellas son valores que coinciden.
+    en: And the relationships between them are values that match.
+pistas:
+- es: Es el modelo que propuso Codd.
+  en: It is the model Codd proposed.
+explicacion:
+  es: En el [[modelo-de-datos|modelo relacional]] todo son tablas.
+  en: In the [[modelo-de-datos|relational model]] everything is a table.

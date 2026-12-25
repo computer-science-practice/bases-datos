@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- niveles-de-una-base-de-datos
+enunciado:
+  es: Para ir más rápido, se añade un índice por el nombre del corredor. ¿De qué nivel se habla?
+  en: To go faster, an index on the runner's name is added. Which level is this about?
+opciones:
+- texto:
+    es: El conceptual
+    en: The conceptual one
+  porque:
+    es: El conceptual describe todas las tablas, sus relaciones y sus reglas.
+    en: The conceptual one describes all the tables, their relationships and their rules.
+- texto:
+    es: El interno
+    en: The internal one
+  correcta: true
+  porque:
+    es: Un índice es una forma de guardar los datos para encontrarlos antes.
+    en: An index is a way of storing the data to find it sooner.
+- texto:
+    es: El externo
+    en: The external one
+  porque:
+    es: El nivel externo es lo que ve cada grupo de usuarios.
+    en: The external level is what each group of users sees.
+pistas:
+- es: ¿Lo ve un grupo, es de todas las tablas o es del disco?
+  en: Is it seen by one group, does it concern all the tables, or the disk?
+explicacion:
+  es: El [[niveles-de-una-base-de-datos|nivel externo]] es lo que ve cada uno; el conceptual, todas las
+    tablas; el interno, cómo se guardan.
+  en: The [[niveles-de-una-base-de-datos|external level]] is what each one sees; the conceptual, all the
+    tables; the internal, how they are stored.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- arquitectura-cliente-servidor
+enunciado:
+  es: ¿Qué tiene de especial SQLite frente a PostgreSQL?
+  en: What is special about SQLite compared with PostgreSQL?
+opciones:
+- texto:
+    es: Va dentro del programa, sin un servidor aparte
+    en: It goes inside the program, with no separate server
+  correcta: true
+  porque:
+    es: Por eso se usa en aplicaciones de móvil.
+    en: That is why it is used in mobile apps.
+- texto:
+    es: Guarda los datos sin tablas, en documentos
+    en: It stores the data without tables, in documents
+  porque:
+    es: 'También es relacional: tiene tablas.'
+    en: 'It is relational too: it has tables.'
+- texto:
+    es: Necesita un servidor por cada tabla
+    en: It needs one server for each table
+  porque:
+    es: No necesita ninguno.
+    en: It does not need any.
+- texto:
+    es: No entiende SQL, solo su propio lenguaje
+    en: It does not understand SQL, only its own language
+  porque:
+    es: Se maneja con SQL, como dice su nombre.
+    en: It is handled with SQL, as its name says.
+pistas:
+- es: ¿Dónde se ejecuta cada SGBD?
+  en: Where does each DBMS run?
+explicacion:
+  es: PostgreSQL es un [[arquitectura-cliente-servidor|servidor]] al que se conectan clientes. SQLite
+    va dentro del programa que lo usa.
+  en: PostgreSQL is a [[arquitectura-cliente-servidor|server]] that clients connect to. SQLite goes inside
+    the program that uses it.

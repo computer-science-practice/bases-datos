@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lenguaje-sql
+enunciado:
+  es: ¿Qué significa que SQL sea declarativo?
+  en: What does it mean that SQL is declarative?
+opciones:
+- texto:
+    es: Que las instrucciones se ejecutan siempre una detrás de otra
+    en: That statements always run one after another
+  porque:
+    es: Eso no es lo que significa declarativo.
+    en: That is not what declarative means.
+- texto:
+    es: Que hay que declarar cada variable antes de usarla
+    en: That each variable must be declared before using it
+  porque:
+    es: Eso pasa en lenguajes como Java.
+    en: That happens in languages such as Java.
+- texto:
+    es: Que solo sirve para declarar tablas, no para consultarlas
+    en: That it is only for declaring tables, not for querying them
+  porque:
+    es: También consulta y cambia datos.
+    en: It also queries and changes data.
+- texto:
+    es: Que se dice qué se quiere, y no cómo encontrarlo
+    en: That you say what you want, not how to find it
+  correcta: true
+  porque:
+    es: El camino lo decide el SGBD.
+    en: The DBMS decides the way.
+pistas:
+- es: ¿Le explicas al SGBD los pasos?
+  en: Do you explain the steps to the DBMS?
+explicacion:
+  es: '[[lenguaje-sql|SQL]] es declarativo: describes el resultado y el SGBD busca cómo obtenerlo.'
+  en: '[[lenguaje-sql|SQL]] is declarative: you describe the result and the DBMS finds how to get it.'

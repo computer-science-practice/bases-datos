@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- independencia-de-los-datos
+enunciado:
+  es: Se pasan las tablas a un disco nuevo, con otra organización de los archivos. Ninguna consulta se
+    ha tenido que cambiar. ¿Qué lo ha hecho posible?
+  en: The tables are moved to a new disk, with the files organised differently. No query has had to be
+    changed. What made this possible?
+opciones:
+- texto:
+    es: La independencia lógica
+    en: Logical independence
+  porque:
+    es: Las tablas no han cambiado, solo dónde están.
+    en: The tables have not changed, only where they are.
+- texto:
+    es: El modelo jerárquico
+    en: The hierarchical model
+  porque:
+    es: 'Al contrario: en él, los programas dependían de cómo estaban enlazados los registros.'
+    en: 'On the contrary: in it, programs depended on how the records were linked.'
+- texto:
+    es: La independencia física
+    en: Physical independence
+  correcta: true
+  porque:
+    es: Ha cambiado el nivel interno y el conceptual sigue igual.
+    en: The internal level has changed and the conceptual one stays the same.
+- texto:
+    es: La redundancia
+    en: Redundancy
+  porque:
+    es: Mover los datos no es repetirlos.
+    en: Moving the data is not repeating it.
+pistas:
+- es: ¿Qué nivel ha cambiado?
+  en: Which level has changed?
+explicacion:
+  es: La [[independencia-de-los-datos|independencia física]] permite cambiar cómo se guardan los datos
+    sin tocar las tablas ni las consultas.
+  en: '[[independencia-de-los-datos|Physical independence]] makes it possible to change how the data is
+    stored without touching the tables or the queries.'

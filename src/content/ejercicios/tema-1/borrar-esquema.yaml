@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lenguaje-sql
+enunciado:
+  es: ¿Verdadero o falso? `SELECT` cambia los datos de la tabla que lee.
+  en: True or false? `SELECT` changes the data in the table it reads.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué hace una consulta?
+  en: What does a query do?
+explicacion:
+  es: '`SELECT` solo consulta. Los datos cambian con `INSERT`, `UPDATE` y `DELETE`; todas son del [[lenguaje-sql|LMD]].'
+  en: '`SELECT` only queries. The data changes with `INSERT`, `UPDATE` and `DELETE`; they are all [[lenguaje-sql|DML]].'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- independencia-de-los-datos
+- niveles-de-una-base-de-datos
+enunciado:
+  es: Se añade a los corredores la columna del teléfono, y la pantalla de los jueces funciona como siempre.
+    ¿Qué ha pasado?
+  en: The phone column is added to the runners, and the judges' screen works as always. What has happened?
+opciones:
+- texto:
+    es: 'Ha cambiado el nivel externo y no el conceptual: hay independencia lógica'
+    en: 'The external level has changed and not the conceptual one: there is logical independence'
+  porque:
+    es: 'Es al revés: lo que no cambia es lo que ven los jueces.'
+    en: 'It is the other way round: what the judges see is what does not change.'
+- texto:
+    es: 'No ha cambiado ningún nivel: una columna es solo un dato más'
+    en: 'No level has changed: a column is just one more piece of data'
+  porque:
+    es: Una columna es parte del esquema.
+    en: A column is part of the schema.
+- texto:
+    es: 'Ha cambiado el nivel interno y no el conceptual: hay independencia física'
+    en: 'The internal level has changed and not the conceptual one: there is physical independence'
+  porque:
+    es: Una columna nueva cambia la tabla, que es el nivel conceptual.
+    en: A new column changes the table, which is the conceptual level.
+- texto:
+    es: 'Ha cambiado el nivel conceptual y no ese externo: hay independencia lógica'
+    en: 'The conceptual level has changed and not that external one: there is logical independence'
+  correcta: true
+  porque:
+    es: La tabla es distinta, pero lo que ven los jueces no.
+    en: The table is different, but what the judges see is not.
+pistas:
+- es: ¿Qué nivel describe las columnas de las tablas?
+  en: Which level describes the columns of the tables?
+explicacion:
+  es: Las tablas son el nivel conceptual. Cambiarlas sin que cambie lo que ve cada usuario es la [[independencia-de-los-datos|independencia
+    lógica]].
+  en: Tables are the conceptual level. Changing them without changing what each user sees is [[independencia-de-los-datos|logical
+    independence]].

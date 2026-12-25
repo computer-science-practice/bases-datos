@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- servicios-del-sgbd
+enunciado:
+  es: Dos voluntarios apuntan a corredores en el mismo momento y no se pierde ninguna inscripción. ¿Qué
+    servicio lo permite?
+  en: Two volunteers write down runners at the same moment and no entry is lost. Which service makes this
+    possible?
+opciones:
+- texto:
+    es: El lenguaje de consultas
+    en: The query language
+  porque:
+    es: Sirve para pedir los datos.
+    en: It is for asking for the data.
+- texto:
+    es: La integridad de los datos
+    en: Data integrity
+  porque:
+    es: Hace cumplir reglas, pero no reparte el trabajo entre dos personas.
+    en: It enforces rules, but does not arrange the work of two people.
+- texto:
+    es: El control de la concurrencia
+    en: Concurrency control
+  correcta: true
+  porque:
+    es: Hace que el trabajo simultáneo no se estropee.
+    en: It keeps simultaneous work from being spoilt.
+- texto:
+    es: El catálogo
+    en: The catalogue
+  porque:
+    es: Solo describe las tablas.
+    en: It only describes the tables.
+pistas:
+- es: Ocurre a la vez.
+  en: It happens at the same time.
+explicacion:
+  es: La [[servicios-del-sgbd|concurrencia]] es que varios trabajen a la vez; el SGBD evita que se pisen.
+  en: '[[servicios-del-sgbd|Concurrency]] is several people working at once; the DBMS keeps them from
+    overwriting each other.'

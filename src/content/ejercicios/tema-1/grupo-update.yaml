@@ -1,0 +1,38 @@
+tipo: test
+dificultad: media
+conceptos:
+- lenguaje-sql
+enunciado:
+  es: ¿A qué grupo pertenece esta instrucción?
+  en: Which group does this statement belong to?
+figura:
+  codigo:
+    es: UPDATE corredor SET club = 'TRO' WHERE numero = 6;
+    en: UPDATE runner SET club = 'TRO' WHERE number = 6;
+opciones:
+- texto:
+    es: LCD, control de datos
+    en: DCL, data control
+  porque:
+    es: El LCD da y quita permisos.
+    en: DCL grants and removes permissions.
+- texto:
+    es: LDD, definición de datos
+    en: DDL, data definition
+  porque:
+    es: El LDD crea, cambia o borra partes del esquema.
+    en: DDL creates, changes or deletes parts of the schema.
+- texto:
+    es: LMD, manipulación de datos
+    en: DML, data manipulation
+  correcta: true
+  porque:
+    es: Cambia el valor de una fila, no la forma de la tabla.
+    en: It changes the value of a row, not the shape of the table.
+pistas:
+- es: ¿Cambia la tabla, sus filas o los permisos?
+  en: Does it change the table, its rows or the permissions?
+explicacion:
+  es: El [[lenguaje-sql|LDD]] define el esquema; el LMD consulta y cambia los datos; el LCD controla los
+    permisos.
+  en: '[[lenguaje-sql|DDL]] defines the schema; DML queries and changes the data; DCL controls permissions.'

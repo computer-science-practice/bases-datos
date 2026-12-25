@@ -1,0 +1,15 @@
+---
+title: Ejercicios
+description: Ejercicios interactivos de Bases de Datos.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Ejercicios interactivos, cada uno ligado a los conceptos que practica. Unos son preguntas, muchas sobre un trozo de
+SQL, un horario de transacciones o un programa. En otros escribes SQL, que se ejecuta con PostgreSQL en tu navegador:
+la primera vez que pulses "Ejecutar" se descarga.
+
+## El modelo relacional
+
+1. [Bases de datos y SGBD](tema-1/) · [examen](tema-1/examen/)

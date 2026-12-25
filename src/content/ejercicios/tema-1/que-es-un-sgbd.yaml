@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- sistema-gestor-de-bases-de-datos
+- base-de-datos
+enunciado:
+  es: ¿Qué es PostgreSQL?
+  en: What is PostgreSQL?
+opciones:
+- texto:
+    es: Un lenguaje para hacer consultas
+    en: A language for making queries
+  porque:
+    es: El lenguaje es SQL.
+    en: The language is SQL.
+- texto:
+    es: Un modelo de datos con tablas
+    en: A data model with tables
+  porque:
+    es: El modelo es el relacional; PostgreSQL es un programa que lo sigue.
+    en: The model is the relational one; PostgreSQL is a program that follows it.
+- texto:
+    es: Un sistema gestor de bases de datos
+    en: A database management system
+  correcta: true
+  porque:
+    es: Es el programa que guarda los datos, los consulta y los protege.
+    en: It is the program that stores the data, queries it and protects it.
+- texto:
+    es: Una base de datos relacional
+    en: A relational database
+  porque:
+    es: La base de datos son los datos; PostgreSQL es el programa que los maneja.
+    en: The database is the data; PostgreSQL is the program that handles it.
+pistas:
+- es: ¿Son los datos o el programa que los maneja?
+  en: Is it the data or the program that handles it?
+explicacion:
+  es: PostgreSQL es un [[sistema-gestor-de-bases-de-datos|SGBD]]. Una [[base-de-datos|base de datos]]
+    es lo que guarda.
+  en: PostgreSQL is a [[sistema-gestor-de-bases-de-datos|DBMS]]. A [[base-de-datos|database]] is what
+    it keeps.

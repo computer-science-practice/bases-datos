@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- redundancia
+enunciado:
+  es: El teléfono de cada club está escrito en la ficha de todos sus socios. ¿Cómo se llama eso?
+  en: Each club's phone number is written on the record of all its members. What is this called?
+opciones:
+- texto:
+    es: Independencia
+    en: Independence
+  porque:
+    es: Eso es poder cambiar un nivel sin tocar otro.
+    en: That is being able to change one level without touching another.
+- texto:
+    es: Concurrencia
+    en: Concurrency
+  porque:
+    es: Eso es que varias personas trabajen a la vez.
+    en: That is several people working at once.
+- texto:
+    es: Integridad
+    en: Integrity
+  porque:
+    es: 'Es lo contrario: cumplir unas reglas.'
+    en: 'It is the opposite: following some rules.'
+- texto:
+    es: Redundancia
+    en: Redundancy
+  correcta: true
+  porque:
+    es: El mismo dato está guardado muchas veces.
+    en: The same piece of data is stored many times.
+pistas:
+- es: El dato se repite.
+  en: The piece of data is repeated.
+explicacion:
+  es: Hay [[redundancia|redundancia]] cuando el mismo dato se guarda varias veces. Si el club cambia de
+    teléfono, hay que corregirlo en todas las fichas.
+  en: There is [[redundancia|redundancy]] when the same piece of data is stored several times. If the
+    club changes its number, it has to be corrected on every record.

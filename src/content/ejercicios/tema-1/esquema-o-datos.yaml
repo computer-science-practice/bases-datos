@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- esquema-y-datos
+enunciado:
+  es: ¿Cuál de estas frases habla del esquema, y no de los datos?
+  en: Which of these sentences is about the schema, and not about the data?
+opciones:
+- texto:
+    es: Hay tres carreras que cuestan menos de 30 €
+    en: There are three races that cost less than €30
+  porque:
+    es: Se sabe mirando las filas que hay ahora.
+    en: It is known by looking at the rows there are now.
+- texto:
+    es: Bruno se ha apuntado a dos carreras este año
+    en: Bruno has entered two races this year
+  porque:
+    es: Son filas de la tabla de inscripciones.
+    en: They are rows in the table of entries.
+- texto:
+    es: La nocturna cuesta 8 € y se corre en Zamora
+    en: The night race costs €8 and is run in Zamora
+  porque:
+    es: Son los valores de una fila.
+    en: They are the values of a row.
+- texto:
+    es: Cada carrera tiene un precio, que no puede ser negativo
+    en: Each race has a price, which cannot be negative
+  correcta: true
+  porque:
+    es: Dice qué columna hay y qué regla cumple.
+    en: It says which column there is and which rule it follows.
+pistas:
+- es: ¿Qué frase seguiría siendo cierta con la base de datos vacía?
+  en: Which sentence would still be true with the database empty?
+explicacion:
+  es: El [[esquema-y-datos|esquema]] describe las columnas y las reglas. Lo que se averigua mirando filas
+    son datos.
+  en: The [[esquema-y-datos|schema]] describes the columns and the rules. What you find out by looking
+    at rows is data.

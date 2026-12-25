@@ -1,0 +1,35 @@
+tipo: test
+dificultad: media
+conceptos:
+- niveles-de-una-base-de-datos
+enunciado:
+  es: Se decide que toda inscripción tiene que ser de una carrera que exista. ¿De qué nivel se habla?
+  en: It is decided that every entry must be for a race that exists. Which level is this about?
+opciones:
+- texto:
+    es: El interno
+    en: The internal one
+  porque:
+    es: El interno describe cómo se guardan los datos en el disco.
+    en: The internal one describes how the data is stored on disk.
+- texto:
+    es: El externo
+    en: The external one
+  porque:
+    es: El nivel externo es lo que ve cada grupo de usuarios.
+    en: The external level is what each group of users sees.
+- texto:
+    es: El conceptual
+    en: The conceptual one
+  correcta: true
+  porque:
+    es: Es una regla de las tablas, para todos los usuarios.
+    en: It is a rule of the tables, for all users.
+pistas:
+- es: ¿Lo ve un grupo, es de todas las tablas o es del disco?
+  en: Is it seen by one group, does it concern all the tables, or the disk?
+explicacion:
+  es: El [[niveles-de-una-base-de-datos|nivel externo]] es lo que ve cada uno; el conceptual, todas las
+    tablas; el interno, cómo se guardan.
+  en: The [[niveles-de-una-base-de-datos|external level]] is what each one sees; the conceptual, all the
+    tables; the internal, how they are stored.

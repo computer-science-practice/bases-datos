@@ -1,0 +1,30 @@
+tipo: test
+dificultad: alta
+conceptos:
+- independencia-de-los-datos
+- lenguaje-sql
+enunciado:
+  es: ¿Verdadero o falso? Después de añadir un índice hay que reescribir las consultas para que lo usen.
+  en: True or false? After adding an index, queries have to be rewritten so that they use it.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: SQL no dice cómo encontrar los datos.
+  en: SQL does not say how to find the data.
+explicacion:
+  es: El SGBD elige el camino, así que empieza a usar el índice por su cuenta si le conviene. Es [[independencia-de-los-datos|independencia
+    física]] y es posible porque [[lenguaje-sql|SQL]] es declarativo.
+  en: The DBMS chooses the way, so it starts using the index on its own if it suits it. That is [[independencia-de-los-datos|physical
+    independence]], and it is possible because [[lenguaje-sql|SQL]] is declarative.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- servicios-del-sgbd
+enunciado:
+  es: Se va la luz mientras se cambia el precio de todas las carreras. Al volver, ninguna ha cambiado
+    a medias. ¿Qué servicio del SGBD lo ha conseguido?
+  en: The power goes off while the price of every race is being changed. When it comes back, nothing is
+    half changed. Which service of the DBMS has achieved this?
+opciones:
+- texto:
+    es: La seguridad
+    en: Security
+  porque:
+    es: Decide quién puede ver y cambiar qué.
+    en: It decides who can see and change what.
+- texto:
+    es: La recuperación
+    en: Recovery
+  correcta: true
+  porque:
+    es: Tras un fallo, deshace lo que quedó sin terminar.
+    en: After a failure, it undoes what was left unfinished.
+- texto:
+    es: La independencia física
+    en: Physical independence
+  porque:
+    es: Permite cambiar cómo se guardan los datos.
+    en: It makes it possible to change how the data is stored.
+- texto:
+    es: La concurrencia
+    en: Concurrency
+  porque:
+    es: Ordena el trabajo de varios a la vez, no los apagones.
+    en: It arranges the work of several people at once, not power cuts.
+pistas:
+- es: Ha habido un fallo.
+  en: There has been a failure.
+explicacion:
+  es: La [[servicios-del-sgbd|recuperación]] evita que un fallo deje cambios a medias.
+  en: '[[servicios-del-sgbd|Recovery]] prevents a failure from leaving half-done changes.'

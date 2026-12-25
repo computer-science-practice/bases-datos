@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- usuarios-de-una-base-de-datos
+enunciado:
+  es: ¿Quién se ocupa de las copias de seguridad y de dar permisos?
+  en: Who takes care of the backups and of granting permissions?
+opciones:
+- texto:
+    es: Quien programa la aplicación
+    en: Whoever programs the application
+  porque:
+    es: Escribe el programa que usa los datos.
+    en: They write the program that uses the data.
+- texto:
+    es: Quien vende los ordenadores
+    en: Whoever sells the computers
+  porque:
+    es: No interviene en la base de datos.
+    en: They have no part in the database.
+- texto:
+    es: El administrador de la base de datos
+    en: The database administrator
+  correcta: true
+  porque:
+    es: Mantiene el SGBD en marcha.
+    en: They keep the DBMS running.
+- texto:
+    es: El usuario final de la aplicación
+    en: The end user of the application
+  porque:
+    es: Usa la aplicación, no mantiene la base de datos.
+    en: They use the application, they do not maintain the database.
+pistas:
+- es: En inglés se le llama DBA.
+  en: The initials are DBA.
+explicacion:
+  es: El [[usuarios-de-una-base-de-datos|administrador]] instala, da permisos, hace copias y vigila el
+    rendimiento.
+  en: The [[usuarios-de-una-base-de-datos|administrator]] installs, grants permissions, makes backups
+    and watches performance.

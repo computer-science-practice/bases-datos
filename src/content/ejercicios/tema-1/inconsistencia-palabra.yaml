@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- redundancia
+enunciado:
+  es: Una ficha dice que Elsa nació en 1978 y otra, que en 1987. ¿Qué hay entre esas dos fichas? Escribe
+    una palabra.
+  en: One record says Elsa was born in 1978 and another says 1987. What is there between those two records?
+    Write one word.
+respuestas:
+  es:
+  - inconsistencia
+  - una inconsistencia
+  en:
+  - inconsistency
+  - an inconsistency
+  - inconsistent
+pistas:
+- es: Las dos copias no coinciden.
+  en: The two copies do not match.
+- es: Empieza por "in".
+  en: It starts with "in".
+explicacion:
+  es: 'Es una [[redundancia|inconsistencia]]: dos copias del mismo dato dicen cosas distintas.'
+  en: 'It is an [[redundancia|inconsistency]]: two copies of the same piece of data say different things.'

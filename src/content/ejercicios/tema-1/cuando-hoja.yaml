@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- servicios-del-sgbd
+enunciado:
+  es: ¿En cuál de estos casos compensa menos usar un SGBD?
+  en: In which of these cases is a DBMS least worthwhile?
+opciones:
+- texto:
+    es: Las citas de un centro de salud con ocho consultas
+    en: The appointments of a health centre with eight surgeries
+  porque:
+    es: Hay muchos usuarios, permisos distintos y datos delicados.
+    en: There are many users, different permissions and sensitive data.
+- texto:
+    es: Los préstamos de una biblioteca con tres mostradores
+    en: The loans of a library with three desks
+  porque:
+    es: Tres personas trabajan a la vez sobre los mismos libros.
+    en: Three people work at once on the same books.
+- texto:
+    es: La venta de entradas de un teatro por internet
+    en: The online ticket sales of a theatre
+  porque:
+    es: Muchas personas compran a la vez y no se puede vender dos veces un asiento.
+    en: Many people buy at once and a seat cannot be sold twice.
+- texto:
+    es: Una lista de veinte libros que solo consulta su dueño
+    en: A list of twenty books that only its owner looks at
+  correcta: true
+  porque:
+    es: Hay un usuario, pocos datos y ninguna regla que proteger.
+    en: There is one user, little data and no rule to protect.
+pistas:
+- es: Busca dónde no hay concurrencia, ni reglas, ni permisos.
+  en: Look for the one with no concurrency, no rules and no permissions.
+explicacion:
+  es: Los [[servicios-del-sgbd|servicios de un SGBD]] compensan cuando hay muchos datos relacionados,
+    varios usuarios o reglas que cumplir. Para una lista personal sobra.
+  en: The [[servicios-del-sgbd|services of a DBMS]] are worthwhile when there is a lot of related data,
+    several users or rules to follow. For a personal list it is too much.
