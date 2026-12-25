@@ -16,3 +16,7 @@ la primera vez que pulses "Ejecutar" se descarga.
 2. [Relaciones, claves e integridad](tema-2/) · [examen](tema-2/examen/)
 3. [Álgebra relacional: conjuntos, selección y proyección](tema-3/) · [examen](tema-3/examen/)
 4. [Álgebra relacional: combinaciones](tema-4/) · [examen](tema-4/examen/)
+
+## SQL
+
+5. [Crear tablas y cambiar datos](tema-5/) · [examen](tema-5/examen/)

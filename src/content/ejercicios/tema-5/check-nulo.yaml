@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- restriccion-check
+- not-null-y-default
+enunciado:
+  es: ¿Cuál de estas inserciones acepta el SGBD?
+  en: Which of these insertions does the DBMS accept?
+figura:
+  codigo:
+    es: "CREATE TABLE material (\n  codigo    integer PRIMARY KEY,\n  unidades  integer CHECK (unidades\
+      \ >= 0),\n  prestado  integer NOT NULL DEFAULT 0,\n  CHECK (prestado <= unidades)\n);\n"
+    en: "CREATE TABLE material (\n  code   integer PRIMARY KEY,\n  units  integer CHECK (units >= 0),\n\
+      \  lent   integer NOT NULL DEFAULT 0,\n  CHECK (lent <= units)\n);"
+opciones:
+- texto:
+    es: '`INSERT INTO material (codigo) VALUES (1);`'
+    en: '`INSERT INTO material (code) VALUES (1);`'
+  correcta: true
+  porque:
+    es: '`unidades` es nula, así que ningún `CHECK` es falso, y `prestado` vale 0.'
+    en: '`units` is null, so no `CHECK` is false, and `lent` is 0.'
+- texto:
+    es: '`INSERT INTO material (codigo, unidades) VALUES (4, -1);`'
+    en: '`INSERT INTO material (code, units) VALUES (4, -1);`'
+  porque:
+    es: −1 no es mayor o igual que 0.
+    en: −1 is not greater than or equal to 0.
+- texto:
+    es: '`INSERT INTO material (codigo, unidades, prestado) VALUES (2, 3, 4);`'
+    en: '`INSERT INTO material (code, units, lent) VALUES (2, 3, 4);`'
+  porque:
+    es: '4 es mayor que 3: falla el segundo `CHECK`.'
+    en: '4 is greater than 3: the second `CHECK` fails.'
+- texto:
+    es: '`INSERT INTO material (codigo, unidades, prestado) VALUES (3, 5, NULL);`'
+    en: '`INSERT INTO material (code, units, lent) VALUES (3, 5, NULL);`'
+  porque:
+    es: El valor por defecto no se usa si se da un nulo, y la columna es `NOT NULL`.
+    en: The default value is not used if a null is given, and the column is `NOT NULL`.
+pistas:
+- es: Un `CHECK` rechaza lo que es falso. ¿Y lo que no se sabe?
+  en: A `CHECK` rejects what is false. And what is not known?
+explicacion:
+  es: Con un nulo, la comparación no es verdadera ni falsa, y el [[restriccion-check|CHECK]] la deja pasar.
+    Para evitarlo hace falta `NOT NULL`.
+  en: With a null, the comparison is neither true nor false, and the [[restriccion-check|CHECK]] lets
+    it through. To avoid it, `NOT NULL` is needed.

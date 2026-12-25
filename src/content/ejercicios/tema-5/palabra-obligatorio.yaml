@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- not-null-y-default
+enunciado:
+  es: ¿Qué dos palabras de SQL hacen que una columna sea obligatoria?
+  en: Which two SQL words make a column mandatory?
+respuestas:
+  es:
+  - NOT NULL
+  en:
+  - NOT NULL
+pistas:
+- es: Prohíben que falte el valor.
+  en: They forbid the value from being missing.
+explicacion:
+  es: '[[not-null-y-default|NOT NULL]] rechaza las filas en las que falta ese valor.'
+  en: '[[not-null-y-default|NOT NULL]] rejects the rows in which that value is missing.'

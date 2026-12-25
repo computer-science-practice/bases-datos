@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- foreign-key-en-sql
+enunciado:
+  es: '`prestamo` apunta a `libro` y a `socio`, y `libro` apunta a `autor`. ¿Qué orden sirve para crear
+    las tablas?'
+  en: '`loan` points to `book` and to `member`, and `book` points to `author`. Which order works for creating
+    the tables?'
+opciones:
+- texto:
+    es: autor, libro, socio, prestamo
+    en: author, book, member, loan
+  correcta: true
+  porque:
+    es: Cada tabla apunta a otras que ya existen.
+    en: Each table points to others that already exist.
+- texto:
+    es: socio, autor, prestamo, libro
+    en: member, author, loan, book
+  porque:
+    es: '`prestamo` apunta a `libro`, que aún no existe.'
+    en: '`loan` points to `book`, which does not exist yet.'
+- texto:
+    es: prestamo, socio, libro, autor
+    en: loan, member, book, author
+  porque:
+    es: Es el orden de borrarlas.
+    en: That is the order for deleting them.
+- texto:
+    es: libro, autor, socio, prestamo
+    en: book, author, member, loan
+  porque:
+    es: '`libro` apunta a `autor`, que aún no existe.'
+    en: '`book` points to `author`, which does not exist yet.'
+pistas:
+- es: Primero, las que no apuntan a ninguna.
+  en: First, the ones that point to none.
+explicacion:
+  es: Una [[foreign-key-en-sql|clave foránea]] tiene que apuntar a una tabla que ya existe.
+  en: A [[foreign-key-en-sql|foreign key]] must point to a table that already exists.

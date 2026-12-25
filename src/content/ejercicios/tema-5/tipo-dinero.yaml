@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tipos-de-datos
+enunciado:
+  es: ¿Qué tipo conviene para el precio de una carrera?
+  en: Which type is best for the price of a race?
+opciones:
+- texto:
+    es: '`numeric(5, 2)`'
+    en: '`numeric(5, 2)`'
+  correcta: true
+  porque:
+    es: Guarda los céntimos exactos.
+    en: It stores the cents exactly.
+- texto:
+    es: '`real`'
+    en: '`real`'
+  porque:
+    es: Guarda los decimales de forma aproximada.
+    en: It stores decimals approximately.
+- texto:
+    es: '`integer`'
+    en: '`integer`'
+  porque:
+    es: No admite céntimos.
+    en: It does not accept cents.
+- texto:
+    es: '`varchar(6)`'
+    en: '`varchar(6)`'
+  porque:
+    es: Un texto no se puede sumar ni comparar como número.
+    en: A text cannot be added or compared as a number.
+pistas:
+- es: Tiene céntimos, y tienen que ser exactos.
+  en: It has cents, and they must be exact.
+explicacion:
+  es: Para el dinero se usa [[tipos-de-datos|numeric]], que es exacto.
+  en: For money, [[tipos-de-datos|numeric]] is used, which is exact.

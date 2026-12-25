@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- columna-identidad
+enunciado:
+  es: La tabla `socio` tiene `numero integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY` y `nombre`. ¿Cuál
+    es la forma correcta de añadir a Leo?
+  en: The table `member` has `number integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY` and `name`. Which
+    is the correct way of adding Leo?
+opciones:
+- texto:
+    es: '`INSERT INTO socio (nombre) VALUES (''Leo'');`'
+    en: '`INSERT INTO member (name) VALUES (''Leo'');`'
+  correcta: true
+  porque:
+    es: El número lo pone el SGBD.
+    en: The DBMS sets the number.
+- texto:
+    es: '`UPDATE socio SET nombre = ''Leo'';`'
+    en: '`UPDATE member SET name = ''Leo'';`'
+  porque:
+    es: Cambia las filas que hay; no añade ninguna.
+    en: It changes the existing rows; it does not add any.
+- texto:
+    es: '`INSERT INTO socio (numero, nombre) VALUES (1, ''Leo'');`'
+    en: '`INSERT INTO member (number, name) VALUES (1, ''Leo'');`'
+  porque:
+    es: Con `ALWAYS` no se admite un valor dado a mano.
+    en: With `ALWAYS` a value given by hand is not accepted.
+- texto:
+    es: '`INSERT INTO socio (numero, nombre) VALUES (NULL, ''Leo'');`'
+    en: '`INSERT INTO member (number, name) VALUES (NULL, ''Leo'');`'
+  porque:
+    es: 'Tampoco un nulo: es la clave primaria.'
+    en: 'Not a null either: it is the primary key.'
+pistas:
+- es: ¿Quién elige el número?
+  en: Who chooses the number?
+explicacion:
+  es: Una [[columna-identidad|columna de identidad]] no se nombra al insertar.
+  en: An [[columna-identidad|identity column]] is not named when inserting.

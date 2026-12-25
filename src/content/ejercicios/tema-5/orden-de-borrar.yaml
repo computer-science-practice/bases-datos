@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- drop-table
+enunciado:
+  es: '`corredor` apunta a `club`, e `inscripcion` apunta a `corredor` y a `carrera`. ¿Qué orden de `DROP
+    TABLE` funciona sin `CASCADE`?'
+  en: '`runner` points to `club`, and `entry` points to `runner` and to `race`. Which order of `DROP TABLE`
+    works without `CASCADE`?'
+opciones:
+- texto:
+    es: club, carrera, corredor, inscripcion
+    en: club, race, runner, entry
+  porque:
+    es: Ese es el orden de crearlas.
+    en: That is the order for creating them.
+- texto:
+    es: inscripcion, club, corredor, carrera
+    en: entry, club, runner, race
+  porque:
+    es: '`corredor` todavía apunta a `club`.'
+    en: '`runner` still points to `club`.'
+- texto:
+    es: inscripcion, corredor, carrera, club
+    en: entry, runner, race, club
+  correcta: true
+  porque:
+    es: Cada tabla se borra cuando ya nadie apunta a ella.
+    en: Each table is deleted when nobody points to it any more.
+- texto:
+    es: corredor, inscripcion, carrera, club
+    en: runner, entry, race, club
+  porque:
+    es: '`inscripcion` todavía apunta a `corredor`.'
+    en: '`entry` still points to `runner`.'
+pistas:
+- es: Empieza por la que apunta a otras y nadie apunta a ella.
+  en: Start with the one that points to others and that nobody points to.
+explicacion:
+  es: 'Es el orden contrario al de crearlas: [[drop-table|DROP TABLE]] se niega si otra tabla apunta.'
+  en: 'It is the opposite order to creating them: [[drop-table|DROP TABLE]] refuses if another table points.'

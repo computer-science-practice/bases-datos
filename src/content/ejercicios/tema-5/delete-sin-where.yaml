@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- delete-de-filas
+enunciado:
+  es: ¿Qué hace `DELETE FROM corredor;` si ninguna otra tabla apunta a ella?
+  en: What does `DELETE FROM runner;` do if no other table points to it?
+opciones:
+- texto:
+    es: Borra todas las filas y deja la tabla vacía
+    en: It deletes all the rows and leaves the table empty
+  correcta: true
+  porque:
+    es: Sin `WHERE`, afecta a toda la tabla.
+    en: Without `WHERE`, it affects the whole table.
+- texto:
+    es: Borra solo la primera fila de la tabla
+    en: It deletes only the first row of the table
+  porque:
+    es: No hay una "primera fila".
+    en: There is no "first row".
+- texto:
+    es: Da un error, porque falta la condición
+    en: It gives an error, because the condition is missing
+  porque:
+    es: El `WHERE` es opcional, y ahí está el peligro.
+    en: '`WHERE` is optional, and that is the danger.'
+- texto:
+    es: Borra la tabla, con sus columnas y sus filas
+    en: It deletes the table, with its columns and rows
+  porque:
+    es: Eso lo hace `DROP TABLE`.
+    en: That is what `DROP TABLE` does.
+pistas:
+- es: ¿Qué filas cumplen una condición que no se ha escrito?
+  en: Which rows meet a condition that has not been written?
+explicacion:
+  es: Sin `WHERE`, [[delete-de-filas|DELETE]] vacía la tabla, que sigue existiendo.
+  en: Without `WHERE`, [[delete-de-filas|DELETE]] empties the table, which still exists.

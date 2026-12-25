@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- update-de-filas
+enunciado:
+  es: '`UPDATE carrera SET plazas = 100;` se escribió para una sola carrera, pero se olvidó el `WHERE`.
+    Hay cuatro carreras. ¿Cuántas filas cambia?'
+  en: '`UPDATE race SET places = 100;` was meant for a single race, but the `WHERE` was forgotten. There
+    are four races. How many rows does it change?'
+respuestas:
+  es:
+  - '4'
+  - cuatro
+  en:
+  - '4'
+  - four
+pistas:
+- es: ¿Qué filas elige una instrucción sin condición?
+  en: Which rows does a statement without a condition choose?
+explicacion:
+  es: Sin `WHERE`, [[update-de-filas|UPDATE]] cambia todas las filas, y no avisa.
+  en: Without `WHERE`, [[update-de-filas|UPDATE]] changes all the rows, with no warning.

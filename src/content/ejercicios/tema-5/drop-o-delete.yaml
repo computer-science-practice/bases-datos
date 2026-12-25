@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- drop-table
+enunciado:
+  es: ¿Verdadero o falso? `DROP TABLE` borra también la descripción de la tabla, no solo sus filas.
+  en: True or false? `DROP TABLE` deletes the description of the table too, not only its rows.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Se puede insertar después en la tabla?
+  en: Can you insert into the table afterwards?
+explicacion:
+  es: Después de [[drop-table|DROP TABLE]] la tabla ya no existe. `DELETE` solo quita filas.
+  en: After [[drop-table|DROP TABLE]] the table no longer exists. `DELETE` only removes rows.

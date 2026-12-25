@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- on-delete
+- update-de-filas
+enunciado:
+  es: El club `TRO` pasa a llamarse `TRM`. Se ejecuta `UPDATE club SET codigo = 'TRM' WHERE codigo = 'TRO';`
+    y hay corredores de ese club. La clave foránea no dice nada de `ON UPDATE`. ¿Qué pasa?
+  en: Club `TRO` is now `TRM`. `UPDATE club SET code = 'TRM' WHERE code = 'TRO';` is run and there are
+    runners in that club. The foreign key says nothing about `ON UPDATE`. What happens?
+opciones:
+- texto:
+    es: Se crea un club nuevo y queda el antiguo
+    en: A new club is created and the old one remains
+  porque:
+    es: '`UPDATE` cambia filas, no las añade.'
+    en: '`UPDATE` changes rows, it does not add them.'
+- texto:
+    es: Cambian el club y sus corredores
+    en: The club and its runners change
+  porque:
+    es: Eso haría `ON UPDATE CASCADE`.
+    en: That is what `ON UPDATE CASCADE` would do.
+- texto:
+    es: Da un error
+    en: It gives an error
+  correcta: true
+  porque:
+    es: Sus corredores quedarían apuntando a un club que no existe.
+    en: Its runners would be left pointing to a club that does not exist.
+- texto:
+    es: Cambia el club y sus corredores quedan a nulo
+    en: The club changes and its runners are set to null
+  porque:
+    es: Eso haría `ON UPDATE SET NULL`.
+    en: That is what `ON UPDATE SET NULL` would do.
+pistas:
+- es: Es lo mismo que al borrar sin `ON DELETE`.
+  en: It is the same as deleting without `ON DELETE`.
+explicacion:
+  es: Sin decir nada se rechaza, igual que con [[on-delete|ON DELETE]].
+  en: If nothing is said it is rejected, just as with [[on-delete|ON DELETE]].

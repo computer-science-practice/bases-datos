@@ -1,0 +1,52 @@
+tipo: sql
+dificultad: alta
+conceptos:
+- on-delete
+- tabla-de-inscripciones
+- columna-identidad
+enunciado:
+  es: Crea dos tablas. `factura` tiene un `numero` que pone el SGBD y es la clave primaria, y un `dia`
+    (fecha) obligatorio. `linea` tiene la `factura` a la que pertenece, un `numero` entero dentro de ella
+    y un `importe` con 6 cifras, 2 de ellas decimales, obligatorio y mayor que cero. El número de línea
+    solo se puede repetir en facturas distintas, y al borrar una factura se borran sus líneas.
+  en: Create two tables. `invoice` has a `number` set by the DBMS that is the primary key, and a mandatory
+    `day` (date). `line` has the `invoice` it belongs to, an integer `number` within it and an `amount`
+    with 6 digits, 2 of them decimals, mandatory and greater than zero. The line number can only be repeated
+    in different invoices, and when an invoice is deleted its lines are deleted.
+solucion:
+  es: "CREATE TABLE factura (\n  numero  integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  dia    \
+    \ date NOT NULL\n);\nCREATE TABLE linea (\n  factura  integer REFERENCES factura (numero) ON DELETE\
+    \ CASCADE,\n  numero   integer,\n  importe  numeric(6, 2) NOT NULL CHECK (importe > 0),\n  PRIMARY\
+    \ KEY (factura, numero)\n);"
+  en: "CREATE TABLE invoice (\n  number  integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  day    \
+    \ date NOT NULL\n);\nCREATE TABLE line (\n  invoice  integer REFERENCES invoice (number) ON DELETE\
+    \ CASCADE,\n  number   integer,\n  amount   numeric(6, 2) NOT NULL CHECK (amount > 0),\n  PRIMARY\
+    \ KEY (invoice, number)\n);"
+comprueba:
+- es: INSERT INTO factura (dia) VALUES ('2026-01-05'), ('2026-01-06'); INSERT INTO linea (factura, numero,
+    importe) VALUES (1, 1, 10.5), (1, 2, 20), (2, 1, 9999.99); SELECT factura, numero, importe FROM linea
+    ORDER BY factura, numero;
+  en: INSERT INTO invoice (day) VALUES ('2026-01-05'), ('2026-01-06'); INSERT INTO line (invoice, number,
+    amount) VALUES (1, 1, 10.5), (1, 2, 20), (2, 1, 9999.99); SELECT invoice, number, amount FROM line
+    ORDER BY invoice, number;
+- es: INSERT INTO linea (factura, numero, importe) VALUES (1, 1, 5);
+  en: INSERT INTO line (invoice, number, amount) VALUES (1, 1, 5);
+- es: INSERT INTO linea (factura, numero, importe) VALUES (1, 3, 0);
+  en: INSERT INTO line (invoice, number, amount) VALUES (1, 3, 0);
+- es: INSERT INTO linea (factura, numero, importe) VALUES (9, 1, 5);
+  en: INSERT INTO line (invoice, number, amount) VALUES (9, 1, 5);
+- es: INSERT INTO linea (factura, numero, importe) VALUES (1, 4, NULL);
+  en: INSERT INTO line (invoice, number, amount) VALUES (1, 4, NULL);
+- es: INSERT INTO factura (dia) VALUES (NULL);
+  en: INSERT INTO invoice (day) VALUES (NULL);
+- es: DELETE FROM factura WHERE numero = 1; SELECT factura, numero FROM linea ORDER BY factura, numero;
+  en: DELETE FROM invoice WHERE number = 1; SELECT invoice, number FROM line ORDER BY invoice, number;
+pistas:
+- es: La clave de `linea` es la pareja de factura y número.
+  en: The key of `line` is the pair of invoice and number.
+- es: El borrado en cascada se pone en la clave foránea de `linea`.
+  en: The cascade delete goes on the foreign key of `line`.
+explicacion:
+  es: Primero se crea la tabla a la que se apunta. [[on-delete|ON DELETE CASCADE]] va en la tabla que
+    apunta.
+  en: The table pointed to is created first. [[on-delete|ON DELETE CASCADE]] goes in the table that points.

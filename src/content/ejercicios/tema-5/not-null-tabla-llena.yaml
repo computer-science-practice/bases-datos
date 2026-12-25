@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- alter-table
+enunciado:
+  es: ¿Qué pasa con `ALTER TABLE corredor ADD COLUMN correo varchar(60) NOT NULL;` si la tabla tiene filas?
+  en: What happens with `ALTER TABLE runner ADD COLUMN email varchar(60) NOT NULL;` if the table has rows?
+opciones:
+- texto:
+    es: Se borran las filas que hay
+    en: The existing rows are deleted
+  porque:
+    es: '`ALTER TABLE` nunca borra filas.'
+    en: '`ALTER TABLE` never deletes rows.'
+- texto:
+    es: Las filas reciben un nulo
+    en: The rows receive a null
+  porque:
+    es: La columna no los admite.
+    en: The column does not accept them.
+- texto:
+    es: Da un error
+    en: It gives an error
+  correcta: true
+  porque:
+    es: Las filas que hay se quedarían con un nulo prohibido.
+    en: The existing rows would be left with a forbidden null.
+- texto:
+    es: Las filas reciben un texto vacío
+    en: The rows receive an empty text
+  porque:
+    es: SQL no inventa valores.
+    en: SQL does not make up values.
+pistas:
+- es: ¿Qué valor tendrían las filas que ya están?
+  en: Which value would the existing rows have?
+explicacion:
+  es: Hay que dar un `DEFAULT`, o añadirla sin `NOT NULL`, rellenarla y poner la regla después con [[alter-table|ALTER
+    TABLE]].
+  en: You must give a `DEFAULT`, or add it without `NOT NULL`, fill it in and set the rule afterwards
+    with [[alter-table|ALTER TABLE]].

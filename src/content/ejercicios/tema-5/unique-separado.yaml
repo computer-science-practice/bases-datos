@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- primary-key-y-unique
+enunciado:
+  es: En `inscripcion` se quiere que no se repita un dorsal dentro de una carrera. ¿Qué pasa si se escribe
+    `UNIQUE` en `carrera` y `UNIQUE` en `dorsal`, por separado?
+  en: In `entry` a bib number must not be repeated within a race. What happens if `UNIQUE` is written
+    on `race` and `UNIQUE` on `bib`, separately?
+opciones:
+- texto:
+    es: Da un error, porque solo puede haber un `UNIQUE`
+    en: It gives an error, because there can only be one `UNIQUE`
+  porque:
+    es: Puede haber varios.
+    en: There can be several.
+- texto:
+    es: Cada carrera podría tener una sola inscripción
+    en: Each race could have only one entry
+  correcta: true
+  porque:
+    es: '`carrera` no podría repetirse en ninguna fila.'
+    en: '`race` could not be repeated in any row.'
+- texto:
+    es: 'No hace nada: `UNIQUE` admite repetidos'
+    en: 'It does nothing: `UNIQUE` accepts repeats'
+  porque:
+    es: Admite varios nulos, no valores repetidos.
+    en: It accepts several nulls, not repeated values.
+- texto:
+    es: Hace lo mismo que `UNIQUE (carrera, dorsal)`
+    en: It does the same as `UNIQUE (race, bib)`
+  porque:
+    es: Esa forma prohíbe repetir la pareja, no cada valor.
+    en: That form forbids repeating the pair, not each value.
+pistas:
+- es: ¿Podría haber dos filas con la carrera PUE?
+  en: Could there be two rows with race PUE?
+explicacion:
+  es: 'Lo que no se repite es [[primary-key-y-unique|la pareja]], y se escribe al final: `UNIQUE (carrera,
+    dorsal)`.'
+  en: 'What is not repeated is [[primary-key-y-unique|the pair]], and it is written at the end: `UNIQUE
+    (race, bib)`.'

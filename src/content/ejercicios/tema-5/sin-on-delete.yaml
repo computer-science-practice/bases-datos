@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- on-delete
+enunciado:
+  es: '`inscripcion.corredor` es una clave foránea sin `ON DELETE`. ¿Qué pasa al borrar un corredor que
+    tiene inscripciones?'
+  en: '`entry.runner` is a foreign key with no `ON DELETE`. What happens when a runner with entries is
+    deleted?'
+opciones:
+- texto:
+    es: Se borra y las inscripciones apuntan a nadie
+    en: They are deleted and the entries point to nobody
+  porque:
+    es: El SGBD nunca deja una referencia colgante.
+    en: The DBMS never leaves a dangling reference.
+- texto:
+    es: Se borran también sus inscripciones
+    en: Their entries are deleted too
+  porque:
+    es: Eso pasa con `ON DELETE CASCADE`.
+    en: That happens with `ON DELETE CASCADE`.
+- texto:
+    es: Da un error y no se borra nada
+    en: It gives an error and nothing is deleted
+  correcta: true
+  porque:
+    es: Si no se dice nada, el borrado se rechaza.
+    en: If nothing is said, the deletion is rejected.
+- texto:
+    es: Sus inscripciones se quedan con un nulo
+    en: Their entries are left with a null
+  porque:
+    es: Eso sería `ON DELETE SET NULL`.
+    en: That would be `ON DELETE SET NULL`.
+pistas:
+- es: Es la opción más prudente.
+  en: It is the most prudent option.
+explicacion:
+  es: 'Lo que ocurre [[on-delete|por defecto]] es `NO ACTION`: se rechaza.'
+  en: 'What happens [[on-delete|by default]] is `NO ACTION`: it is rejected.'

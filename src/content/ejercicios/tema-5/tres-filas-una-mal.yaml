@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- error-de-restriccion
+enunciado:
+  es: La tabla `corredor` tiene seis filas, con los números del 1 al 6. ¿Cuántas tiene después de ejecutar
+    esto?
+  en: The table `runner` has six rows, numbered 1 to 6. How many does it have after running this?
+figura:
+  codigo:
+    es: "INSERT INTO corredor (numero, nombre, anio, club)\nVALUES (7, 'Gema', 1988, 'LLA'),\n       (3,\
+      \ 'Hugo', 1992, 'TRO'),\n       (8, 'Iris', 1999, 'RIB');\n"
+    en: "INSERT INTO runner (number, name, birth_year, club)\nVALUES (7, 'Gema', 1988, 'LLA'),\n     \
+      \  (3, 'Hugo', 1992, 'TRO'),\n       (8, 'Iris', 1999, 'RIB');"
+opciones:
+- texto:
+    es: '8'
+    en: '8'
+  porque:
+    es: No se guardan las que están bien si otra falla.
+    en: The ones that are fine are not saved if another fails.
+- texto:
+    es: '9'
+    en: '9'
+  porque:
+    es: 'El número es la clave primaria: no admite dos veces el 3.'
+    en: 'The number is the primary key: it does not accept 3 twice.'
+- texto:
+    es: '7'
+    en: '7'
+  porque:
+    es: Tampoco se queda con las anteriores al error.
+    en: It does not keep the ones before the error either.
+- texto:
+    es: '6'
+    en: '6'
+  correcta: true
+  porque:
+    es: El 3 está repetido, y falla la instrucción entera.
+    en: 3 is repeated, and the whole statement fails.
+pistas:
+- es: ¿Hay algún número que ya exista?
+  en: Is there any number that already exists?
+explicacion:
+  es: Si una fila rompe una regla, [[error-de-restriccion|la instrucción entera]] no hace nada.
+  en: If one row breaks a rule, [[error-de-restriccion|the whole statement]] does nothing.

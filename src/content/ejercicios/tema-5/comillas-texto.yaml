@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- escribir-sql
+enunciado:
+  es: ¿Cómo se escribe en SQL el texto Alba?
+  en: How is the text Alba written in SQL?
+opciones:
+- texto:
+    es: '`Alba`'
+    en: '`Alba`'
+  porque:
+    es: Sin comillas también se busca una columna con ese nombre.
+    en: Without quotes, a column with that name is looked for too.
+- texto:
+    es: '`"Alba"`'
+    en: '`"Alba"`'
+  porque:
+    es: Con comillas dobles sería el nombre de una columna o de una tabla.
+    en: In double quotes it would be the name of a column or a table.
+- texto:
+    es: '`''Alba''`'
+    en: '`''Alba''`'
+  correcta: true
+  porque:
+    es: Los textos van entre comillas simples.
+    en: Texts go in single quotes.
+- texto:
+    es: '`(Alba)`'
+    en: '`(Alba)`'
+  porque:
+    es: Los paréntesis no convierten nada en texto.
+    en: Brackets do not turn anything into a text.
+pistas:
+- es: Mira cómo se insertan los nombres.
+  en: Look at how names are inserted.
+explicacion:
+  es: En [[escribir-sql|SQL]] los textos van entre comillas simples; las dobles son para nombres de tablas
+    y columnas.
+  en: In [[escribir-sql|SQL]] texts go in single quotes; double ones are for names of tables and columns.

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- foreign-key-en-sql
+enunciado:
+  es: ¿Por qué falla `corredor integer REFERENCES corredor (nombre)`, si la clave primaria de `corredor`
+    es `numero`?
+  en: Why does `runner integer REFERENCES runner (name)` fail, if the primary key of `runner` is `number`?
+opciones:
+- texto:
+    es: Falta `ON DELETE`
+    en: '`ON DELETE` is missing'
+  porque:
+    es: 'Es opcional: sin él, se rechazan los borrados.'
+    en: 'It is optional: without it, deletions are rejected.'
+- texto:
+    es: La columna y la tabla se llaman igual
+    en: The column and the table have the same name
+  porque:
+    es: Eso está permitido.
+    en: That is allowed.
+- texto:
+    es: '`nombre` no es clave'
+    en: '`name` is not a key'
+  correcta: true
+  porque:
+    es: Solo se puede apuntar a una columna `PRIMARY KEY` o `UNIQUE`.
+    en: You can only point to a `PRIMARY KEY` or `UNIQUE` column.
+- texto:
+    es: Falta `NOT NULL`
+    en: '`NOT NULL` is missing'
+  porque:
+    es: Una clave foránea puede admitir nulos.
+    en: A foreign key can accept nulls.
+pistas:
+- es: Si hubiera dos Albas, ¿a cuál apuntaría?
+  en: If there were two Albas, which one would it point to?
+explicacion:
+  es: La [[foreign-key-en-sql|clave foránea]] tiene que señalar una sola fila. Además, aquí los tipos
+    no coinciden.
+  en: The [[foreign-key-en-sql|foreign key]] must point to a single row. Besides, here the types do not
+    match.

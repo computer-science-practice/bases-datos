@@ -1,0 +1,31 @@
+tipo: sql
+dificultad: baja
+conceptos:
+- crear-tabla
+- tipos-de-datos
+- primary-key-y-unique
+enunciado:
+  es: Crea la tabla `patrocinador` con un `codigo` de tres letras, que es la clave primaria, y un `nombre`
+    obligatorio de hasta 40 letras.
+  en: Create the table `sponsor` with a three-letter `code`, which is the primary key, and a mandatory
+    `name` of up to 40 letters.
+solucion:
+  es: "CREATE TABLE patrocinador (\n  codigo  char(3) PRIMARY KEY,\n  nombre  varchar(40) NOT NULL\n);"
+  en: "CREATE TABLE sponsor (\n  code  char(3) PRIMARY KEY,\n  name  varchar(40) NOT NULL\n);"
+comprueba:
+- es: INSERT INTO patrocinador (codigo, nombre) VALUES ('AAA', 'Uno'); SELECT codigo, nombre FROM patrocinador;
+  en: INSERT INTO sponsor (code, name) VALUES ('AAA', 'Uno'); SELECT code, name FROM sponsor;
+- es: INSERT INTO patrocinador (codigo, nombre) VALUES ('AAA', 'Dos');
+  en: INSERT INTO sponsor (code, name) VALUES ('AAA', 'Dos');
+- es: INSERT INTO patrocinador (codigo, nombre) VALUES ('BBB', NULL);
+  en: INSERT INTO sponsor (code, name) VALUES ('BBB', NULL);
+pistas:
+- es: La forma es CREATE TABLE nombre ( columna tipo reglas, … );
+  en: The form is CREATE TABLE name ( column type rules, … );
+- es: La clave lleva `PRIMARY KEY` y el nombre, `NOT NULL`.
+  en: The key takes `PRIMARY KEY` and the name, `NOT NULL`.
+explicacion:
+  es: Cada columna lleva su nombre, su [[tipos-de-datos|tipo]] y sus reglas. Se comprueba que la tabla
+    rechaza claves repetidas y nombres nulos.
+  en: Each column has its name, its [[tipos-de-datos|type]] and its rules. It is checked that the table
+    rejects repeated keys and null names.

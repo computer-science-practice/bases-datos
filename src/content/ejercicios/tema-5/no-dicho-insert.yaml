@@ -1,0 +1,44 @@
+tipo: test
+dificultad: baja
+conceptos:
+- insert
+- not-null-y-default
+enunciado:
+  es: Se inserta una fila sin nombrar la columna `club`, que no tiene valor por defecto y admite nulos.
+    ¿Qué queda en esa columna?
+  en: A row is inserted without naming the column `club`, which has no default value and accepts nulls.
+    What is left in that column?
+opciones:
+- texto:
+    es: 'Nada: la inserción da error'
+    en: 'Nothing: the insertion gives an error'
+  porque:
+    es: Daría error si fuera `NOT NULL`.
+    en: It would give an error if it were `NOT NULL`.
+- texto:
+    es: El club de la fila anterior
+    en: The club of the previous row
+  porque:
+    es: Las filas no se copian unas de otras.
+    en: Rows do not copy from each other.
+- texto:
+    es: Un texto vacío
+    en: An empty text
+  porque:
+    es: Un texto vacío es un valor, y nadie lo ha dado.
+    en: An empty text is a value, and nobody has given it.
+- texto:
+    es: Un nulo
+    en: A null
+  correcta: true
+  porque:
+    es: No hay otro valor que poner.
+    en: There is no other value to put.
+pistas:
+- es: No tiene valor por defecto.
+  en: It has no default value.
+explicacion:
+  es: Las columnas que no se nombran en un [[insert|INSERT]] reciben su valor por defecto o, si no tienen,
+    un nulo.
+  en: The columns not named in an [[insert|INSERT]] receive their default value or, if they have none,
+    a null.
