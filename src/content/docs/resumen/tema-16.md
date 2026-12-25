@@ -13,7 +13,7 @@ sidebar:
 - [[read-committed-y-la-actualizacion-perdida|Actualización perdida]]: posible con `READ COMMITTED`. `FOR UPDATE`, o calcular en el `UPDATE`.
 - [[control-con-versiones|Versiones]]: quien lee no espera a quien escribe.
 - [[niveles-en-postgresql|En PostgreSQL]], `REPEATABLE READ` es una foto: sin fantasmas.
-- [[escrituras-cruzadas|Escritura cruzada]]: cada una cambia una fila distinta y juntas rompen una regla. Solo la evita `SERIALIZABLE`.
+- [[escrituras-cruzadas|Escritura cruzada]]: cada una cambia una fila distinta y juntas rompen una regla. En PostgreSQL, de los niveles, solo `SERIALIZABLE` la evita.
 - Con el error `40001`, [[reintentar-la-transaccion|repetir la transacción]].
 
 ## Recuperación

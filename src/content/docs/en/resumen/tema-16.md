@@ -13,7 +13,7 @@ sidebar:
 - [[read-committed-y-la-actualizacion-perdida|Lost update]]: possible with `READ COMMITTED`. `FOR UPDATE`, or calculate in the `UPDATE`.
 - [[control-con-versiones|Versions]]: whoever reads does not wait for whoever writes.
 - [[niveles-en-postgresql|In PostgreSQL]], `REPEATABLE READ` is a snapshot: no phantoms.
-- [[escrituras-cruzadas|Write skew]]: each changes a different row and together they break a rule. Only `SERIALIZABLE` avoids it.
+- [[escrituras-cruzadas|Write skew]]: each changes a different row and together they break a rule. In PostgreSQL, of the levels, only `SERIALIZABLE` avoids it.
 - With error `40001`, [[reintentar-la-transaccion|repeat the transaction]].
 
 ## Recovery
