@@ -1,0 +1,6 @@
+nombre: { es: "READ COMMITTED y la actualización perdida", en: "READ COMMITTED and the lost update" }
+tipo: regla
+definicion:
+  es: "Con ese nivel se puede perder una actualización si se lee primero y se escribe después. Se evita con `FOR UPDATE` o calculando en el `UPDATE`."
+  en: "At that level an update can be lost if you read first and write later. It is avoided with `FOR UPDATE` or by calculating in the `UPDATE`."
+relacionados: [actualizacion-perdida, leer-para-actualizar]

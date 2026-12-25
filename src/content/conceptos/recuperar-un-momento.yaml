@@ -1,0 +1,6 @@
+nombre: { es: "Volver a un momento dado", en: "Returning to a given moment" }
+tipo: metodo
+definicion:
+  es: "Se restaura una copia y se rehace el diario solo hasta justo antes del error."
+  en: "A backup is restored and the log is redone only up to just before the mistake."
+relacionados: [copia-mas-diario]

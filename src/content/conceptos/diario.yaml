@@ -1,0 +1,7 @@
+nombre: { es: "Diario", en: "Log" }
+tipo: definicion
+definicion:
+  es: "Archivo en el que se apunta cada cambio, con el valor de antes y el de después, y cada `COMMIT` y `ROLLBACK`."
+  en: "File in which each change is noted down, with the value before and the value after, and each `COMMIT` and `ROLLBACK`."
+alias: { es: ["log", "registro de transacciones"], en: ["transaction log"] }
+relacionados: [escribir-antes-en-el-diario, deshacer-y-rehacer]

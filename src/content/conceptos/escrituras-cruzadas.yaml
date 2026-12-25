@@ -1,0 +1,7 @@
+nombre: { es: "Escritura cruzada", en: "Write skew" }
+tipo: definicion
+definicion:
+  es: "Dos transacciones comprueban la misma regla y cada una cambia una fila distinta; juntas la rompen."
+  en: "Two transactions check the same rule and each changes a different row; together they break it."
+alias: { es: ["write skew"], en: ["skewed writes"] }
+relacionados: [niveles-en-postgresql, bloquear-la-fila-comun]

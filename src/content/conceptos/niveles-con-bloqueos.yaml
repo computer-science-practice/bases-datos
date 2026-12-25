@@ -1,0 +1,6 @@
+nombre: { es: "Niveles con bloqueos", en: "Levels with locks" }
+tipo: regla
+definicion:
+  es: "Cambia el bloqueo S: no se pide, se suelta al leer, dura hasta el final, o abarca también la condición. El X dura siempre hasta el final."
+  en: "The S lock changes: it is not asked for, is released on reading, lasts until the end, or also covers the condition. The X always lasts until the end."
+relacionados: [niveles-de-aislamiento, bloqueos-s-y-x, dos-fases-estricto]

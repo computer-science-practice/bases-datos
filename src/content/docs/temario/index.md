@@ -34,7 +34,7 @@ Explicación completa de cada tema de la asignatura.
 13. [Transacciones e interferencias](tema-13/)
 14. [Seriabilidad y recuperabilidad](tema-14/)
 15. [Bloqueos e interbloqueos](tema-15/)
-16. Niveles de aislamiento y recuperación
+16. [Niveles de aislamiento y recuperación](tema-16/)
 
 ## Desde un programa y más allá
 

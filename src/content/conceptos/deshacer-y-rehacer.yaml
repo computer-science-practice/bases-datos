@@ -1,0 +1,9 @@
+nombre: { es: "Deshacer y rehacer", en: "Undo and redo" }
+tipo: metodo
+definicion:
+  es: "Al arrancar se rehace lo confirmado después del último punto de control y se deshace lo que no llegó a confirmar."
+  en: "On starting, what was committed after the last checkpoint is redone and what did not get to commit is undone."
+relacionados: [diario, punto-de-control]
+errores:
+  - es: "Deshacer una transacción confirmada porque sus cambios no estaban en el disco."
+    en: "Undoing a committed transaction because its changes were not on the disk."

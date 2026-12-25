@@ -1,0 +1,7 @@
+nombre: { es: "Escribir antes en el diario", en: "Write-ahead logging" }
+tipo: regla
+definicion:
+  es: "Un cambio va al diario antes que a los datos del disco, y un `COMMIT` no está hecho hasta que su apunte está en el disco."
+  en: "A change goes to the log before the data on the disk, and a `COMMIT` is not done until its record is on the disk."
+alias: { es: ["WAL"], en: ["WAL"] }
+relacionados: [diario, propiedades-acid]

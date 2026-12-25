@@ -1,0 +1,6 @@
+nombre: { es: "Los niveles en PostgreSQL", en: "The levels in PostgreSQL" }
+tipo: regla
+definicion:
+  es: "Nunca enseña algo sin confirmar, y `REPEATABLE READ` es una foto en la que tampoco aparecen fantasmas."
+  en: "It never shows anything uncommitted, and `REPEATABLE READ` is a snapshot in which phantoms do not appear either."
+relacionados: [control-con-versiones, niveles-de-aislamiento, escrituras-cruzadas]

@@ -1,0 +1,7 @@
+nombre: { es: "Control con versiones", en: "Multiversion control" }
+tipo: definicion
+definicion:
+  es: "El SGBD conserva las versiones antiguas de las filas, y quien lee no espera a quien escribe."
+  en: "The DBMS keeps old versions of the rows, and whoever reads does not wait for whoever writes."
+alias: { es: ["MVCC"], en: ["MVCC"] }
+relacionados: [niveles-en-postgresql, bloqueo]

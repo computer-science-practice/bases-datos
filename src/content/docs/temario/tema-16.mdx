@@ -1,0 +1,233 @@
+---
+title: 'Tema 16. Niveles de aislamiento y recuperación'
+description: 'Los cuatro niveles de aislamiento de SQL, las versiones de PostgreSQL, y cómo se recupera una base de datos con el diario y las copias.'
+sidebar:
+  label: '16. Niveles de aislamiento y recuperación'
+  order: 16
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Bloquear todo hasta el final es seguro, pero hace esperar. Y no siempre hace falta tanto. Quien prepara un gráfico con el número aproximado de inscritos puede vivir con un error de una persona. Quien vende la última plaza, no.
+
+Por eso SQL deja elegir cuánto aislamiento quiere cada transacción. En la segunda parte del tema veremos la otra promesa que quedaba: que lo confirmado no se pierda, ni siquiera si arde el servidor.
+
+## Los cuatro niveles
+
+<Explica concepto="niveles-de-aislamiento">
+
+El **nivel de aislamiento** dice qué interferencias acepta una transacción. El estándar tiene cuatro, de menos a más, y para cada uno dice cuáles pueden ocurrir:
+
+| Nivel | Lectura no confirmada | Lectura no repetible | Fantasmas |
+|---|---|---|---|
+| `READ UNCOMMITTED` | Puede | Puede | Puede |
+| `READ COMMITTED` | No | Puede | Puede |
+| `REPEATABLE READ` | No | No | Puede |
+| `SERIALIZABLE` | No | No | No |
+
+Más nivel, menos sorpresas, pero más esperas o más transacciones abortadas.
+
+</Explica>
+
+<Explica concepto="elegir-el-nivel-en-sql">
+
+Se elige al empezar:
+
+```sql
+BEGIN ISOLATION LEVEL SERIALIZABLE;
+```
+
+También con `SET TRANSACTION ISOLATION LEVEL …` antes de la primera consulta. Si no se dice nada, PostgreSQL usa `READ COMMITTED`. Otros SGBD usan otro.
+
+Una transacción que solo consulta puede decirlo con `READ ONLY`. Entonces cualquier intento de escribir da un error.
+
+</Explica>
+
+## Cómo se consiguen con bloqueos
+
+<Explica concepto="niveles-con-bloqueos">
+
+Los bloqueos **X** se guardan siempre hasta el final. Lo que cambia es el bloqueo de **leer**:
+
+| Nivel | Bloqueo S |
+|---|---|
+| `READ UNCOMMITTED` | No se pide |
+| `READ COMMITTED` | Se pide y se suelta **al acabar de leer** |
+| `REPEATABLE READ` | Se guarda **hasta el final** |
+| `SERIALIZABLE` | Hasta el final, y además se bloquea **la condición** |
+
+De ahí sale la tabla de antes. Si no pides S, lees lo que otra tiene a medias. Si lo sueltas pronto, otra puede cambiar el dato antes de que lo vuelvas a leer. Y si solo bloqueas filas, nadie impide que aparezcan otras nuevas.
+
+</Explica>
+
+<Explica concepto="read-committed-y-la-actualizacion-perdida">
+
+Con `READ COMMITTED` también puede haber una **actualización perdida**: las dos leen, sueltan su S, y después escriben una detrás de otra. El estándar no la nombra en su tabla, pero es la que más daño hace, y es el nivel que se usa si no se dice otra cosa.
+
+Hay tres maneras de evitarla:
+
+- `SELECT … FOR UPDATE` al leer.
+- Hacer la cuenta en el propio `UPDATE`: `SET plazas = plazas - 1`.
+- Subir a `REPEATABLE READ`.
+
+</Explica>
+
+## Versiones en vez de esperas
+
+<Explica concepto="control-con-versiones">
+
+PostgreSQL, Oracle y otros no hacen esperar a quien lee. Usan **versiones** (en inglés, *multiversion concurrency control* o MVCC): al cambiar una fila guardan una versión nueva y conservan la antigua mientras alguien la necesite. Quien lee ve la que le toca.
+
+- **Leer no hace esperar a escribir, ni escribir a leer.** Dos que escriben la misma fila sí se esperan.
+- Con `READ COMMITTED`, cada **instrucción** ve lo confirmado cuando ella empieza.
+- Con `REPEATABLE READ`, toda la **transacción** ve una **foto** de lo confirmado en su primera consulta.
+
+</Explica>
+
+<Explica concepto="niveles-en-postgresql">
+
+Por eso los niveles de PostgreSQL protegen más de lo que pide el estándar:
+
+- `READ UNCOMMITTED` se comporta como `READ COMMITTED`. Nunca enseña algo sin confirmar.
+- `REPEATABLE READ` tampoco deja ver fantasmas, porque la foto no cambia. Si quieres cambiar una fila que otra ha cambiado después de tu foto, da un error.
+- `SERIALIZABLE` vigila además las dependencias entre transacciones.
+
+</Explica>
+
+<Explica concepto="escrituras-cruzadas">
+
+Una foto no lo arregla todo. El club `TRO` tiene dos capitanes, y una regla dice que haya al menos uno. Los dos dejan el puesto a la vez:
+
+| | T1 | T2 |
+|---|---|---|
+| 1 | Cuenta capitanes: 2 | |
+| 2 | | Cuenta capitanes: 2 |
+| 3 | Quita a Alba | |
+| 4 | | Quita a Diego |
+| 5 | `COMMIT` | |
+| 6 | | `COMMIT` |
+
+Cada una cambia una fila **distinta**, así que nadie choca. Y el club se queda sin capitán. Se llama **escritura cruzada** (en inglés, *write skew*). En PostgreSQL ocurre con `REPEATABLE READ`; con `SERIALIZABLE`, la segunda da un error.
+
+</Explica>
+
+<Explica concepto="reintentar-la-transaccion">
+
+`REPEATABLE READ` y `SERIALIZABLE` avisan con el error `40001`: no se puede seguir como si estuvieras sola. No es un fallo del programa. Lo que toca es **repetir la transacción entera**, igual que con un interbloqueo.
+
+</Explica>
+
+## Qué nivel elegir
+
+<Explica concepto="que-nivel-elegir">
+
+- **`READ COMMITTED`**: lo normal, con `FOR UPDATE` donde se lee para escribir.
+- **`REPEATABLE READ`**: informes con varias consultas que tienen que cuadrar entre sí.
+- **`SERIALIZABLE`**: reglas que miran varias filas, si el programa sabe repetir.
+- **`READ UNCOMMITTED`**: casi nunca.
+
+</Explica>
+
+## Qué puede fallar
+
+<Explica concepto="tipos-de-fallo">
+
+Queda la durabilidad. Hay tres tipos de fallo, de menos a más grave:
+
+- **De una transacción**: un error, un interbloqueo o un `ROLLBACK`. Se deshace esa y las demás siguen.
+- **Del sistema**: se va la luz o se cae el servidor. Se pierde la **memoria**, pero el disco está bien.
+- **Del disco**: se pierden los datos guardados.
+
+</Explica>
+
+<Explica concepto="memoria-y-disco">
+
+El segundo es el más delicado. Escribir en el disco es lento, así que el SGBD trabaja con copias de las páginas en **memoria** y las lleva al disco cuando le conviene. Al caerse puede haber:
+
+- Cambios **confirmados** que aún no habían llegado al disco. Hay que **rehacerlos**.
+- Cambios **sin confirmar** que ya habían llegado. Hay que **deshacerlos**.
+
+</Explica>
+
+## El diario
+
+<Explica concepto="diario">
+
+Lo que permite arreglarlo es el **diario** (en inglés, *log*): un archivo en el que se va apuntando, por orden, todo lo que hace cada transacción. Cada apunte dice quién, qué dato, **el valor de antes** y **el de después**. También se apuntan los `COMMIT` y los `ROLLBACK`.
+
+</Explica>
+
+<Explica concepto="escribir-antes-en-el-diario">
+
+Se cumplen dos reglas:
+
+1. Un cambio se apunta en el diario **antes** de llevarlo a los datos del disco. Se conoce como **WAL**, *write-ahead logging*.
+2. Un `COMMIT` no se da por hecho hasta que su apunte está **en el disco**.
+
+Así, lo confirmado siempre está al menos en el diario. Escribir en él es rápido, porque solo se añade al final.
+
+</Explica>
+
+<Explica concepto="punto-de-control">
+
+Con un diario de semanas, recuperarse sería eterno. Por eso cada cierto tiempo el SGBD hace un **punto de control** (en inglés, *checkpoint*): lleva al disco todos los cambios que tenía en memoria y lo apunta. Lo anterior a él ya no hay que rehacerlo.
+
+</Explica>
+
+<Explica concepto="deshacer-y-rehacer">
+
+Al arrancar después de una caída, el SGBD lee el diario:
+
+- **Rehace** las transacciones que confirmaron **después** del último punto de control.
+- **Deshace** las que no llegaron a confirmar.
+- Las que confirmaron **antes** del punto de control no se tocan.
+
+```text
+1  T1 empieza
+2  T1: plazas de PUE, 300 → 299
+3  T2 empieza
+4  T2: precio de NOC, 8 → 9
+5  T1 COMMIT
+6  PUNTO DE CONTROL
+7  T3 empieza
+8  T3: plazas de PIN, 150 → 149
+9  T3 COMMIT
+10 T2: precio de NOC, 9 → 10
+   (se va la luz)
+```
+
+T1 ya está en el disco. T3 se rehace: 149 plazas en `PIN`. T2 se deshace: el precio de `NOC` vuelve a 8, aunque el 9 ya estuviera en el disco desde el punto de control.
+
+</Explica>
+
+PostgreSQL no necesita la parte de deshacer: como guarda versiones, le basta con no hacer caso de las que dejó una transacción sin confirmar.
+
+## Copias de seguridad
+
+<Explica concepto="copia-mas-diario">
+
+Si se pierde el disco, el diario no basta, porque no empieza desde el principio. Hacen falta las dos cosas, y **en otro sitio**:
+
+- Una **copia de seguridad** de la base de datos.
+- El **diario** desde esa copia.
+
+Se restaura la copia y se rehace el diario encima. Solo se pierde lo que no hubiera dado tiempo a copiar. Con una copia sola se perdería todo lo posterior a ella.
+
+</Explica>
+
+<Explica concepto="recuperar-un-momento">
+
+La misma idea sirve contra los errores de las personas. Si alguien borra una tabla a las 11:32, se restaura la copia de anoche y se rehace el diario **hasta las 11:31**.
+
+</Explica>
+
+Una copia que nunca se ha probado a restaurar no es una copia: es una esperanza.
+
+## Para practicar
+
+1. Di qué nivel usarías para: vender una plaza, un informe con cinco consultas, la pantalla que muestra el número de inscritos.
+2. Aplica bloqueos con `READ COMMITTED` a la actualización perdida. ¿Quién espera y a quién?
+3. ¿Qué cambia en el ejemplo del diario si T2 hubiera confirmado en el paso 11?
+4. ¿Por qué el apunte del diario lleva los dos valores, el de antes y el de después?
+5. Arregla la escritura cruzada de los capitanes sin subir el nivel de aislamiento.
+6. La copia es de las 3:00 y el disco se rompe a las 17:00. ¿Qué se recupera con copia y diario, y qué, solo con la copia?

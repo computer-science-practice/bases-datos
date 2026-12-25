@@ -1,0 +1,6 @@
+nombre: { es: "Memoria y disco", en: "Memory and disk" }
+tipo: regla
+definicion:
+  es: "Los cambios se hacen en memoria y llegan al disco más tarde. Al caerse, puede faltar algo confirmado o sobrar algo sin confirmar."
+  en: "Changes are made in memory and reach the disk later. On going down, something committed may be missing or something uncommitted may be left over."
+relacionados: [deshacer-y-rehacer, tipos-de-fallo]

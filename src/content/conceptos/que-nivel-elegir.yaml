@@ -1,0 +1,6 @@
+nombre: { es: "Qué nivel elegir", en: "Which level to choose" }
+tipo: metodo
+definicion:
+  es: "Lo normal, `READ COMMITTED` con `FOR UPDATE`; para informes, `REPEATABLE READ`; para reglas entre filas, `SERIALIZABLE` y repetir."
+  en: "Normally, `READ COMMITTED` with `FOR UPDATE`; for reports, `REPEATABLE READ`; for rules across rows, `SERIALIZABLE` and repeating."
+relacionados: [niveles-de-aislamiento, reintentar-la-transaccion]

@@ -1,0 +1,6 @@
+nombre: { es: "Copia y diario", en: "Backup and log" }
+tipo: regla
+definicion:
+  es: "Si se pierde el disco, se restaura la copia de seguridad y se rehace encima el diario guardado en otro sitio."
+  en: "If the disk is lost, the backup is restored and the log kept elsewhere is redone on top."
+relacionados: [recuperar-un-momento, diario, tipos-de-fallo]

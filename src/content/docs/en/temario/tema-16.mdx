@@ -1,0 +1,233 @@
+---
+title: 'Topic 16. Isolation levels and recovery'
+description: 'The four SQL isolation levels, PostgreSQL''s versions, and how a database is recovered with the log and backups.'
+sidebar:
+  label: '16. Isolation levels and recovery'
+  order: 16
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Locking everything until the end is safe, but it makes others wait. And so much is not always needed. Whoever prepares a chart with the approximate number of people entered can live with an error of one person. Whoever sells the last place cannot.
+
+That is why SQL lets each transaction choose how much isolation it wants. In the second part of the topic we will see the other promise that remained: that what is committed is not lost, not even if the server burns down.
+
+## The four levels
+
+<Explica concepto="niveles-de-aislamiento">
+
+The **isolation level** says which interference a transaction accepts. The standard has four, from less to more, and for each one says which can occur:
+
+| Level | Dirty read | Non-repeatable read | Phantoms |
+|---|---|---|---|
+| `READ UNCOMMITTED` | Can | Can | Can |
+| `READ COMMITTED` | No | Can | Can |
+| `REPEATABLE READ` | No | No | Can |
+| `SERIALIZABLE` | No | No | No |
+
+A higher level means fewer surprises, but more waits or more aborted transactions.
+
+</Explica>
+
+<Explica concepto="elegir-el-nivel-en-sql">
+
+It is chosen at the start:
+
+```sql
+BEGIN ISOLATION LEVEL SERIALIZABLE;
+```
+
+Also with `SET TRANSACTION ISOLATION LEVEL …` before the first query. If nothing is said, PostgreSQL uses `READ COMMITTED`. Other DBMSs use another.
+
+A transaction that only queries can say so with `READ ONLY`. Then any attempt to write gives an error.
+
+</Explica>
+
+## How they are achieved with locks
+
+<Explica concepto="niveles-con-bloqueos">
+
+**X** locks are always kept until the end. What changes is the lock for **reading**:
+
+| Level | S lock |
+|---|---|
+| `READ UNCOMMITTED` | Not asked for |
+| `READ COMMITTED` | Asked for and released **when the read ends** |
+| `REPEATABLE READ` | Kept **until the end** |
+| `SERIALIZABLE` | Until the end, and **the condition** is locked too |
+
+The previous table comes from there. If you do not ask for S, you read what another has halfway. If you release it early, another can change the data before you read it again. And if you only lock rows, nobody prevents new ones from appearing.
+
+</Explica>
+
+<Explica concepto="read-committed-y-la-actualizacion-perdida">
+
+With `READ COMMITTED` there can also be a **lost update**: both read, release their S, and then write one after the other. The standard does not name it in its table, but it is the one that does most damage, and it is the level used if nothing else is said.
+
+There are three ways to avoid it:
+
+- `SELECT … FOR UPDATE` when reading.
+- Doing the sum in the `UPDATE` itself: `SET places = places - 1`.
+- Going up to `REPEATABLE READ`.
+
+</Explica>
+
+## Versions instead of waits
+
+<Explica concepto="control-con-versiones">
+
+PostgreSQL, Oracle and others do not make readers wait. They use **versions** (*multiversion concurrency control* or MVCC): when a row changes they save a new version and keep the old one while someone needs it. Whoever reads sees the one that corresponds to them.
+
+- **Reading does not make writing wait, nor writing reading.** Two that write the same row do wait for each other.
+- With `READ COMMITTED`, each **statement** sees what was committed when it starts.
+- With `REPEATABLE READ`, the whole **transaction** sees a **snapshot** of what was committed at its first query.
+
+</Explica>
+
+<Explica concepto="niveles-en-postgresql">
+
+That is why PostgreSQL's levels protect more than the standard asks for:
+
+- `READ UNCOMMITTED` behaves like `READ COMMITTED`. It never shows anything uncommitted.
+- `REPEATABLE READ` does not let phantoms be seen either, because the snapshot does not change. If you want to change a row that another has changed after your snapshot, it gives an error.
+- `SERIALIZABLE` also watches the dependencies between transactions.
+
+</Explica>
+
+<Explica concepto="escrituras-cruzadas">
+
+A snapshot does not fix everything. The club `TRO` has two captains, and a rule says there must be at least one. Both leave the post at once:
+
+| | T1 | T2 |
+|---|---|---|
+| 1 | Counts captains: 2 | |
+| 2 | | Counts captains: 2 |
+| 3 | Removes Alba | |
+| 4 | | Removes Diego |
+| 5 | `COMMIT` | |
+| 6 | | `COMMIT` |
+
+Each changes a **different** row, so nobody clashes. And the club is left without a captain. It is called **write skew**. In PostgreSQL it happens with `REPEATABLE READ`; with `SERIALIZABLE`, the second gives an error.
+
+</Explica>
+
+<Explica concepto="reintentar-la-transaccion">
+
+`REPEATABLE READ` and `SERIALIZABLE` warn with error `40001`: it is not possible to go on as if you were alone. It is not a mistake in the program. What must be done is to **repeat the whole transaction**, as with a deadlock.
+
+</Explica>
+
+## Which level to choose
+
+<Explica concepto="que-nivel-elegir">
+
+- **`READ COMMITTED`**: the normal one, with `FOR UPDATE` where you read in order to write.
+- **`REPEATABLE READ`**: reports with several queries that must match one another.
+- **`SERIALIZABLE`**: rules that look at several rows, if the program knows how to repeat.
+- **`READ UNCOMMITTED`**: almost never.
+
+</Explica>
+
+## What can fail
+
+<Explica concepto="tipos-de-fallo">
+
+Durability remains. There are three types of failure, from less to more serious:
+
+- **Of a transaction**: an error, a deadlock or a `ROLLBACK`. That one is undone and the others go on.
+- **Of the system**: the power goes out or the server goes down. The **memory** is lost, but the disk is fine.
+- **Of the disk**: the saved data is lost.
+
+</Explica>
+
+<Explica concepto="memoria-y-disco">
+
+The second is the most delicate. Writing to the disk is slow, so the DBMS works with copies of the pages in **memory** and takes them to the disk when it suits it. When it goes down there may be:
+
+- **Committed** changes that had not yet reached the disk. They must be **redone**.
+- **Uncommitted** changes that had already reached it. They must be **undone**.
+
+</Explica>
+
+## The log
+
+<Explica concepto="diario">
+
+What makes it possible to fix this is the **log**: a file in which everything each transaction does is noted down, in order. Each record says who, which data, **the value before** and **the value after**. The `COMMIT`s and `ROLLBACK`s are also noted down.
+
+</Explica>
+
+<Explica concepto="escribir-antes-en-el-diario">
+
+Two rules are met:
+
+1. A change is noted in the log **before** taking it to the data on the disk. It is known as **WAL**, *write-ahead logging*.
+2. A `COMMIT` is not considered done until its record is **on the disk**.
+
+That way, what is committed is always at least in the log. Writing to it is fast, because it is only added to at the end.
+
+</Explica>
+
+<Explica concepto="punto-de-control">
+
+With a log of several weeks, recovery would take forever. That is why every so often the DBMS makes a **checkpoint**: it takes to the disk all the changes it had in memory and notes it down. What came before it no longer has to be redone.
+
+</Explica>
+
+<Explica concepto="deshacer-y-rehacer">
+
+On starting after going down, the DBMS reads the log:
+
+- It **redoes** the transactions that committed **after** the last checkpoint.
+- It **undoes** those that did not get to commit.
+- Those that committed **before** the checkpoint are not touched.
+
+```text
+1  T1 starts
+2  T1: places of PUE, 300 → 299
+3  T2 starts
+4  T2: price of NOC, 8 → 9
+5  T1 COMMIT
+6  CHECKPOINT
+7  T3 starts
+8  T3: places of PIN, 150 → 149
+9  T3 COMMIT
+10 T2: price of NOC, 9 → 10
+   (the power goes out)
+```
+
+T1 is already on the disk. T3 is redone: 149 places in `PIN`. T2 is undone: the price of `NOC` returns to 8, even though the 9 was already on the disk since the checkpoint.
+
+</Explica>
+
+PostgreSQL does not need the undoing part: as it saves versions, it only has to ignore those left by a transaction that did not commit.
+
+## Backups
+
+<Explica concepto="copia-mas-diario">
+
+If the disk is lost, the log is not enough, because it does not start from the beginning. Both things are needed, and **somewhere else**:
+
+- A **backup** of the database.
+- The **log** since that backup.
+
+The backup is restored and the log is redone on top. Only what there was no time to copy is lost. With a backup alone, everything after it would be lost.
+
+</Explica>
+
+<Explica concepto="recuperar-un-momento">
+
+The same idea works against people's mistakes. If someone deletes a table at 11:32, last night's backup is restored and the log is redone **up to 11:31**.
+
+</Explica>
+
+A backup nobody has ever tried to restore is not a backup: it is a hope.
+
+## To practise
+
+1. Say which level you would use for: selling a place, a report with five queries, the screen that shows the number of people entered.
+2. Apply locks with `READ COMMITTED` to the lost update. Who waits and for whom?
+3. What changes in the log example if T2 had committed at step 11?
+4. Why does the log record hold both values, the one before and the one after?
+5. Fix the captains' write skew without raising the isolation level.
+6. The backup is from 3:00 and the disk breaks at 17:00. What is recovered with backup and log, and what, with the backup alone?

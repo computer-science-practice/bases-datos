@@ -1,0 +1,6 @@
+nombre: { es: "Repetir la transacción", en: "Retrying the transaction" }
+tipo: metodo
+definicion:
+  es: "Con el error `40001` o con un interbloqueo, se vuelve a hacer la transacción entera, no solo la última instrucción."
+  en: "With error `40001` or with a deadlock, the whole transaction is done again, not just the last statement."
+relacionados: [victima-de-un-interbloqueo, niveles-en-postgresql]

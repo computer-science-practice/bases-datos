@@ -1,0 +1,6 @@
+nombre: { es: "Punto de control", en: "Checkpoint" }
+tipo: definicion
+definicion:
+  es: "Momento en el que el SGBD lleva al disco todos los cambios que tiene en memoria."
+  en: "Moment at which the DBMS takes to the disk all the changes it has in memory."
+relacionados: [deshacer-y-rehacer, diario]

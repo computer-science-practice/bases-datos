@@ -1,0 +1,7 @@
+nombre: { es: "Elegir el nivel en SQL", en: "Choosing the level in SQL" }
+tipo: definicion
+definicion:
+  es: "`BEGIN ISOLATION LEVEL …`, antes de la primera consulta. En PostgreSQL, si no se dice, `READ COMMITTED`."
+  en: "`BEGIN ISOLATION LEVEL …`, before the first query. In PostgreSQL, if not stated, `READ COMMITTED`."
+alias: { es: ["SET TRANSACTION", "READ ONLY"], en: ["SET TRANSACTION", "READ ONLY"] }
+relacionados: [niveles-de-aislamiento, commit-y-rollback]

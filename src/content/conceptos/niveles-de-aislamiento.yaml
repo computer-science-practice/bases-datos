@@ -1,0 +1,6 @@
+nombre: { es: "Niveles de aislamiento", en: "Isolation levels" }
+tipo: definicion
+definicion:
+  es: "`READ UNCOMMITTED`, `READ COMMITTED`, `REPEATABLE READ` y `SERIALIZABLE`: cada uno evita una interferencia más que el anterior."
+  en: "`READ UNCOMMITTED`, `READ COMMITTED`, `REPEATABLE READ` and `SERIALIZABLE`: each avoids one more interference than the previous one."
+relacionados: [elegir-el-nivel-en-sql, niveles-con-bloqueos, reconocer-la-interferencia]

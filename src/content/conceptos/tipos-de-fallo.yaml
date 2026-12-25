@@ -1,0 +1,6 @@
+nombre: { es: "Tipos de fallo", en: "Types of failure" }
+tipo: definicion
+definicion:
+  es: "De una transacción, del sistema (se pierde la memoria) o del disco (se pierden los datos guardados)."
+  en: "Of a transaction, of the system (the memory is lost) or of the disk (the saved data is lost)."
+relacionados: [memoria-y-disco, copia-mas-diario]
