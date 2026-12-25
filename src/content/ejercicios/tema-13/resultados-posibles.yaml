@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- concurrencia
+enunciado:
+  es: A vale 20. T1 le suma 10 y T2 lo dobla. ¿Qué resultados son correctos?
+  en: A is 20. T1 adds 10 to it and T2 doubles it. Which results are correct?
+opciones:
+- texto:
+    es: 60 y 50
+    en: 60 and 50
+  correcta: true
+  porque:
+    es: '(20 + 10) · 2 y 20 · 2 + 10: los dos órdenes en fila.'
+    en: '(20 + 10) · 2 and 20 · 2 + 10: both orders in a row.'
+- texto:
+    es: 30, 40, 50 y 60
+    en: 30, 40, 50 and 60
+  porque:
+    es: 30 y 40 salen al perder una de las dos escrituras.
+    en: 30 and 40 come from losing one of the two writes.
+- texto:
+    es: Solo 60
+    en: Only 60
+  porque:
+    es: Nadie ha dicho que T1 tenga que ir primero.
+    en: Nobody has said T1 must go first.
+- texto:
+    es: Solo 50
+    en: Only 50
+  porque:
+    es: Nadie ha dicho que T2 tenga que ir primero.
+    en: Nobody has said T2 must go first.
+pistas:
+- es: Ejecútalas en fila, en los dos órdenes.
+  en: Run them in a row, in both orders.
+explicacion:
+  es: Un resultado es correcto si lo daría [[concurrencia|alguna ejecución en fila]]. El orden no importa.
+  en: A result is correct if [[concurrencia|some execution in a row]] would give it. The order does not
+    matter.

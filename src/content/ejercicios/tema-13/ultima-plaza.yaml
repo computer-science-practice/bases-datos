@@ -1,0 +1,73 @@
+tipo: test
+dificultad: baja
+conceptos:
+- actualizacion-perdida
+enunciado:
+  es: 'Queda esto en un contador de plazas libres. ¿Qué interferencia es?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 | W(A) |   |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | W(A) |
+
+    | 6 |   | COMMIT |'
+  en: 'This happens with a counter of free places. Which interference is it?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 | W(A) |   |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | W(A) |
+
+    | 6 |   | COMMIT |'
+opciones:
+- texto:
+    es: Actualización perdida
+    en: Lost update
+  correcta: true
+  porque:
+    es: T2 escribe encima sin haber visto lo que escribió T1.
+    en: T2 writes over it without having seen what T1 wrote.
+- texto:
+    es: Lectura no confirmada
+    en: Dirty read
+  porque:
+    es: Nadie lee lo que otro ha escrito sin confirmar.
+    en: Nobody reads what another has written without committing.
+- texto:
+    es: Lectura no repetible
+    en: Non-repeatable read
+  porque:
+    es: Ninguna lee A dos veces.
+    en: Neither reads A twice.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Las dos han leído el mismo valor y las dos escriben.
+    en: Both have read the same value and both write.
+pistas:
+- es: Las dos leen antes de que escriba ninguna.
+  en: Both read before either writes.
+explicacion:
+  es: 'La escritura de T1 se pierde: es una [[actualizacion-perdida|actualización perdida]].'
+  en: 'T1''s write is lost: it is a [[actualizacion-perdida|lost update]].'

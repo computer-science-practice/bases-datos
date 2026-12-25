@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- una-instruccion-es-una-transaccion
+enunciado:
+  es: Un procedimiento inserta 3 filas y después lanza un error que nadie captura. ¿Cuántas de esas filas
+    quedan?
+  en: A procedure inserts 3 rows and then raises an error nobody catches. How many of those rows remain?
+respuestas:
+  es:
+  - '0'
+  en:
+  - '0'
+pistas:
+- es: El procedimiento va dentro de una transacción.
+  en: The procedure is inside a transaction.
+explicacion:
+  es: Se ejecuta [[una-instruccion-es-una-transaccion|dentro de la transacción]] que lo llama, y el error
+    lo deshace todo.
+  en: It runs [[una-instruccion-es-una-transaccion|inside the transaction]] that calls it, and the error
+    undoes everything.

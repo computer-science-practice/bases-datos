@@ -1,0 +1,61 @@
+tipo: test
+dificultad: media
+conceptos:
+- error-dentro-de-una-transaccion
+enunciado:
+  es: El club `TRO` ya existe, así que el `INSERT` falla. ¿Cómo queda el precio de `NOC`, que era 8 €,
+    en PostgreSQL?
+  en: The club `TRO` already exists, so the `INSERT` fails. How does the price of `NOC`, which was €8,
+    end up in PostgreSQL?
+figura:
+  codigo:
+    es: 'BEGIN;
+
+      UPDATE carrera SET precio = 9 WHERE codigo = ''NOC'';
+
+      INSERT INTO club VALUES (''TRO'', ''Otro'', ''Soria'');
+
+      COMMIT;
+
+      '
+    en: 'BEGIN;
+
+      UPDATE race SET price = 9 WHERE code = ''NOC'';
+
+      INSERT INTO club VALUES (''TRO'', ''Otro'', ''Soria'');
+
+      COMMIT;'
+opciones:
+- texto:
+    es: 'Un nulo: el valor queda sin decidir hasta reintentar'
+    en: 'A null: the value is undecided until retried'
+  porque:
+    es: Vuelve al valor que tenía.
+    en: It returns to the value it had.
+- texto:
+    es: '8 €: el error ha anulado la transacción entera'
+    en: '€8: the error has cancelled the whole transaction'
+  correcta: true
+  porque:
+    es: El `COMMIT` acaba haciendo un `ROLLBACK`.
+    en: The `COMMIT` ends up doing a `ROLLBACK`.
+- texto:
+    es: '9 €: el `COMMIT` guarda lo que sí ha funcionado'
+    en: '€9: the `COMMIT` saves what did work'
+  porque:
+    es: Así es en otros SGBD, no en PostgreSQL.
+    en: That is how it is in other DBMSs, not in PostgreSQL.
+- texto:
+    es: '9 €: el `UPDATE` ya había terminado sin problemas'
+    en: '€9: the `UPDATE` had already finished without problems'
+  porque:
+    es: No se había confirmado, y en PostgreSQL no se confirma.
+    en: It had not been committed, and in PostgreSQL it is not.
+pistas:
+- es: ¿En qué estado queda la transacción después del error?
+  en: In what state is the transaction after the error?
+explicacion:
+  es: 'En PostgreSQL un error [[error-dentro-de-una-transaccion|anula la transacción]]: todo o nada también
+    en este caso.'
+  en: 'In PostgreSQL an error [[error-dentro-de-una-transaccion|cancels the transaction]]: all or nothing
+    in this case too.'

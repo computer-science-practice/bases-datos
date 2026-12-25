@@ -1,0 +1,48 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- commit-y-rollback
+- una-instruccion-es-una-transaccion
+enunciado:
+  es: Los precios son 12, 20, 8 y 35 € (`PUE`, `PIN`, `NOC` y `LAG`). ¿Qué suma da la última consulta?
+  en: The prices are €12, €20, €8 and €35 (`PUE`, `PIN`, `NOC` and `LAG`). What sum does the last query
+    give?
+figura:
+  codigo:
+    es: 'BEGIN;
+
+      UPDATE carrera SET precio = 9 WHERE codigo = ''NOC'';
+
+      UPDATE carrera SET precio = 13 WHERE codigo = ''PUE'';
+
+      ROLLBACK;
+
+      UPDATE carrera SET precio = 40 WHERE codigo = ''LAG'';
+
+      SELECT sum(precio) FROM carrera;
+
+      '
+    en: 'BEGIN;
+
+      UPDATE race SET price = 9 WHERE code = ''NOC'';
+
+      UPDATE race SET price = 13 WHERE code = ''PUE'';
+
+      ROLLBACK;
+
+      UPDATE race SET price = 40 WHERE code = ''LAG'';
+
+      SELECT sum(price) FROM race;'
+respuestas:
+  es:
+  - '80'
+  en:
+  - '80'
+pistas:
+- es: ¿Qué cambios sobreviven al `ROLLBACK`?
+  en: Which changes survive the `ROLLBACK`?
+explicacion:
+  es: 'Los dos primeros se deshacen. El tercero va fuera de la transacción y [[una-instruccion-es-una-transaccion|se
+    confirma solo]]: 12 + 20 + 8 + 40 = 80.'
+  en: 'The first two are undone. The third is outside the transaction and [[una-instruccion-es-una-transaccion|commits
+    on its own]]: 12 + 20 + 8 + 40 = 80.'

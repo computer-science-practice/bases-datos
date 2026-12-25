@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- actualizacion-perdida
+- leer-y-escribir
+enunciado:
+  es: Un programa hace `SELECT libres` y recibe 5. Después hace `UPDATE carrera SET libres = 4 WHERE …`.
+    ¿Por qué es peor que `UPDATE carrera SET libres = libres - 1 WHERE …`?
+  en: A program does `SELECT free` and receives 5. Then it does `UPDATE race SET free = 4 WHERE …`. Why
+    is it worse than `UPDATE race SET free = free - 1 WHERE …`?
+opciones:
+- texto:
+    es: Escribe un valor calculado con una lectura vieja
+    en: It writes a value calculated with an old reading
+  correcta: true
+  porque:
+    es: Si otra ha restado entre medias, se pierde.
+    en: If another has subtracted in between, it is lost.
+- texto:
+    es: Un `UPDATE` no admite un número fijo en `SET`
+    en: An `UPDATE` does not allow a fixed number in `SET`
+  porque:
+    es: Sí lo admite.
+    en: It does.
+- texto:
+    es: El `SELECT` cambia el valor de `libres`
+    en: The `SELECT` changes the value of `free`
+  porque:
+    es: Leer no cambia nada.
+    en: Reading changes nothing.
+- texto:
+    es: Hace dos viajes al servidor y tarda más
+    en: It makes two trips to the server and takes longer
+  porque:
+    es: Es verdad, pero lo grave es el resultado.
+    en: It is true, but the serious thing is the result.
+pistas:
+- es: ¿Qué puede ocurrir entre las dos instrucciones?
+  en: What can happen between the two statements?
+explicacion:
+  es: 'Entre leer y escribir cabe otra transacción: es una [[actualizacion-perdida|actualización perdida]].
+    Un solo `UPDATE` lee y escribe de una vez, y el SGBD no deja que otro se meta en medio.'
+  en: 'Another transaction fits between reading and writing: it is a [[actualizacion-perdida|lost update]].
+    A single `UPDATE` reads and writes in one go, and the DBMS does not let another get in between.'

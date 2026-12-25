@@ -1,0 +1,74 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lectura-no-confirmada
+- reconocer-la-interferencia
+enunciado:
+  es: '¿Qué interferencia sufre T1?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(B) |
+
+    | 3 |   | W(B) |
+
+    | 4 | R(B) |   |
+
+    | 5 |   | ROLLBACK |
+
+    | 6 | COMMIT |   |'
+  en: 'Which interference does T1 suffer?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(B) |
+
+    | 3 |   | W(B) |
+
+    | 4 | R(B) |   |
+
+    | 5 |   | ROLLBACK |
+
+    | 6 | COMMIT |   |'
+opciones:
+- texto:
+    es: Análisis inconsistente, por A y B
+    en: Inconsistent analysis, because of A and B
+  porque:
+    es: T2 no cambia A; el fallo es que B no llegó a confirmarse.
+    en: T2 does not change A; the problem is that B was never committed.
+- texto:
+    es: Lectura no repetible, por B
+    en: Non-repeatable read, because of B
+  porque:
+    es: T1 solo lee B una vez.
+    en: T1 reads B only once.
+- texto:
+    es: Lectura no confirmada, por B
+    en: Dirty read, because of B
+  correcta: true
+  porque:
+    es: Lee en el paso 4 lo que T2 deshace en el 5.
+    en: It reads in step 4 what T2 undoes in 5.
+- texto:
+    es: 'Ninguna: T1 y T2 leen datos distintos'
+    en: 'None: T1 and T2 read different data'
+  porque:
+    es: T1 lee B, que T2 ha escrito.
+    en: T1 reads B, which T2 has written.
+pistas:
+- es: Mira cómo acaba quien escribió lo que lee T1.
+  en: Look at how whoever wrote what T1 reads ends.
+explicacion:
+  es: 'Quien escribió B aborta: es una [[lectura-no-confirmada|lectura no confirmada]].'
+  en: 'Whoever wrote B aborts: it is a [[lectura-no-confirmada|dirty read]].'

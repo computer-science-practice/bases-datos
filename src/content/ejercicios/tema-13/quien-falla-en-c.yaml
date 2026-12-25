@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- quien-garantiza-acid
+enunciado:
+  es: Un programa borra la inscripción de una carrera en una transacción y la crea en otra carrera en
+    una transacción aparte. Entre las dos se cae el servidor. ¿De quién es el fallo?
+  en: A program deletes the entry in one race in one transaction and creates it in another race in a separate
+    transaction. Between the two the server goes down. Whose mistake is it?
+opciones:
+- texto:
+    es: 'De nadie: la caída del servidor es inevitable'
+    en: 'Nobody''s: the server going down is unavoidable'
+  porque:
+    es: Con una sola transacción no habría pasado.
+    en: With a single transaction it would not have happened.
+- texto:
+    es: Del SGBD, que no ha garantizado la atomicidad
+    en: The DBMS's, which has not guaranteed atomicity
+  porque:
+    es: Cada transacción se ha hecho entera.
+    en: Each transaction was done whole.
+- texto:
+    es: Del programa, que separó dos pasos que iban juntos
+    en: The program's, which separated two steps that went together
+  correcta: true
+  porque:
+    es: El SGBD ha cumplido con cada transacción.
+    en: The DBMS has honoured each transaction.
+- texto:
+    es: Del SGBD, que no ha garantizado la durabilidad
+    en: The DBMS's, which has not guaranteed durability
+  porque:
+    es: El borrado confirmado sigue ahí.
+    en: The committed deletion is still there.
+pistas:
+- es: ¿Qué sabe el SGBD de lo que tenía que ir junto?
+  en: What does the DBMS know about what had to go together?
+explicacion:
+  es: 'La [[quien-garantiza-acid|consistencia]] es cosa de dos: quien programa decide qué va en la misma
+    transacción.'
+  en: '[[quien-garantiza-acid|Consistency]] depends on two: whoever programs decides what goes in the
+    same transaction.'

@@ -1,0 +1,73 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lectura-no-repetible
+enunciado:
+  es: '¿Qué interferencia sufre T1?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | W(A) |
+
+    | 4 |   | COMMIT |
+
+    | 5 | R(A) |   |
+
+    | 6 | COMMIT |   |'
+  en: 'Which interference does T1 suffer?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | W(A) |
+
+    | 4 |   | COMMIT |
+
+    | 5 | R(A) |   |
+
+    | 6 | COMMIT |   |'
+opciones:
+- texto:
+    es: Lectura no confirmada
+    en: Dirty read
+  porque:
+    es: Cuando T1 vuelve a leer, T2 ya ha confirmado.
+    en: When T1 reads again, T2 has already committed.
+- texto:
+    es: Análisis inconsistente
+    en: Inconsistent analysis
+  porque:
+    es: Eso ocurre con varios datos, y aquí solo está A.
+    en: That happens with several pieces of data, and here there is only A.
+- texto:
+    es: Actualización perdida
+    en: Lost update
+  porque:
+    es: T1 no escribe, y la escritura de T2 se conserva.
+    en: T1 does not write, and T2's write is kept.
+- texto:
+    es: Lectura no repetible
+    en: Non-repeatable read
+  correcta: true
+  porque:
+    es: Lee A en los pasos 1 y 5, y ha cambiado.
+    en: It reads A in steps 1 and 5, and it has changed.
+pistas:
+- es: ¿Qué hace T1 dos veces?
+  en: What does T1 do twice?
+explicacion:
+  es: 'El mismo dato leído dos veces da valores distintos: [[lectura-no-repetible|lectura no repetible]].'
+  en: 'The same data read twice gives different values: [[lectura-no-repetible|non-repeatable read]].'

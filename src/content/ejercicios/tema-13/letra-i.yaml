@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- propiedades-acid
+enunciado:
+  es: Dos transacciones a la vez, y cada una trabaja como si estuviera sola. ¿Qué propiedad es?
+  en: Two transactions at once, and each works as if it were alone. Which property is it?
+opciones:
+- texto:
+    es: Atomicidad
+    en: Atomicity
+  porque:
+    es: Esa es "todo o nada".
+    en: That one is "all or nothing".
+- texto:
+    es: Aislamiento
+    en: Isolation
+  correcta: true
+  porque:
+    es: La I viene del inglés, *isolation*.
+    en: It is the I.
+- texto:
+    es: Consistencia
+    en: Consistency
+  porque:
+    es: Esa es cumplir las reglas.
+    en: That one is meeting the rules.
+- texto:
+    es: Durabilidad
+    en: Durability
+  porque:
+    es: Esa es que lo confirmado no se pierde.
+    en: That one is that what is committed is not lost.
+pistas:
+- es: Que no se noten las demás.
+  en: That the others are not noticed.
+explicacion:
+  es: El [[propiedades-acid|aislamiento]] es lo que se rompe cuando hay interferencias.
+  en: '[[propiedades-acid|Isolation]] is what breaks when there is interference.'

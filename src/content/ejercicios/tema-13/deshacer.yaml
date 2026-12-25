@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- commit-y-rollback
+enunciado:
+  es: ¿Qué instrucción deshace todo lo hecho desde el `BEGIN`?
+  en: Which statement undoes everything done since the `BEGIN`?
+respuestas:
+  es:
+  - ROLLBACK
+  en:
+  - ROLLBACK
+pistas:
+- es: Es lo contrario de `COMMIT`.
+  en: It is the opposite of `COMMIT`.
+explicacion:
+  es: '[[commit-y-rollback|ROLLBACK]] aborta la transacción y `COMMIT` la confirma.'
+  en: '[[commit-y-rollback|ROLLBACK]] aborts the transaction and `COMMIT` commits it.'

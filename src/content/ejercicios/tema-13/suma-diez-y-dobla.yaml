@@ -1,0 +1,54 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- actualizacion-perdida
+enunciado:
+  es: 'A vale 20. T1 le suma 10 y T2 lo dobla. ¿Cuánto vale A al final con este horario?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 | W(A) |   |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | W(A) |
+
+    | 6 |   | COMMIT |'
+  en: 'A is 20. T1 adds 10 to it and T2 doubles it. What is A worth at the end with this schedule?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 | W(A) |   |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | W(A) |
+
+    | 6 |   | COMMIT |'
+respuestas:
+  es:
+  - '40'
+  en:
+  - '40'
+pistas:
+- es: Cada una calcula con lo que leyó.
+  en: Each one calculates with what it read.
+explicacion:
+  es: 'Las dos leyeron 20. T1 escribe 30 y T2 escribe 40 encima. En fila saldría 60 o 50: ha habido una
+    [[actualizacion-perdida|actualización perdida]].'
+  en: 'Both read 20. T1 writes 30 and T2 writes 40 over it. In a row it would be 60 or 50: there has been
+    a [[actualizacion-perdida|lost update]].'

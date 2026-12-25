@@ -1,0 +1,66 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- actualizacion-perdida
+enunciado:
+  es: 'A vale 10 y cada transacción le resta 1. ¿Cuánto vale A al final?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | R(A) |   |   |
+
+    | 2 |   | R(A) |   |
+
+    | 3 |   |   | R(A) |
+
+    | 4 | W(A) |   |   |
+
+    | 5 | COMMIT |   |   |
+
+    | 6 |   |   | W(A) |
+
+    | 7 |   |   | COMMIT |
+
+    | 8 |   | W(A) |   |
+
+    | 9 |   | COMMIT |   |'
+  en: 'A is 10 and each transaction subtracts 1 from it. What is A worth at the end?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | R(A) |   |   |
+
+    | 2 |   | R(A) |   |
+
+    | 3 |   |   | R(A) |
+
+    | 4 | W(A) |   |   |
+
+    | 5 | COMMIT |   |   |
+
+    | 6 |   |   | W(A) |
+
+    | 7 |   |   | COMMIT |
+
+    | 8 |   | W(A) |   |
+
+    | 9 |   | COMMIT |   |'
+respuestas:
+  es:
+  - '9'
+  en:
+  - '9'
+pistas:
+- es: ¿Qué había leído cada una?
+  en: What had each one read?
+explicacion:
+  es: 'Las tres leyeron 10 y las tres escriben 9. Se pierden dos [[actualizacion-perdida|actualizaciones]]:
+    en fila quedaría 7.'
+  en: 'All three read 10 and all three write 9. Two [[actualizacion-perdida|updates]] are lost: in a row
+    it would be 7.'

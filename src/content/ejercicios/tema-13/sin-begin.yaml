@@ -1,0 +1,21 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- una-instruccion-es-una-transaccion
+enunciado:
+  es: Sin escribir `BEGIN`, un `UPDATE` cambia 100 filas y da un error de restricción en la última. ¿Cuántas
+    quedan cambiadas?
+  en: Without writing `BEGIN`, an `UPDATE` changes 100 rows and gives a constraint error on the last one.
+    How many remain changed?
+respuestas:
+  es:
+  - '0'
+  en:
+  - '0'
+pistas:
+- es: Una instrucción suelta también es una transacción.
+  en: A lone statement is also a transaction.
+explicacion:
+  es: 'Cada instrucción es [[una-instruccion-es-una-transaccion|una transacción por sí sola]]: todo o
+    nada.'
+  en: 'Each statement is [[una-instruccion-es-una-transaccion|a transaction on its own]]: all or nothing.'

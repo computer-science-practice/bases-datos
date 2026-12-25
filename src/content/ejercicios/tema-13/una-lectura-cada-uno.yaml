@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- analisis-inconsistente
+- fantasma
+enunciado:
+  es: T1 lee las plazas de `NOC` (500) y después **cuenta** sus inscripciones. Entre medias, T2 borra
+    una inscripción, sube `plazas` a 501 y confirma. ¿Qué combinación ve T1?
+  en: T1 reads the places of `NOC` (500) and then **counts** its entries. In between, T2 deletes an entry,
+    raises `places` to 501 and commits. Which combination does T1 see?
+opciones:
+- texto:
+    es: Las plazas de antes y las inscripciones de después
+    en: The places from before and the entries from after
+  correcta: true
+  porque:
+    es: Una mezcla que nunca ha existido.
+    en: A mix that has never existed.
+- texto:
+    es: Un error, porque T2 ha cambiado los datos que usa
+    en: An error, because T2 has changed the data it uses
+  porque:
+    es: Sin control, nadie avisa.
+    en: Without control, nobody gives a warning.
+- texto:
+    es: Las plazas y las inscripciones de antes
+    en: The places and entries from before
+  porque:
+    es: La cuenta la hace después de que T2 confirme.
+    en: It does the count after T2 commits.
+- texto:
+    es: Las plazas y las inscripciones de después
+    en: The places and entries from after
+  porque:
+    es: Las plazas las leyó antes.
+    en: It read the places before.
+pistas:
+- es: ¿Cuándo hace T1 cada lectura?
+  en: When does T1 do each read?
+explicacion:
+  es: 'Cada lectura es buena por separado, pero son de momentos distintos: [[analisis-inconsistente|análisis
+    inconsistente]].'
+  en: 'Each read is fine on its own, but they are from different moments: [[analisis-inconsistente|inconsistent
+    analysis]].'

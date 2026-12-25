@@ -1,0 +1,80 @@
+tipo: test
+dificultad: alta
+conceptos:
+- actualizacion-perdida
+- lectura-no-repetible
+enunciado:
+  es: 'A vale 10 y cada transacción acaba restándole 1. ¿Qué pasa?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | W(A) |
+
+    | 4 |   | COMMIT |
+
+    | 5 | R(A) |   |
+
+    | 6 | W(A) |   |
+
+    | 7 | COMMIT |   |'
+  en: 'A is 10 and each transaction ends up subtracting 1 from it. What happens?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | W(A) |
+
+    | 4 |   | COMMIT |
+
+    | 5 | R(A) |   |
+
+    | 6 | W(A) |   |
+
+    | 7 | COMMIT |   |'
+opciones:
+- texto:
+    es: 'Hay una actualización perdida: A queda en 9 y no en 8'
+    en: 'There is a lost update: A ends at 9 and not at 8'
+  porque:
+    es: T1 parte de lo que lee en el paso 5, no en el 1.
+    en: T1 starts from what it reads in step 5, not in 1.
+- texto:
+    es: 'No hay interferencia: cada una ha escrito una sola vez'
+    en: 'There is no interference: each has written only once'
+  porque:
+    es: T1 ha visto dos valores distintos de A.
+    en: T1 has seen two different values of A.
+- texto:
+    es: 'Hay una lectura no repetible, pero no se pierde nada: A queda en 8'
+    en: 'There is a non-repeatable read, but nothing is lost: A ends at 8'
+  correcta: true
+  porque:
+    es: T1 vuelve a leer antes de escribir y ve el 9.
+    en: T1 reads again before writing and sees the 9.
+- texto:
+    es: 'Hay una lectura no confirmada: T1 lee antes del COMMIT'
+    en: 'There is a dirty read: T1 reads before the COMMIT'
+  porque:
+    es: T2 confirma en el paso 4.
+    en: T2 commits in step 4.
+pistas:
+- es: Sigue el valor de A paso a paso.
+  en: Follow the value of A step by step.
+explicacion:
+  es: Para que se pierda, hay que escribir a partir de un valor viejo. T1 vuelve a leer, así que solo
+    sufre una [[lectura-no-repetible|lectura no repetible]].
+  en: For it to be lost, you have to write from an old value. T1 reads again, so it only suffers a [[lectura-no-repetible|non-repeatable
+    read]].

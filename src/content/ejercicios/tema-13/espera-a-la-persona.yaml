@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- transacciones-cortas
+enunciado:
+  es: Una web abre una transacción al enseñar el formulario y la confirma cuando la persona pulsa "Enviar".
+    ¿Cuál es el mejor arreglo?
+  en: A website opens a transaction when showing the form and commits it when the person presses "Send".
+    What is the best fix?
+opciones:
+- texto:
+    es: Abrirla al pulsar "Enviar" y volver a comprobar los datos dentro
+    en: Opening it on pressing "Send" and checking the data again inside
+  correcta: true
+  porque:
+    es: Dura milisegundos y no se fía de lo leído antes.
+    en: It lasts milliseconds and does not trust what was read before.
+- texto:
+    es: Quitar la transacción y ejecutar cada instrucción por separado
+    en: Removing the transaction and running each statement separately
+  porque:
+    es: Podría quedarse a medias.
+    en: It could be left halfway.
+- texto:
+    es: Dejarla y pedir a la persona que se dé prisa en contestar
+    en: Leaving it and asking the person to hurry in answering
+  porque:
+    es: Puede irse a comer y dejarla abierta.
+    en: They can go to lunch and leave it open.
+- texto:
+    es: Confirmarla al enseñar el formulario y no abrir ninguna más
+    en: Committing it when showing the form and opening no other
+  porque:
+    es: Los cambios del envío irían sin protección.
+    en: The changes on sending would have no protection.
+pistas:
+- es: Corta, pero con todo lo que va junto.
+  en: Short, but with everything that goes together.
+explicacion:
+  es: Una transacción [[transacciones-cortas|no espera nunca a una persona]].
+  en: A transaction [[transacciones-cortas|never waits for a person]].

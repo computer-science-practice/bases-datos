@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- propiedades-acid
+enunciado:
+  es: Se confirma una inscripción y, un segundo después, se va la luz. Al volver, la inscripción está.
+    ¿Qué propiedad lo garantiza?
+  en: An entry is committed and, a second later, the power goes out. When it returns, the entry is there.
+    Which property guarantees it?
+opciones:
+- texto:
+    es: Durabilidad
+    en: Durability
+  correcta: true
+  porque:
+    es: Lo confirmado no se pierde.
+    en: What is committed is not lost.
+- texto:
+    es: Atomicidad
+    en: Atomicity
+  porque:
+    es: Esa habla de lo que se queda a medias.
+    en: That one is about what is left halfway.
+- texto:
+    es: Aislamiento
+    en: Isolation
+  porque:
+    es: Esa habla de las que van a la vez.
+    en: That one is about those that run at once.
+- texto:
+    es: Consistencia
+    en: Consistency
+  porque:
+    es: Esa habla de cumplir las reglas.
+    en: That one is about meeting the rules.
+pistas:
+- es: El dato perdura.
+  en: The data endures.
+explicacion:
+  es: Es la D de [[propiedades-acid|ACID]].
+  en: It is the D in [[propiedades-acid|ACID]].

@@ -1,0 +1,74 @@
+tipo: test
+dificultad: media
+conceptos:
+- concurrencia
+- leer-y-escribir
+enunciado:
+  es: '¿Pueden interferir dos transacciones que solo leen?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 | R(B) |   |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | R(B) |
+
+    | 6 |   | COMMIT |'
+  en: 'Can two transactions that only read interfere?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 | R(B) |   |
+
+    | 4 | COMMIT |   |
+
+    | 5 |   | R(B) |
+
+    | 6 |   | COMMIT |'
+opciones:
+- texto:
+    es: 'Sí: las dos leen A y B'
+    en: 'Yes: both read A and B'
+  porque:
+    es: Leer lo mismo no molesta a nadie.
+    en: Reading the same thing bothers nobody.
+- texto:
+    es: 'No: ninguna cambia lo que ve la otra'
+    en: 'No: neither changes what the other sees'
+  correcta: true
+  porque:
+    es: Hace falta al menos una escritura.
+    en: At least one write is needed.
+- texto:
+    es: Solo si leen A y B en orden distinto
+    en: Only if they read A and B in a different order
+  porque:
+    es: El orden da igual si nada cambia.
+    en: The order does not matter if nothing changes.
+- texto:
+    es: 'Sí: T1 confirma antes de que T2 acabe'
+    en: 'Yes: T1 commits before T2 finishes'
+  porque:
+    es: No había nada que confirmar que afecte a T2.
+    en: There was nothing to commit that affects T2.
+pistas:
+- es: ¿Alguna cambia algo?
+  en: Does either change anything?
+explicacion:
+  es: Sin [[leer-y-escribir|escrituras]] no hay interferencias.
+  en: Without [[leer-y-escribir|writes]] there is no interference.

@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- fantasma
+- lectura-no-repetible
+enunciado:
+  es: Un informe ejecuta dos veces `SELECT sum(minutos) FROM inscripcion WHERE carrera = 'NOC'` y sale
+    distinto. Entre medias, otra transacción ha **borrado** una de esas inscripciones. ¿Qué interferencia
+    es?
+  en: A report executes `SELECT sum(minutes) FROM entry WHERE race = 'NOC'` twice and it comes out different.
+    In between, another transaction has **deleted** one of those entries. Which interference is it?
+opciones:
+- texto:
+    es: 'Fantasma: una fila que cumplía la condición ha desaparecido'
+    en: 'Phantom: a row that met the condition has disappeared'
+  correcta: true
+  porque:
+    es: Cambia qué filas hay.
+    en: Which rows there are changes.
+- texto:
+    es: 'Lectura no confirmada: el borrado puede no haberse confirmado'
+    en: 'Dirty read: the deletion may not have been committed'
+  porque:
+    es: Nada dice que se haya leído algo sin confirmar.
+    en: Nothing says something uncommitted was read.
+- texto:
+    es: 'Ninguna: la suma es correcta las dos veces que se calcula'
+    en: 'None: the sum is correct both times it is calculated'
+  porque:
+    es: La transacción no ha trabajado como si estuviera sola.
+    en: The transaction has not worked as if it were alone.
+- texto:
+    es: 'Actualización perdida: el informe no tiene en cuenta el borrado'
+    en: 'Lost update: the report does not take the deletion into account'
+  porque:
+    es: El informe no escribe nada.
+    en: The report writes nothing.
+pistas:
+- es: ¿Ha cambiado un valor o el conjunto de filas?
+  en: Has a value changed or the set of rows?
+explicacion:
+  es: Los [[fantasma|fantasmas]] también son filas que desaparecen. Si hubieran cambiado los minutos de
+    una, sería una [[lectura-no-repetible|lectura no repetible]].
+  en: '[[fantasma|Phantoms]] are also rows that disappear. If the minutes of one had changed, it would
+    be a [[lectura-no-repetible|non-repeatable read]].'

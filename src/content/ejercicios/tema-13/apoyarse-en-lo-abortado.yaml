@@ -1,0 +1,75 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lectura-no-confirmada
+enunciado:
+  es: 'A vale 10 y cada transacción le resta 1. T1 aborta y se deshace lo suyo. ¿Por qué está mal que
+    quede el 8 que escribió T2?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 | W(A) |   |
+
+    | 3 |   | R(A) |
+
+    | 4 |   | W(A) |
+
+    | 5 | ROLLBACK |   |
+
+    | 6 |   | COMMIT |'
+  en: 'A is 10 and each transaction subtracts 1 from it. T1 aborts and what it did is undone. Why is it
+    wrong for the 8 that T2 wrote to remain?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 | W(A) |   |
+
+    | 3 |   | R(A) |
+
+    | 4 |   | W(A) |
+
+    | 5 | ROLLBACK |   |
+
+    | 6 |   | COMMIT |'
+opciones:
+- texto:
+    es: T2 ha leído A dos veces con distinto valor
+    en: T2 has read A twice with a different value
+  porque:
+    es: Solo la lee una vez.
+    en: It only reads it once.
+- texto:
+    es: T2 restó a partir de un 9 que ya no vale
+    en: T2 subtracted from a 9 that is no longer valid
+  correcta: true
+  porque:
+    es: 'Solo se ha confirmado una resta: tendría que quedar 9.'
+    en: 'Only one subtraction has been committed: it should be 9.'
+- texto:
+    es: T2 no puede escribir un dato que ha escrito T1
+    en: T2 cannot write data that T1 has written
+  porque:
+    es: Podría, si T1 hubiera terminado antes.
+    en: It could, if T1 had finished before.
+- texto:
+    es: T1 tenía que haber abortado después de T2
+    en: T1 should have aborted after T2
+  porque:
+    es: Sería igual de malo o peor.
+    en: It would be just as bad or worse.
+pistas:
+- es: ¿Cuántas restas se han confirmado?
+  en: How many subtractions have been committed?
+explicacion:
+  es: Es una [[lectura-no-confirmada|lectura no confirmada]] que además se ha usado para escribir.
+  en: It is a [[lectura-no-confirmada|dirty read]] that has also been used to write.

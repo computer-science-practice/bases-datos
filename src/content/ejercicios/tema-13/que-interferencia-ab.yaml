@@ -1,0 +1,83 @@
+tipo: test
+dificultad: media
+conceptos:
+- analisis-inconsistente
+- reconocer-la-interferencia
+enunciado:
+  es: '¿Qué interferencia es?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | W(A) |
+
+    | 4 |   | R(B) |
+
+    | 5 |   | W(B) |
+
+    | 6 |   | COMMIT |
+
+    | 7 | R(B) |   |
+
+    | 8 | COMMIT |   |'
+  en: 'Which interference is it?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | W(A) |
+
+    | 4 |   | R(B) |
+
+    | 5 |   | W(B) |
+
+    | 6 |   | COMMIT |
+
+    | 7 | R(B) |   |
+
+    | 8 | COMMIT |   |'
+opciones:
+- texto:
+    es: Análisis inconsistente
+    en: Inconsistent analysis
+  correcta: true
+  porque:
+    es: T1 lee A de antes del cambio y B de después.
+    en: T1 reads A from before the change and B from after.
+- texto:
+    es: Lectura no confirmada
+    en: Dirty read
+  porque:
+    es: Cuando T1 lee B, T2 ya ha confirmado.
+    en: When T1 reads B, T2 has already committed.
+- texto:
+    es: Actualización perdida
+    en: Lost update
+  porque:
+    es: T1 no escribe nada.
+    en: T1 writes nothing.
+- texto:
+    es: Lectura no repetible
+    en: Non-repeatable read
+  porque:
+    es: T1 no lee dos veces el mismo dato.
+    en: T1 does not read the same data twice.
+pistas:
+- es: T1 lee dos datos distintos, y T2 cambia los dos.
+  en: T1 reads two different pieces of data, and T2 changes both.
+explicacion:
+  es: 'Cada lectura por separado es buena, pero juntas no lo son: [[analisis-inconsistente|análisis inconsistente]].'
+  en: 'Each read on its own is fine, but together they are not: [[analisis-inconsistente|inconsistent
+    analysis]].'

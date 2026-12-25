@@ -1,0 +1,64 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- analisis-inconsistente
+enunciado:
+  es: 'A y B son los inscritos de dos carreras, 30 y 50. T2 pasa a 5 personas de A a B. T1 suma los dos.
+    ¿Qué total obtiene T1?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | W(A) |
+
+    | 4 |   | R(B) |
+
+    | 5 |   | W(B) |
+
+    | 6 |   | COMMIT |
+
+    | 7 | R(B) |   |
+
+    | 8 | COMMIT |   |'
+  en: 'A and B are the people entered in two races, 30 and 50. T2 moves 5 people from A to B. T1 adds
+    the two. What total does T1 get?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | W(A) |
+
+    | 4 |   | R(B) |
+
+    | 5 |   | W(B) |
+
+    | 6 |   | COMMIT |
+
+    | 7 | R(B) |   |
+
+    | 8 | COMMIT |   |'
+respuestas:
+  es:
+  - '85'
+  en:
+  - '85'
+pistas:
+- es: ¿Qué vale A cuando lo lee T1? ¿Y B?
+  en: What is A worth when T1 reads it? And B?
+explicacion:
+  es: 'Lee 30, de antes, y 55, de después: 85, cuando siempre ha habido 80. Es un [[analisis-inconsistente|análisis
+    inconsistente]].'
+  en: 'It reads 30, from before, and 55, from after: 85, when there have always been 80. It is an [[analisis-inconsistente|inconsistent
+    analysis]].'

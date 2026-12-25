@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- fantasma
+enunciado:
+  es: Un informe cuenta los corredores de Soria. Un minuto después, en la misma transacción, los lista,
+    y sale uno más. ¿Qué ha pasado?
+  en: A report counts the runners from Soria. A minute later, in the same transaction, it lists them,
+    and there is one more. What has happened?
+opciones:
+- texto:
+    es: Se ha leído un dato sin confirmar
+    en: Uncommitted data has been read
+  porque:
+    es: 'No hace falta: la otra puede haber confirmado.'
+    en: 'Not necessarily: the other may have committed.'
+- texto:
+    es: Se ha perdido una actualización
+    en: An update has been lost
+  porque:
+    es: Nadie ha escrito encima de nada.
+    en: Nobody has written over anything.
+- texto:
+    es: El informe tiene un fallo de programación
+    en: The report has a programming mistake
+  porque:
+    es: Las dos consultas son correctas.
+    en: Both queries are correct.
+- texto:
+    es: Ha aparecido un fantasma
+    en: A phantom has appeared
+  correcta: true
+  porque:
+    es: Otra transacción ha añadido una fila que cumple la condición.
+    en: Another transaction has added a row that meets the condition.
+pistas:
+- es: Misma condición, distintas filas.
+  en: Same condition, different rows.
+explicacion:
+  es: 'Es un [[fantasma|fantasma]]: cambia qué filas hay, no el valor de las que se habían leído.'
+  en: 'It is a [[fantasma|phantom]]: which rows there are changes, not the value of those read.'

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- error-dentro-de-una-transaccion
+enunciado:
+  es: En PostgreSQL, una transacción falla en su segunda instrucción y el programa sigue lanzando las
+    demás sin mirar los errores. ¿Qué pasa?
+  en: In PostgreSQL, a transaction fails in its second statement and the program goes on launching the
+    rest without looking at the errors. What happens?
+opciones:
+- texto:
+    es: Se hacen todas menos la que falló, y se confirman
+    en: All but the one that failed are done and committed
+  porque:
+    es: Sería así en otros SGBD, no en PostgreSQL.
+    en: It would be so in other DBMSs, not in PostgreSQL.
+- texto:
+    es: Se abre sola una transacción nueva después del error
+    en: A new transaction opens by itself after the error
+  porque:
+    es: Hay que hacer `ROLLBACK` antes.
+    en: '`ROLLBACK` must be done first.'
+- texto:
+    es: Se hace la primera, y desde el error ninguna más
+    en: The first is done, and from the error on no other
+  porque:
+    es: La primera también se deshace.
+    en: The first is undone too.
+- texto:
+    es: Todas dan error y el `COMMIT` final lo deshace todo
+    en: They all give an error and the final `COMMIT` undoes everything
+  correcta: true
+  porque:
+    es: La transacción está anulada desde el primer error.
+    en: The transaction is cancelled from the first error.
+pistas:
+- es: ¿Qué estado tiene la transacción después de un error?
+  en: What state is the transaction in after an error?
+explicacion:
+  es: Queda [[error-dentro-de-una-transaccion|anulada]]. El peligro es que el programa crea que ha guardado
+    algo.
+  en: It is [[error-dentro-de-una-transaccion|cancelled]]. The danger is that the program believes it
+    has saved something.

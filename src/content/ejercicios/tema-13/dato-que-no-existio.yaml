@@ -1,0 +1,69 @@
+tipo: test
+dificultad: baja
+conceptos:
+- lectura-no-confirmada
+enunciado:
+  es: '¿Qué interferencia hay aquí?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 | W(A) |   |
+
+    | 3 |   | R(A) |
+
+    | 4 | ROLLBACK |   |
+
+    | 5 |   | COMMIT |'
+  en: 'Which interference is there here?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 | W(A) |   |
+
+    | 3 |   | R(A) |
+
+    | 4 | ROLLBACK |   |
+
+    | 5 |   | COMMIT |'
+opciones:
+- texto:
+    es: Actualización perdida
+    en: Lost update
+  porque:
+    es: T2 no escribe nada.
+    en: T2 writes nothing.
+- texto:
+    es: Ninguna, porque T1 ha abortado
+    en: None, because T1 has aborted
+  porque:
+    es: 'Justo por eso: T2 ya había leído ese valor.'
+    en: 'Precisely because of that: T2 had already read that value.'
+- texto:
+    es: Fantasma
+    en: Phantom
+  porque:
+    es: 'No aparecen filas nuevas: es el mismo dato A.'
+    en: 'No new rows appear: it is the same data A.'
+- texto:
+    es: Lectura no confirmada
+    en: Dirty read
+  correcta: true
+  porque:
+    es: T2 lee en el paso 3 lo que T1 deshace en el 4.
+    en: T2 reads in step 3 what T1 undoes in 4.
+pistas:
+- es: ¿De quién es el valor que lee T2, y cómo acaba?
+  en: Whose value does T2 read, and how does it end?
+explicacion:
+  es: 'T2 usa un valor que se deshizo: [[lectura-no-confirmada|lectura no confirmada]].'
+  en: 'T2 uses a value that was undone: [[lectura-no-confirmada|dirty read]].'

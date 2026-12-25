@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- concurrencia
+enunciado:
+  es: Si ejecutar las transacciones en fila evita todas las interferencias, ¿por qué no se hace siempre?
+  en: If running transactions in a row avoids all interference, why is it not always done?
+opciones:
+- texto:
+    es: El resultado dependería del orden, y eso no se puede permitir nunca
+    en: The result would depend on the order, and that can never be allowed
+  porque:
+    es: Cualquier orden en fila se considera correcto.
+    en: Any order in a row is considered correct.
+- texto:
+    es: Una transacción lenta haría esperar a todas, aunque no toquen lo mismo
+    en: A slow transaction would make them all wait, even if they do not touch the same
+  correcta: true
+  porque:
+    es: Casi siempre usan datos distintos.
+    en: They nearly always use different data.
+- texto:
+    es: Se perdería la durabilidad de las transacciones que van al final
+    en: The durability of the last transactions would be lost
+  porque:
+    es: No tiene relación con el orden.
+    en: It has nothing to do with the order.
+- texto:
+    es: Ningún SGBD sabe ejecutar una transacción detrás de otra
+    en: No DBMS knows how to run one transaction after another
+  porque:
+    es: Es lo más fácil de hacer.
+    en: It is the easiest thing to do.
+pistas:
+- es: ¿Qué se gana mezclándolas?
+  en: What is gained by mixing them?
+explicacion:
+  es: La [[concurrencia|concurrencia]] aprovecha el tiempo de espera. El trabajo del SGBD es permitirla
+    sin que se note en el resultado.
+  en: '[[concurrencia|Concurrency]] makes use of waiting time. The DBMS''s job is to allow it without
+    it showing in the result.'

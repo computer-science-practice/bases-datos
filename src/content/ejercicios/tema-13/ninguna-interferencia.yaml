@@ -1,0 +1,73 @@
+tipo: test
+dificultad: media
+conceptos:
+- reconocer-la-interferencia
+enunciado:
+  es: '¿Qué interferencia hay aquí?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 | W(A) |   |
+
+    | 3 | COMMIT |   |
+
+    | 4 |   | R(A) |
+
+    | 5 |   | W(A) |
+
+    | 6 |   | COMMIT |'
+  en: 'Which interference is there here?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 | W(A) |   |
+
+    | 3 | COMMIT |   |
+
+    | 4 |   | R(A) |
+
+    | 5 |   | W(A) |
+
+    | 6 |   | COMMIT |'
+opciones:
+- texto:
+    es: Ninguna
+    en: None
+  correcta: true
+  porque:
+    es: T2 empieza cuando T1 ha terminado.
+    en: T2 starts when T1 has finished.
+- texto:
+    es: Lectura no confirmada
+    en: Dirty read
+  porque:
+    es: T1 ya ha confirmado cuando T2 lee.
+    en: T1 has already committed when T2 reads.
+- texto:
+    es: Actualización perdida
+    en: Lost update
+  porque:
+    es: T2 lee el valor que ha escrito T1 y parte de él.
+    en: T2 reads the value T1 wrote and starts from it.
+- texto:
+    es: Lectura no repetible
+    en: Non-repeatable read
+  porque:
+    es: Ninguna lee A dos veces.
+    en: Neither reads A twice.
+pistas:
+- es: ¿Se solapan en algún momento?
+  en: Do they overlap at any point?
+explicacion:
+  es: 'Van en fila, una detrás de otra: así nunca hay [[reconocer-la-interferencia|interferencias]].'
+  en: 'They go in a row, one after the other: that way there is never [[reconocer-la-interferencia|interference]].'

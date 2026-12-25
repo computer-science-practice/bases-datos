@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- transaccion
+enunciado:
+  es: Una transacción tiene cuatro instrucciones y el servidor se cae después de la tercera. ¿Qué queda
+    hecho al volver a arrancar?
+  en: A transaction has four statements and the server goes down after the third. What remains done when
+    it starts again?
+opciones:
+- texto:
+    es: Nada de esa transacción
+    en: Nothing from that transaction
+  correcta: true
+  porque:
+    es: No llegó a confirmarse.
+    en: It was never committed.
+- texto:
+    es: 'Las cuatro: la última se termina al arrancar'
+    en: 'All four: the last one is finished on starting'
+  porque:
+    es: El SGBD no sabe qué venía después.
+    en: The DBMS does not know what came next.
+- texto:
+    es: Solo la primera
+    en: Only the first
+  porque:
+    es: No hay término medio.
+    en: There is no middle ground.
+- texto:
+    es: Las tres primeras
+    en: The first three
+  porque:
+    es: Quedaría a medias, y es justo lo que se evita.
+    en: It would be left halfway, which is exactly what is avoided.
+pistas:
+- es: O todas o ninguna.
+  en: All or none.
+explicacion:
+  es: Una [[transaccion|transacción]] sin `COMMIT` se deshace entera.
+  en: A [[transaccion|transaction]] without `COMMIT` is undone entirely.
