@@ -1,0 +1,7 @@
+nombre: { es: "WITH", en: "WITH" }
+tipo: teorema
+definicion:
+  es: "Pone nombre a una subconsulta antes de usarla, y se puede usar varias veces en la misma consulta."
+  en: "Names a subquery before using it, and it can be used several times in the same query."
+alias: { es: ["CTE", "expresión de tabla común"], en: ["CTE", "common table expression"] }
+relacionados: [subconsulta-en-from, encadenar-operaciones]

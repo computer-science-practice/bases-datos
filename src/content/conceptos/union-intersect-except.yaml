@@ -1,0 +1,7 @@
+nombre: { es: "UNION, INTERSECT y EXCEPT", en: "UNION, INTERSECT and EXCEPT" }
+tipo: teorema
+definicion:
+  es: "Unión, intersección y diferencia de dos consultas con columnas compatibles. Quitan las repetidas; `UNION ALL`, no."
+  en: "Union, intersection and difference of two queries with compatible columns. They remove repeats; `UNION ALL` does not."
+alias: { es: ["MINUS", "UNION ALL"], en: ["MINUS", "UNION ALL"] }
+relacionados: [union-interseccion-diferencia, relaciones-compatibles]

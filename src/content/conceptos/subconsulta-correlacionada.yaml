@@ -1,0 +1,6 @@
+nombre: { es: "Subconsulta correlacionada", en: "Correlated subquery" }
+tipo: definicion
+definicion:
+  es: "Usa una columna de la consulta de fuera, así que su resultado depende de cada fila."
+  en: "It uses a column of the outer query, so its result depends on each row."
+relacionados: [exists, el-mejor-de-cada-grupo]

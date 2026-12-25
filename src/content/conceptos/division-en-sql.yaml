@@ -1,0 +1,6 @@
+nombre: { es: "La división en SQL", en: "Division in SQL" }
+tipo: metodo
+definicion:
+  es: "\"Está en todos\" se escribe como \"no existe ninguno en el que no esté\", con dos `NOT EXISTS`."
+  en: "\"They are in all\" is written as \"there is none in which they are not\", with two `NOT EXISTS`."
+relacionados: [division, division-con-operaciones-basicas, exists, division-contando]

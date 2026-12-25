@@ -1,0 +1,6 @@
+nombre: { es: "Del álgebra a SQL", en: "From algebra to SQL" }
+tipo: regla
+definicion:
+  es: "π es `SELECT DISTINCT`; σ, `WHERE`; ⋈, `JOIN … ON`; ∪, ∩ y −, `UNION`, `INTERSECT` y `EXCEPT`."
+  en: "π is `SELECT DISTINCT`; σ, `WHERE`; ⋈, `JOIN … ON`; ∪, ∩ and −, `UNION`, `INTERSECT` and `EXCEPT`."
+relacionados: [algebra-relacional, select-from-where, join-on]

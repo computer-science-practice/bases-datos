@@ -1,0 +1,272 @@
+---
+title: 'Topic 9. Subqueries, and from algebra to SQL'
+description: 'Queries inside queries: IN, EXISTS, WITH, UNION and EXCEPT, questions with "all" and going from algebra to SQL.'
+sidebar:
+  label: '9. Subqueries, and from algebra to SQL'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Which races cost more than the average? Answering takes two steps: calculating the average and comparing each price with it. With what we have seen so far we would have to write two queries and copy the number from one into the other.
+
+SQL lets you put one query inside another. That also solves questions with "none", with "all" and with "the best of each group", which have been left pending.
+
+## A value calculated by another query
+
+<Explica concepto="subconsulta-escalar">
+
+A **subquery** is a query in brackets inside another. If it gives a single row with a single column, it can be used where a value would go:
+
+```sql
+SELECT name, price
+FROM race
+WHERE price > (SELECT avg(price) FROM race);
+```
+
+The average is 18,75, and "Entre pinos" and "Cinco lagunas" come out. This also gives "the most expensive": `WHERE price = (SELECT max(price) FROM race)`, which gives all those that tie.
+
+If the subquery gives more than one row, there is an error. If it gives none, it counts as a null.
+
+</Explica>
+
+## Belonging to a list
+
+<Explica concepto="in-con-subconsulta">
+
+If the subquery gives one column with many rows, `IN` is used: is the value in that list?
+
+```sql
+SELECT name
+FROM runner
+WHERE number IN (SELECT runner FROM entry WHERE race = 'NOC');
+```
+
+They are Alba, Bruno and Carla. It can also be done with a `JOIN`, but `IN` has an advantage: each runner comes out once at most, without `DISTINCT`. On the other hand, only columns of the outer table can be shown.
+
+`NOT IN` asks the opposite: those that are not in the list.
+
+</Explica>
+
+<Explica concepto="not-in-y-nulos">
+
+`NOT IN` has a trap. Which clubs have no runners?
+
+```sql
+SELECT name
+FROM club
+WHERE code NOT IN (SELECT club FROM runner);
+```
+
+Llanura should come out, and **nothing** does. There are nulls in the list, because of Carla and Fidel. "LLA is not in the list" requires LLA to be different from all of them, and with a null that is not known. The result is unknown, and the row does not pass.
+
+It is fixed by removing the nulls from the list, `WHERE club IS NOT NULL`, or with `NOT EXISTS`.
+
+</Explica>
+
+<Explica concepto="any-y-all">
+
+Two more words for comparing with a list:
+
+- `price > ALL (…)`: greater than **all** of them.
+- `price > ANY (…)`: greater than **some** of them.
+
+`= ANY` is the same as `IN`, and `<> ALL`, the same as `NOT IN`. If the list is empty, `ALL` is always met and `ANY`, never.
+
+</Explica>
+
+## Asking whether it exists
+
+<Explica concepto="exists">
+
+`EXISTS` asks whether the subquery gives **some** row. The clubs with some runner:
+
+```sql
+SELECT k.name
+FROM club k
+WHERE EXISTS (SELECT *
+              FROM runner c
+              WHERE c.club = k.code);
+```
+
+With `NOT EXISTS` those with none come out: Llanura. Nulls are no trouble here, because all that counts is whether there are rows or not. It does not matter what you put in the inner `SELECT`.
+
+</Explica>
+
+<Explica concepto="subconsulta-correlacionada">
+
+The `EXISTS` subquery uses `k.code`, which belongs to the outer query. It is called **correlated**: its result depends on the row being looked at outside, as if it were repeated for each club.
+
+The earlier ones were not: the average is calculated once and is valid for all the rows.
+
+</Explica>
+
+<Explica concepto="el-mejor-de-cada-grupo">
+
+A correlated subquery gives **the best of each group**. Who won each race?
+
+```sql
+SELECT i.race, i.runner, i.minutes
+FROM entry i
+WHERE i.minutes = (SELECT min(x.minutes)
+                   FROM entry x
+                   WHERE x.race = i.race);
+```
+
+| race | runner | minutes |
+|---|---|---|
+| PUE | 3 | 45.2 |
+| PIN | 4 | 98.5 |
+| NOC | 3 | 21.0 |
+
+For each entry the best time **of its race** is calculated and compared. With `GROUP BY` we only knew the time, not whose it was.
+
+</Explica>
+
+## A query as if it were a table
+
+<Explica concepto="subconsulta-en-from">
+
+The result of a query is a table, so it can go in `FROM`, with an alias. It is useful for summarising twice. The average number of entries per race:
+
+```sql
+SELECT avg(t.how_many)
+FROM (SELECT race, count(*) AS how_many
+      FROM entry
+      GROUP BY race) t;
+```
+
+First the counts come out, 4, 3 and 3, and then their average, 3,33. It is what could not be done with `avg(count(*))`.
+
+</Explica>
+
+<Explica concepto="with">
+
+`WITH` does the same, but reads better: it names the subquery before using it. The race, or races, with the most entries:
+
+```sql
+WITH tally AS (
+  SELECT race, count(*) AS how_many
+  FROM entry
+  GROUP BY race
+)
+SELECT race
+FROM tally
+WHERE how_many = (SELECT max(how_many) FROM tally);
+```
+
+Besides, `tally` is used twice and written once. It is like the intermediate results with ← in algebra.
+
+</Explica>
+
+## Set operations
+
+<Explica concepto="union-intersect-except">
+
+The algebra's set operations are written between two queries:
+
+| Algebra | SQL |
+|---|---|
+| R ∪ S | `UNION` |
+| R ∩ S | `INTERSECT` |
+| R − S | `EXCEPT` |
+
+```sql
+SELECT runner FROM entry WHERE race = 'PUE'
+EXCEPT
+SELECT runner FROM entry WHERE race = 'PIN';
+```
+
+It gives 2 and 3. Both queries must have the same number of columns and compatible types. All three **remove repeated rows**; `UNION ALL` keeps them all, and is faster.
+
+An `ORDER BY` goes at the end and sorts the whole result.
+
+</Explica>
+
+## Questions with "all"
+
+<Explica concepto="division-en-sql">
+
+SQL has no division. Which runners are in **all** the races in Zamora? The sentence is turned round: those for whom there does **not exist** a race in Zamora in which they are **not**.
+
+```sql
+SELECT r.name
+FROM runner r
+WHERE NOT EXISTS (
+  SELECT *
+  FROM race c
+  WHERE c.city = 'Zamora'
+    AND NOT EXISTS (
+      SELECT *
+      FROM entry i
+      WHERE i.race = c.code
+        AND i.runner = r.number));
+```
+
+Alba, Bruno and Carla come out. The middle query looks for races that the runner is missing. If there are none, they are in all of them.
+
+</Explica>
+
+<Explica concepto="division-contando">
+
+There is another way, by counting: they are the ones who have **as many** races in Zamora as there are in total.
+
+```sql
+SELECT i.runner
+FROM entry i
+JOIN race c ON c.code = i.race
+WHERE c.city = 'Zamora'
+GROUP BY i.runner
+HAVING count(*) = (SELECT count(*) FROM race WHERE city = 'Zamora');
+```
+
+It is shorter. It requires that the same race cannot be counted twice; here the primary key guarantees it. And if there were no races in Zamora it would give nobody, while the double negation would give everybody.
+
+</Explica>
+
+## From algebra to SQL
+
+<Explica concepto="del-algebra-a-sql">
+
+Now everything can be translated:
+
+| Algebra | SQL |
+|---|---|
+| `π[a, b](R)` | `SELECT DISTINCT a, b FROM r` |
+| `σ[C](R)` | `SELECT * FROM r WHERE c` |
+| R × S | `r CROSS JOIN s` |
+| R ⋈[C] S | `r JOIN s ON c` |
+| R ⟕[C] S | `r LEFT JOIN s ON c` |
+| `ρ[x](R)` | `r x`, an alias |
+| R ∪ S, R ∩ S, R − S | `UNION`, `INTERSECT`, `EXCEPT` |
+| R ÷ S | Double `NOT EXISTS`, or counting |
+
+The basic difference is that an SQL table can have repeated rows, and a relation cannot. That is why projection needs `DISTINCT`.
+
+In the other direction not everything can be done: counting, adding and sorting are not in the algebra we have seen.
+
+</Explica>
+
+## Which one to choose?
+
+<Explica concepto="elegir-la-forma-de-la-consulta">
+
+The same question can be written in several ways. To decide:
+
+- Do columns from both tables have to be shown? `JOIN`.
+- Are you only checking whether it is there or exists? `IN` or `EXISTS`.
+- "None", "never"? `NOT EXISTS`, `EXCEPT` or `LEFT JOIN … IS NULL`. Avoid `NOT IN` if there may be nulls.
+- Are you comparing with an average or a maximum? Subquery.
+- Are you summarising twice? `WITH`.
+
+First write the one that is easy to understand. The DBMS usually finds the same path for all of them.
+
+</Explica>
+
+## To practise
+
+1. Get the runners who are younger than the average age.
+2. Get the races nobody has entered, in three different ways.
+3. Get, for each city, the name of its most expensive race.
+4. Get the runners who have only entered races in Zamora.
+5. Write in SQL the division `R ÷ S` to find which races have an entry from some runner of **all** the clubs that have runners.

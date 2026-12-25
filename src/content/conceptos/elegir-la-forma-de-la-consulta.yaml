@@ -1,0 +1,6 @@
+nombre: { es: "Elegir la forma de una consulta", en: "Choosing the form of a query" }
+tipo: metodo
+definicion:
+  es: "`JOIN` para enseñar columnas de varias tablas; `IN` o `EXISTS` para comprobar; `NOT EXISTS` para \"ninguno\"; subconsulta para comparar con un resumen."
+  en: "`JOIN` to show columns from several tables; `IN` or `EXISTS` to check; `NOT EXISTS` for \"none\"; a subquery to compare with a summary."
+relacionados: [join-on, exists, with]

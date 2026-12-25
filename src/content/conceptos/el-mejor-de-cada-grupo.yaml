@@ -1,0 +1,9 @@
+nombre: { es: "El mejor de cada grupo", en: "The best of each group" }
+tipo: metodo
+definicion:
+  es: "Se compara cada fila con el mínimo o el máximo de su grupo, calculado con una subconsulta correlacionada."
+  en: "Each row is compared with the minimum or maximum of its group, calculated with a correlated subquery."
+relacionados: [subconsulta-correlacionada, group-by]
+errores:
+  - es: "Olvidar la condición que une las dos copias: se compara con el mejor de toda la tabla."
+    en: "Forgetting the condition that links the two copies: it is compared with the best in the whole table."

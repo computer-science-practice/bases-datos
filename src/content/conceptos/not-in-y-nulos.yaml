@@ -1,0 +1,6 @@
+nombre: { es: "NOT IN y los nulos", en: "NOT IN and nulls" }
+tipo: regla
+definicion:
+  es: "Si la lista tiene un nulo, `NOT IN` no deja pasar ninguna fila. Se quitan los nulos o se usa `NOT EXISTS`."
+  en: "If the list has a null, `NOT IN` lets no row through. Remove the nulls or use `NOT EXISTS`."
+relacionados: [in-con-subconsulta, logica-de-tres-valores, exists]

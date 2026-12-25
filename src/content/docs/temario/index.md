@@ -21,7 +21,7 @@ Explicación completa de cada tema de la asignatura.
 6. [Consultar una tabla](tema-6/)
 7. [Agrupar y resumir](tema-7/)
 8. [Combinar tablas](tema-8/)
-9. Subconsultas, y del álgebra a SQL
+9. [Subconsultas, y del álgebra a SQL](tema-9/)
 
 ## Programar en la base de datos
 

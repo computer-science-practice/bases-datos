@@ -1,0 +1,6 @@
+nombre: { es: "La división contando", en: "Division by counting" }
+tipo: metodo
+definicion:
+  es: "Se cuenta en cuántos está cada uno y se compara con el total. No se puede contar dos veces el mismo."
+  en: "Count how many each one is in and compare it with the total. The same one must not be counted twice."
+relacionados: [division-en-sql, having]

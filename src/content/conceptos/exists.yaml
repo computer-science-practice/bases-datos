@@ -1,0 +1,6 @@
+nombre: { es: "EXISTS y NOT EXISTS", en: "EXISTS and NOT EXISTS" }
+tipo: teorema
+definicion:
+  es: "`EXISTS` se cumple si la subconsulta da alguna fila; `NOT EXISTS`, si no da ninguna. No le afectan los nulos."
+  en: "`EXISTS` is met if the subquery gives some row; `NOT EXISTS`, if it gives none. Nulls do not affect it."
+relacionados: [subconsulta-correlacionada, not-in-y-nulos, filas-sin-pareja]

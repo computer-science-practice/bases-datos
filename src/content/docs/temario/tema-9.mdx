@@ -1,0 +1,272 @@
+---
+title: 'Tema 9. Subconsultas, y del álgebra a SQL'
+description: 'Consultas dentro de consultas: IN, EXISTS, WITH, UNION y EXCEPT, los "todos" y el paso del álgebra a SQL.'
+sidebar:
+  label: '9. Subconsultas, y del álgebra a SQL'
+  order: 9
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+¿Qué carreras cuestan más que la media? Para contestar hacen falta dos pasos: calcular la media y comparar cada precio con ella. Con lo visto hasta ahora habría que escribir dos consultas y copiar el número de una en la otra.
+
+SQL permite poner una consulta dentro de otra. Con eso se resuelven también las preguntas con "ninguno", con "todos" y con "el mejor de cada grupo", que han ido quedando pendientes.
+
+## Un valor calculado por otra consulta
+
+<Explica concepto="subconsulta-escalar">
+
+Una **subconsulta** es una consulta entre paréntesis dentro de otra. Si da una sola fila con una sola columna, se puede usar donde iría un valor:
+
+```sql
+SELECT nombre, precio
+FROM carrera
+WHERE precio > (SELECT avg(precio) FROM carrera);
+```
+
+La media es 18,75, y salen "Entre pinos" y "Cinco lagunas". Con esto se hace también "la más cara": `WHERE precio = (SELECT max(precio) FROM carrera)`, que da todas las que empatan.
+
+Si la subconsulta da más de una fila, hay un error. Si no da ninguna, vale como un nulo.
+
+</Explica>
+
+## Pertenecer a una lista
+
+<Explica concepto="in-con-subconsulta">
+
+Si la subconsulta da una columna con muchas filas, se usa `IN`: ¿está el valor en esa lista?
+
+```sql
+SELECT nombre
+FROM corredor
+WHERE numero IN (SELECT corredor FROM inscripcion WHERE carrera = 'NOC');
+```
+
+Son Alba, Bruno y Carla. Con un `JOIN` también se puede, pero `IN` tiene una ventaja: cada corredor sale una vez como mucho, sin `DISTINCT`. En cambio, solo se pueden enseñar columnas de la tabla de fuera.
+
+`NOT IN` pregunta lo contrario: los que no están en la lista.
+
+</Explica>
+
+<Explica concepto="not-in-y-nulos">
+
+`NOT IN` tiene una trampa. ¿Qué clubes no tienen corredores?
+
+```sql
+SELECT nombre
+FROM club
+WHERE codigo NOT IN (SELECT club FROM corredor);
+```
+
+Debería salir Llanura, y no sale **nada**. En la lista hay nulos, por Carla y Fidel. "LLA no está en la lista" exige que LLA sea distinto de todos, y con un nulo no se sabe. El resultado es desconocido, y la fila no pasa.
+
+Se arregla quitando los nulos de la lista, `WHERE club IS NOT NULL`, o con `NOT EXISTS`.
+
+</Explica>
+
+<Explica concepto="any-y-all">
+
+Dos palabras más para comparar con una lista:
+
+- `precio > ALL (…)`: mayor que **todos**.
+- `precio > ANY (…)`: mayor que **alguno**.
+
+`= ANY` es lo mismo que `IN`, y `<> ALL`, lo mismo que `NOT IN`. Si la lista está vacía, `ALL` se cumple siempre y `ANY`, nunca.
+
+</Explica>
+
+## Preguntar si existe
+
+<Explica concepto="exists">
+
+`EXISTS` pregunta si la subconsulta da **alguna** fila. Los clubes con algún corredor:
+
+```sql
+SELECT k.nombre
+FROM club k
+WHERE EXISTS (SELECT *
+              FROM corredor c
+              WHERE c.club = k.codigo);
+```
+
+Con `NOT EXISTS` salen los que no tienen ninguno: Llanura. Aquí los nulos no molestan, porque solo se cuenta si hay filas o no. Da igual lo que se ponga en el `SELECT` de dentro.
+
+</Explica>
+
+<Explica concepto="subconsulta-correlacionada">
+
+La subconsulta de `EXISTS` usa `k.codigo`, que es de la consulta de fuera. Se llama **correlacionada**: su resultado depende de la fila que se esté mirando fuera, como si se repitiera para cada club.
+
+Las de antes no lo eran: la media se calcula una vez y vale para todas las filas.
+
+</Explica>
+
+<Explica concepto="el-mejor-de-cada-grupo">
+
+Con una subconsulta correlacionada sale **el mejor de cada grupo**. ¿Quién ganó cada carrera?
+
+```sql
+SELECT i.carrera, i.corredor, i.minutos
+FROM inscripcion i
+WHERE i.minutos = (SELECT min(x.minutos)
+                   FROM inscripcion x
+                   WHERE x.carrera = i.carrera);
+```
+
+| carrera | corredor | minutos |
+|---|---|---|
+| PUE | 3 | 45.2 |
+| PIN | 4 | 98.5 |
+| NOC | 3 | 21.0 |
+
+Para cada inscripción se calcula el mejor tiempo **de su carrera**, y se compara. Con `GROUP BY` solo se sabía el tiempo, no de quién era.
+
+</Explica>
+
+## Una consulta como si fuera una tabla
+
+<Explica concepto="subconsulta-en-from">
+
+El resultado de una consulta es una tabla, así que puede ir en `FROM`, con un alias. Sirve para resumir dos veces. La media de inscritos por carrera:
+
+```sql
+SELECT avg(t.cuantos)
+FROM (SELECT carrera, count(*) AS cuantos
+      FROM inscripcion
+      GROUP BY carrera) t;
+```
+
+Primero salen los recuentos, 4, 3 y 3, y después su media, 3,33. Es lo que no se podía hacer con `avg(count(*))`.
+
+</Explica>
+
+<Explica concepto="with">
+
+`WITH` hace lo mismo, pero se lee mejor: pone nombre a la subconsulta antes de usarla. La carrera, o carreras, con más inscritos:
+
+```sql
+WITH recuento AS (
+  SELECT carrera, count(*) AS cuantos
+  FROM inscripcion
+  GROUP BY carrera
+)
+SELECT carrera
+FROM recuento
+WHERE cuantos = (SELECT max(cuantos) FROM recuento);
+```
+
+Además, `recuento` se usa dos veces y se escribe una. Es como los resultados intermedios con ← del álgebra.
+
+</Explica>
+
+## Operaciones de conjuntos
+
+<Explica concepto="union-intersect-except">
+
+Las operaciones de conjuntos del álgebra se escriben entre dos consultas:
+
+| Álgebra | SQL |
+|---|---|
+| R ∪ S | `UNION` |
+| R ∩ S | `INTERSECT` |
+| R − S | `EXCEPT` |
+
+```sql
+SELECT corredor FROM inscripcion WHERE carrera = 'PUE'
+EXCEPT
+SELECT corredor FROM inscripcion WHERE carrera = 'PIN';
+```
+
+Da 2 y 3. Las dos consultas tienen que tener el mismo número de columnas y tipos compatibles. Las tres **quitan las filas repetidas**; con `UNION ALL` se conservan todas, y es más rápido.
+
+Un `ORDER BY` va al final y ordena el resultado entero.
+
+</Explica>
+
+## Las preguntas con "todos"
+
+<Explica concepto="division-en-sql">
+
+SQL no tiene división. ¿Qué corredores están en **todas** las carreras de Zamora? Se le da la vuelta a la frase: aquellos para los que **no existe** una carrera de Zamora en la que **no** estén.
+
+```sql
+SELECT r.nombre
+FROM corredor r
+WHERE NOT EXISTS (
+  SELECT *
+  FROM carrera c
+  WHERE c.ciudad = 'Zamora'
+    AND NOT EXISTS (
+      SELECT *
+      FROM inscripcion i
+      WHERE i.carrera = c.codigo
+        AND i.corredor = r.numero));
+```
+
+Salen Alba, Bruno y Carla. La consulta del medio busca carreras que le falten a ese corredor. Si no hay ninguna, está en todas.
+
+</Explica>
+
+<Explica concepto="division-contando">
+
+Hay otra forma, contando: son los que tienen **tantas** carreras de Zamora como hay en total.
+
+```sql
+SELECT i.corredor
+FROM inscripcion i
+JOIN carrera c ON c.codigo = i.carrera
+WHERE c.ciudad = 'Zamora'
+GROUP BY i.corredor
+HAVING count(*) = (SELECT count(*) FROM carrera WHERE ciudad = 'Zamora');
+```
+
+Es más corta. Exige que no se pueda contar dos veces la misma carrera; aquí lo asegura la clave primaria. Y si no hubiera ninguna carrera en Zamora no daría a nadie, mientras que la doble negación daría a todos.
+
+</Explica>
+
+## Del álgebra a SQL
+
+<Explica concepto="del-algebra-a-sql">
+
+Ya se puede traducir todo:
+
+| Álgebra | SQL |
+|---|---|
+| `π[a, b](R)` | `SELECT DISTINCT a, b FROM r` |
+| `σ[C](R)` | `SELECT * FROM r WHERE c` |
+| R × S | `r CROSS JOIN s` |
+| R ⋈[C] S | `r JOIN s ON c` |
+| R ⟕[C] S | `r LEFT JOIN s ON c` |
+| `ρ[x](R)` | `r x`, un alias |
+| R ∪ S, R ∩ S, R − S | `UNION`, `INTERSECT`, `EXCEPT` |
+| R ÷ S | Doble `NOT EXISTS`, o contar |
+
+La diferencia de fondo es que una tabla de SQL puede tener filas repetidas, y una relación no. Por eso la proyección necesita `DISTINCT`.
+
+En el otro sentido no todo se puede: contar, sumar y ordenar no están en el álgebra que hemos visto.
+
+</Explica>
+
+## ¿Cuál elegir?
+
+<Explica concepto="elegir-la-forma-de-la-consulta">
+
+Una misma pregunta se puede escribir de varias formas. Para decidir:
+
+- ¿Hay que enseñar columnas de las dos tablas? `JOIN`.
+- ¿Solo se comprueba si está o si existe? `IN` o `EXISTS`.
+- ¿"Ninguno", "nunca"? `NOT EXISTS`, `EXCEPT` o `LEFT JOIN … IS NULL`. Evita `NOT IN` si puede haber nulos.
+- ¿Se compara con una media o un máximo? Subconsulta.
+- ¿Se resume dos veces? `WITH`.
+
+Escribe primero la que se entienda. El SGBD suele encontrar el mismo camino para todas.
+
+</Explica>
+
+## Para practicar
+
+1. Saca los corredores más jóvenes que la media de edad.
+2. Saca las carreras a las que no se ha apuntado nadie, de tres formas distintas.
+3. Saca, para cada ciudad, el nombre de su carrera más cara.
+4. Saca los corredores que solo se han apuntado a carreras de Zamora.
+5. Escribe en SQL la división `R ÷ S` para saber qué carreras tienen inscrito a algún corredor de **todos** los clubes que tienen corredores.

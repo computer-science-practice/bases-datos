@@ -21,7 +21,7 @@ A full explanation of each topic in the subject.
 6. [Querying one table](tema-6/)
 7. [Grouping and summarising](tema-7/)
 8. [Joining tables](tema-8/)
-9. Subqueries, and from algebra to SQL
+9. [Subqueries, and from algebra to SQL](tema-9/)
 
 ## Programming in the database
 

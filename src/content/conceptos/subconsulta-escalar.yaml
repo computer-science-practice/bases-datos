@@ -1,0 +1,13 @@
+nombre: { es: "Subconsulta de un valor", en: "Single-value subquery" }
+tipo: teorema
+definicion:
+  es: "Consulta entre paréntesis que da una fila y una columna. Se usa donde iría un valor."
+  en: "Query in brackets that gives one row and one column. It is used where a value would go."
+ejemplo:
+  es: "`WHERE precio = (SELECT max(precio) FROM carrera)`."
+  en: "`WHERE price = (SELECT max(price) FROM race)`."
+alias: { es: ["subconsulta escalar"], en: ["scalar subquery"] }
+relacionados: [in-con-subconsulta, subconsulta-correlacionada]
+errores:
+  - es: "Que dé varias filas: con `=` es un error."
+    en: "Getting several rows: with `=` it is an error."
