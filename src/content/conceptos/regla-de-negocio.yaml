@@ -1,0 +1,9 @@
+nombre: { es: "Regla de negocio", en: "Business rule" }
+tipo: definicion
+definicion:
+  es: "Condición que los datos tienen que cumplir porque así funciona la organización."
+  en: "Condition that the data must meet because that is how the organisation works."
+relacionados: [declarar-o-programar, restriccion-check]
+errores:
+  - es: "Vigilarla solo en el programa: basta con que otro programa la olvide."
+    en: "Watching it only in the program: it is enough for another program to forget it."

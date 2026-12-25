@@ -27,7 +27,7 @@ A full explanation of each topic in the subject.
 
 10. [Stored procedures](tema-10/)
 11. [Triggers](tema-11/)
-12. Constraint, trigger or procedure?
+12. [Constraint, trigger or procedure?](tema-12/)
 
 ## Transactions
 

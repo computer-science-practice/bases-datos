@@ -1,0 +1,6 @@
+nombre: { es: "Cuándo un procedimiento", en: "When a procedure" }
+tipo: regla
+definicion:
+  es: "Cuando alguien pide una operación con varios pasos. No obliga a nadie a usarlo."
+  en: "When someone asks for an operation with several steps. It does not force anyone to use it."
+relacionados: [procedimiento-almacenado, combinar-mecanismos]

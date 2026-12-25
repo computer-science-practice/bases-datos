@@ -27,7 +27,7 @@ Explicación completa de cada tema de la asignatura.
 
 10. [Procedimientos almacenados](tema-10/)
 11. [Disparadores](tema-11/)
-12. ¿Restricción, disparador o procedimiento?
+12. [¿Restricción, disparador o procedimiento?](tema-12/)
 
 ## Transacciones
 

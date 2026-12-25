@@ -1,0 +1,6 @@
+nombre: { es: "Vista antes que dato guardado", en: "View rather than saved data" }
+tipo: regla
+definicion:
+  es: "Lo que se puede calcular con otras filas se calcula al consultar; solo se guarda si se ha medido que hace falta."
+  en: "What can be calculated from other rows is calculated when querying; it is only saved if it has been measured to be necessary."
+relacionados: [varios-sucesos, columna-generada, { id: diseno-bases-datos/vista, nombre: { es: "Vista", en: "View" } }]

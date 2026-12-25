@@ -1,0 +1,6 @@
+nombre: { es: "Combinar los mecanismos", en: "Combining the mechanisms" }
+tipo: metodo
+definicion:
+  es: "El procedimiento ofrece una forma cómoda de hacer la operación; las restricciones y los disparadores garantizan que nadie se salta las reglas."
+  en: "The procedure offers a convenient way to do the operation; constraints and triggers guarantee that nobody gets around the rules."
+relacionados: [elegir-el-mecanismo, cuando-un-procedimiento]

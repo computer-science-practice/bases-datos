@@ -1,0 +1,181 @@
+---
+title: 'Topic 12. Constraint, trigger or procedure?'
+description: 'What a constraint can and cannot guarantee, and how to choose between a constraint, a generated column, a unique index, a trigger and a procedure.'
+sidebar:
+  label: '12. Constraint, trigger or procedure?'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+A race cannot cost less than zero euros. Nor admit more people than places. Nor be held on the same day as another in the same city. Nor drop in price once someone has entered.
+
+They are four rules, and all four could be written with triggers. It would be a mistake: for two of them one line is enough. This topic is about choosing well.
+
+## Rules and where to put them
+
+<Explica concepto="regla-de-negocio">
+
+A **business rule** is a condition that the data must meet because that is how the organisation works: "a runner does not enter the same race twice".
+
+It can be watched in two places:
+
+- In **each program**. It is enough for one to forget, or for someone to go directly into the database, for the rule to be broken.
+- In the **database**. It is written once and nobody gets around it.
+
+What must always be met goes in the database. The program can also check it, to warn earlier and with a clearer message.
+
+</Explica>
+
+<Explica concepto="declarar-o-programar">
+
+Inside the database there are two ways:
+
+- **Declaring**: you say *what* must be met and the DBMS takes care of the rest. These are types, `NOT NULL`, `CHECK`, `UNIQUE`, `PRIMARY KEY` and `FOREIGN KEY`.
+- **Programming**: you write *how* to check it. These are triggers and procedures.
+
+What is declared is shorter, has no programming mistakes and works for any change. Besides, when a constraint is added the DBMS checks the rows that were **already there**. A trigger only looks at what comes afterwards.
+
+</Explica>
+
+## How far a CHECK goes
+
+<Explica concepto="limites-de-un-check">
+
+A `CHECK` looks at **a single row** and only at how it **ends up**. That is why it cannot:
+
+- Look at other rows or other tables: "no more entries than places".
+- Compare with the previous value: "the price does not go down".
+- Do something: it only accepts or rejects.
+
+PostgreSQL does not allow a subquery inside a `CHECK`. It can be dodged by calling a function that queries other tables, but it is not advisable: if those other tables change, the `CHECK` is not checked again.
+
+</Explica>
+
+<Explica concepto="aserciones">
+
+The SQL standard has a statement for rules across several tables, the **assertion**: `CREATE ASSERTION`. The most widely used DBMSs have not adopted it, because checking it on each change can be very costly. Those rules are done with triggers.
+
+</Explica>
+
+## More things that can be declared
+
+Before programming, it is worth knowing three more resources.
+
+<Explica concepto="unique-de-varias-columnas">
+
+Many rules of the kind "there cannot be two…" are a `UNIQUE` over several columns. There cannot be two races on the same day in the same city:
+
+```sql
+ALTER TABLE race
+ADD CONSTRAINT one_per_day UNIQUE (city, day);
+```
+
+</Explica>
+
+<Explica concepto="indice-unico-parcial">
+
+Others are unique only **sometimes**. A club has many runners, but only one captain:
+
+```sql
+ALTER TABLE runner ADD captain boolean NOT NULL DEFAULT false;
+
+CREATE UNIQUE INDEX one_captain
+ON runner (club)
+WHERE captain;
+```
+
+It is a **partial unique index**: it does not let `club` be repeated, but only among the rows that meet the `WHERE`. It exists in PostgreSQL and in other DBMSs, though not in all.
+
+</Explica>
+
+<Explica concepto="columna-generada">
+
+A **generated column** is calculated from others in **its own row**:
+
+```sql
+ALTER TABLE race
+ADD price_per_km numeric(6, 2)
+GENERATED ALWAYS AS (price / distance) STORED;
+```
+
+`STORED` means that it is saved. If the price changes, the DBMS calculates it again. Nobody can write to it, so it never ceases to match.
+
+</Explica>
+
+<Explica concepto="vista-antes-que-dato-derivado">
+
+If the data comes from **other rows**, such as the number of people entered, the generated column does not work. The first choice is to calculate it when querying, with a `count`. If it is used a lot, it is given a name with a view: a saved query that is used like a table.
+
+```sql
+CREATE VIEW occupancy AS
+SELECT code, places, count(runner) AS entered
+FROM race
+LEFT JOIN entry ON race = code
+GROUP BY code, places;
+```
+
+Saving it in a column and keeping it with triggers only pays off if it is queried very heavily and counting has been measured to be slow.
+
+</Explica>
+
+## When to program
+
+<Explica concepto="cuando-un-disparador">
+
+A **trigger** is the answer when something must **always** happen, whoever changes the data, and it cannot be declared:
+
+- Rules that look at other rows or tables.
+- Rules that compare the before and the after.
+- Keeping a history.
+- Derived data that must be saved.
+
+</Explica>
+
+<Explica concepto="cuando-un-procedimiento">
+
+A **procedure** is the answer when someone **asks for** an operation with several steps: moving an entry from one race to another, renumbering the bibs, closing a race.
+
+It imposes nothing: whoever writes a direct `UPDATE` gets around it. For it to be the only way, the permissions on the tables must be removed and only the one to call it given.
+
+</Explica>
+
+## How to choose
+
+<Explica concepto="elegir-el-mecanismo">
+
+Ask yourself the questions in this order and keep the first answer that works:
+
+| Question | Mechanism |
+|---|---|
+| Which values are valid in a column? | The type and `NOT NULL` |
+| Can it be seen by looking only at the row? | `CHECK` |
+| Is it "there cannot be two"? | `UNIQUE`, whole or partial |
+| Is it "it must exist in another table"? | `FOREIGN KEY` |
+| Is it calculated from the same row? | Generated column |
+| Is it calculated from other rows? | Query or view |
+| Must it always happen and does not fit the above? | Trigger |
+| Is it an operation someone asks for? | Procedure |
+
+The four rules at the beginning end up like this: the price, a `CHECK`; one race per city and day, a `UNIQUE`; the places and the price that does not go down with people entered, two triggers.
+
+</Explica>
+
+<Explica concepto="combinar-mecanismos">
+
+The usual thing is to **combine them**. A procedure `sign_up` works out the bib and inserts. The primary key prevents repeating a runner, `UNIQUE` prevents repeating a bib, the foreign keys check that they exist and a trigger watches the places. The procedure is the convenience; the rest, the guarantee.
+
+</Explica>
+
+One gap remains. If two people ask for the last place at once, the trigger of one does not yet see the entry of the other, and both may get in. A `UNIQUE` does withstand that case; a trigger that counts does not. That is what the following topics are about.
+
+## To practise
+
+Say what you would use and write it:
+
+1. The bib must be greater than zero.
+2. A runner cannot enter two races on the same day.
+3. A race cannot change city if it already has entries.
+4. We want to know the average speed of each race: distance, record in minutes and kilometres per hour are in the same row.
+5. When a race is closed, the entries without a time are deleted and the closing date is written down.
+6. Why is a trigger not added for the first one?

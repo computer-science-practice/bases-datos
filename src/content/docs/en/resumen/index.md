@@ -27,7 +27,7 @@ A condensed version of each topic, for revision.
 
 10. [Stored procedures](tema-10/)
 11. [Triggers](tema-11/)
-12. Constraint, trigger or procedure?
+12. [Constraint, trigger or procedure?](tema-12/)
 
 ## Transactions
 

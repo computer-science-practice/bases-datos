@@ -1,0 +1,9 @@
+nombre: { es: "Límites de un CHECK", en: "Limits of a CHECK" }
+tipo: regla
+definicion:
+  es: "Mira una sola fila tal como queda: ni otras filas, ni otras tablas, ni el valor de antes."
+  en: "It looks at a single row as it ends up: neither other rows, nor other tables, nor the previous value."
+relacionados: [restriccion-check, cuando-un-disparador]
+errores:
+  - es: "Llamar desde un `CHECK` a una función que consulta otra tabla."
+    en: "Calling from a `CHECK` a function that queries another table."

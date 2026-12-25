@@ -1,0 +1,6 @@
+nombre: { es: "Cuándo un disparador", en: "When a trigger" }
+tipo: regla
+definicion:
+  es: "Cuando algo tiene que pasar siempre y no se puede declarar: mira otras filas, compara el antes y el después o anota un historial."
+  en: "When something must always happen and cannot be declared: it looks at other rows, compares the before and the after or records a history."
+relacionados: [disparador, elegir-el-mecanismo]

@@ -1,0 +1,6 @@
+nombre: { es: "Elegir el mecanismo", en: "Choosing the mechanism" }
+tipo: metodo
+definicion:
+  es: "Por orden: tipo y `NOT NULL`, `CHECK`, `UNIQUE`, clave ajena, columna generada, vista, disparador y procedimiento. Vale el primero que baste."
+  en: "In order: type and `NOT NULL`, `CHECK`, `UNIQUE`, foreign key, generated column, view, trigger and procedure. The first that suffices wins."
+relacionados: [declarar-o-programar, limites-de-un-check, cuando-un-disparador, cuando-un-procedimiento]

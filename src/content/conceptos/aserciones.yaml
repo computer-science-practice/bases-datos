@@ -1,0 +1,7 @@
+nombre: { es: "Aserción", en: "Assertion" }
+tipo: teorema
+definicion:
+  es: "Restricción del estándar de SQL para reglas entre varias tablas. Los SGBD más usados no la tienen."
+  en: "SQL standard constraint for rules across several tables. The most widely used DBMSs do not have it."
+alias: { es: ["CREATE ASSERTION"], en: ["CREATE ASSERTION"] }
+relacionados: [limites-de-un-check, cuando-un-disparador]

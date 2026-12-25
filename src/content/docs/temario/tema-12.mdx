@@ -1,0 +1,181 @@
+---
+title: 'Tema 12. ¿Restricción, disparador o procedimiento?'
+description: 'Qué puede garantizar una restricción y qué no, y cómo elegir entre restricción, columna generada, índice único, disparador y procedimiento.'
+sidebar:
+  label: '12. ¿Restricción, disparador o procedimiento?'
+  order: 12
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Una carrera no puede costar menos de cero euros. Ni admitir más gente que plazas. Ni celebrarse el mismo día que otra en la misma ciudad. Ni bajar de precio cuando ya se ha apuntado alguien.
+
+Son cuatro reglas, y las cuatro se podrían escribir con disparadores. Sería un error: para dos de ellas basta una línea. Este tema trata de elegir bien.
+
+## Reglas y dónde ponerlas
+
+<Explica concepto="regla-de-negocio">
+
+Una **regla de negocio** es una condición que los datos tienen que cumplir porque así funciona la organización: "un corredor no se apunta dos veces a la misma carrera".
+
+Se puede vigilar en dos sitios:
+
+- En **cada programa**. Basta con que uno se olvide, o con que alguien entre directamente a la base de datos, para que la regla se rompa.
+- En la **base de datos**. Se escribe una vez y nadie se la salta.
+
+Lo que tenga que cumplirse siempre va en la base de datos. El programa puede comprobarlo también, para avisar antes y con un mensaje más claro.
+
+</Explica>
+
+<Explica concepto="declarar-o-programar">
+
+Dentro de la base de datos hay dos maneras:
+
+- **Declarar**: se dice *qué* tiene que cumplirse y el SGBD se ocupa del resto. Son los tipos, `NOT NULL`, `CHECK`, `UNIQUE`, `PRIMARY KEY` y `FOREIGN KEY`.
+- **Programar**: se escribe *cómo* comprobarlo. Son los disparadores y los procedimientos.
+
+Lo declarado es más corto, no tiene fallos de programación y vale para cualquier cambio. Además, al añadir una restricción el SGBD revisa las filas que **ya había**. Un disparador solo mira lo que llega después.
+
+</Explica>
+
+## Hasta dónde llega un CHECK
+
+<Explica concepto="limites-de-un-check">
+
+Un `CHECK` mira **una sola fila** y solo como **queda**. Por eso no puede:
+
+- Mirar otras filas u otras tablas: "no más inscripciones que plazas".
+- Comparar con el valor de antes: "el precio no baja".
+- Hacer algo: solo acepta o rechaza.
+
+PostgreSQL no admite una subconsulta dentro de un `CHECK`. Se puede esquivar llamando a una función que consulte otras tablas, pero no conviene: si cambian esas otras tablas, el `CHECK` no se vuelve a comprobar.
+
+</Explica>
+
+<Explica concepto="aserciones">
+
+El estándar de SQL tiene una instrucción para reglas entre varias tablas, la **aserción**: `CREATE ASSERTION`. Los SGBD más usados no la han incorporado, porque comprobarla en cada cambio puede ser muy costoso. Esas reglas se hacen con disparadores.
+
+</Explica>
+
+## Más cosas que se pueden declarar
+
+Antes de programar, conviene conocer tres recursos más.
+
+<Explica concepto="unique-de-varias-columnas">
+
+Muchas reglas del tipo "no puede haber dos…" son un `UNIQUE` de varias columnas. No puede haber dos carreras el mismo día en la misma ciudad:
+
+```sql
+ALTER TABLE carrera
+ADD CONSTRAINT una_al_dia UNIQUE (ciudad, dia);
+```
+
+</Explica>
+
+<Explica concepto="indice-unico-parcial">
+
+Otras son únicas solo **a veces**. Un club tiene muchos corredores, pero un solo capitán:
+
+```sql
+ALTER TABLE corredor ADD capitan boolean NOT NULL DEFAULT false;
+
+CREATE UNIQUE INDEX un_capitan
+ON corredor (club)
+WHERE capitan;
+```
+
+Es un **índice único parcial**: no deja repetir `club`, pero solo entre las filas que cumplen el `WHERE`. Existe en PostgreSQL y en otros SGBD, aunque no en todos.
+
+</Explica>
+
+<Explica concepto="columna-generada">
+
+Una **columna generada** se calcula a partir de otras de **su misma fila**:
+
+```sql
+ALTER TABLE carrera
+ADD precio_km numeric(6, 2)
+GENERATED ALWAYS AS (precio / distancia) STORED;
+```
+
+`STORED` quiere decir que se guarda. Si cambia el precio, el SGBD la vuelve a calcular. Nadie puede escribir en ella, así que nunca deja de coincidir.
+
+</Explica>
+
+<Explica concepto="vista-antes-que-dato-derivado">
+
+Si el dato sale de **otras filas**, como el número de inscritos, la columna generada no sirve. Lo primero es calcularlo al consultar, con un `count`. Si se usa mucho, se le pone nombre con una vista: una consulta guardada que se usa como una tabla.
+
+```sql
+CREATE VIEW ocupacion AS
+SELECT codigo, plazas, count(corredor) AS inscritos
+FROM carrera
+LEFT JOIN inscripcion ON carrera = codigo
+GROUP BY codigo, plazas;
+```
+
+Guardarlo en una columna y mantenerlo con disparadores solo compensa si se consulta muchísimo y se ha medido que contar es lento.
+
+</Explica>
+
+## Cuándo programar
+
+<Explica concepto="cuando-un-disparador">
+
+Un **disparador** es la respuesta cuando algo tiene que pasar **siempre**, cambie los datos quien los cambie, y no se puede declarar:
+
+- Reglas que miran otras filas o tablas.
+- Reglas que comparan el antes y el después.
+- Guardar un historial.
+- Datos derivados que hay que tener guardados.
+
+</Explica>
+
+<Explica concepto="cuando-un-procedimiento">
+
+Un **procedimiento** es la respuesta cuando alguien **pide** una operación con varios pasos: cambiar una inscripción de una carrera a otra, renumerar los dorsales, cerrar una carrera.
+
+No impone nada: quien escriba un `UPDATE` directo se lo salta. Para que sea el único camino hay que quitar los permisos sobre las tablas y dar solo el de llamarlo.
+
+</Explica>
+
+## Cómo elegir
+
+<Explica concepto="elegir-el-mecanismo">
+
+Hazte las preguntas en este orden y quédate con la primera respuesta que valga:
+
+| Pregunta | Mecanismo |
+|---|---|
+| ¿Qué valores valen en una columna? | El tipo y `NOT NULL` |
+| ¿Se ve mirando solo la fila? | `CHECK` |
+| ¿Es "no puede haber dos"? | `UNIQUE`, entero o parcial |
+| ¿Es "tiene que existir en otra tabla"? | `FOREIGN KEY` |
+| ¿Se calcula con la misma fila? | Columna generada |
+| ¿Se calcula con otras filas? | Consulta o vista |
+| ¿Tiene que pasar siempre y no cabe en lo anterior? | Disparador |
+| ¿Es una operación que alguien pide? | Procedimiento |
+
+Las cuatro reglas del principio quedan así: el precio, un `CHECK`; una carrera por ciudad y día, un `UNIQUE`; las plazas y el precio que no baja con gente apuntada, dos disparadores.
+
+</Explica>
+
+<Explica concepto="combinar-mecanismos">
+
+Lo habitual es **combinarlos**. Un procedimiento `apunta` calcula el dorsal e inserta. La clave primaria impide repetir corredor, `UNIQUE` impide repetir dorsal, las claves ajenas comprueban que existen y un disparador vigila las plazas. El procedimiento es la comodidad; lo demás, la garantía.
+
+</Explica>
+
+Queda un hueco. Si dos personas piden a la vez la última plaza, el disparador de una no ve todavía la inscripción de la otra, y pueden entrar las dos. Un `UNIQUE` sí resiste ese caso; un disparador que cuenta, no. De eso tratan los temas siguientes.
+
+## Para practicar
+
+Di con qué lo harías y escríbelo:
+
+1. El dorsal tiene que ser mayor que cero.
+2. Un corredor no puede apuntarse a dos carreras del mismo día.
+3. Una carrera no puede cambiar de ciudad si ya tiene inscripciones.
+4. Se quiere saber la velocidad media de cada carrera: distancia, récord en minutos y kilómetros por hora están en la misma fila.
+5. Al cerrar una carrera se borran las inscripciones sin tiempo y se anota la fecha de cierre.
+6. ¿Por qué no se añade un disparador para la primera?

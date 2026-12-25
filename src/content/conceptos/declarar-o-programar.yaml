@@ -1,0 +1,6 @@
+nombre: { es: "Declarar antes que programar", en: "Declaring rather than programming" }
+tipo: regla
+definicion:
+  es: "Una restricción dice qué tiene que cumplirse; un disparador, cómo comprobarlo. Si se puede declarar, se declara."
+  en: "A constraint says what must be met; a trigger, how to check it. If it can be declared, it is declared."
+relacionados: [elegir-el-mecanismo, limites-de-un-check, inconvenientes-de-los-disparadores]

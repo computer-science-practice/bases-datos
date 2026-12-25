@@ -29,3 +29,4 @@ you press "Run" it is downloaded.
 
 10. [Stored procedures](tema-10/) · [exam](tema-10/examen/)
 11. [Triggers](tema-11/) · [exam](tema-11/examen/)
+12. [Constraint, trigger or procedure?](tema-12/) · [exam](tema-12/examen/)
