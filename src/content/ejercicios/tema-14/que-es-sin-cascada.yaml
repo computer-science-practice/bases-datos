@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- horario-sin-cascada
+enunciado:
+  es: ¿Qué condición cumple un horario sin cascada?
+  en: Which condition does a cascadeless schedule meet?
+opciones:
+- texto:
+    es: Solo se leen datos confirmados
+    en: Only committed data is read
+  correcta: true
+  porque:
+    es: Así, que una aborte no afecta a nadie.
+    en: That way, one aborting affects nobody.
+- texto:
+    es: Ninguna transacción aborta
+    en: No transaction aborts
+  porque:
+    es: Pueden abortar, pero sin arrastrar a otras.
+    en: They can abort, but without dragging others.
+- texto:
+    es: Las transacciones van en fila
+    en: The transactions go in a row
+  porque:
+    es: Pueden ir mezcladas.
+    en: They can be mixed.
+- texto:
+    es: El grafo no tiene ciclos
+    en: The graph has no cycles
+  porque:
+    es: Eso es ser seriable.
+    en: That is being serialisable.
+pistas:
+- es: ¿Por qué tendría que abortar otra?
+  en: Why would another have to abort?
+explicacion:
+  es: Los [[abortos-en-cascada|abortos en cascada]] vienen de leer algo sin confirmar.
+  en: '[[abortos-en-cascada|Cascading aborts]] come from reading something uncommitted.'

@@ -1,0 +1,79 @@
+tipo: test
+dificultad: alta
+conceptos:
+- orden-serial-equivalente
+enunciado:
+  es: '¿A qué orden serial equivale?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | W(B) |
+
+    | 4 | W(A) |   |
+
+    | 5 | COMMIT |   |
+
+    | 6 |   | R(C) |
+
+    | 7 |   | COMMIT |'
+  en: 'Which serial order is it equivalent to?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | W(B) |
+
+    | 4 | W(A) |   |
+
+    | 5 | COMMIT |   |
+
+    | 6 |   | R(C) |
+
+    | 7 |   | COMMIT |'
+opciones:
+- texto:
+    es: 'Cualquiera de los dos: no hay ningún conflicto'
+    en: 'Either: there is no conflict'
+  porque:
+    es: Hay uno en A, entre los pasos 2 y 4.
+    en: There is one on A, between steps 2 and 4.
+- texto:
+    es: T1, T2, porque T1 confirma antes que T2
+    en: T1, T2, because T1 commits before T2
+  porque:
+    es: El orden de los COMMIT no decide.
+    en: The order of the COMMITs does not decide.
+- texto:
+    es: T2, T1, aunque T1 empieza y confirma antes
+    en: T2, T1, although T1 starts and commits first
+  correcta: true
+  porque:
+    es: T2 lee A antes de que la escriba T1.
+    en: T2 reads A before T1 writes it.
+- texto:
+    es: 'Ninguno: hay flechas en los dos sentidos'
+    en: 'Neither: there are arrows in both directions'
+  porque:
+    es: T1 lee A, pero T2 no la escribe.
+    en: T1 reads A, but T2 does not write it.
+pistas:
+- es: Busca el único conflicto.
+  en: Find the only conflict.
+explicacion:
+  es: El único conflicto es `T2 → T1`, en A. El [[orden-serial-equivalente|orden equivalente]] sale de
+    las flechas, no de los COMMIT.
+  en: The only conflict is `T2 → T1`, on A. The [[orden-serial-equivalente|equivalent order]] comes from
+    the arrows, not from the COMMITs.

@@ -1,0 +1,79 @@
+tipo: test
+dificultad: media
+conceptos:
+- orden-serial-equivalente
+enunciado:
+  es: '¿A qué orden serial equivale este horario?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 |   | W(A) |   |
+
+    | 2 | R(A) |   |   |
+
+    | 3 | W(B) |   |   |
+
+    | 4 |   |   | R(B) |
+
+    | 5 |   | COMMIT |   |
+
+    | 6 | COMMIT |   |   |
+
+    | 7 |   |   | COMMIT |'
+  en: 'Which serial order is this schedule equivalent to?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 |   | W(A) |   |
+
+    | 2 | R(A) |   |   |
+
+    | 3 | W(B) |   |   |
+
+    | 4 |   |   | R(B) |
+
+    | 5 |   | COMMIT |   |
+
+    | 6 | COMMIT |   |   |
+
+    | 7 |   |   | COMMIT |'
+opciones:
+- texto:
+    es: T2, T1, T3
+    en: T2, T1, T3
+  correcta: true
+  porque:
+    es: '`T2 → T1` por A y `T1 → T3` por B.'
+    en: '`T2 → T1` because of A and `T1 → T3` because of B.'
+- texto:
+    es: T1, T2, T3
+    en: T1, T2, T3
+  porque:
+    es: 'T1 lee lo que escribe T2: T2 va antes.'
+    en: 'T1 reads what T2 writes: T2 goes before.'
+- texto:
+    es: T2, T3, T1
+    en: T2, T3, T1
+  porque:
+    es: 'T3 lee lo que escribe T1: T1 va antes.'
+    en: 'T3 reads what T1 writes: T1 goes before.'
+- texto:
+    es: 'A ninguno: no es seriable'
+    en: 'To none: it is not serialisable'
+  porque:
+    es: El grafo no tiene ciclos.
+    en: The graph has no cycles.
+pistas:
+- es: Saca las flechas de A y de B.
+  en: Work out the arrows of A and B.
+explicacion:
+  es: 'Siguiendo las flechas desde quien no recibe ninguna sale el [[orden-serial-equivalente|orden]]:
+    T2, T1, T3.'
+  en: 'Following the arrows from the one that receives none gives the [[orden-serial-equivalente|order]]:
+    T2, T1, T3.'

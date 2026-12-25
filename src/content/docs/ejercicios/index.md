@@ -34,3 +34,4 @@ la primera vez que pulses "Ejecutar" se descarga.
 ## Transacciones
 
 13. [Transacciones e interferencias](tema-13/) · [examen](tema-13/examen/)
+14. [Seriabilidad y recuperabilidad](tema-14/) · [examen](tema-14/examen/)

@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- horario-estricto
+enunciado:
+  es: A vale 5. T1 escribe 6, T2 escribe 7 encima y T1 aborta. El SGBD repone el valor que A tenía antes
+    de T1. ¿Cuánto vale A?
+  en: A is 5. T1 writes 6, T2 writes 7 over it and T1 aborts. The DBMS puts back the value A had before
+    T1. What is A worth?
+respuestas:
+  es:
+  - '5'
+  en:
+  - '5'
+pistas:
+- es: Deshacer es volver a poner el valor antiguo.
+  en: Undoing is putting back the old value.
+explicacion:
+  es: Vuelve a 5 y se borra lo que escribió T2, que no ha abortado. En un [[horario-estricto|horario estricto]]
+    T2 habría esperado.
+  en: It returns to 5 and what T2 wrote is erased, although T2 has not aborted. In a [[horario-estricto|strict
+    schedule]] T2 would have waited.

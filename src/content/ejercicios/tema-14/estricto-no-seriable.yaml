@@ -1,0 +1,70 @@
+tipo: test
+dificultad: media
+conceptos:
+- horario-estricto
+- relacion-entre-horarios
+enunciado:
+  es: '¿Qué se puede decir de este horario?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | W(A) |
+
+    | 3 |   | COMMIT |
+
+    | 4 | R(A) |   |
+
+    | 5 | COMMIT |   |'
+  en: 'What can be said about this schedule?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | W(A) |
+
+    | 3 |   | COMMIT |
+
+    | 4 | R(A) |   |
+
+    | 5 | COMMIT |   |'
+opciones:
+- texto:
+    es: Ni seriable ni estricto
+    en: Neither serialisable nor strict
+  porque:
+    es: T2 ya ha confirmado cuando T1 vuelve a leer.
+    en: T2 has already committed when T1 reads again.
+- texto:
+    es: Es seriable y estricto
+    en: It is serialisable and strict
+  porque:
+    es: T1 lee dos valores distintos de A.
+    en: T1 reads two different values of A.
+- texto:
+    es: Es estricto, pero no seriable
+    en: It is strict, but not serialisable
+  correcta: true
+  porque:
+    es: T1 lee A solo cuando nadie la tiene a medias, pero hay un ciclo.
+    en: T1 reads A only when nobody has it halfway, but there is a cycle.
+- texto:
+    es: Es seriable, pero no estricto
+    en: It is serialisable, but not strict
+  porque:
+    es: Hay `T1 → T2` y `T2 → T1`.
+    en: There are `T1 → T2` and `T2 → T1`.
+pistas:
+- es: 'Son dos preguntas: el ciclo y lo no confirmado.'
+  en: 'They are two questions: the cycle and what is uncommitted.'
+explicacion:
+  es: Es una lectura no repetible. [[relacion-entre-horarios|Seriable y estricto]] son condiciones distintas.
+  en: It is a non-repeatable read. [[relacion-entre-horarios|Serialisable and strict]] are different conditions.

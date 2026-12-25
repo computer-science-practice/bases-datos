@@ -1,0 +1,55 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- operaciones-en-conflicto
+- seriable-si-no-hay-ciclos
+enunciado:
+  es: '¿Cuántos conflictos hay en este horario?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(B) |
+
+    | 3 | R(B) |   |
+
+    | 4 |   | R(A) |
+
+    | 5 | COMMIT |   |
+
+    | 6 |   | COMMIT |'
+  en: 'How many conflicts are there in this schedule?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(B) |
+
+    | 3 | R(B) |   |
+
+    | 4 |   | R(A) |
+
+    | 5 | COMMIT |   |
+
+    | 6 |   | COMMIT |'
+respuestas:
+  es:
+  - '0'
+  en:
+  - '0'
+pistas:
+- es: Hace falta una escritura.
+  en: A write is needed.
+explicacion:
+  es: 'Sin escrituras no hay [[operaciones-en-conflicto|conflictos]] ni flechas: es seriable en cualquier
+    orden.'
+  en: 'Without writes there are no [[operaciones-en-conflicto|conflicts]] and no arrows: it is serialisable
+    in any order.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- horario-recuperable
+- relacion-entre-horarios
+enunciado:
+  es: Un SGBD solo garantiza que los horarios son seriables. ¿Qué desastre puede ocurrir todavía?
+  en: A DBMS only guarantees that schedules are serialisable. Which disaster can still happen?
+opciones:
+- texto:
+    es: Que se pierda una actualización entre dos que confirman
+    en: An update being lost between two that commit
+  porque:
+    es: Eso es un ciclo, y no sería seriable.
+    en: That is a cycle, and it would not be serialisable.
+- texto:
+    es: Que alguien confirme con un dato que luego se deshace
+    en: Someone committing with data that is later undone
+  correcta: true
+  porque:
+    es: Seriable no dice nada de los abortos.
+    en: Serialisable says nothing about aborts.
+- texto:
+    es: Que el resultado no coincida con el de ninguna ejecución en fila
+    en: The result not matching that of any execution in a row
+  porque:
+    es: Es justo lo que garantiza.
+    en: It is exactly what it guarantees.
+- texto:
+    es: Que un informe sume datos de antes y de después de un cambio
+    en: A report adding data from before and after a change
+  porque:
+    es: Eso también es un ciclo.
+    en: That is also a cycle.
+pistas:
+- es: ¿Qué no mira el grafo?
+  en: What does the graph not look at?
+explicacion:
+  es: 'Por eso se piden las dos cosas: seriable y al menos [[horario-recuperable|recuperable]]; en la
+    práctica, estricto.'
+  en: 'That is why both are asked for: serialisable and at least [[horario-recuperable|recoverable]];
+    in practice, strict.'

@@ -1,0 +1,48 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- abortos-en-cascada
+enunciado:
+  es: 'T1 aborta en el paso 5. ¿Cuántas transacciones abortan en total, contando T1?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | W(A) |   |   |
+
+    | 2 |   | R(A) |   |
+
+    | 3 |   | W(B) |   |
+
+    | 4 |   |   | R(B) |
+
+    | 5 | ROLLBACK |   |   |'
+  en: 'T1 aborts in step 5. How many transactions abort in total, counting T1?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | W(A) |   |   |
+
+    | 2 |   | R(A) |   |
+
+    | 3 |   | W(B) |   |
+
+    | 4 |   |   | R(B) |
+
+    | 5 | ROLLBACK |   |   |'
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: ¿Quién ha leído de T1? ¿Y de esa?
+  en: Who has read from T1? And from that one?
+explicacion:
+  es: 'T2 ha leído de T1 y T3 ha leído de T2: son [[abortos-en-cascada|abortos en cascada]].'
+  en: 'T2 has read from T1 and T3 has read from T2: they are [[abortos-en-cascada|cascading aborts]].'

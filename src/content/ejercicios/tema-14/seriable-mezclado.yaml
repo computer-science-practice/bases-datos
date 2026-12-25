@@ -1,0 +1,85 @@
+tipo: test
+dificultad: media
+conceptos:
+- seriable-si-no-hay-ciclos
+enunciado:
+  es: '¿Es seriable?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 | W(A) |   |
+
+    | 3 |   | R(A) |
+
+    | 4 | R(B) |   |
+
+    | 5 |   | W(A) |
+
+    | 6 | W(B) |   |
+
+    | 7 |   | R(B) |
+
+    | 8 | COMMIT |   |
+
+    | 9 |   | COMMIT |'
+  en: 'Is it serialisable?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 | W(A) |   |
+
+    | 3 |   | R(A) |
+
+    | 4 | R(B) |   |
+
+    | 5 |   | W(A) |
+
+    | 6 | W(B) |   |
+
+    | 7 |   | R(B) |
+
+    | 8 | COMMIT |   |
+
+    | 9 |   | COMMIT |'
+opciones:
+- texto:
+    es: 'No: T2 lee A antes de que T1 confirme'
+    en: 'No: T2 reads A before T1 commits'
+  porque:
+    es: Eso afecta a si es sin cascada, no a si es seriable.
+    en: That affects whether it is cascadeless, not whether it is serialisable.
+- texto:
+    es: 'No: T1 sigue trabajando después de que empiece T2'
+    en: 'No: T1 goes on working after T2 starts'
+  porque:
+    es: Mezclarse no es malo si no hay ciclo.
+    en: Mixing is not bad if there is no cycle.
+- texto:
+    es: 'Sí: equivale a T2, T1'
+    en: 'Yes: it is equivalent to T2, T1'
+  porque:
+    es: T2 lee lo que ha escrito T1.
+    en: T2 reads what T1 has written.
+- texto:
+    es: 'Sí: equivale a T1, T2'
+    en: 'Yes: it is equivalent to T1, T2'
+  correcta: true
+  porque:
+    es: En A y en B, T1 va siempre antes.
+    en: On A and on B, T1 always goes first.
+pistas:
+- es: ¿Alguna flecha va de T2 a T1?
+  en: Does any arrow go from T2 to T1?
+explicacion:
+  es: 'Todos los conflictos van de T1 a T2: [[seriable-si-no-hay-ciclos|sin ciclos, seriable]].'
+  en: 'All the conflicts go from T1 to T2: [[seriable-si-no-hay-ciclos|without cycles, serialisable]].'

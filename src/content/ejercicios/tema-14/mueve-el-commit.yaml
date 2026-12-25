@@ -1,0 +1,80 @@
+tipo: test
+dificultad: alta
+conceptos:
+- horario-sin-cascada
+- horario-estricto
+enunciado:
+  es: '¿Qué cambio basta para que este horario sea estricto?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 | W(A) |   |
+
+    | 3 |   | R(A) |
+
+    | 4 | R(B) |   |
+
+    | 5 |   | W(B) |
+
+    | 6 | COMMIT |   |
+
+    | 7 |   | COMMIT |'
+  en: 'Which change is enough for this schedule to be strict?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 | W(A) |   |
+
+    | 3 |   | R(A) |
+
+    | 4 | R(B) |   |
+
+    | 5 |   | W(B) |
+
+    | 6 | COMMIT |   |
+
+    | 7 |   | COMMIT |'
+opciones:
+- texto:
+    es: Cambiar el orden de las dos lecturas de T1
+    en: Changing the order of T1's two reads
+  porque:
+    es: T2 seguiría leyendo A sin confirmar.
+    en: T2 would still read A uncommitted.
+- texto:
+    es: Pasar el COMMIT de T2 al final del todo
+    en: Moving T2's COMMIT to the very end
+  porque:
+    es: Ya está al final; el problema es el paso 3.
+    en: It is already at the end; the problem is step 3.
+- texto:
+    es: Quitar la lectura de B que hace T1
+    en: Removing T1's read of B
+  porque:
+    es: 'No influye: el problema está en A.'
+    en: 'It has no influence: the problem is on A.'
+- texto:
+    es: Pasar todo lo de T2 detrás del COMMIT de T1
+    en: Moving everything of T2 after T1's COMMIT
+  correcta: true
+  porque:
+    es: T2 ya solo lee y escribe cosas confirmadas.
+    en: T2 now only reads and writes committed things.
+pistas:
+- es: ¿Qué operación toca algo sin confirmar?
+  en: Which operation touches something uncommitted?
+explicacion:
+  es: T2 lee en 3 lo que T1 escribió en 2 y aún no ha confirmado. Si [[horario-estricto|espera al COMMIT]],
+    es estricto.
+  en: T2 reads in 3 what T1 wrote in 2 and has not yet committed. If it [[horario-estricto|waits for the
+    COMMIT]], it is strict.

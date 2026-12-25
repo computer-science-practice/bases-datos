@@ -1,0 +1,73 @@
+tipo: test
+dificultad: baja
+conceptos:
+- grafo-de-precedencias
+enunciado:
+  es: '¿Qué flechas tiene el grafo de precedencias de este horario?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | W(B) |
+
+    | 3 | W(A) |   |
+
+    | 4 |   | R(A) |
+
+    | 5 |   | COMMIT |
+
+    | 6 | COMMIT |   |'
+  en: 'Which arrows does the precedence graph of this schedule have?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | W(B) |
+
+    | 3 | W(A) |   |
+
+    | 4 |   | R(A) |
+
+    | 5 |   | COMMIT |
+
+    | 6 | COMMIT |   |'
+opciones:
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Hay un conflicto en A.
+    en: There is a conflict on A.
+- texto:
+    es: '`T1 → T2` y `T2 → T1`'
+    en: '`T1 → T2` and `T2 → T1`'
+  porque:
+    es: T2 no hace nada sobre A antes que T1.
+    en: T2 does nothing on A before T1.
+- texto:
+    es: Solo `T1 → T2`
+    en: Only `T1 → T2`
+  correcta: true
+  porque:
+    es: T1 escribe A en 3 y T2 la lee en 4.
+    en: T1 writes A in 3 and T2 reads it in 4.
+- texto:
+    es: Solo `T2 → T1`
+    en: Only `T2 → T1`
+  porque:
+    es: B solo la toca T2, así que el paso 2 no cuenta.
+    en: Only T2 touches B, so step 2 does not count.
+pistas:
+- es: Mira qué grano tocan las dos.
+  en: See which granule both touch.
+explicacion:
+  es: El único [[operaciones-en-conflicto|conflicto]] está en A, entre los pasos 3 y 4.
+  en: The only [[operaciones-en-conflicto|conflict]] is on A, between steps 3 and 4.

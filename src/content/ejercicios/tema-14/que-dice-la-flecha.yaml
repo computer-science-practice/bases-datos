@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- grafo-de-precedencias
+enunciado:
+  es: En un grafo de precedencias, ¿qué quiere decir `T2 → T1`?
+  en: In a precedence graph, what does `T2 → T1` mean?
+opciones:
+- texto:
+    es: Una operación de T2 está en conflicto con otra posterior de T1
+    en: An operation of T2 is in conflict with a later one of T1
+  correcta: true
+  porque:
+    es: T2 tiene que ir antes en la fila.
+    en: T2 must go earlier in the row.
+- texto:
+    es: T2 ha leído un dato que después ha leído T1
+    en: T2 has read data that T1 has later read
+  porque:
+    es: Dos lecturas no están en conflicto.
+    en: Two reads are not in conflict.
+- texto:
+    es: T2 ha empezado antes que T1, toquen los datos que toquen
+    en: T2 has started before T1, whatever data they touch
+  porque:
+    es: Sin conflicto no hay flecha.
+    en: Without conflict there is no arrow.
+- texto:
+    es: T2 confirma antes que T1 en este horario
+    en: T2 commits before T1 in this schedule
+  porque:
+    es: Los COMMIT no dibujan flechas.
+    en: COMMITs do not draw arrows.
+pistas:
+- es: La flecha sale de la que va primero.
+  en: The arrow leaves from the one that goes first.
+explicacion:
+  es: Se lee "[[grafo-de-precedencias|T2 va antes que T1]]".
+  en: It reads "[[grafo-de-precedencias|T2 goes before T1]]".

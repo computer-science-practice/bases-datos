@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- relacion-entre-horarios
+enunciado:
+  es: ¿Verdadero o falso? Todo horario estricto es también recuperable.
+  en: True or false? Every strict schedule is also recoverable.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Estricto, sin cascada, recuperable.
+  en: Strict, cascadeless, recoverable.
+explicacion:
+  es: '[[relacion-entre-horarios|Estricto ⇒ sin cascada ⇒ recuperable]].'
+  en: '[[relacion-entre-horarios|Strict ⇒ cascadeless ⇒ recoverable]].'

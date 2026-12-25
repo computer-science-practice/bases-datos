@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- seriable-si-no-hay-ciclos
+enunciado:
+  es: El grafo de un horario tiene las flechas `T1 → T2`, `T2 → T3` y `T3 → T1`. ¿Es seriable?
+  en: The graph of a schedule has the arrows `T1 → T2`, `T2 → T3` and `T3 → T1`. Is it serialisable?
+opciones:
+- texto:
+    es: Depende de cuáles confirmen antes
+    en: It depends on which commit first
+  porque:
+    es: El orden de los COMMIT no cambia el grafo.
+    en: The order of the COMMITs does not change the graph.
+- texto:
+    es: Sí, y equivale a T1, T2, T3
+    en: Yes, and it is equivalent to T1, T2, T3
+  porque:
+    es: '`T3 → T1` lo impide.'
+    en: '`T3 → T1` prevents it.'
+- texto:
+    es: 'Sí: no hay dos transacciones con flechas en los dos sentidos'
+    en: 'Yes: no two transactions have arrows in both directions'
+  porque:
+    es: Un ciclo puede ser más largo que dos.
+    en: A cycle can be longer than two.
+- texto:
+    es: 'No: hay un ciclo que pasa por las tres'
+    en: 'No: there is a cycle through all three'
+  correcta: true
+  porque:
+    es: Ninguna puede ser la primera de la fila.
+    en: None can be first in the row.
+pistas:
+- es: Sigue las flechas desde T1.
+  en: Follow the arrows from T1.
+explicacion:
+  es: 'Sales de T1 y vuelves a T1: [[seriable-si-no-hay-ciclos|hay un ciclo]].'
+  en: 'You leave T1 and return to T1: [[seriable-si-no-hay-ciclos|there is a cycle]].'

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- horario-serial
+enunciado:
+  es: ¿Cuántos horarios seriales hay con 3 transacciones?
+  en: How many serial schedules are there with 3 transactions?
+respuestas:
+  es:
+  - '6'
+  en:
+  - '6'
+pistas:
+- es: De cuántas maneras se pueden poner en fila.
+  en: In how many ways they can be put in a row.
+explicacion:
+  es: 3 · 2 · 1 = 6 [[horario-serial|órdenes]].
+  en: 3 · 2 · 1 = 6 [[horario-serial|orders]].

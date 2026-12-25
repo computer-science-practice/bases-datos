@@ -1,0 +1,67 @@
+tipo: test
+dificultad: media
+conceptos:
+- horario-estricto
+enunciado:
+  es: '¿Por qué este horario no es estricto?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | W(A) |   |
+
+    | 2 |   | W(A) |
+
+    | 3 | COMMIT |   |
+
+    | 4 |   | COMMIT |'
+  en: 'Why is this schedule not strict?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | W(A) |   |
+
+    | 2 |   | W(A) |
+
+    | 3 | COMMIT |   |
+
+    | 4 |   | COMMIT |'
+opciones:
+- texto:
+    es: El grafo tiene un ciclo
+    en: The graph has a cycle
+  porque:
+    es: Solo hay `T1 → T2`, y además es otra pregunta.
+    en: There is only `T1 → T2`, and besides it is another question.
+- texto:
+    es: T1 confirma antes que T2
+    en: T1 commits before T2
+  porque:
+    es: Eso no es un problema.
+    en: That is not a problem.
+- texto:
+    es: T2 escribe A antes de que T1 termine
+    en: T2 writes A before T1 finishes
+  correcta: true
+  porque:
+    es: En un horario estricto tampoco se escribe encima.
+    en: In a strict schedule nothing is written over either.
+- texto:
+    es: T2 lee un dato que T1 no ha confirmado
+    en: T2 reads data that T1 has not committed
+  porque:
+    es: T2 no lee nada.
+    en: T2 reads nothing.
+pistas:
+- es: Estricto prohíbe dos cosas.
+  en: Strict forbids two things.
+explicacion:
+  es: 'Es sin cascada, porque nadie lee, pero [[horario-estricto|no estricto]]: si T1 abortara, reponer
+    el valor de antes borraría lo de T2.'
+  en: 'It is cascadeless, because nobody reads, but [[horario-estricto|not strict]]: if T1 aborted, putting
+    back the previous value would erase T2''s.'

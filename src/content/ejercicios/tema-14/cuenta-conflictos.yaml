@@ -1,0 +1,58 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- operaciones-en-conflicto
+enunciado:
+  es: '¿Cuántas parejas de operaciones están en conflicto?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | W(A) |
+
+    | 3 | W(B) |   |
+
+    | 4 |   | W(B) |
+
+    | 5 | R(C) |   |
+
+    | 6 |   | COMMIT |
+
+    | 7 | COMMIT |   |'
+  en: 'How many pairs of operations are in conflict?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | W(A) |
+
+    | 3 | W(B) |   |
+
+    | 4 |   | W(B) |
+
+    | 5 | R(C) |   |
+
+    | 6 |   | COMMIT |
+
+    | 7 | COMMIT |   |'
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Mira A, B y C por separado.
+  en: Look at A, B and C separately.
+explicacion:
+  es: 'En A, 1 con 2; en B, 3 con 4: dos escrituras también son un [[operaciones-en-conflicto|conflicto]].
+    C solo la toca T1.'
+  en: 'On A, 1 with 2; on B, 3 with 4: two writes are also a [[operaciones-en-conflicto|conflict]]. Only
+    T1 touches C.'

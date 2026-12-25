@@ -1,0 +1,81 @@
+tipo: test
+dificultad: media
+conceptos:
+- interferencias-y-ciclos
+enunciado:
+  es: 'En este análisis inconsistente, ¿qué conflictos forman el ciclo?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | W(A) |
+
+    | 4 |   | R(B) |
+
+    | 5 |   | W(B) |
+
+    | 6 |   | COMMIT |
+
+    | 7 | R(B) |   |
+
+    | 8 | COMMIT |   |'
+  en: 'In this inconsistent analysis, which conflicts form the cycle?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | R(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | W(A) |
+
+    | 4 |   | R(B) |
+
+    | 5 |   | W(B) |
+
+    | 6 |   | COMMIT |
+
+    | 7 | R(B) |   |
+
+    | 8 | COMMIT |   |'
+opciones:
+- texto:
+    es: 1 con 3 (`T1 → T2`) y 5 con 7 (`T2 → T1`)
+    en: 1 with 3 (`T1 → T2`) and 5 with 7 (`T2 → T1`)
+  correcta: true
+  porque:
+    es: Uno en A y otro, contrario, en B.
+    en: One on A and another, the opposite, on B.
+- texto:
+    es: 1 con 3 (`T1 → T2`) y 3 con 7 (`T2 → T1`)
+    en: 1 with 3 (`T1 → T2`) and 3 with 7 (`T2 → T1`)
+  porque:
+    es: 3 es sobre A y 7, sobre B.
+    en: 3 is on A and 7, on B.
+- texto:
+    es: 1 con 2 (`T1 → T2`) y 4 con 7 (`T2 → T1`)
+    en: 1 with 2 (`T1 → T2`) and 4 with 7 (`T2 → T1`)
+  porque:
+    es: Son parejas de lecturas.
+    en: They are pairs of reads.
+- texto:
+    es: '2 con 3 y 4 con 5: leer y escribir lo mismo'
+    en: '2 with 3 and 4 with 5: reading and writing the same'
+  porque:
+    es: Son de la misma transacción.
+    en: They belong to the same transaction.
+pistas:
+- es: Un grano da una flecha y el otro, la contraria.
+  en: One granule gives an arrow and the other, the opposite one.
+explicacion:
+  es: 'Es lo típico de un [[interferencias-y-ciclos|análisis inconsistente]]: dos granos, dos sentidos.'
+  en: 'It is typical of an [[interferencias-y-ciclos|inconsistent analysis]]: two granules, two directions.'

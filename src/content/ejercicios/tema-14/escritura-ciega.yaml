@@ -1,0 +1,79 @@
+tipo: test
+dificultad: alta
+conceptos:
+- conflictos-y-escrituras-ciegas
+enunciado:
+  es: 'En este horario, T2 y T3 escriben un valor fijo, sin leer antes. ¿Qué es cierto?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | R(A) |   |   |
+
+    | 2 |   | W(A) |   |
+
+    | 3 | W(A) |   |   |
+
+    | 4 |   |   | W(A) |
+
+    | 5 | COMMIT |   |   |
+
+    | 6 |   | COMMIT |   |
+
+    | 7 |   |   | COMMIT |'
+  en: 'In this schedule, T2 and T3 write a fixed value, without reading first. What is true?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | R(A) |   |   |
+
+    | 2 |   | W(A) |   |
+
+    | 3 | W(A) |   |   |
+
+    | 4 |   |   | W(A) |
+
+    | 5 | COMMIT |   |   |
+
+    | 6 |   | COMMIT |   |
+
+    | 7 |   |   | COMMIT |'
+opciones:
+- texto:
+    es: Hay un ciclo, y por eso el valor final no puede ser correcto
+    en: There is a cycle, and that is why the final value cannot be correct
+  porque:
+    es: El valor final es el de T3, como en T1, T2, T3.
+    en: The final value is T3's, as in T1, T2, T3.
+- texto:
+    es: Hay un ciclo, aunque el valor final coincide con el de T1, T2, T3
+    en: There is a cycle, although the final value matches that of T1, T2, T3
+  correcta: true
+  porque:
+    es: Lo último que queda es lo de T3, y nadie leyó lo de T2.
+    en: What remains last is T3's, and nobody read T2's.
+- texto:
+    es: 'No hay ciclos: por eso el resultado coincide con uno serial'
+    en: 'There are no cycles: that is why the result matches a serial one'
+  porque:
+    es: T1 lee antes de que T2 escriba y escribe después.
+    en: T1 reads before T2 writes and writes afterwards.
+- texto:
+    es: No hay conflictos, porque T2 y T3 no leen ningún dato
+    en: There are no conflicts, because T2 and T3 read no data
+  porque:
+    es: Dos escrituras también están en conflicto.
+    en: Two writes are also in conflict.
+pistas:
+- es: Mira el grafo y, aparte, qué valor queda.
+  en: Look at the graph and, separately, which value remains.
+explicacion:
+  es: 'El [[conflictos-y-escrituras-ciegas|grafo es prudente]]: rechaza este horario aunque aquí no se
+    note. Nunca acepta uno malo.'
+  en: 'The [[conflictos-y-escrituras-ciegas|graph is cautious]]: it rejects this schedule even though
+    it does not show here. It never accepts a bad one.'

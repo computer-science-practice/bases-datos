@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- orden-serial-equivalente
+enunciado:
+  es: El grafo de un horario con T1, T2, T3 y T4 solo tiene las flechas `T1 → T2` y `T3 → T4`. ¿A cuántos
+    órdenes seriales equivale?
+  en: The graph of a schedule with T1, T2, T3 and T4 only has the arrows `T1 → T2` and `T3 → T4`. How
+    many serial orders is it equivalent to?
+respuestas:
+  es:
+  - '6'
+  en:
+  - '6'
+pistas:
+- es: De los 24 órdenes, ¿en cuántos va T1 antes que T2? ¿Y además T3 antes que T4?
+  en: Of the 24 orders, in how many does T1 go before T2? And also T3 before T4?
+explicacion:
+  es: 'La mitad de los 24 cumple la primera flecha y la mitad de esos, la segunda: 24 / 4 = 6 [[orden-serial-equivalente|órdenes]].'
+  en: 'Half of the 24 meet the first arrow and half of those, the second: 24 / 4 = 6 [[orden-serial-equivalente|orders]].'

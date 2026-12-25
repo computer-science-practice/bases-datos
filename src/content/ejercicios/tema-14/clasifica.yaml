@@ -1,0 +1,80 @@
+tipo: test
+dificultad: alta
+conceptos:
+- relacion-entre-horarios
+- horario-recuperable
+enunciado:
+  es: '¿Qué condición cumple este horario?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | W(A) |   |   |
+
+    | 2 |   | R(A) |   |
+
+    | 3 |   | W(B) |   |
+
+    | 4 | COMMIT |   |   |
+
+    | 5 |   |   | R(B) |
+
+    | 6 |   | COMMIT |   |
+
+    | 7 |   |   | COMMIT |'
+  en: 'Which condition does this schedule meet?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 | W(A) |   |   |
+
+    | 2 |   | R(A) |   |
+
+    | 3 |   | W(B) |   |
+
+    | 4 | COMMIT |   |   |
+
+    | 5 |   |   | R(B) |
+
+    | 6 |   | COMMIT |   |
+
+    | 7 |   |   | COMMIT |'
+opciones:
+- texto:
+    es: No es recuperable
+    en: It is not recoverable
+  porque:
+    es: Nadie confirma antes que aquel de quien ha leído.
+    en: Nobody commits before the one they have read from.
+- texto:
+    es: Es estricto
+    en: It is strict
+  porque:
+    es: Se lee sin confirmar en los pasos 2 y 5.
+    en: Uncommitted data is read in steps 2 and 5.
+- texto:
+    es: Es sin cascada, pero no estricto
+    en: It is cascadeless, but not strict
+  porque:
+    es: T2 lee A antes de que T1 confirme.
+    en: T2 reads A before T1 commits.
+- texto:
+    es: Es recuperable, pero no sin cascada
+    en: It is recoverable, but not cascadeless
+  correcta: true
+  porque:
+    es: T1, T2 y T3 confirman en el orden en que se han leído, pero se lee sin confirmar.
+    en: T1, T2 and T3 commit in the order in which they have been read, but uncommitted data is read.
+pistas:
+- es: Apunta quién lee de quién y en qué orden confirman.
+  en: Write down who reads from whom and in which order they commit.
+explicacion:
+  es: 'T2 lee de T1 y T3 de T2, y confirman T1, T2, T3: [[horario-recuperable|recuperable]]. Pero en el
+    paso 2 T1 no había confirmado.'
+  en: 'T2 reads from T1 and T3 from T2, and they commit T1, T2, T3: [[horario-recuperable|recoverable]].
+    But in step 2 T1 had not committed.'

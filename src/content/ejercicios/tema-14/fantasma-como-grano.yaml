@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- interferencias-y-ciclos
+enunciado:
+  es: T1 cuenta las inscripciones de `PUE`, T2 inserta una en `PUE` y confirma, y T1 las vuelve a contar.
+    Mirando solo las filas, no hay conflictos. ¿Cómo se ve el ciclo?
+  en: T1 counts the entries of `PUE`, T2 inserts one in `PUE` and commits, and T1 counts them again. Looking
+    only at the rows, there are no conflicts. How is the cycle seen?
+opciones:
+- texto:
+    es: 'No se puede ver: un fantasma siempre deja un horario seriable'
+    en: 'It cannot be seen: a phantom always leaves a serialisable schedule'
+  porque:
+    es: 'T1 ha contado dos cosas distintas: ninguna fila da eso.'
+    en: 'T1 has counted two different things: no row gives that.'
+- texto:
+    es: Dibujando una flecha por cada `COMMIT`, además de las de los conflictos
+    en: Drawing an arrow for each `COMMIT`, besides those of the conflicts
+  porque:
+    es: Los COMMIT no dibujan flechas.
+    en: COMMITs do not draw arrows.
+- texto:
+    es: Añadiendo una tercera transacción que represente a la tabla entera
+    en: Adding a third transaction that represents the whole table
+  porque:
+    es: Los nodos son transacciones de verdad.
+    en: The nodes are real transactions.
+- texto:
+    es: Contando la condición "las de `PUE`" como un grano que T1 lee y T2 escribe
+    en: Counting the condition "those of `PUE`" as a granule that T1 reads and T2 writes
+  correcta: true
+  porque:
+    es: Entonces hay `T1 → T2` y `T2 → T1`.
+    en: Then there are `T1 → T2` and `T2 → T1`.
+pistas:
+- es: ¿Qué ha leído T1 en realidad, además de las filas?
+  en: What has T1 really read, besides the rows?
+explicacion:
+  es: Quien inserta cambia la respuesta a la condición. Contarla [[interferencias-y-ciclos|como un grano]]
+    hace visible el conflicto.
+  en: Whoever inserts changes the answer to the condition. Counting it [[interferencias-y-ciclos|as a
+    granule]] makes the conflict visible.

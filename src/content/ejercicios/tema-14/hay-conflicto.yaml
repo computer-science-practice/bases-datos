@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- operaciones-en-conflicto
+enunciado:
+  es: ¿Cuál de estas parejas está en conflicto?
+  en: Which of these pairs is in conflict?
+opciones:
+- texto:
+    es: '`R(A)` de T1 y `W(A)` de T2'
+    en: '`R(A)` of T1 and `W(A)` of T2'
+  correcta: true
+  porque:
+    es: Mismo grano, distintas transacciones y una escribe.
+    en: Same granule, different transactions and one writes.
+- texto:
+    es: '`R(A)` de T1 y `W(A)` de T1'
+    en: '`R(A)` of T1 and `W(A)` of T1'
+  porque:
+    es: Son de la misma transacción.
+    en: They belong to the same transaction.
+- texto:
+    es: '`R(A)` de T1 y `R(A)` de T2'
+    en: '`R(A)` of T1 and `R(A)` of T2'
+  porque:
+    es: Ninguna escribe.
+    en: Neither writes.
+- texto:
+    es: '`W(A)` de T1 y `W(B)` de T2'
+    en: '`W(A)` of T1 and `W(B)` of T2'
+  porque:
+    es: Son granos distintos.
+    en: They are different granules.
+pistas:
+- es: 'Tres condiciones: transacción, grano y escritura.'
+  en: 'Three conditions: transaction, granule and write.'
+explicacion:
+  es: Hay [[operaciones-en-conflicto|conflicto]] si se cumplen las tres a la vez.
+  en: There is a [[operaciones-en-conflicto|conflict]] if all three hold at once.

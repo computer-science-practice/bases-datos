@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- horario-serial
+enunciado:
+  es: ¿Verdadero o falso? Un horario serial es siempre seriable.
+  en: True or false? A serial schedule is always serialisable.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿A qué horario serial equivale?
+  en: Which serial schedule is it equivalent to?
+explicacion:
+  es: 'Equivale a sí mismo. Al revés no: uno [[horario-seriable|seriable]] puede tener las operaciones
+    mezcladas.'
+  en: 'It is equivalent to itself. Not the other way round: a [[horario-seriable|serialisable]] one may
+    have its operations mixed.'

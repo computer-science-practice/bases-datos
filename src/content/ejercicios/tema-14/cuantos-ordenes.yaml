@@ -1,0 +1,70 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- orden-serial-equivalente
+enunciado:
+  es: '¿A cuántos órdenes seriales equivale este horario?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 |   |   | R(A) |
+
+    | 2 | R(B) |   |   |
+
+    | 3 |   |   | W(A) |
+
+    | 4 |   | R(A) |   |
+
+    | 5 | W(B) |   |   |
+
+    | 6 |   | R(B) |   |
+
+    | 7 |   | W(C) |   |
+
+    | 8 | COMMIT |   |   |
+
+    | 9 |   | COMMIT |   |
+
+    | 10 |   |   | COMMIT |'
+  en: 'How many serial orders is this schedule equivalent to?
+
+
+    |  | T1 | T2 | T3 |
+
+    |---|---|---|---|
+
+    | 1 |   |   | R(A) |
+
+    | 2 | R(B) |   |   |
+
+    | 3 |   |   | W(A) |
+
+    | 4 |   | R(A) |   |
+
+    | 5 | W(B) |   |   |
+
+    | 6 |   | R(B) |   |
+
+    | 7 |   | W(C) |   |
+
+    | 8 | COMMIT |   |   |
+
+    | 9 |   | COMMIT |   |
+
+    | 10 |   |   | COMMIT |'
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: T1 y T3, ¿tocan algún grano en común?
+  en: Do T1 and T3 touch any granule in common?
+explicacion:
+  es: 'Hay `T3 → T2` por A y `T1 → T2` por B. T1 y T3 no tienen conflictos entre ellas: valen [[orden-serial-equivalente|los
+    dos órdenes]] T1, T3, T2 y T3, T1, T2.'
+  en: 'There is `T3 → T2` because of A and `T1 → T2` because of B. T1 and T3 have no conflicts with each
+    other: [[orden-serial-equivalente|both orders]] T1, T3, T2 and T3, T1, T2 are valid.'

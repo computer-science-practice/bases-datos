@@ -1,0 +1,65 @@
+tipo: test
+dificultad: baja
+conceptos:
+- horario-recuperable
+enunciado:
+  es: '¿Es recuperable este horario?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | W(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | COMMIT |
+
+    | 4 | COMMIT |   |'
+  en: 'Is this schedule recoverable?
+
+
+    |  | T1 | T2 |
+
+    |---|---|---|
+
+    | 1 | W(A) |   |
+
+    | 2 |   | R(A) |
+
+    | 3 |   | COMMIT |
+
+    | 4 | COMMIT |   |'
+opciones:
+- texto:
+    es: 'No: T2 confirma antes que T1, de quien ha leído'
+    en: 'No: T2 commits before T1, from whom it has read'
+  correcta: true
+  porque:
+    es: Si T1 abortara, ya no se podría deshacer T2.
+    en: If T1 aborted, T2 could no longer be undone.
+- texto:
+    es: 'Sí: T2 no ha escrito ningún dato'
+    en: 'Yes: T2 has not written any data'
+  porque:
+    es: Ha leído uno sin confirmar y ya ha dado su respuesta.
+    en: It has read uncommitted data and has already given its answer.
+- texto:
+    es: 'Sí: las dos transacciones terminan confirmando'
+    en: 'Yes: both transactions end up committing'
+  porque:
+    es: Esta vez ha salido bien, pero podía haber abortado T1.
+    en: This time it went well, but T1 could have aborted.
+- texto:
+    es: 'No: T1 escribe A antes de que la lea T2'
+    en: 'No: T1 writes A before T2 reads it'
+  porque:
+    es: 'Eso solo no es malo: lo malo es el orden de los COMMIT.'
+    en: 'That alone is not bad: what is bad is the order of the COMMITs.'
+pistas:
+- es: ¿De quién lee T2 y quién confirma primero?
+  en: From whom does T2 read and who commits first?
+explicacion:
+  es: Para ser [[horario-recuperable|recuperable]], T1 tenía que confirmar antes que T2.
+  en: To be [[horario-recuperable|recoverable]], T1 had to commit before T2.

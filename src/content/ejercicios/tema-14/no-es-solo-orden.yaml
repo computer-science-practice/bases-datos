@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- horario-seriable
+enunciado:
+  es: Un horario seriable da un resultado distinto del de T1, T2. ¿Es un problema?
+  en: A serialisable schedule gives a different result from T1, T2. Is it a problem?
+opciones:
+- texto:
+    es: 'Sí: un horario seriable da el resultado de todos los seriales'
+    en: 'Yes: a serialisable schedule gives the result of every serial one'
+  porque:
+    es: Los seriales pueden dar resultados distintos entre sí.
+    en: Serial ones can give results that differ from each other.
+- texto:
+    es: 'Sí: tiene que coincidir con T1, T2, que empezó antes'
+    en: 'Yes: it must match T1, T2, which started first'
+  porque:
+    es: El orden de inicio no cuenta.
+    en: The starting order does not count.
+- texto:
+    es: No, si coincide con el de T2, T1
+    en: No, if it matches that of T2, T1
+  correcta: true
+  porque:
+    es: Basta con equivaler a uno de los seriales.
+    en: It is enough to be equivalent to one of the serial ones.
+- texto:
+    es: 'No: un horario seriable puede dar cualquier resultado'
+    en: 'No: a serialisable schedule can give any result'
+  porque:
+    es: Tiene que ser el de alguno serial.
+    en: It must be that of some serial one.
+pistas:
+- es: '"A alguno".'
+  en: '"To some".'
+explicacion:
+  es: '[[horario-seriable|Seriable]] es equivaler a **alguno** serial.'
+  en: '[[horario-seriable|Serialisable]] is being equivalent to **some** serial one.'
