@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- leer-columnas
+enunciado:
+  es: ¿Qué número tiene la primera columna de un `ResultSet`?
+  en: What number does the first column of a `ResultSet` have?
+respuestas:
+  es:
+  - '1'
+  en:
+  - '1'
+pistas:
+- es: No es como en los arrays de Java.
+  en: It is not like Java arrays.
+explicacion:
+  es: En JDBC las [[leer-columnas|posiciones]] empiezan en 1.
+  en: In JDBC [[leer-columnas|positions]] start at 1.

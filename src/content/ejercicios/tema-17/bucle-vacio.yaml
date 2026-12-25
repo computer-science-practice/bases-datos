@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- recorrer-un-resultset
+enunciado:
+  es: Nadie ha nacido después de 2020. ¿Qué imprime?
+  en: Nobody was born after 2020. What does it print?
+figura:
+  java:
+    es: "ResultSet filas = sentencia.executeQuery(\n    \"SELECT nombre FROM corredor WHERE anio > 2020\"\
+      );\nint k = 0;\nwhile (filas.next()) {\n    k = k + 1;\n}\nSystem.out.println(k);\n"
+    en: "ResultSet rows = statement.executeQuery(\n    \"SELECT name FROM runner WHERE birth_year > 2020\"\
+      );\nint k = 0;\nwhile (rows.next()) {\n    k = k + 1;\n}\nSystem.out.println(k);"
+respuestas:
+  es:
+  - '0'
+  en:
+  - '0'
+pistas:
+- es: ¿Qué devuelve el primer `next()`?
+  en: What does the first `next()` return?
+explicacion:
+  es: 'Una consulta sin filas da un `ResultSet` vacío, no un error ni un `null`: el [[recorrer-un-resultset|bucle]]
+    no se ejecuta ninguna vez.'
+  en: 'A query without rows gives an empty `ResultSet`, not an error or a `null`: the [[recorrer-un-resultset|loop]]
+    does not run even once.'

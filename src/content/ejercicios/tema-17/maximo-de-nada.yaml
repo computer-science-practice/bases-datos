@@ -1,0 +1,50 @@
+tipo: test
+dificultad: alta
+conceptos:
+- nulos-en-jdbc
+- recorrer-un-resultset
+enunciado:
+  es: '`LAG` no tiene inscripciones. ¿Qué imprime?'
+  en: '`LAG` has no entries. What does it print?'
+figura:
+  java:
+    es: "ResultSet filas = sentencia.executeQuery(\n    \"SELECT max(dorsal) AS maximo FROM inscripcion\
+      \ WHERE carrera = 'LAG'\");\nif (filas.next()) {\n    System.out.println(filas.getInt(\"maximo\"\
+      ) + 1);\n} else {\n    System.out.println(\"Sin plazas\");\n}\n"
+    en: "ResultSet rows = statement.executeQuery(\n    \"SELECT max(bib) AS maximum FROM entry WHERE race\
+      \ = 'LAG'\");\nif (rows.next()) {\n    System.out.println(rows.getInt(\"maximum\") + 1);\n} else\
+      \ {\n    System.out.println(\"No places\");\n}"
+opciones:
+- texto:
+    es: Un error, porque no hay ningún dorsal
+    en: An error, because there is no bib
+  porque:
+    es: El máximo de nada es un nulo, no un error.
+    en: The maximum of nothing is a null, not an error.
+- texto:
+    es: '`1`'
+    en: '`1`'
+  correcta: true
+  porque:
+    es: Hay una fila, con un nulo que `getInt` convierte en 0.
+    en: There is one row, with a null that `getInt` turns into 0.
+- texto:
+    es: '`Sin plazas`'
+    en: '`No places`'
+  porque:
+    es: Un `SELECT` con `max` y sin `GROUP BY` siempre da una fila.
+    en: A `SELECT` with `max` and no `GROUP BY` always gives one row.
+- texto:
+    es: '`null`'
+    en: '`null`'
+  porque:
+    es: '`getInt` nunca da `null`.'
+    en: '`getInt` never gives `null`.'
+pistas:
+- es: ¿Cuántas filas da `max` sin ninguna inscripción?
+  en: How many rows does `max` give without any entry?
+explicacion:
+  es: Aquí el 0 viene bien por casualidad. Es más claro pedir `coalesce(max(dorsal), 0)` en SQL que confiar
+    en cómo trata [[nulos-en-jdbc|JDBC los nulos]].
+  en: Here the 0 comes in handy by chance. It is clearer to ask for `coalesce(max(bib), 0)` in SQL than
+    to rely on how [[nulos-en-jdbc|JDBC treats nulls]].

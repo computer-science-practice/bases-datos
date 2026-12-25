@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- execute-query
+enunciado:
+  es: ¿Con qué método de `Statement` se envía un `SELECT`?
+  en: Which `Statement` method sends a `SELECT`?
+respuestas:
+  es:
+  - executeQuery
+  - executeQuery()
+  en:
+  - executeQuery
+  - executeQuery()
+pistas:
+- es: Ejecutar una consulta.
+  en: To execute a query.
+explicacion:
+  es: '[[execute-query|executeQuery]] devuelve filas; [[execute-update|executeUpdate]] es para los cambios.'
+  en: '[[execute-query|executeQuery]] returns rows; [[execute-update|executeUpdate]] is for changes.'

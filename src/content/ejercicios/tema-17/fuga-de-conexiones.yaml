@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- cerrar-los-recursos
+enunciado:
+  es: Una aplicación web va bien por la mañana, y a mediodía el SGBD rechaza conexiones nuevas. Al reiniciar
+    la aplicación, todo vuelve a ir. ¿Qué es lo más probable?
+  en: A web application works well in the morning, and at noon the DBMS rejects new connections. On restarting
+    the application, everything works again. What is most likely?
+opciones:
+- texto:
+    es: La contraseña está en una variable de entorno
+    en: The password is in an environment variable
+  porque:
+    es: Es lo correcto, y no caduca a mediodía.
+    en: It is the right thing, and does not expire at noon.
+- texto:
+    es: El controlador es de otro SGBD
+    en: The driver is for another DBMS
+  porque:
+    es: No conectaría ni por la mañana.
+    en: It would not connect even in the morning.
+- texto:
+    es: Las consultas usan nombres y no posiciones
+    en: The queries use names and not positions
+  porque:
+    es: No influye en las conexiones.
+    en: It does not affect the connections.
+- texto:
+    es: Se abren conexiones que no se cierran
+    en: Connections are opened that are not closed
+  correcta: true
+  porque:
+    es: Se acumulan hasta el máximo.
+    en: They pile up to the maximum.
+pistas:
+- es: ¿Qué se suelta al reiniciar?
+  en: What is released on restarting?
+explicacion:
+  es: Si algún camino del programa no usa [[cerrar-los-recursos|try con recursos]], cada petición deja
+    una conexión abierta.
+  en: If some path in the program does not use [[cerrar-los-recursos|try with resources]], each request
+    leaves a connection open.

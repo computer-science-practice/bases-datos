@@ -1,0 +1,28 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- trabajo-en-el-servidor
+enunciado:
+  es: Hay 500 carreras. ¿Cuántas consultas envía este programa?
+  en: There are 500 races. How many queries does this program send?
+figura:
+  java:
+    es: "ResultSet a = s1.executeQuery(\"SELECT codigo FROM carrera\");\nwhile (a.next()) {\n    ResultSet\
+      \ c = s2.executeQuery(\n        \"SELECT count(*) FROM inscripcion WHERE carrera = '\"\n       \
+      \ + a.getString(\"codigo\") + \"'\");\n    c.next();\n    System.out.println(c.getInt(1));\n}\n"
+    en: "ResultSet a = s1.executeQuery(\"SELECT code FROM race\");\nwhile (a.next()) {\n    ResultSet\
+      \ c = s2.executeQuery(\n        \"SELECT count(*) FROM entry WHERE race = '\"\n        + a.getString(\"\
+      code\") + \"'\");\n    c.next();\n    System.out.println(c.getInt(1));\n}"
+respuestas:
+  es:
+  - '501'
+  en:
+  - '501'
+pistas:
+- es: Una de fuera y las de dentro.
+  en: One outside and those inside.
+explicacion:
+  es: Una para las carreras y otra por cada una. Con `LEFT JOIN` y `GROUP BY` [[trabajo-en-el-servidor|basta
+    una]].
+  en: One for the races and another for each. With `LEFT JOIN` and `GROUP BY` [[trabajo-en-el-servidor|one
+    is enough]].

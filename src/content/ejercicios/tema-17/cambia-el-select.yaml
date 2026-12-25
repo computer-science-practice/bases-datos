@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- leer-columnas
+enunciado:
+  es: Un programa lee `getString(1)` y `getString(2)` de `SELECT * FROM corredor`. Alguien añade una columna
+    nueva y vuelve a crear la tabla con otro orden. ¿Qué pasa?
+  en: A program reads `getString(1)` and `getString(2)` from `SELECT * FROM runner`. Someone adds a new
+    column and recreates the table in another order. What happens?
+opciones:
+- texto:
+    es: Puede enseñar datos de otra columna sin dar ningún error
+    en: It may show data from another column without giving any error
+  correcta: true
+  porque:
+    es: Las posiciones ya no son las mismas.
+    en: The positions are no longer the same.
+- texto:
+    es: Da un error al compilar, porque la tabla ha cambiado
+    en: It gives an error when compiling, because the table has changed
+  porque:
+    es: El compilador no mira la base de datos.
+    en: The compiler does not look at the database.
+- texto:
+    es: Deja de conectarse hasta que se cambie la URL
+    en: It stops connecting until the URL is changed
+  porque:
+    es: La conexión no depende de las columnas.
+    en: The connection does not depend on the columns.
+- texto:
+    es: 'Nada: el controlador recuerda el orden antiguo'
+    en: 'Nothing: the driver remembers the old order'
+  porque:
+    es: Usa el orden que tenga la tabla en cada momento.
+    en: It uses the order the table has at each moment.
+pistas:
+- es: ¿De dónde sale el orden de un `SELECT *`?
+  en: Where does the order of a `SELECT *` come from?
+explicacion:
+  es: 'Dos costumbres lo evitan: escribir las columnas en el `SELECT` y leerlas [[leer-columnas|por su
+    nombre]].'
+  en: 'Two habits avoid it: writing the columns in the `SELECT` and reading them [[leer-columnas|by name]].'

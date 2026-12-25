@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cerrar-los-recursos
+enunciado:
+  es: Un `try` declara, por este orden, la conexión, el `Statement` y el `ResultSet`. ¿En qué orden se
+    cierran?
+  en: A `try` declares, in this order, the connection, the `Statement` and the `ResultSet`. In which order
+    are they closed?
+opciones:
+- texto:
+    es: Conexión, `Statement` y `ResultSet`
+    en: Connection, `Statement` and `ResultSet`
+  porque:
+    es: Se cerraría antes la base sobre la que están los demás.
+    en: It would close first the base on which the others stand.
+- texto:
+    es: Los tres a la vez
+    en: All three at once
+  porque:
+    es: Van uno detrás de otro.
+    en: They go one after another.
+- texto:
+    es: Solo la conexión; los otros quedan abiertos
+    en: Only the connection; the others stay open
+  porque:
+    es: Se cierran todos los que se declaran.
+    en: All those declared are closed.
+- texto:
+    es: '`ResultSet`, `Statement` y conexión'
+    en: '`ResultSet`, `Statement` and connection'
+  correcta: true
+  porque:
+    es: En orden inverso al de apertura.
+    en: In reverse order of opening.
+pistas:
+- es: El último en abrirse es el primero en cerrarse.
+  en: The last to open is the first to close.
+explicacion:
+  es: Por eso el [[cerrar-los-recursos|try con recursos]] es más seguro que cerrar a mano.
+  en: That is why [[cerrar-los-recursos|try with resources]] is safer than closing by hand.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nulos-en-jdbc
+enunciado:
+  es: ¿Qué devuelve `getInt` si la columna es nula?
+  en: What does `getInt` return if the column is null?
+opciones:
+- texto:
+    es: Un error
+    en: An error
+  porque:
+    es: 'No avisa de nada: ese es el peligro.'
+    en: 'It gives no warning: that is the danger.'
+- texto:
+    es: '`null`'
+    en: '`null`'
+  porque:
+    es: Un `int` no lo admite.
+    en: An `int` does not accept it.
+- texto:
+    es: '-1'
+    en: '-1'
+  porque:
+    es: No se usa ningún valor especial.
+    en: No special value is used.
+- texto:
+    es: '0'
+    en: '0'
+  correcta: true
+  porque:
+    es: Un `int` no puede ser nulo.
+    en: An `int` cannot be null.
+pistas:
+- es: ¿Qué valores puede tener un `int`?
+  en: What values can an `int` have?
+explicacion:
+  es: Se confunde con un cero de verdad. Para distinguirlos, [[nulos-en-jdbc|getObject con Integer]] o
+    `wasNull()`.
+  en: It is confused with a real zero. To tell them apart, [[nulos-en-jdbc|getObject with Integer]] or
+    `wasNull()`.

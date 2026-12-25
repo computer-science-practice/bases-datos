@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- controlador-jdbc
+enunciado:
+  es: ¿Qué se cambia en un proyecto, además de la URL, para pasar de MySQL a PostgreSQL?
+  en: What is changed in a project, besides the URL, to move from MySQL to PostgreSQL?
+opciones:
+- texto:
+    es: La interfaz `Connection`
+    en: The interface `Connection`
+  porque:
+    es: El programa usa la misma.
+    en: The program uses the same one.
+- texto:
+    es: La versión de Java
+    en: The Java version
+  porque:
+    es: No tiene relación.
+    en: It is unrelated.
+- texto:
+    es: El controlador
+    en: The driver
+  correcta: true
+  porque:
+    es: Cada SGBD tiene el suyo.
+    en: Each DBMS has its own.
+- texto:
+    es: El paquete `java.sql`
+    en: The package `java.sql`
+  porque:
+    es: Es el mismo para todos.
+    en: It is the same for all.
+pistas:
+- es: ¿Qué pieza conoce el idioma de cada servidor?
+  en: Which piece knows each server's language?
+explicacion:
+  es: El [[controlador-jdbc|controlador]] es un `.jar` que se añade al proyecto. También habría que revisar
+    el SQL que no sea estándar.
+  en: The [[controlador-jdbc|driver]] is a `.jar` added to the project. Any non-standard SQL would also
+    have to be reviewed.

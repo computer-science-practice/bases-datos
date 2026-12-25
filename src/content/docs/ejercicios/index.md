@@ -37,3 +37,7 @@ la primera vez que pulses "Ejecutar" se descarga.
 14. [Seriabilidad y recuperabilidad](tema-14/) · [examen](tema-14/examen/)
 15. [Bloqueos e interbloqueos](tema-15/) · [examen](tema-15/examen/)
 16. [Niveles de aislamiento y recuperación](tema-16/) · [examen](tema-16/examen/)
+
+## Desde un programa y más allá
+
+17. [JDBC: conectar y consultar](tema-17/) · [examen](tema-17/examen/)

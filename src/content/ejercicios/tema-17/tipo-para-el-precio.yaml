@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- leer-columnas
+enunciado:
+  es: ¿Con qué método se lee un precio `numeric(5, 2)` sin perder exactitud?
+  en: Which method reads a price `numeric(5, 2)` without losing accuracy?
+opciones:
+- texto:
+    es: '`getFloat`'
+    en: '`getFloat`'
+  porque:
+    es: Es aún menos exacto que `double`.
+    en: It is even less accurate than `double`.
+- texto:
+    es: '`getInt`'
+    en: '`getInt`'
+  porque:
+    es: Perdería los céntimos.
+    en: It would lose the cents.
+- texto:
+    es: '`getBigDecimal`'
+    en: '`getBigDecimal`'
+  correcta: true
+  porque:
+    es: Guarda los decimales exactos.
+    en: It keeps the exact decimals.
+- texto:
+    es: '`getDouble`'
+    en: '`getDouble`'
+  porque:
+    es: Un `double` no guarda exactos muchos decimales.
+    en: A `double` does not store many decimals exactly.
+pistas:
+- es: Es dinero.
+  en: It is money.
+explicacion:
+  es: Para `numeric`, [[leer-columnas|getBigDecimal]].
+  en: For `numeric`, [[leer-columnas|getBigDecimal]].

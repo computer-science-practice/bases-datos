@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- nulos-en-jdbc
+enunciado:
+  es: Bruno (2) es de `RIB` y Carla (3) no tiene club. ¿Qué imprime?
+  en: Bruno (2) is from `RIB` and Carla (3) has no club. What does it print?
+figura:
+  java:
+    es: "ResultSet filas = sentencia.executeQuery(\n    \"SELECT nombre, club FROM corredor WHERE numero\
+      \ IN (2, 3) ORDER BY numero\");\nwhile (filas.next()) {\n    String club = filas.getString(\"club\"\
+      );\n    System.out.print(filas.getString(\"nombre\") + \":\" + club + \" \");\n}\n"
+    en: "ResultSet rows = statement.executeQuery(\n    \"SELECT name, club FROM runner WHERE number IN\
+      \ (2, 3) ORDER BY number\");\nwhile (rows.next()) {\n    String club = rows.getString(\"club\");\n\
+      \    System.out.print(rows.getString(\"name\") + \":\" + club + \" \");\n}"
+opciones:
+- texto:
+    es: '`Bruno:RIB Carla:`'
+    en: '`Bruno:RIB Carla:`'
+  porque:
+    es: Un nulo no es un texto vacío.
+    en: A null is not an empty string.
+- texto:
+    es: '`Bruno:RIB`'
+    en: '`Bruno:RIB`'
+  porque:
+    es: 'La fila de Carla sí sale: solo le falta el club.'
+    en: 'Carla''s row does come out: only the club is missing.'
+- texto:
+    es: '`Bruno:RIB Carla:null`'
+    en: '`Bruno:RIB Carla:null`'
+  correcta: true
+  porque:
+    es: '`getString` devuelve `null`, y Java lo escribe así al unir textos.'
+    en: '`getString` returns `null`, and Java writes it like that when joining strings.'
+- texto:
+    es: '`Bruno:RIB` y después un error'
+    en: '`Bruno:RIB` and then an error'
+  porque:
+    es: Unir `null` a un texto no falla.
+    en: Joining `null` to a string does not fail.
+pistas:
+- es: ¿Qué hace Java al unir un `null` a un texto?
+  en: What does Java do when joining a `null` to a string?
+explicacion:
+  es: No falla, pero enseñaría "null" a la gente. Hay que [[nulos-en-jdbc|mirarlo antes]].
+  en: It does not fail, but it would show "null" to people. It must be [[nulos-en-jdbc|checked first]].

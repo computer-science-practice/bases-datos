@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- jdbc
+enunciado:
+  es: ¿Qué es JDBC?
+  en: What is JDBC?
+opciones:
+- texto:
+    es: Un lenguaje de consulta para programas, parecido a SQL
+    en: A query language for programs, similar to SQL
+  porque:
+    es: Las consultas siguen siendo SQL.
+    en: The queries are still SQL.
+- texto:
+    es: La parte de la biblioteca de Java para usar bases de datos
+    en: The part of the Java library for using databases
+  correcta: true
+  porque:
+    es: Está en `java.sql`.
+    en: It is in `java.sql`.
+- texto:
+    es: La biblioteca que PostgreSQL da para Java
+    en: The library PostgreSQL provides for Java
+  porque:
+    es: Ese es el controlador, que implementa JDBC.
+    en: That is the driver, which implements JDBC.
+- texto:
+    es: Un SGBD hecho en Java para guardar los datos
+    en: A DBMS made in Java to store the data
+  porque:
+    es: 'No guarda datos: habla con quien los guarda.'
+    en: 'It does not store data: it talks to whoever stores it.'
+pistas:
+- es: Son interfaces.
+  en: They are interfaces.
+explicacion:
+  es: '[[jdbc|JDBC]] dice qué se puede hacer; el [[controlador-jdbc|controlador]] sabe hacerlo con un
+    SGBD.'
+  en: '[[jdbc|JDBC]] says what can be done; the [[controlador-jdbc|driver]] knows how to do it with one
+    DBMS.'

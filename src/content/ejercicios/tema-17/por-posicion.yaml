@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- leer-columnas
+enunciado:
+  es: '`LAG` es Cinco lagunas, en Soria, con 80 plazas. ¿Qué imprime?'
+  en: '`LAG` is Cinco lagunas, in Soria, with 80 places. What does it print?'
+figura:
+  java:
+    es: "ResultSet filas = sentencia.executeQuery(\n    \"SELECT nombre, ciudad, plazas FROM carrera WHERE\
+      \ codigo = 'LAG'\");\nfilas.next();\nSystem.out.println(filas.getString(2) + \" \" + filas.getInt(3));\n"
+    en: "ResultSet rows = statement.executeQuery(\n    \"SELECT name, city, places FROM race WHERE code\
+      \ = 'LAG'\");\nrows.next();\nSystem.out.println(rows.getString(2) + \" \" + rows.getInt(3));"
+respuestas:
+  es:
+  - Soria 80
+  en:
+  - Soria 80
+pistas:
+- es: Las posiciones son las del `SELECT` y empiezan en 1.
+  en: The positions are those of the `SELECT` and start at 1.
+explicacion:
+  es: 'La 2 es `ciudad` y la 3, `plazas`. Si alguien cambia el orden del `SELECT`, fallaría: por [[leer-columnas|nombre]]
+    es más seguro.'
+  en: '2 is `city` and 3, `places`. If someone changes the order of the `SELECT`, it would fail: by [[leer-columnas|name]]
+    is safer.'

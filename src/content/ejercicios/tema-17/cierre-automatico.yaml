@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cerrar-los-recursos
+enunciado:
+  es: ¿Verdadero o falso? Una conexión declarada entre los paréntesis de un `try` se cierra aunque dentro
+    salte una excepción.
+  en: True or false? A connection declared between the brackets of a `try` is closed even if an exception
+    is thrown inside.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Para eso existe esa forma del `try`.
+  en: That form of `try` exists for that.
+explicacion:
+  es: Es la ventaja del [[cerrar-los-recursos|try con recursos]].
+  en: It is the advantage of [[cerrar-los-recursos|try with resources]].

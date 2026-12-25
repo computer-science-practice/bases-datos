@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- nulos-en-jdbc
+enunciado:
+  es: Elsa (5) no tiene tiempo en `PUE`. ¿Qué imprime?
+  en: Elsa (5) has no time in `PUE`. What does it print?
+figura:
+  java:
+    es: "ResultSet filas = sentencia.executeQuery(\n    \"SELECT minutos FROM inscripcion WHERE carrera\
+      \ = 'PUE' AND corredor = 5\");\nfilas.next();\nSystem.out.println(filas.getInt(\"minutos\"));\n"
+    en: "ResultSet rows = statement.executeQuery(\n    \"SELECT minutes FROM entry WHERE race = 'PUE'\
+      \ AND runner = 5\");\nrows.next();\nSystem.out.println(rows.getInt(\"minutes\"));"
+opciones:
+- texto:
+    es: Un error
+    en: An error
+  porque:
+    es: No avisa de que había un nulo.
+    en: It does not warn that there was a null.
+- texto:
+    es: Nada
+    en: Nothing
+  porque:
+    es: La fila existe, y se imprime un número.
+    en: The row exists, and a number is printed.
+- texto:
+    es: '`0`'
+    en: '`0`'
+  correcta: true
+  porque:
+    es: '`getInt` cambia el nulo por un 0.'
+    en: '`getInt` changes the null into a 0.'
+- texto:
+    es: '`null`'
+    en: '`null`'
+  porque:
+    es: Eso saldría con `getBigDecimal`.
+    en: That would come out with `getBigDecimal`.
+pistas:
+- es: El tipo que devuelve es `int`.
+  en: The type it returns is `int`.
+explicacion:
+  es: 'Parecería que ha acabado la carrera en 0 minutos. Con minutos, además, `getInt` perdería los decimales:
+    mejor [[nulos-en-jdbc|getBigDecimal]] y mirar si es `null`.'
+  en: 'It would look as if the race had been finished in 0 minutes. Besides, with minutes, `getInt` would
+    lose the decimals: better [[nulos-en-jdbc|getBigDecimal]] and check whether it is `null`.'

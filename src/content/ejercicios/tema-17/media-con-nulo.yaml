@@ -1,0 +1,52 @@
+tipo: test
+dificultad: alta
+conceptos:
+- nulos-en-jdbc
+- trabajo-en-el-servidor
+enunciado:
+  es: Los tiempos de `PUE` son 48,5, 52,0, 45,2 y un nulo. El programa imprime 36. ¿Por qué no sale una
+    media razonable?
+  en: The times of `PUE` are 48,5, 52,0, 45,2 and a null. The program prints 36. Why does a reasonable
+    average not come out?
+figura:
+  java:
+    es: "ResultSet filas = sentencia.executeQuery(\n    \"SELECT minutos FROM inscripcion WHERE carrera\
+      \ = 'PUE'\");\nint total = 0;\nint cuantos = 0;\nwhile (filas.next()) {\n    total = total + filas.getInt(\"\
+      minutos\");\n    cuantos = cuantos + 1;\n}\nSystem.out.println(total / cuantos);\n"
+    en: "ResultSet rows = statement.executeQuery(\n    \"SELECT minutes FROM entry WHERE race = 'PUE'\"\
+      );\nint total = 0;\nint how_many = 0;\nwhile (rows.next()) {\n    total = total + rows.getInt(\"\
+      minutes\");\n    how_many = how_many + 1;\n}\nSystem.out.println(total / how_many);"
+opciones:
+- texto:
+    es: Se salta la última fila y divide entre las que quedan
+    en: It skips the last row and divides by those left
+  porque:
+    es: Lee las cuatro.
+    en: It reads all four.
+- texto:
+    es: Cuenta el nulo como un 0 y además pierde los decimales
+    en: It counts the null as a 0 and also loses the decimals
+  correcta: true
+  porque:
+    es: 48 + 52 + 45 + 0 = 145, entre 4.
+    en: 48 + 52 + 45 + 0 = 145, divided by 4.
+- texto:
+    es: La consulta no trae las filas con los minutos nulos
+    en: The query does not bring the rows with null minutes
+  porque:
+    es: Sin un `WHERE`, vienen todas.
+    en: Without a `WHERE`, they all come.
+- texto:
+    es: Divide entre 3 y pierde un decimal en cada suma
+    en: It divides by 3 and loses a decimal in each sum
+  porque:
+    es: 145 entre 3 serían 48.
+    en: 145 divided by 3 would be 48.
+pistas:
+- es: ¿Qué devuelve `getInt` para Elsa? ¿Y para 48,5?
+  en: What does `getInt` return for Elsa? And for 48,5?
+explicacion:
+  es: '`SELECT avg(minutos)` lo habría hecho bien: no cuenta los nulos y no redondea. Otra razón para
+    [[trabajo-en-el-servidor|dejárselo al SGBD]].'
+  en: '`SELECT avg(minutes)` would have done it right: it does not count nulls and does not round. Another
+    reason to [[trabajo-en-el-servidor|leave it to the DBMS]].'

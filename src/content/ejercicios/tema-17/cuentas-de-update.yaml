@@ -1,0 +1,49 @@
+tipo: test
+dificultad: media
+conceptos:
+- execute-update
+enunciado:
+  es: Hay dos carreras en Soria y ningún club `XXX`. ¿Qué imprime?
+  en: There are two races in Soria and no club `XXX`. What does it print?
+figura:
+  java:
+    es: "int a = sentencia.executeUpdate(\n    \"UPDATE carrera SET precio = 10 WHERE ciudad = 'Soria'\"\
+      );\nint c = sentencia.executeUpdate(\n    \"DELETE FROM club WHERE codigo = 'XXX'\");\nSystem.out.println(a\
+      \ + \" \" + c);\n"
+    en: "int a = statement.executeUpdate(\n    \"UPDATE race SET price = 10 WHERE city = 'Soria'\");\n\
+      int c = statement.executeUpdate(\n    \"DELETE FROM club WHERE code = 'XXX'\");\nSystem.out.println(a\
+      \ + \" \" + c);"
+opciones:
+- texto:
+    es: '`2` y después un error'
+    en: '`2` and then an error'
+  porque:
+    es: Borrar cero filas no es un error.
+    en: Deleting zero rows is not an error.
+- texto:
+    es: '`2 0`'
+    en: '`2 0`'
+  correcta: true
+  porque:
+    es: Dos filas cambiadas y ninguna borrada.
+    en: Two rows changed and none deleted.
+- texto:
+    es: '`1 0`'
+    en: '`1 0`'
+  porque:
+    es: Cuenta filas, no instrucciones.
+    en: It counts rows, not statements.
+- texto:
+    es: '`10 0`'
+    en: '`10 0`'
+  porque:
+    es: 10 es el precio nuevo, no el número de filas.
+    en: 10 is the new price, not the number of rows.
+pistas:
+- es: ¿Qué devuelve `executeUpdate`?
+  en: What does `executeUpdate` return?
+explicacion:
+  es: 'Un `DELETE` que no encuentra nada devuelve 0 sin quejarse: por eso hay que [[execute-update|mirar
+    el número]].'
+  en: 'A `DELETE` that finds nothing returns 0 without complaining: that is why you have to [[execute-update|look
+    at the number]].'

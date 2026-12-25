@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- claves-fuera-del-codigo
+enunciado:
+  es: ¿Dónde se pone la contraseña de la base de datos?
+  en: Where is the database password put?
+opciones:
+- texto:
+    es: En un comentario junto a la conexión
+    en: In a comment next to the connection
+  porque:
+    es: Es igual de visible.
+    en: It is just as visible.
+- texto:
+    es: En una constante del programa
+    en: In a constant in the program
+  porque:
+    es: La vería quien pueda leer el código.
+    en: Whoever can read the code would see it.
+- texto:
+    es: En la configuración o en una variable de entorno
+    en: In the configuration or in an environment variable
+  correcta: true
+  porque:
+    es: Fuera del repositorio.
+    en: Outside the repository.
+- texto:
+    es: En una tabla de la misma base de datos
+    en: In a table of the same database
+  porque:
+    es: Hace falta la contraseña para leerla.
+    en: The password is needed to read it.
+pistas:
+- es: ¿Quién puede leer el código?
+  en: Who can read the code?
+explicacion:
+  es: Así tampoco hay que compilar para [[claves-fuera-del-codigo|cambiarla]].
+  en: That way there is no need to compile to [[claves-fuera-del-codigo|change it]].

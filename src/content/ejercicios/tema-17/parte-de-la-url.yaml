@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- url-de-conexion
+enunciado:
+  es: En `jdbc:postgresql://datos.example.com:5433/carreras`, ¿qué es `5433`?
+  en: In `jdbc:postgresql://data.example.com:5433/races`, what is `5433`?
+opciones:
+- texto:
+    es: El código de la base de datos
+    en: The database code
+  porque:
+    es: La base de datos es `carreras`.
+    en: The database is `races`.
+- texto:
+    es: El puerto
+    en: The port
+  correcta: true
+  porque:
+    es: Va detrás del servidor y de los dos puntos.
+    en: It goes after the server and the colon.
+- texto:
+    es: El número máximo de conexiones
+    en: The maximum number of connections
+  porque:
+    es: Eso se configura en el servidor.
+    en: That is configured on the server.
+- texto:
+    es: La versión de PostgreSQL
+    en: The PostgreSQL version
+  porque:
+    es: No va en la URL.
+    en: It is not in the URL.
+pistas:
+- es: Servidor, dos puntos y…
+  en: Server, colon and…
+explicacion:
+  es: La [[url-de-conexion|URL]] lleva controlador, servidor, puerto y base de datos.
+  en: The [[url-de-conexion|URL]] has driver, server, port and database.

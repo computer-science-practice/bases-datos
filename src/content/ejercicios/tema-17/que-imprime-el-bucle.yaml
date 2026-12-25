@@ -1,0 +1,46 @@
+tipo: test
+dificultad: baja
+conceptos:
+- recorrer-un-resultset
+enunciado:
+  es: En `RIB` están Bruno y Elsa. ¿Qué imprime?
+  en: Bruno and Elsa are in `RIB`. What does it print?
+figura:
+  java:
+    es: "ResultSet filas = sentencia.executeQuery(\n    \"SELECT nombre FROM corredor WHERE club = 'RIB'\
+      \ ORDER BY nombre\");\nwhile (filas.next()) {\n    System.out.print(filas.getString(\"nombre\")\
+      \ + \" \");\n}\n"
+    en: "ResultSet rows = statement.executeQuery(\n    \"SELECT name FROM runner WHERE club = 'RIB' ORDER\
+      \ BY name\");\nwhile (rows.next()) {\n    System.out.print(rows.getString(\"name\") + \" \");\n}"
+opciones:
+- texto:
+    es: '`Bruno`'
+    en: '`Bruno`'
+  porque:
+    es: El bucle sigue mientras haya filas.
+    en: The loop goes on while there are rows.
+- texto:
+    es: '`Bruno Elsa`'
+    en: '`Bruno Elsa`'
+  correcta: true
+  porque:
+    es: El primer `next()` lleva a la primera fila.
+    en: The first `next()` leads to the first row.
+- texto:
+    es: '`Elsa`'
+    en: '`Elsa`'
+  porque:
+    es: 'No se pierde ninguna: se empieza antes de la primera.'
+    en: 'None is lost: you start before the first.'
+- texto:
+    es: Un error, porque falta un `next()` antes del `while`
+    en: An error, because a `next()` is missing before the `while`
+  porque:
+    es: Está en la condición del bucle.
+    en: It is in the loop condition.
+pistas:
+- es: ¿Dónde está el cursor al empezar?
+  en: Where is the cursor at the start?
+explicacion:
+  es: Es la forma normal de [[recorrer-un-resultset|recorrer un ResultSet]].
+  en: It is the normal way of [[recorrer-un-resultset|going through a ResultSet]].

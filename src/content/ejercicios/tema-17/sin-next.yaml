@@ -1,0 +1,45 @@
+tipo: test
+dificultad: media
+conceptos:
+- recorrer-un-resultset
+enunciado:
+  es: ¿Qué pasa al ejecutarlo?
+  en: What happens when it runs?
+figura:
+  java:
+    es: "ResultSet filas = sentencia.executeQuery(\n    \"SELECT nombre FROM club WHERE codigo = 'TRO'\"\
+      );\nSystem.out.println(filas.getString(\"nombre\"));\n"
+    en: "ResultSet rows = statement.executeQuery(\n    \"SELECT name FROM club WHERE code = 'TRO'\");\n\
+      System.out.println(rows.getString(\"name\"));"
+opciones:
+- texto:
+    es: Imprime `null`
+    en: It prints `null`
+  porque:
+    es: Eso sería si la columna fuera nula.
+    en: That would be if the column were null.
+- texto:
+    es: Da un error, sin imprimir nada
+    en: It gives an error, without printing anything
+  correcta: true
+  porque:
+    es: 'Aún no está en ninguna fila: falta un `next()`.'
+    en: 'It is not on any row yet: a `next()` is missing.'
+- texto:
+    es: Imprime `Trotamontes`
+    en: It prints `Trotamontes`
+  porque:
+    es: Haría falta un `next()` antes.
+    en: A `next()` would be needed first.
+- texto:
+    es: No imprime nada, ni da error
+    en: It prints nothing, and gives no error
+  porque:
+    es: Salta una excepción.
+    en: An exception is thrown.
+pistas:
+- es: El `ResultSet` empieza antes de la primera fila.
+  en: The `ResultSet` starts before the first row.
+explicacion:
+  es: Aunque solo haya una fila, [[recorrer-un-resultset|hay que avanzar]] hasta ella.
+  en: Even if there is only one row, [[recorrer-un-resultset|you have to move]] to it.

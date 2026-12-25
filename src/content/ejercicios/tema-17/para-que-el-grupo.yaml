@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- reserva-de-conexiones
+enunciado:
+  es: ¿Qué ahorra un grupo de conexiones?
+  en: What does a connection pool save?
+opciones:
+- texto:
+    es: El tiempo de abrir una conexión en cada petición
+    en: The time of opening a connection for each request
+  correcta: true
+  porque:
+    es: Se reutilizan las ya abiertas.
+    en: Those already open are reused.
+- texto:
+    es: Tener que escribir `close()` en el programa
+    en: Having to write `close()` in the program
+  porque:
+    es: Hay que llamarlo, para devolverla.
+    en: It must be called, to return it.
+- texto:
+    es: Las filas que viajan por la red
+    en: The rows that travel over the network
+  porque:
+    es: Viajan las mismas.
+    en: The same ones travel.
+- texto:
+    es: El tiempo que el SGBD tarda en cada consulta
+    en: The time the DBMS takes on each query
+  porque:
+    es: La consulta tarda lo mismo.
+    en: The query takes the same.
+pistas:
+- es: ¿Qué es lento y se repite en cada petición?
+  en: What is slow and repeated in each request?
+explicacion:
+  es: En un [[reserva-de-conexiones|grupo]], `close()` devuelve la conexión para que la use otra petición.
+  en: In a [[reserva-de-conexiones|pool]], `close()` returns the connection for another request to use.

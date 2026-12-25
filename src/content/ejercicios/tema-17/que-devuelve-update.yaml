@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- execute-update
+enunciado:
+  es: ¿Qué devuelve `executeUpdate` con un `DELETE`?
+  en: What does `executeUpdate` return with a `DELETE`?
+opciones:
+- texto:
+    es: Cuántas filas se han borrado
+    en: How many rows have been deleted
+  correcta: true
+  porque:
+    es: Un 0 quiere decir que ninguna cumplía la condición.
+    en: A 0 means that none met the condition.
+- texto:
+    es: Las filas que se han borrado
+    en: The rows that have been deleted
+  porque:
+    es: Para recibir filas está `executeQuery`.
+    en: To receive rows there is `executeQuery`.
+- texto:
+    es: Nada, porque el método es `void`
+    en: Nothing, because the method is `void`
+  porque:
+    es: Sería una pena, porque el número es útil.
+    en: That would be a pity, because the number is useful.
+- texto:
+    es: '`true` si ha ido todo bien'
+    en: '`true` if everything went well'
+  porque:
+    es: Devuelve un número, no un booleano.
+    en: It returns a number, not a boolean.
+pistas:
+- es: Es un `int`.
+  en: It is an `int`.
+explicacion:
+  es: '[[execute-update|executeUpdate]] cuenta las filas afectadas.'
+  en: '[[execute-update|executeUpdate]] counts the rows affected.'

@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reserva-de-conexiones
+- cerrar-los-recursos
+enunciado:
+  es: Un grupo tiene 10 conexiones. Un método toma una y, si hay una excepción, sale sin llamar a `close()`.
+    ¿Qué pasa después de 10 excepciones?
+  en: A pool has 10 connections. A method takes one and, if there is an exception, leaves without calling
+    `close()`. What happens after 10 exceptions?
+opciones:
+- texto:
+    es: El grupo abre otras 10 y sigue igual
+    en: The pool opens another 10 and goes on as before
+  porque:
+    es: Tiene un máximo justo para no abrir sin límite.
+    en: It has a maximum precisely so as not to open without limit.
+- texto:
+    es: 'Nada: el grupo no usa `close()`'
+    en: 'Nothing: the pool does not use `close()`'
+  porque:
+    es: Es la forma de devolver la conexión.
+    en: It is the way of returning the connection.
+- texto:
+    es: Las consultas van más despacio, pero salen
+    en: The queries are slower, but they come out
+  porque:
+    es: Sin conexión no hay consulta.
+    en: Without a connection there is no query.
+- texto:
+    es: Las peticiones siguientes se quedan esperando
+    en: The following requests are left waiting
+  correcta: true
+  porque:
+    es: No queda ninguna que prestar.
+    en: There is none left to lend.
+pistas:
+- es: ¿Qué hace `close()` en un grupo?
+  en: What does `close()` do in a pool?
+explicacion:
+  es: Con [[cerrar-los-recursos|try con recursos]] se devolvería aunque hubiera una excepción.
+  en: With [[cerrar-los-recursos|try with resources]] it would be returned even if there were an exception.

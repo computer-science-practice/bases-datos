@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- trabajo-en-el-servidor
+enunciado:
+  es: Un programa trae los 2 millones de filas de `inscripcion` y las cuenta en un bucle. ¿Cuál es el
+    mejor cambio?
+  en: A program brings the 2 million rows of `entry` and counts them in a loop. What is the best change?
+opciones:
+- texto:
+    es: Pedir `SELECT count(*)` y leer un solo número
+    en: Asking for `SELECT count(*)` and reading a single number
+  correcta: true
+  porque:
+    es: Viaja una fila y no 2 millones.
+    en: One row travels and not 2 million.
+- texto:
+    es: Contar en dos bucles, uno por cada mitad
+    en: Counting in two loops, one for each half
+  porque:
+    es: Viajan las mismas filas.
+    en: The same rows travel.
+- texto:
+    es: Usar un grupo de conexiones
+    en: Using a connection pool
+  porque:
+    es: Lo lento no es conectarse.
+    en: Connecting is not the slow part.
+- texto:
+    es: Traer solo una columna y contar igual
+    en: Bringing only one column and counting anyway
+  porque:
+    es: Mejora algo, pero siguen viajando todas las filas.
+    en: It improves a bit, but all the rows still travel.
+pistas:
+- es: ¿Quién está junto a los datos?
+  en: Who is next to the data?
+explicacion:
+  es: Lo que SQL sabe hacer, [[trabajo-en-el-servidor|que lo haga el SGBD]].
+  en: What SQL knows how to do, [[trabajo-en-el-servidor|let the DBMS do it]].

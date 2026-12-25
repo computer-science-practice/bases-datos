@@ -1,0 +1,50 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cerrar-los-recursos
+- recorrer-un-resultset
+enunciado:
+  es: ¿Qué pasa con este programa?
+  en: What happens with this program?
+figura:
+  java:
+    es: "ResultSet a = sentencia.executeQuery(\"SELECT codigo FROM carrera\");\nwhile (a.next()) {\n \
+      \   ResultSet c = sentencia.executeQuery(\n        \"SELECT nombre FROM club ORDER BY nombre\");\n\
+      \    c.next();\n}\n"
+    en: "ResultSet a = statement.executeQuery(\"SELECT code FROM race\");\nwhile (a.next()) {\n    ResultSet\
+      \ c = statement.executeQuery(\n        \"SELECT name FROM club ORDER BY name\");\n    c.next();\n\
+      }"
+opciones:
+- texto:
+    es: Funciona, y da cuatro vueltas, una por cada carrera de la tabla
+    en: It works, and does four turns, one for each race in the table
+  porque:
+    es: '`a` ya está cerrado al volver al `while`.'
+    en: '`a` is already closed when returning to the `while`.'
+- texto:
+    es: 'Falla en la primera vuelta: no se pueden pedir los clubes'
+    en: 'It fails on the first turn: the clubs cannot be asked for'
+  porque:
+    es: La primera vuelta va bien.
+    en: The first turn goes well.
+- texto:
+    es: 'Falla en la segunda vuelta: el segundo `executeQuery` ha cerrado `a`'
+    en: 'It fails on the second turn: the second `executeQuery` has closed `a`'
+  correcta: true
+  porque:
+    es: Un `Statement` solo mantiene un `ResultSet` abierto.
+    en: A `Statement` only keeps one `ResultSet` open.
+- texto:
+    es: Entra en un bucle sin fin, porque `c` vuelve al principio
+    en: It enters an endless loop, because `c` goes back to the beginning
+  porque:
+    es: '`c` y `a` son dos objetos distintos.'
+    en: '`c` and `a` are two different objects.'
+pistas:
+- es: Los dos salen del mismo `sentencia`.
+  en: Both come from the same `statement`.
+explicacion:
+  es: Hacen falta dos `Statement`. Aunque casi siempre es mejor [[trabajo-en-el-servidor|una sola consulta]]
+    con `JOIN`.
+  en: Two `Statement`s are needed. Although [[trabajo-en-el-servidor|a single query]] with `JOIN` is nearly
+    always better.

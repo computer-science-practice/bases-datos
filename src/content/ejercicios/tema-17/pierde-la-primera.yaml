@@ -1,0 +1,46 @@
+tipo: test
+dificultad: media
+conceptos:
+- recorrer-un-resultset
+enunciado:
+  es: 'Hay tres clubes: Llanura, Ribera y Trotamontes. ¿Qué imprime?'
+  en: 'There are three clubs: Llanura, Ribera and Trotamontes. What does it print?'
+figura:
+  java:
+    es: "ResultSet filas = sentencia.executeQuery(\n    \"SELECT nombre FROM club ORDER BY nombre\");\n\
+      filas.next();\nwhile (filas.next()) {\n    System.out.print(filas.getString(\"nombre\") + \" \"\
+      );\n}\n"
+    en: "ResultSet rows = statement.executeQuery(\n    \"SELECT name FROM club ORDER BY name\");\nrows.next();\n\
+      while (rows.next()) {\n    System.out.print(rows.getString(\"name\") + \" \");\n}"
+opciones:
+- texto:
+    es: '`Llanura Ribera`'
+    en: '`Llanura Ribera`'
+  porque:
+    es: Se pierde la primera, no la última.
+    en: The first is lost, not the last.
+- texto:
+    es: '`Llanura Ribera Trotamontes`'
+    en: '`Llanura Ribera Trotamontes`'
+  porque:
+    es: Al entrar en el bucle ya se avanza a la segunda.
+    en: On entering the loop it already moves to the second.
+- texto:
+    es: '`Ribera Trotamontes`'
+    en: '`Ribera Trotamontes`'
+  correcta: true
+  porque:
+    es: El primer `next()` se come la primera fila.
+    en: The first `next()` swallows the first row.
+- texto:
+    es: Un error, por llamar dos veces a `next()`
+    en: An error, for calling `next()` twice
+  porque:
+    es: Se puede, pero salta una fila.
+    en: It can be done, but it skips a row.
+pistas:
+- es: ¿En qué fila está cuando empieza el `while`?
+  en: Which row is it on when the `while` starts?
+explicacion:
+  es: Un `next()` de más antes del bucle es un [[recorrer-un-resultset|error típico]].
+  en: One `next()` too many before the loop is a [[recorrer-un-resultset|typical mistake]].

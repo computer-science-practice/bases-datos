@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- controlador-jdbc
+- jdbc
+enunciado:
+  es: Una aplicación con JDBC pasa de PostgreSQL a otro SGBD. ¿Qué parte es la que más trabajo puede dar?
+  en: An application with JDBC moves from PostgreSQL to another DBMS. Which part may give the most work?
+opciones:
+- texto:
+    es: Las clases del paquete `java.sql`
+    en: The classes in the `java.sql` package
+  porque:
+    es: Son iguales para todos.
+    en: They are the same for all.
+- texto:
+    es: El SQL que no es estándar, como los procedimientos
+    en: The SQL that is not standard, such as the procedures
+  correcta: true
+  porque:
+    es: 'JDBC no traduce el SQL: lo envía como está.'
+    en: 'JDBC does not translate the SQL: it sends it as it is.'
+- texto:
+    es: Los bucles que recorren los `ResultSet`
+    en: The loops that go through the `ResultSet`s
+  porque:
+    es: La interfaz es la misma.
+    en: The interface is the same.
+- texto:
+    es: Los `try` que cierran las conexiones
+    en: The `try`s that close the connections
+  porque:
+    es: Son de Java y no cambian.
+    en: They are Java's and do not change.
+pistas:
+- es: ¿Qué parte del programa entiende solo el SGBD?
+  en: Which part of the program is understood only by the DBMS?
+explicacion:
+  es: '[[jdbc|JDBC]] une la forma de hablar con los SGBD, pero no sus dialectos de SQL.'
+  en: '[[jdbc|JDBC]] unifies the way of talking to DBMSs, but not their dialects of SQL.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- execute-query
+- execute-update
+enunciado:
+  es: Un programa lanza `executeQuery("DELETE FROM inscripcion WHERE minutos IS NULL")`. ¿Qué está mal?
+  en: A program launches `executeQuery("DELETE FROM entry WHERE minutes IS NULL")`. What is wrong?
+opciones:
+- texto:
+    es: '`IS NULL` se tiene que escribir en Java'
+    en: '`IS NULL` has to be written in Java'
+  porque:
+    es: Es SQL, y lo entiende el SGBD.
+    en: It is SQL, and the DBMS understands it.
+- texto:
+    es: Un `DELETE` no se puede enviar desde Java
+    en: A `DELETE` cannot be sent from Java
+  porque:
+    es: Se puede, con el método que toca.
+    en: It can, with the right method.
+- texto:
+    es: 'Un `DELETE` no devuelve filas: va con `executeUpdate`'
+    en: 'A `DELETE` does not return rows: it goes with `executeUpdate`'
+  correcta: true
+  porque:
+    es: El controlador da un error.
+    en: The driver gives an error.
+- texto:
+    es: Falta un punto y coma al final del texto
+    en: A semicolon is missing at the end of the string
+  porque:
+    es: En JDBC no hace falta.
+    en: It is not needed in JDBC.
+pistas:
+- es: ¿Qué promete devolver `executeQuery`?
+  en: What does `executeQuery` promise to return?
+explicacion:
+  es: '[[execute-query|executeQuery]] espera filas y [[execute-update|executeUpdate]], un recuento.'
+  en: '[[execute-query|executeQuery]] expects rows and [[execute-update|executeUpdate]], a count.'
