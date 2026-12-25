@@ -1,0 +1,14 @@
+/* Estilos propios de Bases de Datos. */
+
+/* Paleta: el gris plata de su logo. En modo claro, más oscuro, para que el texto de acento tenga contraste. Los grises son los de Starlight. */
+:root {
+	--sl-color-accent-low: hsl(216, 18%, 18%);
+	--sl-color-accent: hsl(215, 22%, 66%);
+	--sl-color-accent-high: hsl(215, 32%, 88%);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: hsl(215, 30%, 92%);
+	--sl-color-accent: hsl(216, 24%, 36%);
+	--sl-color-accent-high: hsl(217, 32%, 20%);
+}
