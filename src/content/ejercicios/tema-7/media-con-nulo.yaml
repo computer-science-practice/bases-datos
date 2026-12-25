@@ -1,0 +1,65 @@
+tipo: test
+dificultad: media
+conceptos:
+- agregacion-y-nulos
+enunciado:
+  es: '¿Qué da `SELECT avg(puntos) FROM partida;`?
+
+
+    | partida | puntos |
+
+    |---|---|
+
+    | 1 | 10 |
+
+    | 2 | NULL |
+
+    | 3 | 20 |
+
+    | 4 | 30 |'
+  en: 'What does `SELECT avg(points) FROM game;` give?
+
+
+    | game | points |
+
+    |---|---|
+
+    | 1 | 10 |
+
+    | 2 | NULL |
+
+    | 3 | 20 |
+
+    | 4 | 30 |'
+opciones:
+- texto:
+    es: '60'
+    en: '60'
+  porque:
+    es: Esa es la suma.
+    en: That is the sum.
+- texto:
+    es: Un nulo
+    en: A null
+  porque:
+    es: Un nulo estropea una suma con `+`, pero las funciones de agregación lo saltan.
+    en: A null spoils an addition with `+`, but aggregate functions skip it.
+- texto:
+    es: '15'
+    en: '15'
+  porque:
+    es: El nulo no cuenta como 0.
+    en: The null does not count as 0.
+- texto:
+    es: '20'
+    en: '20'
+  correcta: true
+  porque:
+    es: '(10 + 20 + 30) / 3: el nulo se salta.'
+    en: '(10 + 20 + 30) / 3: the null is skipped.'
+pistas:
+- es: ¿Entre cuántos se divide?
+  en: How many is it divided by?
+explicacion:
+  es: 'Las [[agregacion-y-nulos|funciones de agregación]] se saltan los nulos: se divide entre 3.'
+  en: '[[agregacion-y-nulos|Aggregate functions]] skip nulls: it is divided by 3.'

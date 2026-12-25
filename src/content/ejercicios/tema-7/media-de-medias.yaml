@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- trampas-de-la-media
+enunciado:
+  es: En la carrera A corren 3 personas, con una media de 40 minutos; en la B, 1 persona, que tarda 60.
+    ¿Cuál es la media de las cuatro?
+  en: In race A there are 3 people, with an average of 40 minutes; in race B, 1 person, who takes 60.
+    What is the average of the four?
+respuestas:
+  es:
+  - '45'
+  en:
+  - '45'
+pistas:
+- es: Suma los minutos de las cuatro personas.
+  en: Add up the minutes of the four people.
+explicacion:
+  es: (3 · 40 + 60) / 4 = 45. La [[trampas-de-la-media|media de las medias]] daría 50, porque trata igual
+    a los dos grupos.
+  en: (3 · 40 + 60) / 4 = 45. The [[trampas-de-la-media|average of the averages]] would give 50, because
+    it treats both groups the same.

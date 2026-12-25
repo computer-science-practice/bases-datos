@@ -1,0 +1,69 @@
+tipo: sql
+dificultad: media
+conceptos:
+- where-o-having
+- is-null
+- group-by
+enunciado:
+  es: Saca el código de cada club y cuántos corredores tiene. Los corredores sin club no deben salir.
+  en: Get the code of each club and how many runners it has. Runners without a club must not come out.
+datos:
+  es: "CREATE TABLE club (\n  codigo  char(3) PRIMARY KEY,\n  nombre  varchar(40) NOT NULL UNIQUE,\n \
+    \ ciudad  varchar(30) NOT NULL\n);\nCREATE TABLE corredor (\n  numero  integer PRIMARY KEY,\n  nombre\
+    \  varchar(40) NOT NULL,\n  anio    integer NOT NULL,\n  club    char(3) REFERENCES club (codigo)\n\
+    );\nCREATE TABLE carrera (\n  codigo     char(3) PRIMARY KEY,\n  nombre     varchar(40) NOT NULL,\n\
+    \  ciudad     varchar(30) NOT NULL,\n  dia        date NOT NULL,\n  distancia  numeric(4, 1) NOT NULL\
+    \ CHECK (distancia > 0),\n  plazas     integer NOT NULL CHECK (plazas >= 0),\n  precio     numeric(5,\
+    \ 2) NOT NULL\n);\nCREATE TABLE inscripcion (\n  carrera   char(3) REFERENCES carrera (codigo),\n\
+    \  corredor  integer REFERENCES corredor (numero),\n  dorsal    integer NOT NULL,\n  minutos   numeric(5,\
+    \ 1),\n  PRIMARY KEY (carrera, corredor),\n  UNIQUE (carrera, dorsal)\n);\nINSERT INTO club VALUES\
+    \ ('TRO', 'Trotamontes', 'Soria'), ('RIB', 'Ribera', 'Zamora'), ('LLA', 'Llanura', 'Albacete');\n\
+    INSERT INTO corredor VALUES\n  (1, 'Alba', 1990, 'TRO'), (2, 'Bruno', 1985, 'RIB'), (3, 'Carla', 2001,\
+    \ NULL),\n  (4, 'Diego', 1990, 'TRO'), (5, 'Elsa', 1978, 'RIB'), (6, 'Fidel', 1996, NULL);\nINSERT\
+    \ INTO carrera VALUES\n  ('PUE', 'Vuelta al puente', 'Zamora', '2026-03-08', 10, 300, 12.00),\n  ('PIN',\
+    \ 'Entre pinos', 'Soria', '2026-04-19', 21.1, 150, 20.00),\n  ('NOC', 'Nocturna', 'Zamora', '2026-06-20',\
+    \ 5, 500, 8.00),\n  ('LAG', 'Cinco lagunas', 'Soria', '2026-09-13', 42.2, 80, 35.00);\nINSERT INTO\
+    \ inscripcion VALUES\n  ('PUE', 1, 11, 48.5), ('PUE', 2, 12, 52.0), ('PUE', 3, 13, 45.2), ('PUE',\
+    \ 5, 14, NULL),\n  ('PIN', 1, 21, 104.0), ('PIN', 4, 22, 98.5), ('PIN', 5, 23, 121.3),\n  ('NOC',\
+    \ 2, 31, 24.1), ('NOC', 3, 32, 21.0), ('NOC', 1, 33, 23.4);"
+  en: "CREATE TABLE club (\n  code  char(3) PRIMARY KEY,\n  name  varchar(40) NOT NULL UNIQUE,\n  city\
+    \  varchar(30) NOT NULL\n);\nCREATE TABLE runner (\n  number      integer PRIMARY KEY,\n  name   \
+    \     varchar(40) NOT NULL,\n  birth_year  integer NOT NULL,\n  club        char(3) REFERENCES club\
+    \ (code)\n);\nCREATE TABLE race (\n  code      char(3) PRIMARY KEY,\n  name      varchar(40) NOT NULL,\n\
+    \  city      varchar(30) NOT NULL,\n  day       date NOT NULL,\n  distance  numeric(4, 1) NOT NULL\
+    \ CHECK (distance > 0),\n  places    integer NOT NULL CHECK (places >= 0),\n  price     numeric(5,\
+    \ 2) NOT NULL\n);\nCREATE TABLE entry (\n  race     char(3) REFERENCES race (code),\n  runner   integer\
+    \ REFERENCES runner (number),\n  bib      integer NOT NULL,\n  minutes  numeric(5, 1),\n  PRIMARY\
+    \ KEY (race, runner),\n  UNIQUE (race, bib)\n);\nINSERT INTO club VALUES ('TRO', 'Trotamontes', 'Soria'),\
+    \ ('RIB', 'Ribera', 'Zamora'), ('LLA', 'Llanura', 'Albacete');\nINSERT INTO runner VALUES\n  (1, 'Alba',\
+    \ 1990, 'TRO'), (2, 'Bruno', 1985, 'RIB'), (3, 'Carla', 2001, NULL),\n  (4, 'Diego', 1990, 'TRO'),\
+    \ (5, 'Elsa', 1978, 'RIB'), (6, 'Fidel', 1996, NULL);\nINSERT INTO race VALUES\n  ('PUE', 'Vuelta\
+    \ al puente', 'Zamora', '2026-03-08', 10, 300, 12.00),\n  ('PIN', 'Entre pinos', 'Soria', '2026-04-19',\
+    \ 21.1, 150, 20.00),\n  ('NOC', 'Nocturna', 'Zamora', '2026-06-20', 5, 500, 8.00),\n  ('LAG', 'Cinco\
+    \ lagunas', 'Soria', '2026-09-13', 42.2, 80, 35.00);\nINSERT INTO entry VALUES\n  ('PUE', 1, 11, 48.5),\
+    \ ('PUE', 2, 12, 52.0), ('PUE', 3, 13, 45.2), ('PUE', 5, 14, NULL),\n  ('PIN', 1, 21, 104.0), ('PIN',\
+    \ 4, 22, 98.5), ('PIN', 5, 23, 121.3),\n  ('NOC', 2, 31, 24.1), ('NOC', 3, 32, 21.0), ('NOC', 1, 33,\
+    \ 23.4);"
+solucion:
+  es: 'SELECT club, count(*)
+
+    FROM corredor
+
+    WHERE club IS NOT NULL
+
+    GROUP BY club;'
+  en: 'SELECT club, count(*)
+
+    FROM runner
+
+    WHERE club IS NOT NULL
+
+    GROUP BY club;'
+pistas:
+- es: Los que no tienen club forman un grupo.
+  en: Those with no club form a group.
+- es: ¿Basta mirar una fila para quitarlos?
+  en: Is looking at one row enough to remove them?
+explicacion:
+  es: 'Se quitan antes de agrupar, con `WHERE`: [[where-o-having|basta mirar cada fila]].'
+  en: 'They are removed before grouping, with `WHERE`: [[where-o-having|looking at each row is enough]].'

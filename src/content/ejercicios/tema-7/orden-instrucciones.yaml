@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- orden-con-grupos
+enunciado:
+  es: ¿En qué orden se **hacen** estas partes de una consulta?
+  en: In which order are these parts of a query **done**?
+opciones:
+- texto:
+    es: '`WHERE`, `HAVING`, `GROUP BY`, `SELECT`'
+    en: '`WHERE`, `HAVING`, `GROUP BY`, `SELECT`'
+  porque:
+    es: No se pueden elegir grupos que aún no existen.
+    en: Groups that do not exist yet cannot be chosen.
+- texto:
+    es: '`SELECT`, `WHERE`, `GROUP BY`, `HAVING`'
+    en: '`SELECT`, `WHERE`, `GROUP BY`, `HAVING`'
+  porque:
+    es: Es el orden en que se escriben.
+    en: That is the order in which they are written.
+- texto:
+    es: '`WHERE`, `GROUP BY`, `HAVING`, `SELECT`'
+    en: '`WHERE`, `GROUP BY`, `HAVING`, `SELECT`'
+  correcta: true
+  porque:
+    es: Filas, grupos, elegir grupos y calcular lo que se enseña.
+    en: Rows, groups, choosing groups and calculating what is shown.
+- texto:
+    es: '`GROUP BY`, `WHERE`, `HAVING`, `SELECT`'
+    en: '`GROUP BY`, `WHERE`, `HAVING`, `SELECT`'
+  porque:
+    es: Las filas se eligen antes de agrupar.
+    en: Rows are chosen before grouping.
+pistas:
+- es: Primero se decide con qué filas se trabaja.
+  en: First you decide which rows to work with.
+explicacion:
+  es: Es el [[orden-con-grupos|orden]] que explica qué se puede usar en cada parte.
+  en: It is the [[orden-con-grupos|order]] that explains what can be used in each part.

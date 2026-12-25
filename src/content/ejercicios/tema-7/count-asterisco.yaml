@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- count-y-sus-formas
+enunciado:
+  es: La tabla `inscripcion` tiene 10 filas, y en una `minutos` es nulo. ¿Qué da `count(minutos)`?
+  en: Table `entry` has 10 rows, and in one `minutes` is null. What does `count(minutes)` give?
+respuestas:
+  es:
+  - '9'
+  en:
+  - '9'
+pistas:
+- es: ¿Cuenta los nulos?
+  en: Does it count nulls?
+explicacion:
+  es: '[[count-y-sus-formas|count(minutos)]] cuenta las filas en las que hay un valor.'
+  en: '[[count-y-sus-formas|count(minutes)]] counts the rows in which there is a value.'

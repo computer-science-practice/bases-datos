@@ -1,0 +1,58 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- group-by-varias-columnas
+enunciado:
+  es: '¿Cuántas filas da `SELECT anio, club, count(*) FROM corredor GROUP BY anio, club;`?
+
+
+    `corredor`:
+
+
+    | numero | nombre | anio | club |
+
+    |---|---|---|---|
+
+    | 1 | Alba | 1990 | TRO |
+
+    | 2 | Bruno | 1985 | RIB |
+
+    | 3 | Carla | 2001 | NULL |
+
+    | 4 | Diego | 1990 | TRO |
+
+    | 5 | Elsa | 1978 | RIB |
+
+    | 6 | Fidel | 1996 | NULL |'
+  en: 'How many rows does `SELECT birth_year, club, count(*) FROM runner GROUP BY birth_year, club;` give?
+
+
+    `runner`:
+
+
+    | number | name | birth_year | club |
+
+    |---|---|---|---|
+
+    | 1 | Alba | 1990 | TRO |
+
+    | 2 | Bruno | 1985 | RIB |
+
+    | 3 | Carla | 2001 | NULL |
+
+    | 4 | Diego | 1990 | TRO |
+
+    | 5 | Elsa | 1978 | RIB |
+
+    | 6 | Fidel | 1996 | NULL |'
+respuestas:
+  es:
+  - '5'
+  en:
+  - '5'
+pistas:
+- es: Un grupo por cada pareja distinta de año y club.
+  en: One group for each different pair of year and club.
+explicacion:
+  es: 'Solo se repite la pareja 1990 y TRO: hay [[group-by-varias-columnas|cinco combinaciones]].'
+  en: 'Only the pair 1990 and TRO is repeated: there are [[group-by-varias-columnas|five combinations]].'

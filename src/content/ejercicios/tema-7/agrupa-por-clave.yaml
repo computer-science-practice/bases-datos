@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- group-by
+enunciado:
+  es: ¿Cuántas filas tiene cada grupo si se agrupa `inscripcion` por carrera **y** corredor?
+  en: How many rows does each group have if `entry` is grouped by race **and** runner?
+opciones:
+- texto:
+    es: Tantas como carreras tiene el corredor
+    en: As many as the runner's races
+  porque:
+    es: Eso pasa si se agrupa solo por corredor.
+    en: That happens if you group only by runner.
+- texto:
+    es: Una
+    en: One
+  correcta: true
+  porque:
+    es: 'Las dos columnas son la clave primaria: la pareja no se repite.'
+    en: 'The two columns are the primary key: the pair is not repeated.'
+- texto:
+    es: Depende de cuántos tiempos sean nulos
+    en: It depends on how many times are null
+  porque:
+    es: El tiempo no interviene en los grupos.
+    en: The time has no part in the groups.
+- texto:
+    es: Tantas como corredores tiene la carrera
+    en: As many as there are runners in the race
+  porque:
+    es: Eso pasa si se agrupa solo por carrera.
+    en: That happens if you group only by race.
+pistas:
+- es: ¿Puede repetirse esa pareja en la tabla?
+  en: Can that pair be repeated in the table?
+explicacion:
+  es: Al agrupar por una clave, [[group-by|cada grupo]] tiene una sola fila, y agrupar no sirve de nada.
+  en: When grouping by a key, [[group-by|each group]] has a single row, and grouping is pointless.

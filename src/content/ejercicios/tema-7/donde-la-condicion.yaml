@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- where-o-having
+enunciado:
+  es: '"Las ciudades con más de una carrera de menos de 30 €". ¿Dónde va cada condición?'
+  en: '"The cities with more than one race under €30". Where does each condition go?'
+opciones:
+- texto:
+    es: Las dos condiciones en `WHERE`
+    en: Both conditions in `WHERE`
+  porque:
+    es: '`count(*)` no se puede usar ahí.'
+    en: '`count(*)` cannot be used there.'
+- texto:
+    es: El precio en `HAVING` y el recuento en `WHERE`
+    en: The price in `HAVING` and the count in `WHERE`
+  porque:
+    es: En `WHERE` los grupos aún no existen.
+    en: In `WHERE` the groups do not exist yet.
+- texto:
+    es: El precio en `WHERE` y el recuento en `HAVING`
+    en: The price in `WHERE` and the count in `HAVING`
+  correcta: true
+  porque:
+    es: El precio es de cada fila; el recuento, del grupo.
+    en: The price belongs to each row; the count, to the group.
+- texto:
+    es: Las dos condiciones en `HAVING`
+    en: Both conditions in `HAVING`
+  porque:
+    es: En `HAVING` no se puede poner `precio`, que tiene varios valores en el grupo.
+    en: '`HAVING` cannot contain `price`, which has several values in the group.'
+pistas:
+- es: ¿Qué hay que mirar para saber si se cumple cada una?
+  en: What has to be looked at to know whether each one is met?
+explicacion:
+  es: '[[where-o-having|WHERE]] decide fila a fila y `HAVING`, grupo a grupo.'
+  en: '[[where-o-having|WHERE]] decides row by row and `HAVING`, group by group.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- group-by
+enunciado:
+  es: ¿Cuántas filas da una consulta con `GROUP BY ciudad`, sin `HAVING`?
+  en: How many rows does a query with `GROUP BY city`, without `HAVING`, give?
+opciones:
+- texto:
+    es: Siempre una
+    en: Always one
+  porque:
+    es: Eso pasa sin `GROUP BY`.
+    en: That happens without `GROUP BY`.
+- texto:
+    es: Las mismas que tiene la tabla
+    en: As many as the table has
+  porque:
+    es: Solo si no se repite ninguna ciudad.
+    en: Only if no city is repeated.
+- texto:
+    es: Una por cada ciudad distinta
+    en: One for each different city
+  correcta: true
+  porque:
+    es: Cada grupo se resume en una fila.
+    en: Each group is summarised in one row.
+- texto:
+    es: Una por cada columna del `SELECT`
+    en: One for each column in `SELECT`
+  porque:
+    es: Las columnas no cambian cuántas filas salen.
+    en: The columns do not change how many rows come out.
+pistas:
+- es: Piensa en cuántos grupos se forman.
+  en: Think how many groups are formed.
+explicacion:
+  es: Con [[group-by|GROUP BY]] sale una fila por grupo.
+  en: With [[group-by|GROUP BY]] one row per group comes out.

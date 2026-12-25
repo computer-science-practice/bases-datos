@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- having
+enunciado:
+  es: ¿Qué elige `HAVING`?
+  en: What does `HAVING` choose?
+opciones:
+- texto:
+    es: Grupos
+    en: Groups
+  correcta: true
+  porque:
+    es: Después de formarlos.
+    en: After forming them.
+- texto:
+    es: Columnas
+    en: Columns
+  porque:
+    es: Eso lo hace `SELECT`.
+    en: That is what `SELECT` does.
+- texto:
+    es: Tablas
+    en: Tables
+  porque:
+    es: Eso lo hace `FROM`.
+    en: That is what `FROM` does.
+- texto:
+    es: Filas
+    en: Rows
+  porque:
+    es: Eso lo hace `WHERE`.
+    en: That is what `WHERE` does.
+pistas:
+- es: Va detrás de `GROUP BY`.
+  en: It goes after `GROUP BY`.
+explicacion:
+  es: '[[having|HAVING]] mira cada grupo entero y descarta los que no cumplen.'
+  en: '[[having|HAVING]] looks at each whole group and discards those that do not comply.'

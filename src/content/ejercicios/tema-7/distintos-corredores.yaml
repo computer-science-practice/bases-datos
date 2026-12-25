@@ -1,0 +1,79 @@
+tipo: test
+dificultad: media
+conceptos:
+- count-y-sus-formas
+enunciado:
+  es: '¿Qué da `SELECT count(DISTINCT club) FROM corredor;`?
+
+
+    `corredor`:
+
+
+    | nombre | club |
+
+    |---|---|
+
+    | Alba | TRO |
+
+    | Bruno | RIB |
+
+    | Carla | NULL |
+
+    | Diego | TRO |
+
+    | Elsa | RIB |
+
+    | Fidel | NULL |'
+  en: 'What does `SELECT count(DISTINCT club) FROM runner;` give?
+
+
+    `runner`:
+
+
+    | name | club |
+
+    |---|---|
+
+    | Alba | TRO |
+
+    | Bruno | RIB |
+
+    | Carla | NULL |
+
+    | Diego | TRO |
+
+    | Elsa | RIB |
+
+    | Fidel | NULL |'
+opciones:
+- texto:
+    es: '2'
+    en: '2'
+  correcta: true
+  porque:
+    es: TRO y RIB; el nulo no se cuenta.
+    en: TRO and RIB; the null is not counted.
+- texto:
+    es: '6'
+    en: '6'
+  porque:
+    es: Eso es `count(*)`.
+    en: That is `count(*)`.
+- texto:
+    es: '3'
+    en: '3'
+  porque:
+    es: Un nulo no es un valor.
+    en: A null is not a value.
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: Eso es `count(club)`, con los repetidos.
+    en: That is `count(club)`, with the repeats.
+pistas:
+- es: Primero quita los nulos y después los repetidos.
+  en: First remove the nulls and then the repeats.
+explicacion:
+  es: '[[count-y-sus-formas|count(DISTINCT x)]] cuenta los valores distintos, sin los nulos.'
+  en: '[[count-y-sus-formas|count(DISTINCT x)]] counts the different values, without the nulls.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- agregacion-y-nulos
+enunciado:
+  es: No hay ninguna carrera en Albacete. ¿Qué da `SELECT sum(precio) FROM carrera WHERE ciudad = 'Albacete';`?
+  en: There are no races in Albacete. What does `SELECT sum(price) FROM race WHERE city = 'Albacete';`
+    give?
+opciones:
+- texto:
+    es: Un error
+    en: An error
+  porque:
+    es: Resumir una tabla vacía está permitido.
+    en: Summarising an empty table is allowed.
+- texto:
+    es: Ninguna fila
+    en: No rows
+  porque:
+    es: Sin `GROUP BY` sale siempre una fila.
+    en: Without `GROUP BY` one row always comes out.
+- texto:
+    es: Una fila con un 0
+    en: One row with a 0
+  porque:
+    es: Eso lo daría `count`.
+    en: That is what `count` would give.
+- texto:
+    es: Una fila con un nulo
+    en: One row with a null
+  correcta: true
+  porque:
+    es: No hay valores que sumar.
+    en: There are no values to add.
+pistas:
+- es: Solo una función de agregación da 0 cuando no hay nada.
+  en: Only one aggregate function gives 0 when there is nothing.
+explicacion:
+  es: Sin valores, [[agregacion-y-nulos|sum, avg, min y max]] dan un nulo; `count`, 0.
+  en: Without values, [[agregacion-y-nulos|sum, avg, min and max]] give a null; `count`, 0.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- group-by-varias-columnas
+enunciado:
+  es: Al agrupar `corredor` por club, ¿qué pasa con Carla y Fidel, que no tienen?
+  en: When grouping `runner` by club, what happens with Carla and Fidel, who have none?
+opciones:
+- texto:
+    es: Dan un error
+    en: They give an error
+  porque:
+    es: Los nulos se pueden agrupar.
+    en: Nulls can be grouped.
+- texto:
+    es: Forman un grupo cada uno
+    en: They form a group each
+  porque:
+    es: En una comparación no serían iguales, pero al agrupar sí.
+    en: In a comparison they would not be equal, but when grouping they are.
+- texto:
+    es: No salen en ningún grupo
+    en: They come out in no group
+  porque:
+    es: Para quitarlos hace falta un `WHERE`.
+    en: To remove them, a `WHERE` is needed.
+- texto:
+    es: Forman un grupo juntos
+    en: They form a group together
+  correcta: true
+  porque:
+    es: Al agrupar, los nulos se tratan como iguales.
+    en: When grouping, nulls are treated as equal.
+pistas:
+- es: '`GROUP BY` no compara como `WHERE`.'
+  en: '`GROUP BY` does not compare like `WHERE`.'
+explicacion:
+  es: Los nulos forman [[group-by-varias-columnas|un solo grupo]], con el valor nulo.
+  en: Nulls form [[group-by-varias-columnas|a single group]], with the null value.

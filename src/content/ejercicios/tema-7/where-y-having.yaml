@@ -1,0 +1,95 @@
+tipo: test
+dificultad: alta
+conceptos:
+- where-o-having
+enunciado:
+  es: '¿Qué da esta consulta?
+
+
+    `carrera`:
+
+
+    | codigo | ciudad | precio |
+
+    |---|---|---|
+
+    | PUE | Zamora | 12.00 |
+
+    | PIN | Soria | 20.00 |
+
+    | NOC | Zamora | 8.00 |
+
+    | LAG | Soria | 35.00 |'
+  en: 'What does this query give?
+
+
+    `race`:
+
+
+    | code | city | price |
+
+    |---|---|---|
+
+    | PUE | Zamora | 12.00 |
+
+    | PIN | Soria | 20.00 |
+
+    | NOC | Zamora | 8.00 |
+
+    | LAG | Soria | 35.00 |'
+figura:
+  codigo:
+    es: 'SELECT ciudad, count(*)
+
+      FROM carrera
+
+      WHERE precio > 10
+
+      GROUP BY ciudad
+
+      HAVING count(*) > 1;
+
+      '
+    en: 'SELECT city, count(*)
+
+      FROM race
+
+      WHERE price > 10
+
+      GROUP BY city
+
+      HAVING count(*) > 1;'
+opciones:
+- texto:
+    es: Soria, 2
+    en: Soria, 2
+  correcta: true
+  porque:
+    es: En Zamora solo queda una después del `WHERE`.
+    en: In Zamora only one is left after the `WHERE`.
+- texto:
+    es: Soria, 2 y Zamora, 2
+    en: Soria, 2 and Zamora, 2
+  porque:
+    es: La nocturna cuesta 8 € y se quita antes de agrupar.
+    en: The night race costs €8 and is removed before grouping.
+- texto:
+    es: Ninguna fila
+    en: No rows
+  porque:
+    es: Las dos de Soria cuestan más de 10 €.
+    en: Both races in Soria cost more than €10.
+- texto:
+    es: Soria, 2 y Zamora, 1
+    en: Soria, 2 and Zamora, 1
+  porque:
+    es: El grupo de Zamora no pasa el `HAVING`.
+    en: Zamora's group does not pass the `HAVING`.
+pistas:
+- es: Quita filas, agrupa y descarta grupos, en ese orden.
+  en: Remove rows, group and discard groups, in that order.
+explicacion:
+  es: Primero [[where-o-having|WHERE]] quita NOC; quedan dos grupos, de 2 y de 1, y `HAVING` descarta
+    el de 1.
+  en: First [[where-o-having|WHERE]] removes NOC; two groups remain, of 2 and of 1, and `HAVING` discards
+    the one of 1.

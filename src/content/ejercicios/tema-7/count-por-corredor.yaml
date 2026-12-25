@@ -1,0 +1,110 @@
+tipo: test
+dificultad: alta
+conceptos:
+- group-by
+- count-y-sus-formas
+enunciado:
+  es: '¿Qué fila da esta consulta para el corredor 5?
+
+
+    `inscripcion`:
+
+
+    | carrera | corredor | minutos |
+
+    |---|---|---|
+
+    | PUE | 1 | 48.5 |
+
+    | PUE | 2 | 52.0 |
+
+    | PUE | 3 | 45.2 |
+
+    | PUE | 5 | NULL |
+
+    | PIN | 1 | 104.0 |
+
+    | PIN | 4 | 98.5 |
+
+    | PIN | 5 | 121.3 |
+
+    | NOC | 2 | 24.1 |
+
+    | NOC | 3 | 21.0 |
+
+    | NOC | 1 | 23.4 |'
+  en: 'Which row does this query give for runner 5?
+
+
+    `entry`:
+
+
+    | race | runner | minutes |
+
+    |---|---|---|
+
+    | PUE | 1 | 48.5 |
+
+    | PUE | 2 | 52.0 |
+
+    | PUE | 3 | 45.2 |
+
+    | PUE | 5 | NULL |
+
+    | PIN | 1 | 104.0 |
+
+    | PIN | 4 | 98.5 |
+
+    | PIN | 5 | 121.3 |
+
+    | NOC | 2 | 24.1 |
+
+    | NOC | 3 | 21.0 |
+
+    | NOC | 1 | 23.4 |'
+figura:
+  codigo:
+    es: 'SELECT corredor, count(*), count(minutos), avg(minutos)
+
+      FROM inscripcion
+
+      GROUP BY corredor;
+
+      '
+    en: 'SELECT runner, count(*), count(minutes), avg(minutes)
+
+      FROM entry
+
+      GROUP BY runner;'
+opciones:
+- texto:
+    es: 5, 2, 1, 60.65
+    en: 5, 2, 1, 60.65
+  porque:
+    es: La media no cuenta el nulo como 0.
+    en: The average does not count the null as 0.
+- texto:
+    es: 5, 2, 2, 121.3
+    en: 5, 2, 2, 121.3
+  porque:
+    es: '`count(minutos)` no cuenta el nulo.'
+    en: '`count(minutes)` does not count the null.'
+- texto:
+    es: 5, 2, 1, 121.3
+    en: 5, 2, 1, 121.3
+  correcta: true
+  porque:
+    es: Dos inscripciones, un solo tiempo, y la media es ese tiempo.
+    en: Two entries, a single time, and the average is that time.
+- texto:
+    es: 5, 1, 1, 121.3
+    en: 5, 1, 1, 121.3
+  porque:
+    es: '`count(*)` cuenta las dos filas.'
+    en: '`count(*)` counts both rows.'
+pistas:
+- es: El corredor 5 está en dos filas, y en una falta el tiempo.
+  en: Runner 5 is in two rows, and in one the time is missing.
+explicacion:
+  es: '[[count-y-sus-formas|count(*)]] da 2; `count(minutos)`, 1, y `avg` divide entre 1.'
+  en: '[[count-y-sus-formas|count(*)]] gives 2; `count(minutes)`, 1, and `avg` divides by 1.'

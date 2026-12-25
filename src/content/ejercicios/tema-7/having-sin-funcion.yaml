@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- where-o-having
+enunciado:
+  es: Las consultas `… WHERE ciudad = 'Soria' GROUP BY ciudad` y `… GROUP BY ciudad HAVING ciudad = 'Soria'`
+    dan lo mismo. ¿Cuál conviene?
+  en: The queries `… WHERE city = 'Soria' GROUP BY city` and `… GROUP BY city HAVING city = 'Soria'` give
+    the same. Which is better?
+opciones:
+- texto:
+    es: La del `WHERE`, porque agrupa menos filas
+    en: The one with `WHERE`, because it groups fewer rows
+  correcta: true
+  porque:
+    es: Quita pronto lo que no se necesita.
+    en: It removes early what is not needed.
+- texto:
+    es: La del `HAVING`, porque se ejecuta antes
+    en: The one with `HAVING`, because it runs earlier
+  porque:
+    es: '`HAVING` se hace después de agrupar.'
+    en: '`HAVING` is done after grouping.'
+- texto:
+    es: 'Ninguna: la segunda da un error'
+    en: 'Neither: the second gives an error'
+  porque:
+    es: '`ciudad` está agrupada, así que se puede usar en `HAVING`.'
+    en: '`city` is grouped, so it can be used in `HAVING`.'
+- texto:
+    es: La del `HAVING`, porque `WHERE` no admite textos
+    en: The one with `HAVING`, because `WHERE` does not accept texts
+  porque:
+    es: '`WHERE` compara cualquier tipo.'
+    en: '`WHERE` compares any type.'
+pistas:
+- es: ¿Cuántas filas llegan a agruparse en cada una?
+  en: How many rows get to be grouped in each one?
+explicacion:
+  es: Si basta mirar la fila, la condición va en [[where-o-having|WHERE]].
+  en: If looking at the row is enough, the condition goes in [[where-o-having|WHERE]].

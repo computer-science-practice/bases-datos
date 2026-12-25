@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- regla-del-group-by
+enunciado:
+  es: ¿Por qué da error `SELECT ciudad, nombre, count(*) FROM carrera GROUP BY ciudad;`?
+  en: Why does `SELECT city, name, count(*) FROM race GROUP BY city;` give an error?
+opciones:
+- texto:
+    es: No se puede agrupar por una columna de texto
+    en: You cannot group by a text column
+  porque:
+    es: Se puede agrupar por cualquier tipo.
+    en: You can group by any type.
+- texto:
+    es: '`count(*)` tiene que ir siempre en la primera columna'
+    en: '`count(*)` must always go in the first column'
+  porque:
+    es: El orden de las columnas da igual.
+    en: The order of the columns does not matter.
+- texto:
+    es: En cada ciudad hay varios nombres y no se sabe cuál poner
+    en: Each city has several names and there is no knowing which to put
+  correcta: true
+  porque:
+    es: '`nombre` no está en el `GROUP BY` ni en una función.'
+    en: '`name` is neither in the `GROUP BY` nor in a function.'
+- texto:
+    es: Falta un `HAVING` detrás del `GROUP BY`
+    en: A `HAVING` is missing after the `GROUP BY`
+  porque:
+    es: '`HAVING` es opcional.'
+    en: '`HAVING` is optional.'
+pistas:
+- es: El grupo de Soria tiene dos carreras.
+  en: Soria's group has two races.
+explicacion:
+  es: En `SELECT` solo pueden ir [[regla-del-group-by|columnas agrupadas y funciones]].
+  en: '`SELECT` can only contain [[regla-del-group-by|grouped columns and functions]].'

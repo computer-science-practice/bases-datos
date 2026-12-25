@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- group-by
+enunciado:
+  es: ¿Verdadero o falso? Al agrupar `inscripcion` por carrera sale también LAG, que no tiene inscripciones,
+    con un 0.
+  en: True or false? When grouping `entry` by race, LAG, which has no entries, also comes out with a 0.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Hay alguna fila de LAG en `inscripcion`?
+  en: Is there any row for LAG in `entry`?
+explicacion:
+  es: Los [[group-by|grupos]] se forman con las filas que hay. Sin filas, no hay grupo.
+  en: '[[group-by|Groups]] are formed from the rows there are. With no rows, there is no group.'

@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- funciones-de-agregacion
+enunciado:
+  es: ¿Qué función de agregación da la media?
+  en: Which aggregate function gives the average?
+respuestas:
+  es:
+  - avg
+  en:
+  - avg
+pistas:
+- es: Viene de una palabra inglesa, *average*.
+  en: It comes from the word "average".
+explicacion:
+  es: La media es [[funciones-de-agregacion|avg]]; la suma, `sum`.
+  en: The average is [[funciones-de-agregacion|avg]]; the sum, `sum`.
