@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- algebra-relacional
+enunciado:
+  es: ¿Qué da siempre una operación del álgebra relacional?
+  en: What does a relational algebra operation always give?
+opciones:
+- texto:
+    es: Otra relación
+    en: Another relation
+  correcta: true
+  porque:
+    es: Por eso se pueden encadenar.
+    en: That is why they can be chained.
+- texto:
+    es: Verdadero o falso
+    en: True or false
+  porque:
+    es: Eso lo da una condición, no una operación.
+    en: That is what a condition gives, not an operation.
+- texto:
+    es: Un número
+    en: A number
+  porque:
+    es: Ninguna de estas operaciones cuenta ni suma.
+    en: None of these operations counts or adds.
+- texto:
+    es: Una base de datos
+    en: A database
+  porque:
+    es: Da una sola relación.
+    en: It gives a single relation.
+pistas:
+- es: ¿Qué se le puede aplicar después?
+  en: What can be applied to it afterwards?
+explicacion:
+  es: El resultado de una operación del [[algebra-relacional|álgebra]] es otra relación, y se le puede
+    aplicar otra operación.
+  en: The result of an [[algebra-relacional|algebra]] operation is another relation, and another operation
+    can be applied to it.

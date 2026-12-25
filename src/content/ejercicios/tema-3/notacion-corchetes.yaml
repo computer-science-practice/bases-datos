@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- otras-notaciones
+enunciado:
+  es: En un libro lees `carrera(precio < 10)[nombre]`. ¿Cómo se escribe con letras griegas?
+  en: In a book you read `race(price < 10)[name]`. How is it written with Greek letters?
+opciones:
+- texto:
+    es: '`π[nombre](σ[precio < 10](carrera))`'
+    en: '`π[name](σ[price < 10](race))`'
+  correcta: true
+  porque:
+    es: Primero la condición y después el nombre.
+    en: First the condition and then the name.
+- texto:
+    es: '`σ[precio < 10](π[nombre](carrera))`'
+    en: '`σ[price < 10](π[name](race))`'
+  porque:
+    es: Al proyectar primero se pierde el precio.
+    en: Projecting first loses the price.
+- texto:
+    es: '`σ[nombre](π[precio < 10](carrera))`'
+    en: '`σ[name](π[price < 10](race))`'
+  porque:
+    es: Están cambiados los símbolos.
+    en: The symbols are swapped.
+- texto:
+    es: '`π[precio, nombre](carrera)`'
+    en: '`π[price, name](race)`'
+  porque:
+    es: Falta la condición.
+    en: The condition is missing.
+pistas:
+- es: Los paréntesis llevan una condición y los corchetes, atributos.
+  en: The round brackets hold a condition and the square ones, attributes.
+explicacion:
+  es: 'Es la [[otras-notaciones|otra notación]]: R(condición) es σ y R[atributos] es π, de izquierda a
+    derecha.'
+  en: 'It is the [[otras-notaciones|other notation]]: R(condition) is σ and R[attributes] is π, from left
+    to right.'

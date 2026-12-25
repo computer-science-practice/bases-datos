@@ -1,0 +1,82 @@
+tipo: test
+dificultad: baja
+conceptos:
+- proyeccion
+- proyeccion-quita-repetidas
+enunciado:
+  es: '¿Cuántas tuplas da esta expresión?
+
+
+    `libro`:
+
+
+    | codigo | titulo | genero | paginas |
+
+    |---|---|---|---|
+
+    | L1 | Faro | NOV | 320 |
+
+    | L2 | Bruma | POE | 90 |
+
+    | L3 | Isla | NOV | 150 |
+
+    | L4 | Trenes | ENS | 210 |
+
+    | L5 | Eco | POE | 120 |'
+  en: 'How many tuples does this expression give?
+
+
+    `book`:
+
+
+    | code | title | genre | pages |
+
+    |---|---|---|---|
+
+    | L1 | Faro | NOV | 320 |
+
+    | L2 | Bruma | POE | 90 |
+
+    | L3 | Isla | NOV | 150 |
+
+    | L4 | Trenes | ENS | 210 |
+
+    | L5 | Eco | POE | 120 |'
+figura:
+  codigo:
+    es: 'π[genero](libro)
+
+      '
+    en: π[genre](book)
+opciones:
+- texto:
+    es: '5'
+    en: '5'
+  porque:
+    es: Es el número de libros, pero los géneros iguales salen una vez.
+    en: That is the number of books, but equal genres come out once.
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: Es el número de columnas.
+    en: That is the number of columns.
+- texto:
+    es: '2'
+    en: '2'
+  porque:
+    es: Son los géneros repetidos; falta contar ENS.
+    en: Those are the repeated genres; ENS is missing.
+- texto:
+    es: '3'
+    en: '3'
+  correcta: true
+  porque:
+    es: Hay tres géneros distintos.
+    en: There are three different genres.
+pistas:
+- es: ¿Puede haber dos tuplas iguales en una relación?
+  en: Can there be two equal tuples in a relation?
+explicacion:
+  es: 'La [[proyeccion-quita-repetidas|proyección quita las repetidas]]: quedan NOV, POE y ENS.'
+  en: 'The [[proyeccion-quita-repetidas|projection removes repeats]]: NOV, POE and ENS remain.'

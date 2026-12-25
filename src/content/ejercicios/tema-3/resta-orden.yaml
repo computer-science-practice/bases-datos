@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- union-interseccion-diferencia
+enunciado:
+  es: ¿Cuál de estas operaciones puede cambiar de resultado si se cambia el orden de las relaciones?
+  en: Which of these operations can give a different result if the order of the relations is swapped?
+opciones:
+- texto:
+    es: Ninguna de las tres
+    en: None of the three
+  porque:
+    es: 'Prueba con restas de números: 5 − 3 y 3 − 5.'
+    en: 'Try subtracting numbers: 5 − 3 and 3 − 5.'
+- texto:
+    es: La intersección, R ∩ S
+    en: Intersection, R ∩ S
+  porque:
+    es: Los comunes son los mismos.
+    en: The common ones are the same.
+- texto:
+    es: La unión, R ∪ S
+    en: Union, R ∪ S
+  porque:
+    es: Están los de las dos, en cualquier orden.
+    en: Those of both are there, in any order.
+- texto:
+    es: La diferencia, R − S
+    en: Difference, R − S
+  correcta: true
+  porque:
+    es: R − S tiene lo que sobra en R; S − R, lo que sobra en S.
+    en: R − S has what is left in R; S − R, what is left in S.
+pistas:
+- es: Quitar no es lo mismo que juntar.
+  en: Removing is not the same as joining.
+explicacion:
+  es: Solo la [[union-interseccion-diferencia|diferencia]] depende del orden.
+  en: Only [[union-interseccion-diferencia|difference]] depends on the order.

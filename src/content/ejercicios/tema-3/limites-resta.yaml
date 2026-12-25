@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- tamano-de-un-resultado
+enunciado:
+  es: R tiene 9 tuplas y S, compatible con ella, tiene 4. ¿Cuántas tuplas tiene R − S como mínimo?
+  en: R has 9 tuples and S, compatible with it, has 4. How many tuples does R − S have at least?
+respuestas:
+  es:
+  - '5'
+  - cinco
+  en:
+  - '5'
+  - five
+pistas:
+- es: ¿Cuántas de R puede quitar S como mucho?
+  en: At most how many of R can S remove?
+explicacion:
+  es: S quita como mucho 4, así que quedan [[tamano-de-un-resultado|al menos]] 9 − 4 = 5. Si no comparten
+    ninguna, quedan las 9.
+  en: S removes at most 4, so [[tamano-de-un-resultado|at least]] 9 − 4 = 5 remain. If they share none,
+    all 9 remain.

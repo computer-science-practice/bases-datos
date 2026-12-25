@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- tamano-de-un-resultado
+- proyeccion-quita-repetidas
+enunciado:
+  es: Una relación de 12 tuplas se proyecta sobre unos atributos que contienen una clave. ¿Cuántas tuplas
+    salen?
+  en: A relation of 12 tuples is projected onto attributes that contain a key. How many tuples come out?
+respuestas:
+  es:
+  - '12'
+  - doce
+  en:
+  - '12'
+  - twelve
+pistas:
+- es: ¿Pueden quedar dos tuplas iguales?
+  en: Can two tuples become equal?
+explicacion:
+  es: La clave no se repite, así que ninguna pareja queda igual y [[proyeccion-quita-repetidas|no se quita
+    ninguna]].
+  en: The key is never repeated, so no two tuples become equal and [[proyeccion-quita-repetidas|none is
+    removed]].

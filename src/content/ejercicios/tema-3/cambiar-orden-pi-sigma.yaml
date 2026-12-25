@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- encadenar-operaciones
+- equivalencias-de-seleccion
+enunciado:
+  es: ¿Cuándo se puede cambiar `σ[C](π[A](R))` por `π[A](σ[C](R))` sin que cambie el resultado?
+  en: When can `σ[C](π[A](R))` be changed to `π[A](σ[C](R))` without changing the result?
+opciones:
+- texto:
+    es: Solo si R no tiene tuplas repetidas
+    en: Only if R has no repeated tuples
+  porque:
+    es: Una relación nunca las tiene.
+    en: A relation never has them.
+- texto:
+    es: 'Nunca: el orden siempre cambia el resultado'
+    en: 'Never: the order always changes the result'
+  porque:
+    es: Cambia solo si falta un atributo de la condición.
+    en: It only changes if an attribute of the condition is missing.
+- texto:
+    es: Solo si A contiene la clave de R
+    en: Only if A contains the key of R
+  porque:
+    es: 'No hace falta: la condición es la misma antes y después.'
+    en: 'It is not needed: the condition is the same before and after.'
+- texto:
+    es: Siempre que la primera se pueda calcular
+    en: Whenever the first one can be calculated
+  correcta: true
+  porque:
+    es: Eso significa que C solo usa atributos de A.
+    en: That means C only uses attributes in A.
+pistas:
+- es: ¿Qué tiene que haber en A para comprobar C?
+  en: What must there be in A to check C?
+explicacion:
+  es: 'Si los atributos de C están en A, filtrar antes o después [[encadenar-operaciones|da lo mismo]].
+    Lo contrario no vale: si C usa otros atributos, solo sirve seleccionar primero.'
+  en: 'If the attributes of C are in A, filtering before or after [[encadenar-operaciones|gives the same]].
+    The opposite does not hold: if C uses other attributes, only selecting first works.'

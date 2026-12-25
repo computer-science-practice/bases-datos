@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- proyeccion-quita-repetidas
+- union-interseccion-diferencia
+enunciado:
+  es: R tiene las tuplas (1, x) y (2, y), con atributos a y b. S tiene (1, z) y (2, y). ¿Cuántas tuplas
+    da `π[a](R)` ∩ `π[a](S)`?
+  en: R has the tuples (1, x) and (2, y), with attributes a and b. S has (1, z) and (2, y). How many tuples
+    does `π[a](R)` ∩ `π[a](S)` give?
+opciones:
+- texto:
+    es: 3, porque la proyección no quita las repetidas
+    en: 3, because projection does not remove repeats
+  porque:
+    es: Sí las quita, y además es una intersección.
+    en: It does, and besides it is an intersection.
+- texto:
+    es: 2, una más que `π[a](R ∩ S)`
+    en: 2, one more than `π[a](R ∩ S)`
+  correcta: true
+  porque:
+    es: Al quitar b, el 1 está en las dos.
+    en: When b is removed, 1 is in both.
+- texto:
+    es: 1, las mismas que `π[a](R ∩ S)`
+    en: 1, the same as `π[a](R ∩ S)`
+  porque:
+    es: (1, x) y (1, z) son distintas, pero al proyectar quedan iguales.
+    en: (1, x) and (1, z) are different, but they become equal when projected.
+- texto:
+    es: Ninguna, porque R y S son distintas
+    en: None, because R and S are different
+  porque:
+    es: Aunque sean distintas, comparten valores de a.
+    en: Even though they are different, they share values of a.
+pistas:
+- es: Proyecta primero cada una.
+  en: Project each one first.
+explicacion:
+  es: '`π[a](R)` y `π[a](S)` son {1, 2}. En cambio, R ∩ S solo tiene (2, y). Proyectar antes o después
+    de cortar [[proyeccion-quita-repetidas|no da lo mismo]].'
+  en: '`π[a](R)` and `π[a](S)` are {1, 2}. By contrast, R ∩ S only has (2, y). Projecting before or after
+    intersecting [[proyeccion-quita-repetidas|is not the same]].'

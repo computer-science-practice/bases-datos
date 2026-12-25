@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- equivalencias-de-seleccion
+enunciado:
+  es: ¿Qué expresión es equivalente a `σ[precio < 20](σ[ciudad = 'Soria'](carrera))`?
+  en: Which expression is equivalent to `σ[price < 20](σ[city = 'Soria'](race))`?
+opciones:
+- texto:
+    es: '`σ[ciudad = ''Soria'' ∨ precio < 20](carrera)`'
+    en: '`σ[city = ''Soria'' ∨ price < 20](race)`'
+  porque:
+    es: Con ∨ bastaría una de las dos.
+    en: With ∨ one of the two would be enough.
+- texto:
+    es: '`σ[ciudad = ''Soria''](carrera) ∪ σ[precio < 20](carrera)`'
+    en: '`σ[city = ''Soria''](race) ∪ σ[price < 20](race)`'
+  porque:
+    es: La unión también da las que cumplen solo una.
+    en: The union also gives those that meet only one.
+- texto:
+    es: '`σ[ciudad = ''Soria'' ∧ precio < 20](carrera)`'
+    en: '`σ[city = ''Soria'' ∧ price < 20](race)`'
+  correcta: true
+  porque:
+    es: Una tupla tiene que pasar las dos condiciones.
+    en: A tuple must pass both conditions.
+- texto:
+    es: '`π[ciudad](σ[precio < 20](carrera))`'
+    en: '`π[city](σ[price < 20](race))`'
+  porque:
+    es: Quita columnas y pierde una condición.
+    en: It removes columns and loses a condition.
+pistas:
+- es: Para llegar al final, ¿cuántas condiciones hay que pasar?
+  en: To reach the end, how many conditions must be passed?
+explicacion:
+  es: Dos [[equivalencias-de-seleccion|selecciones seguidas]] son una con ∧.
+  en: Two [[equivalencias-de-seleccion|selections in a row]] are one with ∧.

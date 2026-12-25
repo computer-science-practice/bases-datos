@@ -1,0 +1,97 @@
+tipo: test
+dificultad: alta
+conceptos:
+- diferencia-para-lo-que-falta
+enunciado:
+  es: '¿Qué expresión da los corredores que solo se han apuntado a la nocturna o a la vuelta al puente,
+    y a ninguna otra?
+
+
+    `inscripcion`:
+
+
+    | carrera | corredor |
+
+    |---|---|
+
+    | PUE | 1 |
+
+    | PUE | 2 |
+
+    | PUE | 3 |
+
+    | PUE | 5 |
+
+    | PIN | 1 |
+
+    | PIN | 4 |
+
+    | PIN | 5 |
+
+    | NOC | 2 |
+
+    | NOC | 3 |
+
+    | NOC | 1 |'
+  en: 'Which expression gives the runners who have entered only the night race or the bridge race, and
+    no other?
+
+
+    `entry`:
+
+
+    | race | runner |
+
+    |---|---|
+
+    | PUE | 1 |
+
+    | PUE | 2 |
+
+    | PUE | 3 |
+
+    | PUE | 5 |
+
+    | PIN | 1 |
+
+    | PIN | 4 |
+
+    | PIN | 5 |
+
+    | NOC | 2 |
+
+    | NOC | 3 |
+
+    | NOC | 1 |'
+opciones:
+- texto:
+    es: '`π[corredor](inscripcion) − π[corredor](σ[carrera ≠ ''NOC'' ∧ carrera ≠ ''PUE''](inscripcion))`'
+    en: '`π[runner](entry) − π[runner](σ[race ≠ ''NOC'' ∧ race ≠ ''PUE''](entry))`'
+  correcta: true
+  porque:
+    es: De todos los inscritos se quitan los que tienen alguna otra carrera.
+    en: Those with some other race are removed from all the entrants.
+- texto:
+    es: '`π[corredor](σ[carrera ≠ ''PIN''](inscripcion))`'
+    en: '`π[runner](σ[race ≠ ''PIN''](entry))`'
+  porque:
+    es: Quita filas de los pinos, pero quien corre los pinos y otra sigue saliendo.
+    en: It removes rows of the pine race, but whoever runs it and another one still comes out.
+- texto:
+    es: '`π[corredor](σ[carrera = ''NOC''](inscripcion)) ∩ π[corredor](σ[carrera = ''PUE''](inscripcion))`'
+    en: '`π[runner](σ[race = ''NOC''](entry)) ∩ π[runner](σ[race = ''PUE''](entry))`'
+  porque:
+    es: Alba está en las dos, pero también corre la de los pinos.
+    en: Alba is in both, but she also runs the pine race.
+- texto:
+    es: '`π[corredor](σ[carrera = ''NOC'' ∨ carrera = ''PUE''](inscripcion))`'
+    en: '`π[runner](σ[race = ''NOC'' ∨ race = ''PUE''](entry))`'
+  porque:
+    es: Da a quien corre alguna de las dos, aunque corra también otras.
+    en: It gives whoever runs either of them, even if they also run others.
+pistas:
+- es: Busca primero a los que tienen alguna carrera distinta de esas dos.
+  en: First look for those with some race other than those two.
+explicacion:
+  es: '"Solo" es una [[diferencia-para-lo-que-falta|diferencia]]: todos menos los que tienen alguna otra.'
+  en: '"Only" is a [[diferencia-para-lo-que-falta|difference]]: all of them except those with some other.'

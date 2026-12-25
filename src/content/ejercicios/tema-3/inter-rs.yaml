@@ -1,0 +1,106 @@
+tipo: test
+dificultad: media
+conceptos:
+- union-interseccion-diferencia
+enunciado:
+  es: '¿Cuántas tuplas da esta expresión?
+
+
+    `r`:
+
+
+    | a | b |
+
+    |---|---|
+
+    | 1 | x |
+
+    | 2 | y |
+
+    | 3 | x |
+
+    | 4 | z |
+
+
+    `s`:
+
+
+    | a | b |
+
+    |---|---|
+
+    | 2 | y |
+
+    | 3 | z |
+
+    | 4 | z |'
+  en: 'How many tuples does this expression give?
+
+
+    `r`:
+
+
+    | a | b |
+
+    |---|---|
+
+    | 1 | x |
+
+    | 2 | y |
+
+    | 3 | x |
+
+    | 4 | z |
+
+
+    `s`:
+
+
+    | a | b |
+
+    |---|---|
+
+    | 2 | y |
+
+    | 3 | z |
+
+    | 4 | z |'
+figura:
+  codigo:
+    es: 'r ∪ s
+
+      '
+    en: r ∪ s
+opciones:
+- texto:
+    es: '5'
+    en: '5'
+  correcta: true
+  porque:
+    es: Las tuplas (2, y) y (4, z) están en las dos y salen una vez.
+    en: The tuples (2, y) and (4, z) are in both and come out once.
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: 'Con el mismo valor de `a` puede haber tuplas distintas: (3, x) y (3, z).'
+    en: 'With the same value of `a` there can be different tuples: (3, x) and (3, z).'
+- texto:
+    es: '7'
+    en: '7'
+  porque:
+    es: Las comunes se han contado dos veces.
+    en: The common ones have been counted twice.
+- texto:
+    es: '2'
+    en: '2'
+  porque:
+    es: Eso es la intersección.
+    en: That is the intersection.
+pistas:
+- es: Dos tuplas son la misma si coinciden en todo.
+  en: Two tuples are the same if they match in everything.
+explicacion:
+  es: 'Hay 4 + 3 − 2 = 5: la [[union-interseccion-diferencia|unión]] no repite las dos comunes.'
+  en: 'There are 4 + 3 − 2 = 5: the [[union-interseccion-diferencia|union]] does not repeat the two common
+    ones.'

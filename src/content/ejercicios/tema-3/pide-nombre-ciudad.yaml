@@ -1,0 +1,67 @@
+tipo: test
+dificultad: baja
+conceptos:
+- proyeccion
+enunciado:
+  es: '¿Qué expresión da el nombre y la ciudad de todos los clubes?
+
+
+    `club`:
+
+
+    | codigo | nombre | ciudad |
+
+    |---|---|---|
+
+    | TRO | Trotamontes | Soria |
+
+    | RIB | Ribera | Zamora |
+
+    | LLA | Llanura | Albacete |'
+  en: 'Which expression gives the name and the city of every club?
+
+
+    `club`:
+
+
+    | code | name | city |
+
+    |---|---|---|
+
+    | TRO | Trotamontes | Soria |
+
+    | RIB | Ribera | Zamora |
+
+    | LLA | Llanura | Albacete |'
+opciones:
+- texto:
+    es: '`π[nombre](club)`'
+    en: '`π[name](club)`'
+  porque:
+    es: Falta la ciudad.
+    en: The city is missing.
+- texto:
+    es: '`π[codigo, nombre, ciudad](club)`'
+    en: '`π[code, name, city](club)`'
+  porque:
+    es: Sobra el código.
+    en: The code is not needed.
+- texto:
+    es: '`π[nombre, ciudad](club)`'
+    en: '`π[name, city](club)`'
+  correcta: true
+  porque:
+    es: Elige dos columnas y deja todas las filas.
+    en: It chooses two columns and leaves all the rows.
+- texto:
+    es: '`σ[nombre = ''ciudad''](club)`'
+    en: '`σ[name = ''city''](club)`'
+  porque:
+    es: Busca clubes que se llamen "ciudad".
+    en: It looks for clubs called "ciudad".
+pistas:
+- es: Elegir columnas es proyectar.
+  en: Choosing columns is projecting.
+explicacion:
+  es: La [[seleccion|selección]], σ, elige filas; la [[proyeccion|proyección]], π, elige columnas.
+  en: '[[seleccion|Selection]], σ, chooses rows; [[proyeccion|projection]], π, chooses columns.'

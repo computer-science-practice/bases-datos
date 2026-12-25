@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- producto-de-relaciones
+enunciado:
+  es: R tiene 6 tuplas y S tiene 7. ¿Cuántas tuplas tiene R × S?
+  en: R has 6 tuples and S has 7. How many tuples does R × S have?
+respuestas:
+  es:
+  - '42'
+  en:
+  - '42'
+pistas:
+- es: Cada tupla de R se junta con todas las de S.
+  en: Each tuple of R is paired with all those of S.
+explicacion:
+  es: 'El [[producto-de-relaciones|producto]] tiene todas las parejas: 6 · 7 = 42.'
+  en: 'The [[producto-de-relaciones|product]] has all the pairs: 6 · 7 = 42.'

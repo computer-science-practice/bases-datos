@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- producto-de-relaciones
+- grado-y-cardinalidad
+enunciado:
+  es: R tiene grado 3 y cardinalidad 5; S tiene grado 4 y cardinalidad 6. ¿Qué tiene R × S?
+  en: R has degree 3 and cardinality 5; S has degree 4 and cardinality 6. What does R × S have?
+opciones:
+- texto:
+    es: Grado 12 y cardinalidad 30
+    en: Degree 12 and cardinality 30
+  porque:
+    es: 'Los atributos se ponen uno al lado del otro: se suman.'
+    en: 'Attributes are placed side by side: they are added.'
+- texto:
+    es: Grado 4 y cardinalidad 30
+    en: Degree 4 and cardinality 30
+  porque:
+    es: Están los atributos de las dos, no los de la mayor.
+    en: The attributes of both are there, not those of the larger one.
+- texto:
+    es: Grado 7 y cardinalidad 11
+    en: Degree 7 and cardinality 11
+  porque:
+    es: 'Cada tupla de R sale con todas las de S: se multiplican.'
+    en: 'Each tuple of R comes out with all those of S: they are multiplied.'
+- texto:
+    es: Grado 7 y cardinalidad 30
+    en: Degree 7 and cardinality 30
+  correcta: true
+  porque:
+    es: Los atributos se suman y las tuplas se multiplican.
+    en: Attributes are added and tuples multiplied.
+pistas:
+- es: Piensa cómo es una tupla del resultado.
+  en: Think what a tuple of the result looks like.
+explicacion:
+  es: En un [[producto-de-relaciones|producto]] hay 3 + 4 = 7 atributos y 5 · 6 = 30 tuplas.
+  en: In a [[producto-de-relaciones|product]] there are 3 + 4 = 7 attributes and 5 · 6 = 30 tuples.

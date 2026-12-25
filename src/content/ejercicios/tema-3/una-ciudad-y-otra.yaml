@@ -1,0 +1,83 @@
+tipo: test
+dificultad: media
+conceptos:
+- condiciones-de-seleccion
+enunciado:
+  es: '¿Cuántas tuplas da esta expresión?
+
+
+    `libro`:
+
+
+    | codigo | titulo | genero | paginas |
+
+    |---|---|---|---|
+
+    | L1 | Faro | NOV | 320 |
+
+    | L2 | Bruma | POE | 90 |
+
+    | L3 | Isla | NOV | 150 |
+
+    | L4 | Trenes | ENS | 210 |
+
+    | L5 | Eco | POE | 120 |'
+  en: 'How many tuples does this expression give?
+
+
+    `book`:
+
+
+    | code | title | genre | pages |
+
+    |---|---|---|---|
+
+    | L1 | Faro | NOV | 320 |
+
+    | L2 | Bruma | POE | 90 |
+
+    | L3 | Isla | NOV | 150 |
+
+    | L4 | Trenes | ENS | 210 |
+
+    | L5 | Eco | POE | 120 |'
+figura:
+  codigo:
+    es: 'σ[genero = ''POE'' ∧ genero = ''ENS''](libro)
+
+      '
+    en: σ[genre = 'POE' ∧ genre = 'ENS'](book)
+opciones:
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: Faltaría mirar la primera condición.
+    en: The first condition would still have to be checked.
+- texto:
+    es: '3'
+    en: '3'
+  porque:
+    es: Eso sería con ∨.
+    en: That would be with ∨.
+- texto:
+    es: '0'
+    en: '0'
+  correcta: true
+  porque:
+    es: Ningún libro tiene dos géneros a la vez.
+    en: No book has two genres at once.
+- texto:
+    es: '2'
+    en: '2'
+  porque:
+    es: Faltaría mirar la segunda condición.
+    en: The second condition would still have to be checked.
+pistas:
+- es: ¿Puede una misma fila cumplir las dos?
+  en: Can a single row meet both?
+explicacion:
+  es: La [[condiciones-de-seleccion|condición]] se mira en cada tupla, y `genero` tiene un solo valor.
+    Para tener unos y otros hace falta ∨.
+  en: The [[condiciones-de-seleccion|condition]] is checked in each tuple, and `genre` has a single value.
+    To have both kinds, ∨ is needed.

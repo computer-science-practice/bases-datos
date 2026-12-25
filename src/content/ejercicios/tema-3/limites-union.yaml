@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- tamano-de-un-resultado
+enunciado:
+  es: R tiene 8 tuplas y S, compatible con ella, tiene 5. ¿Entre qué valores está el número de tuplas
+    de R ∪ S?
+  en: R has 8 tuples and S, compatible with it, has 5. Between which values is the number of tuples of
+    R ∪ S?
+opciones:
+- texto:
+    es: Siempre 13
+    en: Always 13
+  porque:
+    es: Solo si no tienen ninguna en común.
+    en: Only if they have none in common.
+- texto:
+    es: Entre 8 y 13
+    en: Between 8 and 13
+  correcta: true
+  porque:
+    es: 8 si S está entera dentro de R; 13 si no comparten ninguna.
+    en: 8 if all of S is within R; 13 if they share none.
+- texto:
+    es: Entre 0 y 13
+    en: Between 0 and 13
+  porque:
+    es: La unión no pierde ninguna tupla.
+    en: Union does not lose any tuple.
+- texto:
+    es: Entre 5 y 13
+    en: Between 5 and 13
+  porque:
+    es: Están todas las de R, que ya son 8.
+    en: All those of R are there, which is already 8.
+pistas:
+- es: ¿Qué pasa si S está dentro de R? ¿Y si no comparten nada?
+  en: What if S is within R? And if they share nothing?
+explicacion:
+  es: La [[tamano-de-un-resultado|unión]] tiene como mínimo las de la mayor y como máximo la suma.
+  en: The [[tamano-de-un-resultado|union]] has at least those of the larger one and at most the sum.

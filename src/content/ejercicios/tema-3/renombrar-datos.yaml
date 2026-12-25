@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- renombrar
+enunciado:
+  es: ¿Verdadero o falso? Renombrar un atributo con ρ cambia los valores que guarda.
+  en: True or false? Renaming an attribute with ρ changes the values it holds.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué parte de la tabla cambia?
+  en: Which part of the table changes?
+explicacion:
+  es: '[[renombrar|ρ]] cambia solo el nombre. Los datos son los mismos.'
+  en: '[[renombrar|ρ]] only changes the name. The data is the same.'

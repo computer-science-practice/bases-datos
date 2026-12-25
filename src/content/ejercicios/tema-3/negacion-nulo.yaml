@@ -1,0 +1,86 @@
+tipo: test
+dificultad: alta
+conceptos:
+- condiciones-de-seleccion
+- valor-nulo
+enunciado:
+  es: '¿Qué corredores da esta expresión?
+
+
+    `π[numero, nombre, club](corredor)`:
+
+
+    | numero | nombre | club |
+
+    |---|---|---|
+
+    | 1 | Alba | TRO |
+
+    | 2 | Bruno | RIB |
+
+    | 3 | Carla | NULL |
+
+    | 4 | Diego | TRO |
+
+    | 5 | Elsa | RIB |
+
+    | 6 | Fidel | NULL |'
+  en: 'Which runners does this expression give?
+
+
+    `π[number, name, club](runner)`:
+
+
+    | number | name | club |
+
+    |---|---|---|
+
+    | 1 | Alba | TRO |
+
+    | 2 | Bruno | RIB |
+
+    | 3 | Carla | NULL |
+
+    | 4 | Diego | TRO |
+
+    | 5 | Elsa | RIB |
+
+    | 6 | Fidel | NULL |'
+figura:
+  codigo:
+    es: 'π[nombre](σ[club ≠ ''TRO''](corredor))
+
+      '
+    en: π[name](σ[club ≠ 'TRO'](runner))
+opciones:
+- texto:
+    es: Alba, Diego
+    en: Alba, Diego
+  porque:
+    es: Esos son justo los del TRO.
+    en: Those are precisely the ones in TRO.
+- texto:
+    es: Bruno, Carla, Elsa, Fidel
+    en: Bruno, Carla, Elsa, Fidel
+  porque:
+    es: 'Carla y Fidel no tienen club: con un nulo la comparación no se cumple.'
+    en: 'Carla and Fidel have no club: with a null the comparison is not met.'
+- texto:
+    es: Bruno, Elsa
+    en: Bruno, Elsa
+  correcta: true
+  porque:
+    es: Son los que tienen un club, y no es el TRO.
+    en: They are the ones who have a club, and it is not TRO.
+- texto:
+    es: Carla, Fidel
+    en: Carla, Fidel
+  porque:
+    es: Son los que no tienen club, y un nulo no pasa la comparación.
+    en: Those are the ones with no club, and a null does not pass the comparison.
+pistas:
+- es: Decide qué pasa con los que tienen `NULL`.
+  en: Decide what happens with those who have `NULL`.
+explicacion:
+  es: Una [[condiciones-de-seleccion|comparación]] con un nulo no se cumple, ni con = ni con ≠.
+  en: A [[condiciones-de-seleccion|comparison]] with a null is not met, neither with = nor with ≠.

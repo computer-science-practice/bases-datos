@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- operaciones-basicas
+enunciado:
+  es: ¿Cuál de estas expresiones da siempre lo mismo que R ∩ S?
+  en: Which of these expressions always gives the same as R ∩ S?
+opciones:
+- texto:
+    es: (R − S) ∪ (S − R)
+    en: (R − S) ∪ (S − R)
+  porque:
+    es: Es justo lo que no comparten.
+    en: That is precisely what they do not share.
+- texto:
+    es: R − (R − S)
+    en: R − (R − S)
+  correcta: true
+  porque:
+    es: Quita de R lo que no está en S.
+    en: It removes from R what is not in S.
+- texto:
+    es: S − (R − S)
+    en: S − (R − S)
+  porque:
+    es: R − S no tiene nada de S, así que queda S entera.
+    en: R − S has nothing of S, so the whole of S remains.
+- texto:
+    es: (R ∪ S) − R
+    en: (R ∪ S) − R
+  porque:
+    es: Queda lo que está en S y no en R.
+    en: What is in S and not in R remains.
+pistas:
+- es: Prueba con R = {1, 2, 3} y S = {2, 3, 4}.
+  en: Try with R = {1, 2, 3} and S = {2, 3, 4}.
+explicacion:
+  es: 'Por eso la intersección no está entre las [[operaciones-basicas|operaciones básicas]]: sale de
+    dos diferencias.'
+  en: 'That is why intersection is not one of the [[operaciones-basicas|basic operations]]: it comes from
+    two differences.'

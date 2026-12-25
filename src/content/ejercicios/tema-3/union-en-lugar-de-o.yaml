@@ -1,0 +1,30 @@
+tipo: test
+dificultad: alta
+conceptos:
+- equivalencias-de-seleccion
+- union-interseccion-diferencia
+enunciado:
+  es: ¿Verdadero o falso? `σ[C ∨ D](R)` da lo mismo que `σ[C](R) ∪ σ[D](R)`.
+  en: True or false? `σ[C ∨ D](R)` gives the same as `σ[C](R) ∪ σ[D](R)`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Qué pasa con una tupla que cumple las dos condiciones?
+  en: What happens with a tuple that meets both conditions?
+explicacion:
+  es: Una tupla que cumple C, D o las dos sale en ambas formas, y en la [[union-interseccion-diferencia|unión]]
+    no se repite. Del mismo modo, ∧ equivale a la intersección.
+  en: A tuple that meets C, D or both comes out in both forms, and it is not repeated in the [[union-interseccion-diferencia|union]].
+    In the same way, ∧ is equivalent to the intersection.

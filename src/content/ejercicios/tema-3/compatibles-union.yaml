@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- relaciones-compatibles
+enunciado:
+  es: ¿Verdadero o falso? Se puede calcular `π[nombre](club)` ∪ `π[distancia](carrera)`.
+  en: True or false? `π[name](club)` ∪ `π[distance](race)` can be calculated.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: Compara los dominios de los dos atributos.
+  en: Compare the domains of the two attributes.
+explicacion:
+  es: 'Las dos tienen un atributo, pero uno guarda textos y el otro números: no son [[relaciones-compatibles|compatibles]].'
+  en: 'Both have one attribute, but one holds texts and the other numbers: they are not [[relaciones-compatibles|compatible]].'

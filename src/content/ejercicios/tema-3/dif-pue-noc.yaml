@@ -1,0 +1,103 @@
+tipo: test
+dificultad: media
+conceptos:
+- union-interseccion-diferencia
+enunciado:
+  es: '¿Qué corredores da esta expresión?
+
+
+    `inscripcion`:
+
+
+    | carrera | corredor |
+
+    |---|---|
+
+    | PUE | 1 |
+
+    | PUE | 2 |
+
+    | PUE | 3 |
+
+    | PUE | 5 |
+
+    | PIN | 1 |
+
+    | PIN | 4 |
+
+    | PIN | 5 |
+
+    | NOC | 2 |
+
+    | NOC | 3 |
+
+    | NOC | 1 |'
+  en: 'Which runners does this expression give?
+
+
+    `entry`:
+
+
+    | race | runner |
+
+    |---|---|
+
+    | PUE | 1 |
+
+    | PUE | 2 |
+
+    | PUE | 3 |
+
+    | PUE | 5 |
+
+    | PIN | 1 |
+
+    | PIN | 4 |
+
+    | PIN | 5 |
+
+    | NOC | 2 |
+
+    | NOC | 3 |
+
+    | NOC | 1 |'
+figura:
+  codigo:
+    es: 'π[corredor](σ[carrera = ''PUE''](inscripcion)) − π[corredor](σ[carrera = ''NOC''](inscripcion))
+
+      '
+    en: π[runner](σ[race = 'PUE'](entry)) − π[runner](σ[race = 'NOC'](entry))
+opciones:
+- texto:
+    es: '5'
+    en: '5'
+  correcta: true
+  porque:
+    es: Es el único de la vuelta al puente que no corre la nocturna.
+    en: They are the only one in the bridge race who does not run the night race.
+- texto:
+    es: 1, 2, 3, 5
+    en: 1, 2, 3, 5
+  porque:
+    es: 'Son los de una o la otra: la unión.'
+    en: 'Those are the ones in either: the union.'
+- texto:
+    es: Ninguna tupla
+    en: No tuples
+  porque:
+    es: Sale al restar al revés.
+    en: That is what you get subtracting the other way round.
+- texto:
+    es: 1, 2, 3
+    en: 1, 2, 3
+  porque:
+    es: 'Son los que están en las dos: la intersección.'
+    en: 'Those are the ones in both: the intersection.'
+pistas:
+- es: Escribe las dos listas y tacha de la primera los que estén en la segunda.
+  en: Write both lists and cross out of the first those in the second.
+explicacion:
+  es: La primera da 1, 2, 3 y 5; la segunda, 1, 2 y 3. La [[union-interseccion-diferencia|diferencia]]
+    es 5.
+  en: The first gives 1, 2, 3 and 5; the second, 1, 2 and 3. The [[union-interseccion-diferencia|difference]]
+    is 5.

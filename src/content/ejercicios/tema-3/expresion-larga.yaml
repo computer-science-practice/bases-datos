@@ -1,0 +1,105 @@
+tipo: test
+dificultad: alta
+conceptos:
+- union-interseccion-diferencia
+- encadenar-operaciones
+enunciado:
+  es: '¿Qué corredores da esta expresión?
+
+
+    `inscripcion`:
+
+
+    | carrera | corredor |
+
+    |---|---|
+
+    | PUE | 1 |
+
+    | PUE | 2 |
+
+    | PUE | 3 |
+
+    | PUE | 5 |
+
+    | PIN | 1 |
+
+    | PIN | 4 |
+
+    | PIN | 5 |
+
+    | NOC | 2 |
+
+    | NOC | 3 |
+
+    | NOC | 1 |'
+  en: 'Which runners does this expression give?
+
+
+    `entry`:
+
+
+    | race | runner |
+
+    |---|---|
+
+    | PUE | 1 |
+
+    | PUE | 2 |
+
+    | PUE | 3 |
+
+    | PUE | 5 |
+
+    | PIN | 1 |
+
+    | PIN | 4 |
+
+    | PIN | 5 |
+
+    | NOC | 2 |
+
+    | NOC | 3 |
+
+    | NOC | 1 |'
+figura:
+  codigo:
+    es: '(π[corredor](σ[carrera = ''PUE''](inscripcion)) ∪ π[corredor](σ[carrera = ''PIN''](inscripcion)))
+      − π[corredor](σ[carrera = ''NOC''](inscripcion))
+
+      '
+    en: (π[runner](σ[race = 'PUE'](entry)) ∪ π[runner](σ[race = 'PIN'](entry))) − π[runner](σ[race = 'NOC'](entry))
+opciones:
+- texto:
+    es: 1, 2, 3
+    en: 1, 2, 3
+  porque:
+    es: Son justo los que hay que quitar.
+    en: Those are precisely the ones to remove.
+- texto:
+    es: 1, 2, 3, 4, 5
+    en: 1, 2, 3, 4, 5
+  porque:
+    es: 'Los paréntesis mandan: la resta va al final.'
+    en: 'The brackets decide: the subtraction goes last.'
+- texto:
+    es: '5'
+    en: '5'
+  porque:
+    es: Se ha hecho la intersección en vez de la unión.
+    en: The intersection has been done instead of the union.
+- texto:
+    es: 4, 5
+    en: 4, 5
+  correcta: true
+  porque:
+    es: La unión es 1, 2, 3, 4 y 5, y se quitan 1, 2 y 3.
+    en: The union is 1, 2, 3, 4 and 5, and 1, 2 and 3 are removed.
+pistas:
+- es: Empieza por el paréntesis.
+  en: Start with the brackets.
+explicacion:
+  es: Primero la [[union-interseccion-diferencia|unión]], {1, 2, 3, 4, 5}; después se quitan los de la
+    nocturna, {1, 2, 3}.
+  en: First the [[union-interseccion-diferencia|union]], {1, 2, 3, 4, 5}; then those of the night race,
+    {1, 2, 3}, are removed.

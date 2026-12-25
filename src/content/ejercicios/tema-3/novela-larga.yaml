@@ -1,0 +1,76 @@
+tipo: test
+dificultad: media
+conceptos:
+- encadenar-operaciones
+- condiciones-de-seleccion
+enunciado:
+  es: '¿Qué expresión da los títulos de las novelas (NOV) de más de 200 páginas?
+
+
+    `libro`:
+
+
+    | codigo | titulo | genero | paginas |
+
+    |---|---|---|---|
+
+    | L1 | Faro | NOV | 320 |
+
+    | L2 | Bruma | POE | 90 |
+
+    | L3 | Isla | NOV | 150 |
+
+    | L4 | Trenes | ENS | 210 |
+
+    | L5 | Eco | POE | 120 |'
+  en: 'Which expression gives the titles of the novels (NOV) with more than 200 pages?
+
+
+    `book`:
+
+
+    | code | title | genre | pages |
+
+    |---|---|---|---|
+
+    | L1 | Faro | NOV | 320 |
+
+    | L2 | Bruma | POE | 90 |
+
+    | L3 | Isla | NOV | 150 |
+
+    | L4 | Trenes | ENS | 210 |
+
+    | L5 | Eco | POE | 120 |'
+opciones:
+- texto:
+    es: '`π[titulo](σ[genero = ''NOV'' ∨ paginas > 200](libro))`'
+    en: '`π[title](σ[genre = ''NOV'' ∨ pages > 200](book))`'
+  porque:
+    es: 'Con ∨ basta una: entran novelas cortas y ensayos largos.'
+    en: 'With ∨ one is enough: short novels and long essays get in.'
+- texto:
+    es: '`σ[genero = ''NOV'' ∧ paginas > 200](π[titulo](libro))`'
+    en: '`σ[genre = ''NOV'' ∧ pages > 200](π[title](book))`'
+  porque:
+    es: Al proyectar primero se pierden el género y las páginas.
+    en: Projecting first loses the genre and the pages.
+- texto:
+    es: '`π[titulo](σ[genero = ''NOV'' ∧ paginas > 200](libro))`'
+    en: '`π[title](σ[genre = ''NOV'' ∧ pages > 200](book))`'
+  correcta: true
+  porque:
+    es: Las dos condiciones y después el título.
+    en: Both conditions and then the title.
+- texto:
+    es: '`σ[genero = ''NOV'' ∧ paginas > 200](libro)`'
+    en: '`σ[genre = ''NOV'' ∧ pages > 200](book)`'
+  porque:
+    es: Da todas las columnas, no solo el título.
+    en: It gives all the columns, not only the title.
+pistas:
+- es: Filtra antes de quitar columnas.
+  en: Filter before removing columns.
+explicacion:
+  es: 'Se [[encadenar-operaciones|lee de dentro hacia fuera]]: primero σ, con ∧, y al final π.'
+  en: 'It is [[encadenar-operaciones|read from the inside out]]: first σ, with ∧, and finally π.'

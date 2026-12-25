@@ -1,0 +1,119 @@
+tipo: test
+dificultad: media
+conceptos:
+- diferencia-para-lo-que-falta
+enunciado:
+  es: '¿Qué expresión da los códigos de los libros que nadie ha pedido?
+
+
+    `libro`:
+
+
+    | codigo | titulo | genero | paginas |
+
+    |---|---|---|---|
+
+    | L1 | Faro | NOV | 320 |
+
+    | L2 | Bruma | POE | 90 |
+
+    | L3 | Isla | NOV | 150 |
+
+    | L4 | Trenes | ENS | 210 |
+
+    | L5 | Eco | POE | 120 |
+
+
+    `prestamo`:
+
+
+    | socio | libro |
+
+    |---|---|
+
+    | 1 | L1 |
+
+    | 1 | L2 |
+
+    | 2 | L1 |
+
+    | 2 | L4 |
+
+    | 3 | L2 |
+
+    | 3 | L5 |
+
+    | 4 | L1 |'
+  en: 'Which expression gives the codes of the books nobody has borrowed?
+
+
+    `book`:
+
+
+    | code | title | genre | pages |
+
+    |---|---|---|---|
+
+    | L1 | Faro | NOV | 320 |
+
+    | L2 | Bruma | POE | 90 |
+
+    | L3 | Isla | NOV | 150 |
+
+    | L4 | Trenes | ENS | 210 |
+
+    | L5 | Eco | POE | 120 |
+
+
+    `loan`:
+
+
+    | member | book |
+
+    |---|---|
+
+    | 1 | L1 |
+
+    | 1 | L2 |
+
+    | 2 | L1 |
+
+    | 2 | L4 |
+
+    | 3 | L2 |
+
+    | 3 | L5 |
+
+    | 4 | L1 |'
+opciones:
+- texto:
+    es: '`π[codigo](libro) ∩ π[libro](prestamo)`'
+    en: '`π[code](book) ∩ π[book](loan)`'
+  porque:
+    es: Son justo los que se han prestado.
+    en: Those are precisely the borrowed ones.
+- texto:
+    es: '`π[libro](prestamo) − π[codigo](libro)`'
+    en: '`π[book](loan) − π[code](book)`'
+  porque:
+    es: 'Al revés: todos los prestados están en `libro`, así que no queda nada.'
+    en: 'The other way round: every borrowed one is in `book`, so nothing is left.'
+- texto:
+    es: '`π[codigo](libro) − π[libro](prestamo)`'
+    en: '`π[code](book) − π[book](loan)`'
+  correcta: true
+  porque:
+    es: Todos menos los prestados.
+    en: All of them except the borrowed ones.
+- texto:
+    es: '`π[codigo](libro) ∪ π[libro](prestamo)`'
+    en: '`π[code](book) ∪ π[book](loan)`'
+  porque:
+    es: Son todos los libros.
+    en: Those are all the books.
+pistas:
+- es: Todos menos los que sí.
+  en: All of them except the ones that do.
+explicacion:
+  es: Lo que falta se busca con una [[diferencia-para-lo-que-falta|diferencia]].
+  en: What is missing is found with a [[diferencia-para-lo-que-falta|difference]].

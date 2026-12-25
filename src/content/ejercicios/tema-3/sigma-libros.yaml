@@ -1,0 +1,83 @@
+tipo: test
+dificultad: baja
+conceptos:
+- seleccion
+- condiciones-de-seleccion
+enunciado:
+  es: '¿Qué libros da esta expresión?
+
+
+    `libro`:
+
+
+    | codigo | titulo | genero | paginas |
+
+    |---|---|---|---|
+
+    | L1 | Faro | NOV | 320 |
+
+    | L2 | Bruma | POE | 90 |
+
+    | L3 | Isla | NOV | 150 |
+
+    | L4 | Trenes | ENS | 210 |
+
+    | L5 | Eco | POE | 120 |'
+  en: 'Which books does this expression give?
+
+
+    `book`:
+
+
+    | code | title | genre | pages |
+
+    |---|---|---|---|
+
+    | L1 | Faro | NOV | 320 |
+
+    | L2 | Bruma | POE | 90 |
+
+    | L3 | Isla | NOV | 150 |
+
+    | L4 | Trenes | ENS | 210 |
+
+    | L5 | Eco | POE | 120 |'
+figura:
+  codigo:
+    es: 'π[titulo](σ[paginas > 150](libro))
+
+      '
+    en: π[title](σ[pages > 150](book))
+opciones:
+- texto:
+    es: Faro, Isla, Trenes
+    en: Faro, Isla, Trenes
+  porque:
+    es: Isla tiene justo 150, y se pide más de 150.
+    en: Isla has exactly 150, and more than 150 is asked for.
+- texto:
+    es: Faro, Trenes
+    en: Faro, Trenes
+  correcta: true
+  porque:
+    es: Son los que pasan de 150 páginas.
+    en: They are the ones with more than 150 pages.
+- texto:
+    es: Bruma, Eco
+    en: Bruma, Eco
+  porque:
+    es: Son los que no llegan a 150.
+    en: Those are the ones below 150.
+- texto:
+    es: Faro, Isla
+    en: Faro, Isla
+  porque:
+    es: Son las novelas, sin mirar las páginas.
+    en: Those are the novels, without looking at the pages.
+pistas:
+- es: Mira la columna de las páginas, fila a fila.
+  en: Look at the pages column, row by row.
+explicacion:
+  es: La [[seleccion|selección]] se queda con las filas de más de 150 páginas y la proyección, con el
+    título.
+  en: The [[seleccion|selection]] keeps the rows with more than 150 pages and the projection, the title.

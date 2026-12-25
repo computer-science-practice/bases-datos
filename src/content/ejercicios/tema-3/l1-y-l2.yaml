@@ -1,0 +1,85 @@
+tipo: test
+dificultad: media
+conceptos:
+- union-interseccion-diferencia
+- condiciones-de-seleccion
+enunciado:
+  es: '¿Qué expresión da los socios que han pedido el libro L1 y también el L2?
+
+
+    `prestamo`:
+
+
+    | socio | libro |
+
+    |---|---|
+
+    | 1 | L1 |
+
+    | 1 | L2 |
+
+    | 2 | L1 |
+
+    | 2 | L4 |
+
+    | 3 | L2 |
+
+    | 3 | L5 |
+
+    | 4 | L1 |'
+  en: 'Which expression gives the members who have borrowed book L1 and also L2?
+
+
+    `loan`:
+
+
+    | member | book |
+
+    |---|---|
+
+    | 1 | L1 |
+
+    | 1 | L2 |
+
+    | 2 | L1 |
+
+    | 2 | L4 |
+
+    | 3 | L2 |
+
+    | 3 | L5 |
+
+    | 4 | L1 |'
+opciones:
+- texto:
+    es: '`π[socio](σ[libro = ''L1''](prestamo)) ∩ π[socio](σ[libro = ''L2''](prestamo))`'
+    en: '`π[member](σ[book = ''L1''](loan)) ∩ π[member](σ[book = ''L2''](loan))`'
+  correcta: true
+  porque:
+    es: Los que están en las dos listas.
+    en: Those on both lists.
+- texto:
+    es: '`π[socio](σ[libro = ''L1'' ∨ libro = ''L2''](prestamo))`'
+    en: '`π[member](σ[book = ''L1'' ∨ book = ''L2''](loan))`'
+  porque:
+    es: Da los que han pedido al menos uno.
+    en: It gives those who have borrowed at least one.
+- texto:
+    es: '`π[socio](σ[libro = ''L1''](prestamo)) − π[socio](σ[libro = ''L2''](prestamo))`'
+    en: '`π[member](σ[book = ''L1''](loan)) − π[member](σ[book = ''L2''](loan))`'
+  porque:
+    es: Da los que han pedido L1 y no L2.
+    en: It gives those who have borrowed L1 and not L2.
+- texto:
+    es: '`π[socio](σ[libro = ''L1'' ∧ libro = ''L2''](prestamo))`'
+    en: '`π[member](σ[book = ''L1'' ∧ book = ''L2''](loan))`'
+  porque:
+    es: 'Ninguna fila tiene dos libros a la vez: no da nada.'
+    en: 'No row has two books at once: it gives nothing.'
+pistas:
+- es: La condición se mira fila a fila, y cada fila tiene un solo libro.
+  en: The condition is checked row by row, and each row has a single book.
+explicacion:
+  es: Como están en filas distintas, hacen falta dos listas y su [[union-interseccion-diferencia|intersección]].
+  en: As they are in different rows, two lists and their [[union-interseccion-diferencia|intersection]]
+    are needed.

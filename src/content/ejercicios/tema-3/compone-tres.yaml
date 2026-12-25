@@ -1,0 +1,83 @@
+tipo: test
+dificultad: media
+conceptos:
+- encadenar-operaciones
+enunciado:
+  es: '¿Qué da esta expresión?
+
+
+    `libro`:
+
+
+    | codigo | titulo | genero | paginas |
+
+    |---|---|---|---|
+
+    | L1 | Faro | NOV | 320 |
+
+    | L2 | Bruma | POE | 90 |
+
+    | L3 | Isla | NOV | 150 |
+
+    | L4 | Trenes | ENS | 210 |
+
+    | L5 | Eco | POE | 120 |'
+  en: 'What does this expression give?
+
+
+    `book`:
+
+
+    | code | title | genre | pages |
+
+    |---|---|---|---|
+
+    | L1 | Faro | NOV | 320 |
+
+    | L2 | Bruma | POE | 90 |
+
+    | L3 | Isla | NOV | 150 |
+
+    | L4 | Trenes | ENS | 210 |
+
+    | L5 | Eco | POE | 120 |'
+figura:
+  codigo:
+    es: 'π[genero](σ[paginas < 200](libro))
+
+      '
+    en: π[genre](σ[pages < 200](book))
+opciones:
+- texto:
+    es: NOV, POE
+    en: NOV, POE
+  correcta: true
+  porque:
+    es: Los tres libros cortos son dos de poesía y una novela.
+    en: The three short books are two of poetry and one novel.
+- texto:
+    es: Bruma, Eco, Isla
+    en: Bruma, Eco, Isla
+  porque:
+    es: Son sus títulos, y se pide el género.
+    en: Those are their titles, and the genre is asked for.
+- texto:
+    es: NOV, POE, POE
+    en: NOV, POE, POE
+  porque:
+    es: En una relación no se repite ninguna tupla.
+    en: In a relation no tuple is repeated.
+- texto:
+    es: ENS, NOV, POE
+    en: ENS, NOV, POE
+  porque:
+    es: 'El ensayo tiene 210 páginas: no pasa la condición.'
+    en: 'The essay has 210 pages: it does not pass the condition.'
+pistas:
+- es: Primero las filas, después la columna y al final las repetidas.
+  en: First the rows, then the column and finally the repeats.
+explicacion:
+  es: Pasan Bruma, Isla y Eco. Al [[encadenar-operaciones|proyectar después]] quedan los géneros POE y
+    NOV.
+  en: Bruma, Isla and Eco pass. When [[encadenar-operaciones|projecting afterwards]], the genres POE and
+    NOV remain.

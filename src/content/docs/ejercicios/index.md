@@ -14,3 +14,4 @@ la primera vez que pulses "Ejecutar" se descarga.
 
 1. [Bases de datos y SGBD](tema-1/) · [examen](tema-1/examen/)
 2. [Relaciones, claves e integridad](tema-2/) · [examen](tema-2/examen/)
+3. [Álgebra relacional: conjuntos, selección y proyección](tema-3/) · [examen](tema-3/examen/)

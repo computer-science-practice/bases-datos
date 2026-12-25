@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- seleccion
+enunciado:
+  es: ¿Qué hace la selección, σ?
+  en: What does selection, σ, do?
+opciones:
+- texto:
+    es: Junta las filas de dos relaciones compatibles
+    en: It joins the rows of two compatible relations
+  porque:
+    es: Eso es la unión, ∪.
+    en: That is union, ∪.
+- texto:
+    es: Se queda con las columnas que se le piden
+    en: It keeps the columns asked for
+  porque:
+    es: Eso es la proyección, π.
+    en: That is projection, π.
+- texto:
+    es: Se queda con las filas que cumplen una condición
+    en: It keeps the rows that meet a condition
+  correcta: true
+  porque:
+    es: Y deja las columnas como están.
+    en: And it leaves the columns as they are.
+- texto:
+    es: Cambia el nombre de una relación o de un atributo
+    en: It changes the name of a relation or an attribute
+  porque:
+    es: Eso es renombrar, ρ.
+    en: That is renaming, ρ.
+pistas:
+- es: ¿Filas o columnas?
+  en: Rows or columns?
+explicacion:
+  es: La [[seleccion|selección]], σ, elige filas; la [[proyeccion|proyección]], π, elige columnas.
+  en: '[[seleccion|Selection]], σ, chooses rows; [[proyeccion|projection]], π, chooses columns.'

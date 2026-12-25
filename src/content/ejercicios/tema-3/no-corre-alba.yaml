@@ -1,0 +1,129 @@
+tipo: test
+dificultad: alta
+conceptos:
+- diferencia-para-lo-que-falta
+enunciado:
+  es: 'Alba es la corredora 1. ¿Qué expresión da los códigos de las carreras en las que no participa?
+
+
+    `inscripcion`:
+
+
+    | carrera | corredor |
+
+    |---|---|
+
+    | PUE | 1 |
+
+    | PUE | 2 |
+
+    | PUE | 3 |
+
+    | PUE | 5 |
+
+    | PIN | 1 |
+
+    | PIN | 4 |
+
+    | PIN | 5 |
+
+    | NOC | 2 |
+
+    | NOC | 3 |
+
+    | NOC | 1 |
+
+
+    `π[codigo, nombre](carrera)`:
+
+
+    | codigo | nombre |
+
+    |---|---|
+
+    | LAG | Cinco lagunas |
+
+    | NOC | Nocturna |
+
+    | PIN | Entre pinos |
+
+    | PUE | Vuelta al puente |'
+  en: 'Alba is runner 1. Which expression gives the codes of the races she does not take part in?
+
+
+    `entry`:
+
+
+    | race | runner |
+
+    |---|---|
+
+    | PUE | 1 |
+
+    | PUE | 2 |
+
+    | PUE | 3 |
+
+    | PUE | 5 |
+
+    | PIN | 1 |
+
+    | PIN | 4 |
+
+    | PIN | 5 |
+
+    | NOC | 2 |
+
+    | NOC | 3 |
+
+    | NOC | 1 |
+
+
+    `π[code, name](race)`:
+
+
+    | code | name |
+
+    |---|---|
+
+    | LAG | Cinco lagunas |
+
+    | NOC | Nocturna |
+
+    | PIN | Entre pinos |
+
+    | PUE | Vuelta al puente |'
+opciones:
+- texto:
+    es: '`π[carrera](σ[corredor ≠ 1](inscripcion))`'
+    en: '`π[race](σ[runner ≠ 1](entry))`'
+  porque:
+    es: Da las carreras en las que participa algún otro, aunque ella también corra.
+    en: It gives the races someone else takes part in, even if she runs too.
+- texto:
+    es: '`σ[corredor ≠ 1](π[codigo](carrera))`'
+    en: '`σ[runner ≠ 1](π[code](race))`'
+  porque:
+    es: Al proyectar el código ya no hay ningún corredor que comparar.
+    en: Once the code is projected there is no runner left to compare.
+- texto:
+    es: '`π[carrera](inscripcion) − π[carrera](σ[corredor = 1](inscripcion))`'
+    en: '`π[race](entry) − π[race](σ[runner = 1](entry))`'
+  porque:
+    es: Se olvida de las carreras sin ningún inscrito.
+    en: It forgets the races with no entries at all.
+- texto:
+    es: '`π[codigo](carrera) − π[carrera](σ[corredor = 1](inscripcion))`'
+    en: '`π[code](race) − π[race](σ[runner = 1](entry))`'
+  correcta: true
+  porque:
+    es: Todas menos las suyas.
+    en: All of them except hers.
+pistas:
+- es: ¿De dónde salen todas las carreras, tengan inscritos o no?
+  en: Where do all the races come from, whether or not they have entries?
+explicacion:
+  es: Para "en las que no" se [[diferencia-para-lo-que-falta|restan]] de todas las carreras las que sí
+    corre.
+  en: For "the ones she does not", the ones she does run are [[diferencia-para-lo-que-falta|subtracted]]
+    from all the races.
