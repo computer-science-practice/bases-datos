@@ -1,0 +1,9 @@
+nombre: { es: "Aplicar bloqueos a un horario", en: "Applying locks to a schedule" }
+tipo: metodo
+definicion:
+  es: "Petición a petición: si se puede conceder, se concede; si no, esa transacción se para hasta que se suelte."
+  en: "Request by request: if it can be granted, it is; if not, that transaction stops until it is released."
+relacionados: [compatibilidad-de-bloqueos, grafo-de-esperas]
+errores:
+  - es: "Dejar que una transacción que espera siga con sus operaciones siguientes."
+    en: "Letting a transaction that is waiting go on with its following operations."

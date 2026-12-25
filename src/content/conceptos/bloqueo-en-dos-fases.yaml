@@ -1,0 +1,7 @@
+nombre: { es: "Bloqueo en dos fases", en: "Two-phase locking" }
+tipo: regla
+definicion:
+  es: "En cuanto una transacción suelta un bloqueo, no puede pedir ninguno más. Garantiza horarios seriables."
+  en: "As soon as a transaction releases a lock, it cannot ask for any more. It guarantees serialisable schedules."
+alias: { es: ["2PL"], en: ["2PL"] }
+relacionados: [dos-fases-estricto, horario-seriable]

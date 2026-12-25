@@ -1,0 +1,7 @@
+nombre: { es: "Interbloqueo", en: "Deadlock" }
+tipo: definicion
+definicion:
+  es: "Varias transacciones se esperan unas a otras y ninguna puede seguir."
+  en: "Several transactions wait for one another and none can go on."
+alias: { es: ["deadlock"], en: ["deadlock"] }
+relacionados: [grafo-de-esperas, victima-de-un-interbloqueo, evitar-interbloqueos]

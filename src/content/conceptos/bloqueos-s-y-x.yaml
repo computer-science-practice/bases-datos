@@ -1,0 +1,7 @@
+nombre: { es: "Bloqueos S y X", en: "S and X locks" }
+tipo: definicion
+definicion:
+  es: "S, compartido, para leer: lo pueden tener varias. X, exclusivo, para escribir: solo una."
+  en: "S, shared, for reading: several can hold it. X, exclusive, for writing: only one."
+alias: { es: ["bloqueo compartido", "bloqueo exclusivo"], en: ["shared lock", "exclusive lock"] }
+relacionados: [compatibilidad-de-bloqueos, bloqueo]

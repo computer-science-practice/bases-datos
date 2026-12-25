@@ -1,0 +1,7 @@
+nombre: { es: "Bloqueo", en: "Lock" }
+tipo: definicion
+definicion:
+  es: "Marca que una transacción pone sobre un grano para usarlo sin que otras la molesten."
+  en: "Mark that a transaction puts on a granule to use it without others disturbing it."
+alias: { es: ["reserva"], en: ["data lock"] }
+relacionados: [bloqueos-s-y-x, bloqueo-en-dos-fases]

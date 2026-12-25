@@ -1,0 +1,6 @@
+nombre: { es: "Compatibilidad de bloqueos", en: "Lock compatibility" }
+tipo: regla
+definicion:
+  es: "Solo S es compatible con S. En los demás casos, quien pide espera."
+  en: "Only S is compatible with S. In all other cases, the one asking waits."
+relacionados: [bloqueos-s-y-x, operaciones-en-conflicto]

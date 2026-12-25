@@ -1,0 +1,6 @@
+nombre: { es: "Víctima", en: "Victim" }
+tipo: regla
+definicion:
+  es: "Transacción que el SGBD aborta para romper un interbloqueo. Su programa tiene que repetirla."
+  en: "Transaction the DBMS aborts to break a deadlock. Its program has to repeat it."
+relacionados: [interbloqueo, commit-y-rollback]

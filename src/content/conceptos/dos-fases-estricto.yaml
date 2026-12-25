@@ -1,0 +1,6 @@
+nombre: { es: "Dos fases estricto", en: "Strict two-phase locking" }
+tipo: regla
+definicion:
+  es: "Los bloqueos se guardan hasta el final de la transacción. Los horarios son seriables y estrictos."
+  en: "Locks are kept until the end of the transaction. Schedules are serialisable and strict."
+relacionados: [bloqueo-en-dos-fases, horario-estricto]

@@ -1,0 +1,6 @@
+nombre: { es: "Grafo de esperas", en: "Wait-for graph" }
+tipo: definicion
+definicion:
+  es: "Flecha `Ti → Tj` si Ti espera algo que tiene Tj. Un ciclo es un interbloqueo."
+  en: "Arrow `Ti → Tj` if Ti is waiting for something Tj holds. A cycle is a deadlock."
+relacionados: [interbloqueo, grafo-de-precedencias]

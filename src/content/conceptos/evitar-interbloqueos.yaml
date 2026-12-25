@@ -1,0 +1,6 @@
+nombre: { es: "Evitar interbloqueos", en: "Avoiding deadlocks" }
+tipo: metodo
+definicion:
+  es: "Pedir siempre en el mismo orden, leer para actualizar, hacer transacciones cortas y repetir las que aborten."
+  en: "Always ask in the same order, read for update, make short transactions and repeat those that abort."
+relacionados: [interbloqueo, transacciones-cortas]

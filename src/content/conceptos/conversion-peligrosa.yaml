@@ -1,0 +1,6 @@
+nombre: { es: "Leer con S y luego escribir", en: "Reading with S and then writing" }
+tipo: regla
+definicion:
+  es: "Si dos transacciones leen el mismo grano y las dos quieren escribirlo, se interbloquean."
+  en: "If two transactions read the same granule and both want to write it, they deadlock."
+relacionados: [leer-para-actualizar, actualizacion-perdida]

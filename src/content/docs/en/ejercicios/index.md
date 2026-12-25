@@ -35,3 +35,4 @@ you press "Run" it is downloaded.
 
 13. [Transactions and interference](tema-13/) · [exam](tema-13/examen/)
 14. [Serialisability and recoverability](tema-14/) · [exam](tema-14/examen/)
+15. [Locks and deadlocks](tema-15/) · [exam](tema-15/examen/)

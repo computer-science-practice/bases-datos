@@ -33,7 +33,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 13. [Transacciones e interferencias](tema-13/)
 14. [Seriabilidad y recuperabilidad](tema-14/)
-15. Bloqueos e interbloqueos
+15. [Bloqueos e interbloqueos](tema-15/)
 16. Niveles de aislamiento y recuperación
 
 ## Desde un programa y más allá

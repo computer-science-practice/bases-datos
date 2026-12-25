@@ -1,0 +1,207 @@
+---
+title: 'Tema 15. Bloqueos e interbloqueos'
+description: 'Bloqueos compartidos y exclusivos, protocolo de dos fases, SELECT … FOR UPDATE, interbloqueos y cómo evitarlos.'
+sidebar:
+  label: '15. Bloqueos e interbloqueos'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Ya sabemos reconocer un horario malo. Pero el SGBD no puede esperar a que terminen las transacciones para mirar si hay un ciclo: tiene que impedirlo sobre la marcha, sin saber qué pedirá cada una después.
+
+La manera más conocida es la de un probador con cerrojo. Quien quiere usar un dato lo cierra. Los demás esperan.
+
+## Bloqueos
+
+<Explica concepto="bloqueo">
+
+Un **bloqueo** (en inglés, *lock*) es una marca que una transacción pone sobre un grano para usarlo sin que otras la molesten. En algunos libros se llama **reserva**. El SGBD los pone y los quita solo, según lo que pide cada instrucción.
+
+</Explica>
+
+<Explica concepto="bloqueos-s-y-x">
+
+Hay dos tipos:
+
+- **Compartido** (**S**, de *shared*): para **leer**. Varias transacciones pueden tenerlo a la vez sobre el mismo grano.
+- **Exclusivo** (**X**): para **escribir**. Solo puede tenerlo una, y nadie más tiene ninguno.
+
+</Explica>
+
+<Explica concepto="compatibilidad-de-bloqueos">
+
+Cuando una pide un bloqueo que otra tiene, se mira si son compatibles:
+
+| Tiene ↓ / Pide → | S | X |
+|---|---|---|
+| **S** | Sí | No |
+| **X** | No | No |
+
+Es la misma tabla que la de los conflictos: solo leer con leer se lleva bien.
+
+Si no son compatibles, quien pide se queda **esperando** hasta que el otro suelte el suyo. Mientras espera no hace nada más.
+
+</Explica>
+
+Una transacción que ya tiene S y quiere escribir pide **convertirlo** en X. Lo consigue si nadie más tiene un S.
+
+## El protocolo de dos fases
+
+Poner bloqueos no basta. Si T1 bloquea A, la suelta, y después bloquea B, otra puede colarse en medio y cambiar las dos.
+
+<Explica concepto="bloqueo-en-dos-fases">
+
+El **bloqueo en dos fases** (en inglés, *two-phase locking* o 2PL) añade una regla: en cuanto una transacción **suelta** un bloqueo, ya no puede **pedir** ninguno más. Primero hay una fase de pedir y después, una de soltar.
+
+Con esa regla, **todos los horarios son seriables**.
+
+</Explica>
+
+<Explica concepto="dos-fases-estricto">
+
+En la práctica se usa la versión **estricta**: los bloqueos se guardan **hasta el `COMMIT` o el `ROLLBACK`**. Así nadie lee ni escribe algo sin confirmar, y los horarios son seriables y estrictos.
+
+Es también lo más sencillo: el programa no tiene que decir cuándo suelta nada.
+
+</Explica>
+
+## Un ejemplo
+
+<Explica concepto="simular-con-bloqueos">
+
+Estas son las peticiones, en el orden en que llegan:
+
+| | T1 | T2 |
+|---|---|---|
+| 1 | `R(A)` | |
+| 2 | `W(A)` | |
+| 3 | | `R(A)` |
+| 4 | `R(B)` | |
+| 5 | `COMMIT` | |
+| 6 | | `COMMIT` |
+
+Y esto es lo que ocurre con bloqueos en dos fases estrictos:
+
+| | T1 | T2 | Qué pasa |
+|---|---|---|---|
+| 1 | `R(A)` | | T1 consigue S sobre A |
+| 2 | `W(A)` | | T1 lo convierte en X |
+| 3 | | *espera* | T2 pide S, y T1 tiene X |
+| 4 | `R(B)` | | T1 consigue S sobre B |
+| 5 | `COMMIT` | | T1 suelta A y B |
+| 6 | | `R(A)` | T2 consigue S y lee lo confirmado |
+| 7 | | `COMMIT` | T2 suelta A |
+
+Para hacerlo a mano, ve petición a petición. Apunta quién tiene qué. Si no se puede conceder, esa transacción se para, con todas sus operaciones siguientes, hasta que se suelte lo que espera.
+
+</Explica>
+
+## Interbloqueos
+
+<Explica concepto="interbloqueo">
+
+Esperar tiene un peligro. T1 tiene A y quiere B. T2 tiene B y quiere A. Cada una espera a la otra, y ninguna soltará nada. Es un **interbloqueo** (en inglés, *deadlock*).
+
+| | T1 | T2 |
+|---|---|---|
+| 1 | `W(A)` | |
+| 2 | | `W(B)` |
+| 3 | `W(B)`: *espera a T2* | |
+| 4 | | `W(A)`: *espera a T1* |
+
+</Explica>
+
+<Explica concepto="grafo-de-esperas">
+
+El SGBD lo descubre con un **grafo de esperas**: una flecha `Ti → Tj` si Ti espera algo que tiene Tj. Si hay un ciclo, hay interbloqueo.
+
+No hay que confundirlo con el de precedencias. Aquel dice quién va antes; este, quién espera a quién **ahora mismo**, y cambia a cada momento.
+
+</Explica>
+
+<Explica concepto="victima-de-un-interbloqueo">
+
+Para salir, el SGBD elige una **víctima**: la aborta, sus bloqueos se sueltan y la otra sigue. La víctima recibe un error, y su programa tiene que **volver a intentarlo** desde el principio.
+
+En PostgreSQL es el error `40P01`, *deadlock detected*. Lo busca cuando una espera dura más de un segundo.
+
+Otra manera, más sencilla, es poner un **tiempo máximo de espera** y abortar a quien lo pase. Puede abortar a alguien que solo estaba esperando a una transacción lenta.
+
+</Explica>
+
+## Leer para escribir
+
+<Explica concepto="conversion-peligrosa">
+
+El interbloqueo más corriente nace en un solo dato. Las dos leen A con S, y las dos quieren escribirla:
+
+| | T1 | T2 |
+|---|---|---|
+| 1 | `R(A)` | |
+| 2 | | `R(A)` |
+| 3 | `W(A)`: *espera a T2* | |
+| 4 | | `W(A)`: *espera a T1* |
+
+Es la actualización perdida de siempre. Los bloqueos la han impedido, pero al precio de abortar a una.
+
+</Explica>
+
+<Explica concepto="leer-para-actualizar">
+
+Se evita avisando desde el principio de que se va a escribir. **`RU(A)`** (*read for update*) es leer pidiendo ya el bloqueo X. La segunda espera en su primera lectura y, cuando le toca, lee el valor bueno.
+
+En SQL es `FOR UPDATE`:
+
+```sql
+BEGIN;
+SELECT plazas FROM carrera WHERE codigo = 'NOC' FOR UPDATE;
+SELECT count(*) FROM inscripcion WHERE carrera = 'NOC';
+-- Si quedan plazas:
+INSERT INTO inscripcion VALUES ('NOC', 4, 34, NULL);
+COMMIT;
+```
+
+</Explica>
+
+Con esto se resuelve por fin el problema de la última plaza. Todo el que quiera apuntarse a la nocturna bloquea antes **la fila de la carrera**. Diego llega primero; Elsa espera; cuando Diego confirma, Elsa cuenta de nuevo y ya no queda sitio.
+
+<Explica concepto="bloquear-la-fila-comun">
+
+La idea sirve para muchas reglas que miran varias filas: elige una fila **común** a todos los que compiten y bloquéala antes de comprobar. El disparador `comprueba_plazas` se arregla igual, añadiendo `FOR UPDATE` cuando lee las plazas.
+
+</Explica>
+
+## Evitar interbloqueos
+
+<Explica concepto="evitar-interbloqueos">
+
+No se pueden eliminar del todo, pero sí hacer que sean raros:
+
+- **Pedir siempre en el mismo orden**. Si todas bloquean A antes que B, no puede haber ciclo. Por ejemplo, por código de carrera.
+- **Leer para actualizar** lo que se vaya a escribir.
+- Hacer transacciones **cortas**.
+- Estar preparado para **repetir** la que aborte.
+
+</Explica>
+
+## Qué tamaño bloquear
+
+<Explica concepto="granularidad-de-los-bloqueos">
+
+Un grano puede ser una fila, una página o una tabla. Es la **granularidad**:
+
+- **Pequeño** (fila): molesta a pocos, pero hay que apuntar muchos bloqueos.
+- **Grande** (tabla): uno solo, pero para a todos.
+
+Los SGBD bloquean filas en lo normal y tablas en operaciones como cambiar su definición. En PostgreSQL, `ALTER TABLE` pide un bloqueo que no deja ni leer.
+
+</Explica>
+
+## Para practicar
+
+1. Aplica bloqueos en dos fases estrictos al horario `R1(A)`, `R2(B)`, `W1(B)`, `W2(A)` y dibuja el grafo de esperas.
+2. Repite la actualización perdida con `RU` en las dos lecturas. ¿Quién espera y cuánto vale A al final?
+3. Dos procedimientos pasan plazas de una carrera a otra: uno, de `PUE` a `PIN`; otro, de `PIN` a `PUE`. ¿Cómo evitas el interbloqueo?
+4. ¿Por qué el bloqueo en dos fases estricto da horarios sin cascada?
+5. ¿Puede haber un interbloqueo entre transacciones que solo leen?

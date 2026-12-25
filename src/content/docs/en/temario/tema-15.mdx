@@ -1,0 +1,207 @@
+---
+title: 'Topic 15. Locks and deadlocks'
+description: 'Shared and exclusive locks, the two-phase protocol, SELECT … FOR UPDATE, deadlocks and how to avoid them.'
+sidebar:
+  label: '15. Locks and deadlocks'
+  order: 15
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+We can now recognise a bad schedule. But the DBMS cannot wait for the transactions to finish to see whether there is a cycle: it has to prevent it on the go, without knowing what each one will ask for next.
+
+The best-known way is that of a fitting room with a bolt. Whoever wants to use a piece of data locks it. The others wait.
+
+## Locks
+
+<Explica concepto="bloqueo">
+
+A **lock** is a mark that a transaction puts on a granule to use it without others disturbing it. The DBMS puts them on and takes them off by itself, depending on what each statement asks for.
+
+</Explica>
+
+<Explica concepto="bloqueos-s-y-x">
+
+There are two types:
+
+- **Shared** (**S**): for **reading**. Several transactions can hold it at once on the same granule.
+- **Exclusive** (**X**): for **writing**. Only one can hold it, and nobody else has any.
+
+</Explica>
+
+<Explica concepto="compatibilidad-de-bloqueos">
+
+When one asks for a lock that another holds, you check whether they are compatible:
+
+| Holds ↓ / Asks → | S | X |
+|---|---|---|
+| **S** | Yes | No |
+| **X** | No | No |
+
+It is the same table as that of conflicts: only reading gets on with reading.
+
+If they are not compatible, the one asking is left **waiting** until the other releases its own. While it waits it does nothing else.
+
+</Explica>
+
+A transaction that already holds S and wants to write asks to **convert** it into X. It gets it if nobody else holds an S.
+
+## The two-phase protocol
+
+Putting locks is not enough. If T1 locks A, releases it, and then locks B, another can slip in between and change both.
+
+<Explica concepto="bloqueo-en-dos-fases">
+
+**Two-phase locking** (2PL) adds a rule: as soon as a transaction **releases** a lock, it can no longer **ask for** any more. First there is a phase of asking and then one of releasing.
+
+With that rule, **all schedules are serialisable**.
+
+</Explica>
+
+<Explica concepto="dos-fases-estricto">
+
+In practice the **strict** version is used: locks are kept **until the `COMMIT` or the `ROLLBACK`**. That way nobody reads or writes anything uncommitted, and the schedules are serialisable and strict.
+
+It is also the simplest: the program does not have to say when it releases anything.
+
+</Explica>
+
+## An example
+
+<Explica concepto="simular-con-bloqueos">
+
+These are the requests, in the order in which they arrive:
+
+| | T1 | T2 |
+|---|---|---|
+| 1 | `R(A)` | |
+| 2 | `W(A)` | |
+| 3 | | `R(A)` |
+| 4 | `R(B)` | |
+| 5 | `COMMIT` | |
+| 6 | | `COMMIT` |
+
+And this is what happens with strict two-phase locking:
+
+| | T1 | T2 | What happens |
+|---|---|---|---|
+| 1 | `R(A)` | | T1 gets S on A |
+| 2 | `W(A)` | | T1 converts it into X |
+| 3 | | *waits* | T2 asks for S, and T1 holds X |
+| 4 | `R(B)` | | T1 gets S on B |
+| 5 | `COMMIT` | | T1 releases A and B |
+| 6 | | `R(A)` | T2 gets S and reads what is committed |
+| 7 | | `COMMIT` | T2 releases A |
+
+To do it by hand, go request by request. Write down who holds what. If it cannot be granted, that transaction stops, with all its following operations, until what it is waiting for is released.
+
+</Explica>
+
+## Deadlocks
+
+<Explica concepto="interbloqueo">
+
+Waiting has a danger. T1 holds A and wants B. T2 holds B and wants A. Each waits for the other, and neither will release anything. It is a **deadlock**.
+
+| | T1 | T2 |
+|---|---|---|
+| 1 | `W(A)` | |
+| 2 | | `W(B)` |
+| 3 | `W(B)`: *waits for T2* | |
+| 4 | | `W(A)`: *waits for T1* |
+
+</Explica>
+
+<Explica concepto="grafo-de-esperas">
+
+The DBMS discovers it with a **wait-for graph**: an arrow `Ti → Tj` if Ti is waiting for something Tj holds. If there is a cycle, there is a deadlock.
+
+It must not be confused with the precedence graph. That one says who goes before; this one, who is waiting for whom **right now**, and it changes at every moment.
+
+</Explica>
+
+<Explica concepto="victima-de-un-interbloqueo">
+
+To get out, the DBMS chooses a **victim**: it aborts it, its locks are released and the other goes on. The victim receives an error, and its program has to **try again** from the beginning.
+
+In PostgreSQL it is error `40P01`, *deadlock detected*. It looks for it when a wait lasts more than one second.
+
+Another, simpler way is to set a **maximum waiting time** and abort whoever exceeds it. It may abort someone who was only waiting for a slow transaction.
+
+</Explica>
+
+## Reading in order to write
+
+<Explica concepto="conversion-peligrosa">
+
+The most common deadlock is born on a single piece of data. Both read A with S, and both want to write it:
+
+| | T1 | T2 |
+|---|---|---|
+| 1 | `R(A)` | |
+| 2 | | `R(A)` |
+| 3 | `W(A)`: *waits for T2* | |
+| 4 | | `W(A)`: *waits for T1* |
+
+It is the usual lost update. The locks have prevented it, but at the price of aborting one.
+
+</Explica>
+
+<Explica concepto="leer-para-actualizar">
+
+It is avoided by warning from the start that you are going to write. **`RU(A)`** (*read for update*) is reading while already asking for the X lock. The second waits at its first read and, when its turn comes, reads the right value.
+
+In SQL it is `FOR UPDATE`:
+
+```sql
+BEGIN;
+SELECT places FROM race WHERE code = 'NOC' FOR UPDATE;
+SELECT count(*) FROM entry WHERE race = 'NOC';
+-- If there are places left:
+INSERT INTO entry VALUES ('NOC', 4, 34, NULL);
+COMMIT;
+```
+
+</Explica>
+
+This finally solves the problem of the last place. Everyone who wants to enter the night race first locks **the row of the race**. Diego arrives first; Elsa waits; when Diego commits, Elsa counts again and there is no room left.
+
+<Explica concepto="bloquear-la-fila-comun">
+
+The idea works for many rules that look at several rows: choose a row **common** to all those competing and lock it before checking. The trigger `check_places` is fixed in the same way, by adding `FOR UPDATE` when it reads the places.
+
+</Explica>
+
+## Avoiding deadlocks
+
+<Explica concepto="evitar-interbloqueos">
+
+They cannot be removed altogether, but they can be made rare:
+
+- **Always ask in the same order**. If they all lock A before B, there can be no cycle. For example, by race code.
+- **Read for update** whatever is going to be written.
+- Make **short** transactions.
+- Be ready to **repeat** the one that aborts.
+
+</Explica>
+
+## What size to lock
+
+<Explica concepto="granularidad-de-los-bloqueos">
+
+A granule can be a row, a page or a table. This is **granularity**:
+
+- **Small** (row): it disturbs few, but many locks must be noted down.
+- **Large** (table): just one, but it stops everyone.
+
+DBMSs normally lock rows, and tables in operations such as changing their definition. In PostgreSQL, `ALTER TABLE` asks for a lock that does not even allow reading.
+
+</Explica>
+
+## To practise
+
+1. Apply strict two-phase locking to the schedule `R1(A)`, `R2(B)`, `W1(B)`, `W2(A)` and draw the wait-for graph.
+2. Repeat the lost update with `RU` in both reads. Who waits and what is A worth at the end?
+3. Two procedures move places from one race to another: one, from `PUE` to `PIN`; the other, from `PIN` to `PUE`. How do you avoid the deadlock?
+4. Why does strict two-phase locking give cascadeless schedules?
+5. Can there be a deadlock between transactions that only read?

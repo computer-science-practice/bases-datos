@@ -1,0 +1,6 @@
+nombre: { es: "Granularidad", en: "Granularity" }
+tipo: definicion
+definicion:
+  es: "Tamaño de lo que se bloquea: fila, página o tabla. Pequeño, más concurrencia; grande, menos bloqueos que apuntar."
+  en: "Size of what is locked: row, page or table. Small, more concurrency; large, fewer locks to note down."
+relacionados: [bloqueo, concurrencia]

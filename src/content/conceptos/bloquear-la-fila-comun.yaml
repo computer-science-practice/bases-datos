@@ -1,0 +1,6 @@
+nombre: { es: "Bloquear la fila común", en: "Locking the common row" }
+tipo: metodo
+definicion:
+  es: "Para una regla que mira varias filas, se bloquea antes una fila común a todos los que compiten."
+  en: "For a rule that looks at several rows, a row common to all those competing is locked first."
+relacionados: [leer-para-actualizar, cuando-un-disparador]

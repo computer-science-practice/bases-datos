@@ -1,0 +1,7 @@
+nombre: { es: "Leer para actualizar", en: "Reading for update" }
+tipo: definicion
+definicion:
+  es: "Leer pidiendo ya el bloqueo X, porque después se va a escribir. En SQL, `SELECT … FOR UPDATE`; en los horarios, `RU(A)`."
+  en: "Reading while already asking for the X lock, because it will be written later. In SQL, `SELECT … FOR UPDATE`; in schedules, `RU(A)`."
+alias: { es: ["FOR UPDATE", "RU"], en: ["FOR UPDATE", "RU"] }
+relacionados: [conversion-peligrosa, bloquear-la-fila-comun]
