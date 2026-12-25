@@ -1,0 +1,6 @@
+nombre: { es: "OLTP y OLAP", en: "OLTP and OLAP" }
+tipo: definicion
+definicion:
+  es: "OLTP es el trabajo diario, con muchas operaciones pequeñas; OLAP, el análisis de muchos datos a la vez."
+  en: "OLTP is the daily work, with many small operations; OLAP, the analysis of a lot of data at once."
+relacionados: [almacen-de-datos, guardar-por-columnas]

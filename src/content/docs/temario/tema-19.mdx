@@ -1,0 +1,224 @@
+---
+title: 'Tema 19. Más allá del modelo relacional'
+description: 'Qué se le da mal al modelo relacional y qué hay más allá: JSON, recursión, datos temporales y geográficos, almacenes de datos, NoSQL y bases de datos distribuidas.'
+sidebar:
+  label: '19. Más allá del modelo relacional'
+  order: 19
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Con tablas hemos hecho una web de carreras entera. Ahora imagina otras peticiones: guardar el recorrido de cada corredor segundo a segundo, buscar qué carreras pasan a menos de un kilómetro de un hospital, saber quién invitó a quién a lo largo de diez niveles, o atender a cien millones de personas repartidas por todo el mundo.
+
+Todo eso se puede forzar en tablas. A veces no compensa. Este tema es un mapa de lo que hay fuera, para saber qué buscar y cuándo.
+
+## Dónde aprieta el zapato
+
+<Explica concepto="limites-del-modelo-relacional">
+
+El modelo relacional va muy bien con datos **regulares**: muchas filas con las mismas columnas y valores sencillos. Le cuesta más con:
+
+- Datos de **forma variable**: cada elemento con sus propios campos.
+- Objetos **complejos**, repartidos en muchas tablas que hay que volver a juntar.
+- Relaciones de **muchos niveles**.
+- Datos con **reglas propias**, como mapas o fechas de validez.
+- Cantidades que **no caben en un servidor**.
+
+</Explica>
+
+Hay dos salidas: ampliar el SGBD relacional o usar otro tipo de base de datos.
+
+## Relacional, pero ampliado
+
+<Explica concepto="modelo-objeto-relacional">
+
+Los programas trabajan con objetos y la base de datos, con tablas. A esa distancia se la llama **desajuste de impedancia**. Hubo **bases de datos orientadas a objetos**, que guardaban los objetos tal cual, pero se quedaron en usos muy concretos.
+
+Lo que sí triunfó fue el camino intermedio, el **objeto-relacional**: tablas cuyas columnas admiten valores más ricos, como listas, tipos propios o documentos. PostgreSQL es uno de ellos. Una columna `text[]`, por ejemplo, guarda una lista de textos.
+
+</Explica>
+
+<Explica concepto="json-en-una-columna">
+
+Con datos de forma variable, una columna **`jsonb`** guarda un documento JSON por fila:
+
+```sql
+ALTER TABLE carrera ADD extras jsonb;
+
+UPDATE carrera
+SET extras = '{"desnivel": 450, "medalla": true, "avituallamientos": [5, 10, 15]}'
+WHERE codigo = 'PIN';
+
+SELECT nombre, extras ->> 'desnivel' AS desnivel
+FROM carrera
+WHERE extras @> '{"medalla": true}';
+```
+
+`->>` saca un campo como texto y `@>` pregunta si un documento contiene a otro.
+
+Sirve para lo **secundario y cambiante**. Lo que se consulta siempre o tiene reglas merece su columna: dentro del JSON no hay claves foráneas, y si alguien escribe `desnivell`, nadie avisa.
+
+</Explica>
+
+<Explica concepto="consultas-recursivas">
+
+Una **consulta recursiva** sigue una relación hasta donde llegue, sin saber cuántos niveles hay. Con una tabla `invitacion(corredor, invita)`, esto da todos los que llegaron por Alba, directa o indirectamente:
+
+```sql
+WITH RECURSIVE cadena AS (
+  SELECT corredor FROM invitacion WHERE invita = 1
+  UNION
+  SELECT i.corredor
+  FROM invitacion AS i
+  JOIN cadena AS c ON i.invita = c.corredor
+)
+SELECT corredor FROM cadena;
+```
+
+La primera parte da el punto de partida. La segunda se repite con lo último que ha salido, hasta que no sale nada nuevo.
+
+Es una idea que viene de las **bases de datos deductivas**, que guardan hechos y reglas y deducen el resto.
+
+</Explica>
+
+<Explica concepto="datos-temporales">
+
+Una base de datos normal solo sabe **cómo está todo ahora**. Una **temporal** guarda también desde cuándo y hasta cuándo es cierto cada dato:
+
+```sql
+SELECT precio
+FROM precio_vigente
+WHERE carrera = 'NOC'
+  AND desde <= '2026-05-01' AND '2026-05-01' < hasta;
+```
+
+Así se responde a "¿cuánto costaba el 1 de mayo?". Se distinguen dos tiempos: cuándo fue cierto en la realidad, el **tiempo válido**, y cuándo se supo en la base de datos, el **tiempo de transacción**. Son distintos si alguien corrige hoy un precio del mes pasado.
+
+</Explica>
+
+<Explica concepto="datos-geograficos">
+
+Las bases de datos **geográficas** añaden tipos como punto, línea y polígono, y operaciones como distancia, "está dentro de" o "se cruza con". Necesitan índices propios, porque un punto tiene dos coordenadas y no se puede ordenar de menor a mayor. En PostgreSQL lo hace la extensión PostGIS.
+
+</Explica>
+
+## Analizar en vez de anotar
+
+<Explica concepto="oltp-y-olap">
+
+Hay dos maneras muy distintas de usar los datos:
+
+| | Día a día (**OLTP**) | Análisis (**OLAP**) |
+|---|---|---|
+| Ejemplo | Apuntar a un corredor | Inscripciones por mes y ciudad en diez años |
+| Toca | Pocas filas | Millones |
+| Hace | Lee y escribe | Casi solo lee |
+| Datos | Los de ahora | También los de hace años |
+
+Si se mezclan en el mismo servidor, un informe pesado frena las inscripciones.
+
+</Explica>
+
+<Explica concepto="almacen-de-datos">
+
+Un **almacén de datos** (en inglés, *data warehouse*) es una base de datos aparte para el análisis. Cada noche, o cada pocos minutos, se le copian datos de los distintos sistemas, limpios y con el mismo formato.
+
+Suele organizarse en **estrella**: en el centro, una tabla de **hechos** con lo que se mide (inscripciones, importes) y alrededor, las **dimensiones** por las que se mira (fecha, carrera, corredor).
+
+</Explica>
+
+<Explica concepto="guardar-por-columnas">
+
+Muchos guardan los datos **por columnas** y no por filas: todos los precios juntos, todas las fechas juntas. Para sumar un precio de cien millones de filas se lee solo esa columna. A cambio, insertar una fila obliga a escribir en muchos sitios.
+
+</Explica>
+
+## NoSQL
+
+<Explica concepto="nosql">
+
+**NoSQL** es un nombre para las bases de datos que no usan el modelo relacional. Se lee mejor como "no solo SQL". Nacieron en grandes webs, que preferían repartirse en muchos servidores a tener todas las comodidades de un SGBD relacional.
+
+</Explica>
+
+<Explica concepto="familias-nosql">
+
+Hay cuatro familias:
+
+- **Clave-valor**: un diccionario enorme. Se da una clave y devuelve un valor, que la base de datos no mira por dentro. Muy rápida. Para sesiones y cachés.
+- **Documentos**: cada clave guarda un documento, normalmente JSON, y se puede buscar por sus campos. Para catálogos y contenidos.
+- **Columnas anchas**: filas repartidas entre servidores por su clave, cada una con las columnas que quiera. Para escribir muchísimo, como medidas de sensores.
+- **Grafos**: nodos y relaciones. Para recorrer muchos niveles, como redes sociales o rutas.
+
+</Explica>
+
+<Explica concepto="esquema-al-escribir-o-al-leer">
+
+Se dice que no tienen esquema, pero no es del todo cierto: alguien tiene que saber qué campos hay. En un SGBD relacional el esquema se comprueba **al escribir**. En estas, lo supone el programa **al leer**, y tiene que estar preparado para documentos antiguos con otra forma.
+
+</Explica>
+
+<Explica concepto="duplicar-para-leer-rapido">
+
+En una base de datos de documentos, una carrera puede llevar dentro la lista de sus inscritos con nombre y club:
+
+```text
+{ "codigo": "NOC", "nombre": "Nocturna",
+  "inscritos": [ { "dorsal": 31, "nombre": "Bruno", "club": "Ribera" },
+                 { "dorsal": 32, "nombre": "Carla" } ] }
+```
+
+La página se enseña con una sola lectura, sin combinar tablas. El precio es la **redundancia**: si Bruno cambia de club, hay que buscarlo en todas sus carreras. Se diseña **según las consultas** que se harán, no según los datos.
+
+</Explica>
+
+## Repartir los datos
+
+<Explica concepto="base-de-datos-distribuida">
+
+Una base de datos **distribuida** está en varios servidores y se usa como si fuera una. Hay dos técnicas, que se suelen juntar:
+
+- **Replicar**: tener copias iguales en varios. Si uno cae, siguen los demás, y las lecturas se reparten. A cambio, hay que mantenerlas iguales.
+- **Fragmentar** (en inglés, *sharding*): partir las filas, por ejemplo, por ciudad. Caben más datos y más escrituras. A cambio, una consulta que toque varios fragmentos es más lenta.
+
+</Explica>
+
+<Explica concepto="teorema-cap">
+
+Cuando la red se corta y los servidores dejan de verse, hay que elegir:
+
+- **Consistencia**: no responder si no se está seguro de tener el último dato.
+- **Disponibilidad**: responder siempre, aunque el dato pueda ser antiguo.
+
+No se pueden tener las dos mientras dure el corte. Es el **teorema CAP**: consistencia, disponibilidad y tolerancia a las particiones de la red. Como los cortes ocurren, en la práctica se elige entre las dos primeras.
+
+Ojo con el nombre: aquí consistencia quiere decir que todas las copias dan el mismo dato. En ACID quería decir que se cumplen las reglas.
+
+</Explica>
+
+<Explica concepto="consistencia-final">
+
+Quien elige disponibilidad suele prometer **consistencia final** (en inglés, *eventual consistency*): si dejan de llegar cambios, todas las copias acaban iguales. Para un contador de "me gusta" basta. Para la última plaza de una carrera, no.
+
+</Explica>
+
+## Cómo elegir
+
+<Explica concepto="elegir-la-base-de-datos">
+
+- Empieza por una **relacional**. Con transacciones, SQL y restricciones cubre casi todo, y también admite JSON.
+- Cambia por un motivo **concreto y medido**: volumen, forma de los datos o tipo de consulta.
+- Se pueden **combinar**: la relacional para las inscripciones, una de clave-valor para las sesiones y un almacén para los informes. Cada una añade trabajo: copias, vigilancia y datos que hay que mantener iguales.
+
+</Explica>
+
+Las tecnologías cambian deprisa. Las preguntas, no: qué forma tienen los datos, qué se va a preguntar, qué no se puede perder y qué pasa cuando dos personas tocan lo mismo a la vez.
+
+## Para practicar
+
+1. ¿Qué guardarías en `jsonb` y qué en columnas, para describir el material que pide cada carrera?
+2. Cambia la consulta recursiva para que cuente también a cuántos niveles está cada uno.
+3. Diseña una tabla para guardar los precios de una carrera en cada momento. ¿Qué dos filas no pueden existir a la vez?
+4. Dibuja la estrella de un almacén para analizar inscripciones. ¿Cuál es la tabla de hechos y qué dimensiones pondrías?
+5. Di qué familia NoSQL usarías para el carrito de una tienda, los artículos de un periódico y las rutas de metro.
+6. Los datos de los corredores están repetidos en tres centros y se corta la red. ¿Qué parte de la web dejarías funcionando?

@@ -1,0 +1,7 @@
+nombre: { es: "Almacén de datos", en: "Data warehouse" }
+tipo: definicion
+definicion:
+  es: "Base de datos aparte para el análisis, a la que se copian datos de otros sistemas. Suele tener forma de estrella: hechos y dimensiones."
+  en: "Separate database for analysis, to which data from other systems is copied. It is usually star-shaped: facts and dimensions."
+alias: { es: ["data warehouse", "esquema en estrella"], en: ["star schema"] }
+relacionados: [oltp-y-olap, guardar-por-columnas]

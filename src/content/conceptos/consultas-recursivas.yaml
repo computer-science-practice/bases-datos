@@ -1,0 +1,7 @@
+nombre: { es: "Consulta recursiva", en: "Recursive query" }
+tipo: definicion
+definicion:
+  es: "`WITH RECURSIVE`: parte de unas filas y se repite con las últimas que han salido, hasta que no sale nada nuevo."
+  en: "`WITH RECURSIVE`: it starts from some rows and is repeated with the last ones that came out, until nothing new comes out."
+alias: { es: ["WITH RECURSIVE", "bases de datos deductivas"], en: ["WITH RECURSIVE", "deductive databases"] }
+relacionados: [with, combinar-consigo-misma]

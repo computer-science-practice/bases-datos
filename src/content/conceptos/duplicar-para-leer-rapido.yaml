@@ -1,0 +1,6 @@
+nombre: { es: "Repetir para leer rápido", en: "Repeating to read fast" }
+tipo: regla
+definicion:
+  es: "En las bases de datos de documentos se guarda junto lo que se lee junto, aunque se repita. Cambiarlo cuesta más."
+  en: "In document databases what is read together is stored together, even if repeated. Changing it costs more."
+relacionados: [redundancia, familias-nosql]

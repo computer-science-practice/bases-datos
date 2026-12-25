@@ -1,0 +1,6 @@
+nombre: { es: "Almacenamiento por columnas", en: "Column storage" }
+tipo: definicion
+definicion:
+  es: "Los valores de cada columna se guardan juntos. Rápido para sumar una columna; lento para insertar filas sueltas."
+  en: "The values of each column are stored together. Fast for adding up a column; slow for inserting single rows."
+relacionados: [almacen-de-datos, oltp-y-olap]

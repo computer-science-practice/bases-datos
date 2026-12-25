@@ -1,0 +1,6 @@
+nombre: { es: "Datos geográficos", en: "Geographic data" }
+tipo: definicion
+definicion:
+  es: "Puntos, líneas y polígonos, con operaciones como la distancia o estar dentro, e índices propios."
+  en: "Points, lines and polygons, with operations such as distance or being inside, and indexes of their own."
+relacionados: [modelo-objeto-relacional]

@@ -1,0 +1,7 @@
+nombre: { es: "Base de datos distribuida", en: "Distributed database" }
+tipo: definicion
+definicion:
+  es: "Está en varios servidores y se usa como una sola. Se replica (copias) y se fragmenta (se reparten las filas)."
+  en: "It is on several servers and is used as one. It is replicated (copies) and sharded (the rows are split up)."
+alias: { es: ["replicación", "fragmentación", "sharding"], en: ["replication", "sharding"] }
+relacionados: [teorema-cap, consistencia-final]

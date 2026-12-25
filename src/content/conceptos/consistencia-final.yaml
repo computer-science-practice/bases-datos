@@ -1,0 +1,6 @@
+nombre: { es: "Consistencia final", en: "Eventual consistency" }
+tipo: definicion
+definicion:
+  es: "Si dejan de llegar cambios, todas las copias acaban iguales. Mientras tanto se pueden leer datos antiguos."
+  en: "If changes stop arriving, all the copies end up the same. Meanwhile old data may be read."
+relacionados: [teorema-cap, propiedades-acid]

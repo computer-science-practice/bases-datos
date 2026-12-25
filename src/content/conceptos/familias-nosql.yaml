@@ -1,0 +1,6 @@
+nombre: { es: "Familias NoSQL", en: "NoSQL families" }
+tipo: definicion
+definicion:
+  es: "Clave-valor, documentos, columnas anchas y grafos."
+  en: "Key-value, documents, wide columns and graphs."
+relacionados: [nosql, json-en-una-columna]

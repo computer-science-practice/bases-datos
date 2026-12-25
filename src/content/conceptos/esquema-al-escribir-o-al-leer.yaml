@@ -1,0 +1,6 @@
+nombre: { es: "Esquema al escribir o al leer", en: "Schema when writing or when reading" }
+tipo: regla
+definicion:
+  es: "Una base de datos relacional comprueba el esquema al escribir; en muchas NoSQL lo supone el programa al leer."
+  en: "A relational database checks the schema when writing; in many NoSQL ones the program assumes it when reading."
+relacionados: [nosql, esquema-y-datos]

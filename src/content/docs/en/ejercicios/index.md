@@ -42,3 +42,4 @@ you press "Run" it is downloaded.
 
 17. [JDBC: connecting and querying](tema-17/) · [exam](tema-17/examen/)
 18. [JDBC: parameters, SQL injection, errors and transactions](tema-18/) · [exam](tema-18/examen/)
+19. [Beyond the relational model](tema-19/) · [exam](tema-19/examen/)

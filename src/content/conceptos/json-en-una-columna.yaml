@@ -1,0 +1,10 @@
+nombre: { es: "JSON en una columna", en: "JSON in a column" }
+tipo: definicion
+definicion:
+  es: "Una columna `jsonb` guarda un documento por fila. Para datos secundarios de forma variable."
+  en: "A `jsonb` column stores one document per row. For secondary data of variable shape."
+alias: { es: ["jsonb"], en: ["jsonb"] }
+relacionados: [modelo-objeto-relacional, familias-nosql]
+errores:
+  - es: "Meter en el JSON datos que necesitan claves foráneas o restricciones."
+    en: "Putting in the JSON data that needs foreign keys or constraints."

@@ -1,0 +1,6 @@
+nombre: { es: "Elegir la base de datos", en: "Choosing the database" }
+tipo: metodo
+definicion:
+  es: "Empieza por una relacional y cambia por un motivo concreto y medido. Se pueden combinar varias."
+  en: "Start with a relational one and change for a specific, measured reason. Several can be combined."
+relacionados: [limites-del-modelo-relacional, nosql]

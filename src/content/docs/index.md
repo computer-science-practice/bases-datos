@@ -62,5 +62,5 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 17. [JDBC: conectar y consultar](temario/tema-17/) · [resumen](resumen/tema-17/) · [ejercicios](ejercicios/tema-17/) · [examen](ejercicios/tema-17/examen/)
 18. [JDBC: parámetros, inyección SQL, errores y transacciones](temario/tema-18/) · [resumen](resumen/tema-18/) · [ejercicios](ejercicios/tema-18/) · [examen](ejercicios/tema-18/examen/)
-19. Más allá del modelo relacional
+19. [Más allá del modelo relacional](temario/tema-19/) · [resumen](resumen/tema-19/) · [ejercicios](ejercicios/tema-19/) · [examen](ejercicios/tema-19/examen/)
 

@@ -1,0 +1,6 @@
+nombre: { es: "Límites del modelo relacional", en: "Limits of the relational model" }
+tipo: regla
+definicion:
+  es: "Le cuestan los datos de forma variable, los objetos complejos, las relaciones de muchos niveles y lo que no cabe en un servidor."
+  en: "It has trouble with data of variable shape, complex objects, relationships of many levels and what does not fit in one server."
+relacionados: [modelo-objeto-relacional, nosql, elegir-la-base-de-datos]

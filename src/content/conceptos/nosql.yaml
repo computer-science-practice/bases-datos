@@ -1,0 +1,6 @@
+nombre: { es: "NoSQL", en: "NoSQL" }
+tipo: definicion
+definicion:
+  es: "Bases de datos que no usan el modelo relacional, pensadas a menudo para repartirse en muchos servidores."
+  en: "Databases that do not use the relational model, often meant to be spread over many servers."
+relacionados: [familias-nosql, teorema-cap]

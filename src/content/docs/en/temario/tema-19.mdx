@@ -1,0 +1,224 @@
+---
+title: 'Topic 19. Beyond the relational model'
+description: 'What the relational model is not good at and what lies beyond: JSON, recursion, temporal and geographic data, data warehouses, NoSQL and distributed databases.'
+sidebar:
+  label: '19. Beyond the relational model'
+  order: 19
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+With tables we have made a whole race website. Now imagine other requests: storing each runner's route second by second, finding which races pass within a kilometre of a hospital, knowing who invited whom across ten levels, or serving a hundred million people spread all over the world.
+
+All that can be forced into tables. Sometimes it is not worth it. This topic is a map of what is outside, to know what to look for and when.
+
+## Where the shoe pinches
+
+<Explica concepto="limites-del-modelo-relacional">
+
+The relational model works very well with **regular** data: many rows with the same columns and simple values. It has more trouble with:
+
+- Data of **variable shape**: each item with its own fields.
+- **Complex** objects, spread over many tables that must be put back together.
+- Relationships of **many levels**.
+- Data with **rules of its own**, such as maps or validity dates.
+- Amounts that **do not fit in one server**.
+
+</Explica>
+
+There are two ways out: extending the relational DBMS or using another kind of database.
+
+## Relational, but extended
+
+<Explica concepto="modelo-objeto-relacional">
+
+Programs work with objects and the database, with tables. That distance is called the **impedance mismatch**. There were **object-oriented databases**, which stored the objects as they were, but they stayed in very specific uses.
+
+What did succeed was the middle way, the **object-relational** one: tables whose columns accept richer values, such as lists, types of your own or documents. PostgreSQL is one of them. A `text[]` column, for example, stores a list of strings.
+
+</Explica>
+
+<Explica concepto="json-en-una-columna">
+
+With data of variable shape, a **`jsonb`** column stores one JSON document per row:
+
+```sql
+ALTER TABLE race ADD extras jsonb;
+
+UPDATE race
+SET extras = '{"climb": 450, "medal": true, "feed_stations": [5, 10, 15]}'
+WHERE code = 'PIN';
+
+SELECT name, extras ->> 'climb' AS climb
+FROM race
+WHERE extras @> '{"medal": true}';
+```
+
+`->>` takes out a field as text and `@>` asks whether one document contains another.
+
+It works for what is **secondary and changing**. What is always queried or has rules deserves its own column: inside the JSON there are no foreign keys, and if someone types `climbb`, nobody gives a warning.
+
+</Explica>
+
+<Explica concepto="consultas-recursivas">
+
+A **recursive query** follows a relationship as far as it goes, without knowing how many levels there are. With a table `invitation(runner, invited_by)`, this gives everyone who came through Alba, directly or indirectly:
+
+```sql
+WITH RECURSIVE chain AS (
+  SELECT runner FROM invitation WHERE invited_by = 1
+  UNION
+  SELECT i.runner
+  FROM invitation AS i
+  JOIN chain AS c ON i.invited_by = c.runner
+)
+SELECT runner FROM chain;
+```
+
+The first part gives the starting point. The second is repeated with the last things that came out, until nothing new comes out.
+
+It is an idea that comes from **deductive databases**, which store facts and rules and deduce the rest.
+
+</Explica>
+
+<Explica concepto="datos-temporales">
+
+An ordinary database only knows **how everything is now**. A **temporal** one also stores from when and until when each piece of data is true:
+
+```sql
+SELECT price
+FROM price_in_force
+WHERE race = 'NOC'
+  AND valid_from <= '2026-05-01' AND '2026-05-01' < valid_to;
+```
+
+That answers "how much did it cost on 1 May?". Two times are distinguished: when it was true in reality, the **valid time**, and when it became known in the database, the **transaction time**. They differ if someone today corrects a price from last month.
+
+</Explica>
+
+<Explica concepto="datos-geograficos">
+
+**Geographic** databases add types such as point, line and polygon, and operations such as distance, "is inside" or "crosses". They need indexes of their own, because a point has two coordinates and cannot be sorted from lowest to highest. In PostgreSQL this is done by the PostGIS extension.
+
+</Explica>
+
+## Analysing instead of recording
+
+<Explica concepto="oltp-y-olap">
+
+There are two very different ways of using data:
+
+| | Day to day (**OLTP**) | Analysis (**OLAP**) |
+|---|---|---|
+| Example | Entering a runner | Entries by month and city over ten years |
+| Touches | Few rows | Millions |
+| Does | Reads and writes | Almost only reads |
+| Data | Today's | Also from years ago |
+
+If they are mixed in the same server, a heavy report slows down the entries.
+
+</Explica>
+
+<Explica concepto="almacen-de-datos">
+
+A **data warehouse** is a separate database for analysis. Every night, or every few minutes, data from the different systems is copied into it, clean and in the same format.
+
+It is usually organised as a **star**: in the centre, a table of **facts** with what is measured (entries, amounts) and around it, the **dimensions** by which it is looked at (date, race, runner).
+
+</Explica>
+
+<Explica concepto="guardar-por-columnas">
+
+Many store the data **by columns** and not by rows: all the prices together, all the dates together. To add up a price over a hundred million rows only that column is read. In return, inserting a row means writing in many places.
+
+</Explica>
+
+## NoSQL
+
+<Explica concepto="nosql">
+
+**NoSQL** is a name for databases that do not use the relational model. It reads better as "not only SQL". They were born in large websites, which preferred being spread over many servers to having all the comforts of a relational DBMS.
+
+</Explica>
+
+<Explica concepto="familias-nosql">
+
+There are four families:
+
+- **Key-value**: a huge dictionary. You give a key and it returns a value, which the database does not look inside. Very fast. For sessions and caches.
+- **Documents**: each key stores a document, usually JSON, and you can search by its fields. For catalogues and content.
+- **Wide columns**: rows spread over servers by their key, each with whatever columns it wants. For writing a huge amount, such as sensor readings.
+- **Graphs**: nodes and relationships. For going through many levels, such as social networks or routes.
+
+</Explica>
+
+<Explica concepto="esquema-al-escribir-o-al-leer">
+
+It is said that they have no schema, but that is not quite true: someone has to know which fields there are. In a relational DBMS the schema is checked **when writing**. In these, the program assumes it **when reading**, and must be ready for old documents with another shape.
+
+</Explica>
+
+<Explica concepto="duplicar-para-leer-rapido">
+
+In a document database, a race can hold inside it the list of its runners with name and club:
+
+```text
+{ "code": "NOC", "name": "Nocturna",
+  "entered": [ { "bib": 31, "name": "Bruno", "club": "Ribera" },
+               { "bib": 32, "name": "Carla" } ] }
+```
+
+The page is shown with a single read, without joining tables. The price is **redundancy**: if Bruno changes club, every race with Bruno in it must be searched. It is designed **according to the queries** that will be made, not according to the data.
+
+</Explica>
+
+## Spreading the data
+
+<Explica concepto="base-de-datos-distribuida">
+
+A **distributed** database is on several servers and is used as if it were one. There are two techniques, usually combined:
+
+- **Replicating**: having identical copies on several. If one goes down, the others go on, and reads are shared out. In return, they must be kept the same.
+- **Sharding**: splitting the rows, for example, by city. More data and more writes fit. In return, a query that touches several shards is slower.
+
+</Explica>
+
+<Explica concepto="teorema-cap">
+
+When the network is cut and the servers can no longer see each other, you have to choose:
+
+- **Consistency**: not replying if you are not sure of having the latest data.
+- **Availability**: always replying, even if the data may be old.
+
+You cannot have both while the cut lasts. It is the **CAP theorem**: consistency, availability and partition tolerance. As cuts do happen, in practice the choice is between the first two.
+
+Beware of the name: here consistency means that all the copies give the same data. In ACID it meant that the rules are met.
+
+</Explica>
+
+<Explica concepto="consistencia-final">
+
+Whoever chooses availability usually promises **eventual consistency**: if changes stop arriving, all the copies end up the same. For a "like" counter it is enough. For the last place in a race, it is not.
+
+</Explica>
+
+## How to choose
+
+<Explica concepto="elegir-la-base-de-datos">
+
+- Start with a **relational** one. With transactions, SQL and constraints it covers almost everything, and it also accepts JSON.
+- Change for a **specific, measured** reason: volume, shape of the data or type of query.
+- They can be **combined**: the relational one for entries, a key-value one for sessions and a warehouse for reports. Each one adds work: backups, monitoring and data that must be kept the same.
+
+</Explica>
+
+Technologies change fast. The questions do not: what shape the data has, what is going to be asked, what cannot be lost and what happens when two people touch the same thing at once.
+
+## To practise
+
+1. What would you store in `jsonb` and what in columns, to describe the equipment each race asks for?
+2. Change the recursive query so that it also counts how many levels away each one is.
+3. Design a table to store the prices of a race at each moment. Which two rows cannot exist at the same time?
+4. Draw the star of a warehouse to analyse entries. Which is the fact table and which dimensions would you put?
+5. Say which NoSQL family you would use for a shop's basket, a newspaper's articles and metro routes.
+6. The runners' data is repeated in three centres and the network is cut. Which part of the website would you leave working?

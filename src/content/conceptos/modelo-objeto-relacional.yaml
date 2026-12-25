@@ -1,0 +1,7 @@
+nombre: { es: "Modelo objeto-relacional", en: "Object-relational model" }
+tipo: definicion
+definicion:
+  es: "Modelo relacional cuyas columnas admiten valores más ricos: listas, tipos propios o documentos."
+  en: "Relational model whose columns accept richer values: lists, types of your own or documents."
+alias: { es: ["base de datos orientada a objetos"], en: ["object-oriented database"] }
+relacionados: [json-en-una-columna, capas-por-encima-de-jdbc]

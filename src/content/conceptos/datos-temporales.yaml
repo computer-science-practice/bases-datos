@@ -1,0 +1,7 @@
+nombre: { es: "Datos temporales", en: "Temporal data" }
+tipo: definicion
+definicion:
+  es: "Datos que guardan desde cuándo y hasta cuándo son ciertos."
+  en: "Data that stores from when and until when it is true."
+alias: { es: ["tiempo válido", "tiempo de transacción"], en: ["valid time", "transaction time"] }
+relacionados: [guardar-un-historial]

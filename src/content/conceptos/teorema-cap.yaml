@@ -1,0 +1,6 @@
+nombre: { es: "Teorema CAP", en: "CAP theorem" }
+tipo: regla
+definicion:
+  es: "Con la red cortada, una base de datos distribuida tiene que elegir entre consistencia y disponibilidad."
+  en: "With the network cut, a distributed database has to choose between consistency and availability."
+relacionados: [base-de-datos-distribuida, consistencia-final]
