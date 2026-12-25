@@ -1,0 +1,6 @@
+nombre: { es: "La división con operaciones básicas", en: "Division with basic operations" }
+tipo: metodo
+definicion:
+  es: "A los candidatos se les restan los que tienen algún fallo: A − π(faltan), con faltan = (A × S) − R."
+  en: "Those with some failure are subtracted from the candidates: A − π(missing), with missing = (A × S) − R."
+relacionados: [division, diferencia-para-lo-que-falta, operaciones-basicas]

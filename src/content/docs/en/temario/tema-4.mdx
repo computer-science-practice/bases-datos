@@ -1,0 +1,209 @@
+---
+title: 'Topic 4. Relational algebra: joins'
+description: "Joining tables in relational algebra: joins with a condition, natural, outer and self joins, and division."
+sidebar:
+  label: '4. Relational algebra: joins'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Runner 4 is called Diego. You know because you looked at their number in `entry` and then looked it up in `runner`. The data is spread over tables so as not to repeat it, so almost every interesting question means putting them back together.
+
+We already have what we need: a product and a selection. As they are used together so often, they have their own symbol.
+
+## From product to join
+
+<Explica concepto="combinacion">
+
+The product `runner × club` pairs each runner with every club. Only the pairs in which the code matches are of interest:
+
+```text
+σ[runner.club = club.code](runner × club)
+```
+
+Product plus selection is a **join**, written with the symbol ⋈ and the condition:
+
+```text
+runner ⋈[runner.club = club.code] club
+```
+
+| number | runner.name | birth_year | club | code | club.name | city |
+|---|---|---|---|---|---|---|
+| 1 | Alba | 1990 | TRO | TRO | Trotamontes | Soria |
+| 2 | Bruno | 1985 | RIB | RIB | Ribera | Zamora |
+| 4 | Diego | 1990 | TRO | TRO | Trotamontes | Soria |
+| 5 | Elsa | 1978 | RIB | RIB | Ribera | Zamora |
+
+It has the attributes of both. Both tables had a column `name`, which is why each has its relation's name in front.
+
+</Explica>
+
+<Explica concepto="tuplas-sin-pareja">
+
+Two runners and one club are missing. Carla and Fidel have no club, and a null is not equal to any code. Club LLA has no runners. **A tuple without a partner does not come out** of a join.
+
+It is worth remembering: "the runners with their club" and "all the runners" are not the same thing.
+
+</Explica>
+
+<Explica concepto="tipos-de-condicion">
+
+The condition can use any comparison. If it only compares with =, it is called an **equijoin**, which is the usual case: the foreign key with the key it points to.
+
+Other comparisons answer less frequent questions. For example, the pairs of races in which the first is more expensive than the second. The general join, with any condition, is also called a **theta join**.
+
+</Explica>
+
+## The natural join
+
+<Explica concepto="combinacion-natural">
+
+The **natural join** is written without a condition, R ⋈ S. It compares with = **all the attributes that have the same name** in both, and each one comes out only once.
+
+With `entry` and `race` it does not work as it is: the race's code is called `race` in one and `code` in the other. It is renamed first:
+
+```text
+entry ⋈ ρ[code → race](race)
+```
+
+Now both have the attribute `race`, and it is the only one in common.
+
+</Explica>
+
+<Explica concepto="peligro-de-la-natural">
+
+You must look at **all** the names that match. `runner` and `club` have `name` in common and... nothing else. `runner ⋈ club` looks for runners who are called the same as a club, and gives none.
+
+If there is no name in common, there is nothing to compare and the natural join is the Cartesian product. When in doubt, write the condition.
+
+</Explica>
+
+## Several tables
+
+<Explica concepto="cadena-de-combinaciones">
+
+To know the names of the runners who have entered races in Zamora, three tables are needed. They are joined two at a time, following the foreign keys:
+
+```text
+inZamora ← σ[city = 'Zamora'](race)
+joined ← (inZamora ⋈[race.code = entry.race] entry)
+         ⋈[entry.runner = runner.number] runner
+π[runner.name](joined)                           → Alba, Bruno, Carla, Elsa
+```
+
+The method is always the same:
+
+1. Which attributes are asked for and which do the conditions need? They tell you which tables come in.
+2. Which keys link them? Sometimes you have to go through a table in between, such as `entry`.
+3. Select early, join and project at the end.
+
+</Explica>
+
+<Explica concepto="combinar-consigo-misma">
+
+Sometimes a table must be joined **with itself**. To know which pairs of runners were born in the same year, two copies of `runner` are needed, and one is renamed:
+
+```text
+runner ⋈[runner.birth_year = r2.birth_year ∧ runner.number < r2.number] ρ[r2](runner)
+```
+
+A single pair comes out, Alba and Diego. What is comparing the numbers for? With ≠ it would come out twice, Alba-Diego and Diego-Alba. With nothing at all, each one would also be paired with themselves.
+
+</Explica>
+
+## Outer join
+
+<Explica concepto="combinacion-externa">
+
+If the tuples without a partner are wanted too, an **outer join** is used. Those that do not match come out anyway, and nulls are placed in the other table's columns:
+
+| Symbol | Name | What it keeps |
+|---|---|---|
+| R ⟕ S | Left outer | All those of R |
+| R ⟖ S | Right outer | All those of S |
+| R ⟗ S | Full outer | All those of both |
+
+```text
+π[runner.name, city](runner ⟕[runner.club = club.code] club)
+```
+
+| name | city |
+|---|---|
+| Alba | Soria |
+| Bruno | Zamora |
+| Carla | NULL |
+| Diego | Soria |
+| Elsa | Zamora |
+| Fidel | NULL |
+
+The ordinary join, to tell it apart, is called **inner**.
+
+</Explica>
+
+## Division
+
+<Explica concepto="division">
+
+Which runners have entered **all** the races in Zamora? For questions with "all" there is **division**, R ÷ S.
+
+R has some extra attributes with respect to S. The result is the values of those attributes that appear in R **together with each one** of the tuples of S:
+
+```text
+R ← π[runner, race](entry)
+S ← ρ[code → race](π[code](σ[city = 'Zamora'](race)))      → PUE, NOC
+R ÷ S                                                      → 1, 2, 3
+```
+
+Runners 1, 2 and 3 are in PUE and in NOC. Number 5 is in PUE but not in NOC, and is left out. It does not matter that they also run others, as Alba does.
+
+The name comes from multiplication: (A × S) ÷ S = A, if S is not empty.
+
+</Explica>
+
+<Explica concepto="division-con-operaciones-basicas">
+
+Division can be done with the basic operations, and that makes it easier to understand. You look for those who **fail in some** and remove them:
+
+```text
+A ← π[runner](R)                   the candidates
+missing ← (A × S) − R              the pairs that should be there and are not
+A − π[runner](missing)             the candidates with no failure
+```
+
+"They are in all of them" is the same as "there is none in which they are missing". The same idea will come back in SQL, which has no division.
+
+</Explica>
+
+## How many tuples come out
+
+<Explica concepto="tamano-de-una-combinacion">
+
+An inner join gives between 0 and r · s tuples. But when joining on a **foreign key without nulls**, each tuple has exactly one partner, and as many come out as in the table that points.
+
+`entry ⋈[entry.race = race.code] race` has 10 tuples, one per entry. With `runner` and `club`, 4 come out and not 6, because of the two nulls.
+
+</Explica>
+
+## Another way of writing it
+
+<Explica concepto="notacion-de-combinaciones">
+
+In the notation with round and square brackets, the condition goes in the middle and the natural join is written with an asterisk:
+
+| Operation | Here | With square brackets |
+|---|---|---|
+| Join | R ⋈[A = B] S | R[A = B]S |
+| Natural | R ⋈ S | `R * S` |
+
+</Explica>
+
+## To practise
+
+Write in algebra, with the usual tables:
+
+1. The name of each runner with the name of their club.
+2. The names of the runners who have entered "Entre pinos".
+3. All the clubs with their runners, including those with none.
+4. The pairs of races in the same city, each pair only once.
+5. The runners who have entered all the races that cost less than €15.

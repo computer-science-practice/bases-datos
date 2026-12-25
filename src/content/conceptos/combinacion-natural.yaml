@@ -1,0 +1,6 @@
+nombre: { es: "Combinación natural", en: "Natural join" }
+tipo: definicion
+definicion:
+  es: "R ⋈ S, sin condición: iguala todos los atributos que se llaman igual, y cada uno sale una vez."
+  en: "R ⋈ S, with no condition: it equates all the attributes with the same name, and each one comes out once."
+relacionados: [combinacion, renombrar, peligro-de-la-natural]

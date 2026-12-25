@@ -1,0 +1,10 @@
+nombre: { es: "Combinar una tabla consigo misma", en: "Joining a table with itself" }
+tipo: metodo
+definicion:
+  es: "Se renombra una copia. Para que cada pareja salga una sola vez se compara su clave con <."
+  en: "One copy is renamed. So that each pair comes out only once, their keys are compared with <."
+alias: { es: ["self join", "autocombinación"], en: ["self join"] }
+relacionados: [combinacion, renombrar]
+errores:
+  - es: "Comparar las claves con ≠: cada pareja sale dos veces."
+    en: "Comparing the keys with ≠: each pair comes out twice."

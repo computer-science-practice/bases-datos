@@ -1,0 +1,9 @@
+nombre: { es: "División, ÷", en: "Division, ÷" }
+tipo: definicion
+definicion:
+  es: "R ÷ S da los valores que salen en R junto con todas las tuplas de S. Responde a las preguntas con \"todos\"."
+  en: "R ÷ S gives the values that appear in R together with all the tuples of S. It answers questions with \"all\"."
+relacionados: [division-con-operaciones-basicas]
+errores:
+  - es: "Dejar atributos de más en R: si queda el dorsal, el resultado pide que el dorsal también se repita."
+    en: "Leaving extra attributes in R: if the bib number stays, the result requires the bib number to be repeated too."

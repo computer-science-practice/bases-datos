@@ -1,0 +1,7 @@
+nombre: { es: "Combinación por igualdad", en: "Equijoin" }
+tipo: definicion
+definicion:
+  es: "Combinación cuya condición solo usa =, casi siempre entre una clave foránea y la clave a la que apunta. Con cualquier otra comparación se habla de zeta-combinación."
+  en: "Join whose condition only uses =, almost always between a foreign key and the key it points to. With any comparison it is called a theta join."
+alias: { es: ["equijoin", "theta join", "zeta-combinación"], en: ["equijoin", "theta join"] }
+relacionados: [combinacion, clave-foranea]

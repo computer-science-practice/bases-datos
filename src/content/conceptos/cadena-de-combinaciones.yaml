@@ -1,0 +1,6 @@
+nombre: { es: "Combinar varias tablas", en: "Joining several tables" }
+tipo: metodo
+definicion:
+  es: "Se ve qué tablas tienen los datos, se unen de dos en dos por sus claves, se selecciona pronto y se proyecta al final."
+  en: "Work out which tables have the data, join them two at a time on their keys, select early and project at the end."
+relacionados: [combinacion, encadenar-operaciones]

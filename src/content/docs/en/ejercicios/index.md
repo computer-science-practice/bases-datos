@@ -15,3 +15,4 @@ you press "Run" it is downloaded.
 1. [Databases and DBMSs](tema-1/) · [exam](tema-1/examen/)
 2. [Relations, keys and integrity](tema-2/) · [exam](tema-2/examen/)
 3. [Relational algebra: sets, selection and projection](tema-3/) · [exam](tema-3/examen/)
+4. [Relational algebra: joins](tema-4/) · [exam](tema-4/examen/)

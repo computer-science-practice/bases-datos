@@ -1,0 +1,209 @@
+---
+title: 'Tema 4. Álgebra relacional: combinaciones'
+description: "Combinar tablas en álgebra relacional: combinación con condición, natural, externa y consigo misma, y la división."
+sidebar:
+  label: '4. Álgebra relacional: combinaciones'
+  order: 4
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+El corredor 4 se llama Diego. Lo sabes porque has mirado su número en `inscripcion` y después lo has buscado en `corredor`. Los datos están repartidos en tablas para no repetirlos, así que casi toda pregunta interesante obliga a juntarlas otra vez.
+
+Ya tenemos con qué hacerlo: un producto y una selección. Como se usan tanto juntos, tienen su propio símbolo.
+
+## Del producto a la combinación
+
+<Explica concepto="combinacion">
+
+El producto `corredor × club` junta a cada corredor con todos los clubes. Solo interesan las parejas en las que el código coincide:
+
+```text
+σ[corredor.club = club.codigo](corredor × club)
+```
+
+Producto más selección es una **combinación** (en inglés, *join*), y se escribe con el símbolo ⋈ y la condición:
+
+```text
+corredor ⋈[corredor.club = club.codigo] club
+```
+
+| numero | corredor.nombre | anio | club | codigo | club.nombre | ciudad |
+|---|---|---|---|---|---|---|
+| 1 | Alba | 1990 | TRO | TRO | Trotamontes | Soria |
+| 2 | Bruno | 1985 | RIB | RIB | Ribera | Zamora |
+| 4 | Diego | 1990 | TRO | TRO | Trotamontes | Soria |
+| 5 | Elsa | 1978 | RIB | RIB | Ribera | Zamora |
+
+Tiene los atributos de las dos. Las dos tablas tenían una columna `nombre`, y por eso llevan delante el nombre de su relación.
+
+</Explica>
+
+<Explica concepto="tuplas-sin-pareja">
+
+Faltan dos corredores y un club. Carla y Fidel no tienen club, y un nulo no es igual a ningún código. El club LLA no tiene corredores. **Una tupla sin pareja no sale** en la combinación.
+
+Conviene recordarlo: "los corredores con su club" y "todos los corredores" no son lo mismo.
+
+</Explica>
+
+<Explica concepto="tipos-de-condicion">
+
+La condición puede usar cualquier comparación. Si solo compara con =, se llama **combinación por igualdad** o *equijoin*, que es lo habitual: la clave foránea con la clave a la que apunta.
+
+Con otras comparaciones salen preguntas menos frecuentes. Por ejemplo, las parejas de carreras en las que la primera es más cara que la segunda. A la combinación general, con cualquier condición, se la llama también **zeta-combinación** (*theta join*).
+
+</Explica>
+
+## La combinación natural
+
+<Explica concepto="combinacion-natural">
+
+La **combinación natural** se escribe sin condición, R ⋈ S. Compara con = **todos los atributos que se llaman igual** en las dos, y cada uno sale una sola vez.
+
+Con `inscripcion` y `carrera` no sirve tal cual: el código de la carrera se llama `carrera` en una y `codigo` en la otra. Se renombra antes:
+
+```text
+inscripcion ⋈ ρ[codigo → carrera](carrera)
+```
+
+Ahora las dos tienen el atributo `carrera`, y es el único en común.
+
+</Explica>
+
+<Explica concepto="peligro-de-la-natural">
+
+Hay que mirar **todos** los nombres que coinciden. En `corredor` y `club` se llaman igual `nombre` y... nada más. `corredor ⋈ club` busca corredores que se llamen como un club, y no da ninguno.
+
+Si no hay ningún nombre en común, no hay nada que comparar y la combinación natural es el producto cartesiano. Ante la duda, escribe la condición.
+
+</Explica>
+
+## Varias tablas
+
+<Explica concepto="cadena-de-combinaciones">
+
+Para saber el nombre de los corredores que han corrido en Zamora hacen falta tres tablas. Se van juntando de dos en dos, siguiendo las claves foráneas:
+
+```text
+deZamora ← σ[ciudad = 'Zamora'](carrera)
+juntas ← (deZamora ⋈[carrera.codigo = inscripcion.carrera] inscripcion)
+         ⋈[inscripcion.corredor = corredor.numero] corredor
+π[corredor.nombre](juntas)                       → Alba, Bruno, Carla, Elsa
+```
+
+El método es siempre el mismo:
+
+1. ¿Qué atributos se piden y cuáles hacen falta en las condiciones? Dicen qué tablas entran.
+2. ¿Qué claves las unen? A veces hay que pasar por una tabla intermedia, como `inscripcion`.
+3. Selecciona pronto, combina y proyecta al final.
+
+</Explica>
+
+<Explica concepto="combinar-consigo-misma">
+
+A veces hay que juntar una tabla **consigo misma**. Para saber qué parejas de corredores nacieron el mismo año se necesitan dos copias de `corredor`, y una se renombra:
+
+```text
+corredor ⋈[corredor.anio = c2.anio ∧ corredor.numero < c2.numero] ρ[c2](corredor)
+```
+
+Sale una sola pareja, Alba y Diego. ¿Para qué sirve comparar los números? Con ≠ saldría dos veces, Alba-Diego y Diego-Alba. Sin nada, además, cada uno saldría emparejado consigo mismo.
+
+</Explica>
+
+## Combinación externa
+
+<Explica concepto="combinacion-externa">
+
+Si se quieren también las tuplas sin pareja, se usa una **combinación externa**. Las que no casan salen igualmente, y en las columnas de la otra tabla se ponen nulos:
+
+| Símbolo | Nombre | Qué conserva |
+|---|---|---|
+| R ⟕ S | Externa izquierda | Todas las de R |
+| R ⟖ S | Externa derecha | Todas las de S |
+| R ⟗ S | Externa completa | Todas las de las dos |
+
+```text
+π[corredor.nombre, ciudad](corredor ⟕[corredor.club = club.codigo] club)
+```
+
+| nombre | ciudad |
+|---|---|
+| Alba | Soria |
+| Bruno | Zamora |
+| Carla | NULL |
+| Diego | Soria |
+| Elsa | Zamora |
+| Fidel | NULL |
+
+A la combinación normal, para distinguirla, se la llama **interna**.
+
+</Explica>
+
+## La división
+
+<Explica concepto="division">
+
+¿Qué corredores se han apuntado a **todas** las carreras de Zamora? Para las preguntas con "todos" está la **división**, R ÷ S.
+
+R tiene unos atributos de más respecto a S. El resultado son los valores de esos atributos que salen en R **junto con cada una** de las tuplas de S:
+
+```text
+R ← π[corredor, carrera](inscripcion)
+S ← ρ[codigo → carrera](π[codigo](σ[ciudad = 'Zamora'](carrera)))      → PUE, NOC
+R ÷ S                                                                  → 1, 2, 3
+```
+
+Los corredores 1, 2 y 3 están en PUE y en NOC. El 5 está en PUE pero no en NOC, y se queda fuera. Que además corran otras, como hace Alba, da igual.
+
+El nombre viene de la multiplicación: (A × S) ÷ S = A, si S no está vacía.
+
+</Explica>
+
+<Explica concepto="division-con-operaciones-basicas">
+
+La división se puede hacer con las operaciones básicas, y así se entiende mejor. Se buscan los que **fallan en alguna** y se quitan:
+
+```text
+A ← π[corredor](R)                 los candidatos
+faltan ← (A × S) − R               las parejas que deberían estar y no están
+A − π[corredor](faltan)            los candidatos sin ningún fallo
+```
+
+"Está en todas" es lo mismo que "no hay ninguna en la que falte". La misma idea volverá en SQL, que no tiene división.
+
+</Explica>
+
+## Cuántas tuplas salen
+
+<Explica concepto="tamano-de-una-combinacion">
+
+Una combinación interna da entre 0 y r · s tuplas. Pero cuando se combina por una **clave foránea sin nulos**, cada tupla tiene exactamente una pareja, y salen tantas como en la tabla que apunta.
+
+`inscripcion ⋈[inscripcion.carrera = carrera.codigo] carrera` tiene 10 tuplas, una por inscripción. Con `corredor` y `club` salen 4 y no 6, por los dos nulos.
+
+</Explica>
+
+## Otra forma de escribirlo
+
+<Explica concepto="notacion-de-combinaciones">
+
+Con la notación de paréntesis y corchetes, la condición va en medio y la natural se escribe con un asterisco:
+
+| Operación | Aquí | Con corchetes |
+|---|---|---|
+| Combinación | R ⋈[A = B] S | R[A = B]S |
+| Natural | R ⋈ S | `R * S` |
+
+</Explica>
+
+## Para practicar
+
+Escribe en álgebra, con las tablas de siempre:
+
+1. El nombre de cada corredor con el nombre de su club.
+2. Los nombres de los corredores que se han apuntado a "Entre pinos".
+3. Todos los clubes con sus corredores, también los que no tienen ninguno.
+4. Las parejas de carreras de la misma ciudad, cada pareja una sola vez.
+5. Los corredores que se han apuntado a todas las carreras de menos de 15 €.

@@ -1,0 +1,9 @@
+nombre: { es: "Cuidado con la combinación natural", en: "Beware of the natural join" }
+tipo: regla
+definicion:
+  es: "Compara todos los nombres comunes, también los que coinciden por casualidad. Si no hay ninguno, da el producto."
+  en: "It compares all the common names, including those that match by chance. If there are none, it gives the product."
+relacionados: [combinacion-natural]
+errores:
+  - es: "Usarla con dos tablas que tienen cada una su `nombre`."
+    en: "Using it with two tables that each have their own `name`."

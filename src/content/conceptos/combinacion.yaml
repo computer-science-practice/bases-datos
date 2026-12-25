@@ -1,0 +1,13 @@
+nombre: { es: "Combinación, ⋈", en: "Join, ⋈" }
+tipo: definicion
+definicion:
+  es: "Junta las tuplas de dos relaciones que cumplen una condición. Es un producto seguido de una selección."
+  en: "Pairs the tuples of two relations that meet a condition. It is a product followed by a selection."
+ejemplo:
+  es: "`corredor ⋈[corredor.club = club.codigo] club`."
+  en: "`runner ⋈[runner.club = club.code] club`."
+alias: { es: ["join", "reunión"], en: ["inner join"] }
+relacionados: [producto-de-relaciones, seleccion, combinacion-natural, combinacion-externa]
+errores:
+  - es: "Olvidar la condición: sale el producto, con todas las parejas."
+    en: "Forgetting the condition: the product comes out, with every pair."

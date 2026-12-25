@@ -1,0 +1,6 @@
+nombre: { es: "Tuplas sin pareja", en: "Tuples without a partner" }
+tipo: regla
+definicion:
+  es: "En una combinación interna, la tupla que no casa con ninguna de la otra relación no sale. Un nulo no casa con nada."
+  en: "In an inner join, a tuple that matches none in the other relation does not come out. A null matches nothing."
+relacionados: [combinacion, combinacion-externa, valor-nulo]

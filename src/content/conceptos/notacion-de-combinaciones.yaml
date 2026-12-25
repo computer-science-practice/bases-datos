@@ -1,0 +1,6 @@
+nombre: { es: "Otra notación de la combinación", en: "Another notation for joins" }
+tipo: regla
+definicion:
+  es: "En algunos libros, R[A = B]S es la combinación con condición y `R * S`, la natural."
+  en: "In some books, R[A = B]S is the join with a condition and `R * S`, the natural one."
+relacionados: [combinacion, combinacion-natural, otras-notaciones]

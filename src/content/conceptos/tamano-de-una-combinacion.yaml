@@ -1,0 +1,6 @@
+nombre: { es: "Cuántas tuplas da una combinación", en: "How many tuples a join gives" }
+tipo: regla
+definicion:
+  es: "Entre 0 y r · s. Al combinar por una clave foránea sin nulos, tantas como tiene la tabla que apunta."
+  en: "Between 0 and r · s. When joining on a foreign key without nulls, as many as the table that points has."
+relacionados: [combinacion, tamano-de-un-resultado]

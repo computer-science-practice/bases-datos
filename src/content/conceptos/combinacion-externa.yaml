@@ -1,0 +1,7 @@
+nombre: { es: "Combinación externa", en: "Outer join" }
+tipo: definicion
+definicion:
+  es: "Conserva también las tuplas sin pareja y pone nulos en las columnas de la otra. ⟕ conserva las de la izquierda, ⟖ las de la derecha y ⟗ las dos."
+  en: "Also keeps the tuples without a partner and puts nulls in the other's columns. ⟕ keeps those on the left, ⟖ those on the right and ⟗ both."
+alias: { es: ["outer join", "externa izquierda", "externa derecha", "externa completa"], en: ["outer join", "left outer join", "right outer join", "full outer join"] }
+relacionados: [tuplas-sin-pareja, combinacion]
