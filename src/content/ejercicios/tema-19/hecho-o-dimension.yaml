@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- almacen-de-datos
+enunciado:
+  es: Un almacén analiza inscripciones por mes, ciudad de la carrera y edad del corredor, y suma importes.
+    ¿Qué va en la tabla de hechos?
+  en: A warehouse analyses entries by month, city of the race and age of the runner, and adds up amounts.
+    What goes in the fact table?
+opciones:
+- texto:
+    es: La ciudad, el mes y la edad, que son por lo que se agrupa
+    en: The city, the month and the age, which are what you group by
+  porque:
+    es: Eso son atributos de las dimensiones.
+    en: Those are attributes of the dimensions.
+- texto:
+    es: Los totales ya sumados por mes, ciudad y edad
+    en: The totals already added up by month, city and age
+  porque:
+    es: No se podrían mirar de otra manera.
+    en: They could not be looked at in any other way.
+- texto:
+    es: El nombre del corredor y el de la carrera en cada fila
+    en: The name of the runner and of the race in each row
+  porque:
+    es: 'Describen: van en las dimensiones.'
+    en: 'They describe: they go in the dimensions.'
+- texto:
+    es: El importe, con claves hacia fecha, carrera y corredor
+    en: The amount, with keys to date, race and runner
+  correcta: true
+  porque:
+    es: Lo que se mide y por dónde enlaza.
+    en: What is measured and where it links.
+pistas:
+- es: ¿Qué se suma y qué describe?
+  en: What is added up and what describes?
+explicacion:
+  es: Los [[almacen-de-datos|hechos]] son filas muy numerosas y estrechas; las dimensiones, pocas y descriptivas.
+  en: '[[almacen-de-datos|Facts]] are very many narrow rows; dimensions, few and descriptive.'

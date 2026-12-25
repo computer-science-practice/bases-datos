@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- esquema-al-escribir-o-al-leer
+enunciado:
+  es: Una base de datos de documentos cambia `club` por una lista `clubes`. Los documentos antiguos no
+    se tocan. ¿Qué tiene que hacer el programa que lee?
+  en: A document database changes `club` to a list `clubs`. The old documents are not touched. What must
+    the program that reads do?
+opciones:
+- texto:
+    es: Entender las dos formas, la antigua y la nueva
+    en: Understand both shapes, the old and the new
+  correcta: true
+  porque:
+    es: Nadie ha convertido lo que había.
+    en: Nobody has converted what was there.
+- texto:
+    es: 'Nada: los documentos antiguos dan un error y se ignoran'
+    en: 'Nothing: the old documents give an error and are ignored'
+  porque:
+    es: Se perderían datos buenos.
+    en: Good data would be lost.
+- texto:
+    es: Ejecutar un `ALTER TABLE` antes de cada lectura
+    en: Run an `ALTER TABLE` before each read
+  porque:
+    es: No hay tablas que cambiar.
+    en: There are no tables to change.
+- texto:
+    es: 'Nada: la base de datos los convierte al leerlos'
+    en: 'Nothing: the database converts them when reading'
+  porque:
+    es: No sabe qué ha cambiado.
+    en: It does not know what has changed.
+pistas:
+- es: ¿Quién comprueba el esquema en este caso?
+  en: Who checks the schema in this case?
+explicacion:
+  es: No tener esquema en la base de datos quiere decir que está [[esquema-al-escribir-o-al-leer|repartido
+    por los programas]].
+  en: Having no schema in the database means that it is [[esquema-al-escribir-o-al-leer|scattered over
+    the programs]].

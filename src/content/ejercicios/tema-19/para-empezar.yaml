@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-la-base-de-datos
+enunciado:
+  es: Un proyecto nuevo, con datos regulares y volumen normal. ¿Con qué conviene empezar?
+  en: A new project, with regular data and normal volume. What is best to start with?
+opciones:
+- texto:
+    es: Con una distribuida, por si crece
+    en: With a distributed one, in case it grows
+  porque:
+    es: Se paga la complicación desde el primer día.
+    en: You pay for the complication from day one.
+- texto:
+    es: Con una de cada familia NoSQL
+    en: With one of each NoSQL family
+  porque:
+    es: Cuatro sistemas que mantener sin necesidad.
+    en: Four systems to maintain without need.
+- texto:
+    es: Con una base de datos relacional
+    en: With a relational database
+  correcta: true
+  porque:
+    es: Cubre casi todo y es fácil de cambiar después.
+    en: It covers almost everything and is easy to change later.
+- texto:
+    es: Con un almacén de datos
+    en: With a data warehouse
+  porque:
+    es: Es para analizar, no para el día a día.
+    en: It is for analysing, not for day to day.
+pistas:
+- es: ¿Hay algún motivo medido para otra cosa?
+  en: Is there any measured reason for something else?
+explicacion:
+  es: Se cambia por un [[elegir-la-base-de-datos|motivo concreto]], no por moda.
+  en: You change for a [[elegir-la-base-de-datos|specific reason]], not because of fashion.

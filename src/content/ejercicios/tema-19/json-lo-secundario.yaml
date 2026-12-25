@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- json-en-una-columna
+enunciado:
+  es: ¿Verdadero o falso? Una columna `jsonb` de PostgreSQL puede guardar documentos con campos distintos
+    en cada fila.
+  en: True or false? A PostgreSQL `jsonb` column can store documents with different fields in each row.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Es su razón de ser.
+  en: It is its reason for being.
+explicacion:
+  es: Por eso sirve para lo [[json-en-una-columna|secundario y cambiante]].
+  en: That is why it works for what is [[json-en-una-columna|secondary and changing]].

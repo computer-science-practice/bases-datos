@@ -42,3 +42,4 @@ la primera vez que pulses "Ejecutar" se descarga.
 
 17. [JDBC: conectar y consultar](tema-17/) · [examen](tema-17/examen/)
 18. [JDBC: parámetros, inyección SQL, errores y transacciones](tema-18/) · [examen](tema-18/examen/)
+19. [Más allá del modelo relacional](tema-19/) · [examen](tema-19/examen/)

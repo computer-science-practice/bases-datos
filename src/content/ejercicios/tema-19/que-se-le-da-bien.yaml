@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- limites-del-modelo-relacional
+enunciado:
+  es: ¿Con qué datos trabaja mejor el modelo relacional?
+  en: Which data does the relational model work best with?
+opciones:
+- texto:
+    es: Mapas con distancias y zonas
+    en: Maps with distances and areas
+  porque:
+    es: Necesitan tipos e índices propios.
+    en: They need types and indexes of their own.
+- texto:
+    es: Muchas filas con las mismas columnas
+    en: Many rows with the same columns
+  correcta: true
+  porque:
+    es: Es justo la forma de una tabla.
+    en: It is exactly the shape of a table.
+- texto:
+    es: Relaciones de un número de niveles desconocido
+    en: Relationships with an unknown number of levels
+  porque:
+    es: Hay que seguirlas con consultas recursivas.
+    en: They must be followed with recursive queries.
+- texto:
+    es: Documentos con campos distintos cada uno
+    en: Documents each with different fields
+  porque:
+    es: Dejarían muchas columnas vacías.
+    en: They would leave many columns empty.
+pistas:
+- es: Piensa en qué es una relación.
+  en: Think of what a relation is.
+explicacion:
+  es: Lo regular, en [[limites-del-modelo-relacional|tablas]].
+  en: What is regular, in [[limites-del-modelo-relacional|tables]].

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- teorema-cap
+enunciado:
+  es: Con la red cortada, ¿entre qué dos cosas hay que elegir, según el teorema CAP?
+  en: With the network cut, which two things must you choose between, according to the CAP theorem?
+opciones:
+- texto:
+    es: Atomicidad y durabilidad
+    en: Atomicity and durability
+  porque:
+    es: Son de ACID.
+    en: They are from ACID.
+- texto:
+    es: Consistencia y disponibilidad
+    en: Consistency and availability
+  correcta: true
+  porque:
+    es: O el último dato seguro, o responder siempre.
+    en: Either the latest data for sure, or always replying.
+- texto:
+    es: Replicar y fragmentar
+    en: Replicating and sharding
+  porque:
+    es: Se suelen hacer las dos.
+    en: Both are usually done.
+- texto:
+    es: Velocidad y precio
+    en: Speed and price
+  porque:
+    es: No habla de eso.
+    en: It is not about that.
+pistas:
+- es: La C y la A.
+  en: The C and the A.
+explicacion:
+  es: 'La P, las particiones de la red, [[teorema-cap|no se elige]]: ocurren.'
+  en: 'The P, network partitions, [[teorema-cap|is not chosen]]: they happen.'

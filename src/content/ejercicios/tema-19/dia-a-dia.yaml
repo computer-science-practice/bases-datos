@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- oltp-y-olap
+enunciado:
+  es: Apuntar a un corredor y cobrarle la inscripción es trabajo…
+  en: Entering a runner and charging for the entry is work of type…
+opciones:
+- texto:
+    es: CAP
+    en: CAP
+  porque:
+    es: Eso es un teorema sobre bases distribuidas.
+    en: That is a theorem about distributed databases.
+- texto:
+    es: OLAP
+    en: OLAP
+  porque:
+    es: Ese es el análisis de muchos datos.
+    en: That is the analysis of a lot of data.
+- texto:
+    es: OLTP
+    en: OLTP
+  correcta: true
+  porque:
+    es: Pocas filas, y se escribe.
+    en: Few rows, and it writes.
+- texto:
+    es: NoSQL
+    en: NoSQL
+  porque:
+    es: No dice cómo se usan los datos, sino qué modelo hay.
+    en: It does not say how data is used, but which model there is.
+pistas:
+- es: ¿Es el día a día o un análisis?
+  en: Is it day to day or an analysis?
+explicacion:
+  es: '[[oltp-y-olap|OLTP]] son muchas operaciones pequeñas; OLAP, pocas y enormes.'
+  en: '[[oltp-y-olap|OLTP]] is many small operations; OLAP, few and huge.'

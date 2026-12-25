@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- json-en-una-columna
+- esquema-al-escribir-o-al-leer
+enunciado:
+  es: 'Un programa guarda `{"desnivell": 450}` en `extras`, con una errata. ¿Qué pasa?'
+  en: 'A program saves `{"climbb": 450}` in `extras`, with a typo. What happens?'
+opciones:
+- texto:
+    es: Se guarda y se añade una columna nueva a la tabla
+    en: It is saved and a new column is added to the table
+  porque:
+    es: La tabla no cambia.
+    en: The table does not change.
+- texto:
+    es: Se corrige solo, porque se parece a otro campo
+    en: It corrects itself, because it resembles another field
+  porque:
+    es: El SGBD no adivina.
+    en: The DBMS does not guess.
+- texto:
+    es: Se guarda, y quien busque `desnivel` recibirá un nulo
+    en: It is saved, and whoever looks for `climb` will get a null
+  correcta: true
+  porque:
+    es: Nadie comprueba los nombres de dentro.
+    en: Nobody checks the names inside.
+- texto:
+    es: El SGBD da un error, porque ese campo no existe
+    en: The DBMS gives an error, because that field does not exist
+  porque:
+    es: Eso pasa con las columnas, no dentro del JSON.
+    en: That happens with columns, not inside the JSON.
+pistas:
+- es: ¿Quién conoce el esquema de lo que hay dentro?
+  en: Who knows the schema of what is inside?
+explicacion:
+  es: Dentro del JSON, el [[esquema-al-escribir-o-al-leer|esquema]] lo supone quien lee.
+  en: Inside the JSON, the [[esquema-al-escribir-o-al-leer|schema]] is assumed by whoever reads.

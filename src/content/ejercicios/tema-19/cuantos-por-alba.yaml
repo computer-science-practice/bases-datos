@@ -1,0 +1,30 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- consultas-recursivas
+enunciado:
+  es: Alba (1) invitó a Bruno (2) y a Diego (4); Bruno, a Carla (3); y Elsa (5), a Fidel (6). ¿Qué da
+    la consulta?
+  en: Alba (1) invited Bruno (2) and Diego (4); Bruno, Carla (3); and Elsa (5), Fidel (6). What does the
+    query give?
+figura:
+  codigo:
+    es: "WITH RECURSIVE cadena AS (\n  SELECT corredor FROM invitacion WHERE invita = 1\n  UNION\n  SELECT\
+      \ i.corredor\n  FROM invitacion AS i\n  JOIN cadena AS c ON i.invita = c.corredor\n)\nSELECT count(*)\
+      \ FROM cadena;\n"
+    en: "WITH RECURSIVE chain AS (\n  SELECT runner FROM invitation WHERE invited_by = 1\n  UNION\n  SELECT\
+      \ i.runner\n  FROM invitation AS i\n  JOIN chain AS c ON i.invited_by = c.runner\n)\nSELECT count(*)\
+      \ FROM chain;"
+respuestas:
+  es:
+  - '3'
+  en:
+  - '3'
+pistas:
+- es: Primero los directos; después, los invitados de esos.
+  en: First the direct ones; then those invited by them.
+explicacion:
+  es: Salen 2 y 4; después, por Bruno, el 3; y ya no sale nadie más. Es una [[consultas-recursivas|consulta
+    recursiva]].
+  en: 2 and 4 come out; then, through Bruno, 3; and nobody else comes out. It is a [[consultas-recursivas|recursive
+    query]].

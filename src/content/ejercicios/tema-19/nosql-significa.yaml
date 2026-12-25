@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- nosql
+enunciado:
+  es: ¿Qué tienen en común las bases de datos NoSQL?
+  en: What do NoSQL databases have in common?
+opciones:
+- texto:
+    es: Que solo funcionan en un servidor
+    en: That they only work on one server
+  porque:
+    es: Muchas nacieron para lo contrario.
+    en: Many were born for the opposite.
+- texto:
+    es: Que no usan el modelo relacional
+    en: That they do not use the relational model
+  correcta: true
+  porque:
+    es: Por lo demás, son muy distintas entre sí.
+    en: Otherwise, they are very different from each other.
+- texto:
+    es: Que no tienen ningún lenguaje de consulta
+    en: That they have no query language
+  porque:
+    es: Muchas tienen uno propio.
+    en: Many have one of their own.
+- texto:
+    es: Que todas guardan documentos JSON
+    en: That they all store JSON documents
+  porque:
+    es: Eso es solo una de las familias.
+    en: That is only one of the families.
+pistas:
+- es: '"No solo SQL".'
+  en: '"Not only SQL".'
+explicacion:
+  es: '[[nosql|NoSQL]] es un nombre para lo que no es relacional, y hay [[familias-nosql|cuatro familias]].'
+  en: '[[nosql|NoSQL]] is a name for what is not relational, and there are [[familias-nosql|four families]].'

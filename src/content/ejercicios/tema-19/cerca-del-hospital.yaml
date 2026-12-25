@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- datos-geograficos
+enunciado:
+  es: '"Carreras que pasan a menos de 1 km de un hospital". ¿Por qué no basta un índice normal sobre la
+    latitud?'
+  en: '"Races that pass within 1 km of a hospital". Why is an ordinary index on latitude not enough?'
+opciones:
+- texto:
+    es: Los hospitales están en otra tabla
+    en: The hospitals are in another table
+  porque:
+    es: Eso se combina sin problema.
+    en: That is joined without trouble.
+- texto:
+    es: Los índices no funcionan con números con decimales
+    en: Indexes do not work with decimal numbers
+  porque:
+    es: Funcionan.
+    en: They do.
+- texto:
+    es: Una base de datos relacional no puede guardar coordenadas
+    en: A relational database cannot store coordinates
+  porque:
+    es: Puede guardarlas como números; lo difícil es buscar.
+    en: It can store them as numbers; the hard part is searching.
+- texto:
+    es: La cercanía depende de las dos coordenadas a la vez
+    en: Closeness depends on both coordinates at once
+  correcta: true
+  porque:
+    es: Dos puntos con la misma latitud pueden estar lejísimos.
+    en: Two points with the same latitude can be very far apart.
+pistas:
+- es: Piensa en ordenar puntos de menor a mayor.
+  en: Think of sorting points from lowest to highest.
+explicacion:
+  es: Por eso las bases de datos [[datos-geograficos|geográficas]] tienen índices propios.
+  en: That is why [[datos-geograficos|geographic]] databases have indexes of their own.

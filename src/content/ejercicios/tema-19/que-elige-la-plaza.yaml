@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- teorema-cap
+enunciado:
+  es: Dos centros tienen copias de las inscripciones y se corta la red entre ellos. Queda una plaza. Si
+    los dos siguen aceptando inscripciones, ¿qué han elegido y qué puede pasar?
+  en: Two centres have copies of the entries and the network between them is cut. One place is left. If
+    both go on accepting entries, what have they chosen and what can happen?
+opciones:
+- texto:
+    es: Disponibilidad, y puede venderse dos veces la última plaza
+    en: Availability, and the last place may be sold twice
+  correcta: true
+  porque:
+    es: Cada uno decide sin ver al otro.
+    en: Each decides without seeing the other.
+- texto:
+    es: Consistencia, y uno de los dos dará un error
+    en: Consistency, and one of the two will give an error
+  porque:
+    es: Entonces uno dejaría de aceptar.
+    en: Then one would stop accepting.
+- texto:
+    es: Disponibilidad, y no hay riesgo si usan transacciones
+    en: Availability, and there is no risk if they use transactions
+  porque:
+    es: Las transacciones de un centro no ven las del otro.
+    en: One centre's transactions do not see the other's.
+- texto:
+    es: Las dos cosas, porque los dos responden y los datos son iguales
+    en: Both, because both reply and the data is the same
+  porque:
+    es: Dejan de ser iguales en cuanto uno escribe.
+    en: It stops being the same as soon as one writes.
+pistas:
+- es: ¿Se puede estar seguro del último dato sin hablar con el otro?
+  en: Can you be sure of the latest data without talking to the other?
+explicacion:
+  es: 'El [[teorema-cap|teorema CAP]] obliga a decidir qué se prefiere en cada caso: vender de más o dejar
+    de vender.'
+  en: 'The [[teorema-cap|CAP theorem]] forces you to decide what is preferred in each case: overselling
+    or ceasing to sell.'

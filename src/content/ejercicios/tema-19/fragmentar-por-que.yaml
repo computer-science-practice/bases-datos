@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- base-de-datos-distribuida
+enunciado:
+  es: 'Las inscripciones se fragmentan **por carrera**: cada servidor guarda enteras las de unas cuantas.
+    ¿Qué consulta tiene que preguntar a todos?'
+  en: 'The entries are sharded **by race**: each server holds all those of a few races. Which query has
+    to ask every server?'
+opciones:
+- texto:
+    es: Comprobar si Alba está en la nocturna
+    en: Checking whether Alba is in the night race
+  porque:
+    es: Se conoce la carrera, así que se sabe a cuál ir.
+    en: The race is known, so you know which one to go to.
+- texto:
+    es: El siguiente dorsal de la nocturna
+    en: The next bib of the night race
+  porque:
+    es: Solo mira esa carrera.
+    en: It only looks at that race.
+- texto:
+    es: Los inscritos de la nocturna
+    en: The people entered in the night race
+  porque:
+    es: Están todos en el mismo.
+    en: They are all on the same one.
+- texto:
+    es: Todas las inscripciones de Alba
+    en: All of Alba's entries
+  correcta: true
+  porque:
+    es: Sus carreras pueden estar en cualquier servidor.
+    en: Alba's races may be on any server.
+pistas:
+- es: ¿Cuál no dice de qué carrera habla?
+  en: Which one does not say which race it is about?
+explicacion:
+  es: Al [[base-de-datos-distribuida|fragmentar]] se elige qué consultas irán rápido.
+  en: When [[base-de-datos-distribuida|sharding]] you choose which queries will be fast.

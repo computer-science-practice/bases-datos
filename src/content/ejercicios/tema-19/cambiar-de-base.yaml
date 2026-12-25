@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-la-base-de-datos
+enunciado:
+  es: Una web con 20 000 corredores va lenta. Alguien propone pasarla a una base de datos distribuida.
+    ¿Qué harías primero?
+  en: A website with 20 000 runners is slow. Someone proposes moving it to a distributed database. What
+    would you do first?
+opciones:
+- texto:
+    es: Guardar las inscripciones dentro de un solo documento
+    en: Store the entries inside a single document
+  porque:
+    es: No se sabe aún qué va lento.
+    en: It is not yet known what is slow.
+- texto:
+    es: Medir qué consultas son lentas y arreglarlas
+    en: Measure which queries are slow and fix them
+  correcta: true
+  porque:
+    es: Con ese volumen, casi seguro que falta un índice o sobra un bucle.
+    en: With that volume, an index is almost surely missing or a loop is superfluous.
+- texto:
+    es: Quitar las claves foráneas para ganar velocidad
+    en: Remove the foreign keys to gain speed
+  porque:
+    es: Se pierden garantías y rara vez es la causa.
+    en: Guarantees are lost and it is seldom the cause.
+- texto:
+    es: Pasarla, porque el modelo relacional no aguanta más
+    en: Move it, because the relational model can take no more
+  porque:
+    es: 20 000 filas son muy pocas.
+    en: 20 000 rows is very few.
+pistas:
+- es: '"Un motivo concreto y medido".'
+  en: '"A specific, measured reason".'
+explicacion:
+  es: Antes de cambiar de [[elegir-la-base-de-datos|base de datos]], hay que saber qué falla en la que
+    tienes.
+  en: Before changing [[elegir-la-base-de-datos|database]], you must know what is failing in the one you
+    have.

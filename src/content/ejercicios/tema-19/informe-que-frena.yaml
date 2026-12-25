@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- almacen-de-datos
+- oltp-y-olap
+enunciado:
+  es: Cada mañana, un informe de diez años de datos frena las inscripciones de la web. ¿Cuál es el arreglo
+    de fondo?
+  en: Every morning, a report on ten years of data slows down the website's entries. What is the underlying
+    fix?
+opciones:
+- texto:
+    es: Pasar las inscripciones a un documento JSON
+    en: Moving the entries to a JSON document
+  porque:
+    es: No quita el trabajo del informe.
+    en: It does not remove the report's work.
+- texto:
+    es: Subir el nivel de aislamiento del informe a `SERIALIZABLE`
+    en: Raising the report's isolation level to `SERIALIZABLE`
+  porque:
+    es: Tendría más trabajo, no menos.
+    en: It would have more work, not less.
+- texto:
+    es: Llevar los datos a un almacén aparte y hacer allí el informe
+    en: Taking the data to a separate warehouse and making the report there
+  correcta: true
+  porque:
+    es: Cada uso, en su sitio.
+    en: Each use, in its place.
+- texto:
+    es: Borrar los datos de más de un año
+    en: Deleting data over a year old
+  porque:
+    es: El informe los necesita.
+    en: The report needs them.
+pistas:
+- es: Son dos maneras distintas de usar los datos.
+  en: They are two different ways of using the data.
+explicacion:
+  es: Mezclar [[oltp-y-olap|OLTP y OLAP]] en un servidor hace que se estorben; para eso está el [[almacen-de-datos|almacén]].
+  en: Mixing [[oltp-y-olap|OLTP and OLAP]] in one server makes them get in each other's way; that is what
+    the [[almacen-de-datos|warehouse]] is for.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- base-de-datos-distribuida
+enunciado:
+  es: Tener los mismos datos en tres servidores para seguir funcionando si cae uno se llama…
+  en: Having the same data on three servers to go on working if one goes down is called…
+opciones:
+- texto:
+    es: Bloquear
+    en: Locking
+  porque:
+    es: Eso es para que no se estorben las transacciones.
+    en: That is so that transactions do not get in each other's way.
+- texto:
+    es: Fragmentar
+    en: Sharding
+  porque:
+    es: 'Eso es repartir: cada uno tiene una parte.'
+    en: 'That is splitting: each has a part.'
+- texto:
+    es: Replicar
+    en: Replicating
+  correcta: true
+  porque:
+    es: Son copias iguales.
+    en: They are identical copies.
+- texto:
+    es: Normalizar
+    en: Normalising
+  porque:
+    es: Eso es diseñar tablas sin repetir datos.
+    en: That is designing tables without repeating data.
+pistas:
+- es: Copias o trozos.
+  en: Copies or pieces.
+explicacion:
+  es: '[[base-de-datos-distribuida|Replicar]] protege de las caídas; fragmentar sirve para que quepa más.'
+  en: '[[base-de-datos-distribuida|Replicating]] protects against servers going down; sharding is for
+    fitting more.'

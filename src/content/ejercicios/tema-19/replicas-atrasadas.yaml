@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- consistencia-final
+- base-de-datos-distribuida
+enunciado:
+  es: Una web escribe en un servidor y lee de una copia que va unos segundos por detrás. Alguien se apunta,
+    recarga la página y no se ve en la lista. ¿Qué ha pasado?
+  en: A website writes to one server and reads from a copy that is a few seconds behind. Someone enters,
+    reloads the page and is not on the list. What has happened?
+opciones:
+- texto:
+    es: Ha leído de una copia a la que aún no ha llegado el cambio
+    en: It read from a copy the change has not yet reached
+  correcta: true
+  porque:
+    es: Es el precio de la consistencia final.
+    en: It is the price of eventual consistency.
+- texto:
+    es: La transacción no se ha confirmado todavía
+    en: The transaction has not been committed yet
+  porque:
+    es: Está confirmada en el primer servidor.
+    en: It is committed on the first server.
+- texto:
+    es: Los datos están fragmentados y falta un trozo
+    en: The data is sharded and a piece is missing
+  porque:
+    es: Es una copia completa, pero atrasada.
+    en: It is a full copy, but behind.
+- texto:
+    es: La inscripción se ha perdido por una actualización perdida
+    en: The entry has been lost through a lost update
+  porque:
+    es: Está guardada; solo falta que llegue.
+    en: It is saved; it just has not arrived.
+pistas:
+- es: Escribe en un sitio y lee en otro.
+  en: It writes in one place and reads in another.
+explicacion:
+  es: Un arreglo común es leer del servidor principal justo después de escribir. Es [[consistencia-final|consistencia
+    final]] en la vida real.
+  en: A common fix is to read from the main server just after writing. It is [[consistencia-final|eventual
+    consistency]] in real life.

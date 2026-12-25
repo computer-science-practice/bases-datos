@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- teorema-cap
+enunciado:
+  es: Un servidor cumple todas sus restricciones, pero su copia va atrasada. ¿Qué consistencia se cumple
+    y cuál no?
+  en: A server meets all its constraints, but its copy is behind. Which consistency is met and which is
+    not?
+opciones:
+- texto:
+    es: Se cumple la de CAP y no la de ACID
+    en: That of CAP is met and that of ACID is not
+  porque:
+    es: La copia no da el último dato.
+    en: The copy does not give the latest data.
+- texto:
+    es: Se cumplen las dos, porque son la misma
+    en: Both are met, because they are the same
+  porque:
+    es: Comparten nombre, no significado.
+    en: They share a name, not a meaning.
+- texto:
+    es: Se cumple la de ACID y no la de CAP
+    en: That of ACID is met and that of CAP is not
+  correcta: true
+  porque:
+    es: Una habla de las reglas; la otra, de que las copias coincidan.
+    en: One is about the rules; the other, about the copies matching.
+- texto:
+    es: No se cumple ninguna, porque los datos son antiguos
+    en: Neither is met, because the data is old
+  porque:
+    es: Unos datos antiguos pueden cumplir todas las reglas.
+    en: Old data can meet all the rules.
+pistas:
+- es: La C de cada sigla quiere decir una cosa.
+  en: The C in each acronym means something different.
+explicacion:
+  es: Es una confusión muy común con el [[teorema-cap|teorema CAP]].
+  en: It is a very common confusion with the [[teorema-cap|CAP theorem]].

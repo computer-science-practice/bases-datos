@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- modelo-objeto-relacional
+enunciado:
+  es: ¿Por qué las bases de datos objeto-relacionales han tenido más éxito que las orientadas a objetos
+    puras?
+  en: Why have object-relational databases been more successful than pure object-oriented ones?
+opciones:
+- texto:
+    es: Solo admiten un usuario a la vez y son más sencillas
+    en: They only allow one user at a time and are simpler
+  porque:
+    es: Son SGBD completos.
+    en: They are complete DBMSs.
+- texto:
+    es: No necesitan un esquema ni tipos de datos
+    en: They need no schema and no data types
+  porque:
+    es: Tienen esquema, con tipos más ricos.
+    en: They have a schema, with richer types.
+- texto:
+    es: Guardan los objetos exactamente igual que en el programa
+    en: They store the objects exactly as in the program
+  porque:
+    es: Eso lo hacían las puras.
+    en: That is what the pure ones did.
+- texto:
+    es: Amplían las tablas sin renunciar a SQL ni a lo que ya había
+    en: They extend tables without giving up SQL or what was already there
+  correcta: true
+  porque:
+    es: No obligan a empezar de cero.
+    en: They do not force you to start from scratch.
+pistas:
+- es: ¿Qué hacer con todo lo que ya estaba en tablas?
+  en: What to do with everything that was already in tables?
+explicacion:
+  es: 'El [[modelo-objeto-relacional|modelo objeto-relacional]] es un paso intermedio: más tipos dentro
+    del mundo relacional.'
+  en: 'The [[modelo-objeto-relacional|object-relational model]] is a middle step: more types within the
+    relational world.'

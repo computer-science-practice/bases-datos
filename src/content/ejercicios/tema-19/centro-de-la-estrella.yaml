@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- almacen-de-datos
+enunciado:
+  es: En un almacén de datos con forma de estrella, ¿qué hay en el centro?
+  en: In a star-shaped data warehouse, what is in the centre?
+opciones:
+- texto:
+    es: 'Una dimensión: por dónde se mira'
+    en: 'A dimension: how it is looked at'
+  porque:
+    es: Las dimensiones van alrededor.
+    en: The dimensions go around it.
+- texto:
+    es: 'La tabla de hechos: lo que se mide'
+    en: 'The fact table: what is measured'
+  correcta: true
+  porque:
+    es: Inscripciones, ventas, importes.
+    en: Entries, sales, amounts.
+- texto:
+    es: La copia de seguridad de los datos
+    en: The backup of the data
+  porque:
+    es: No tiene que ver con la forma.
+    en: It has nothing to do with the shape.
+- texto:
+    es: La tabla de usuarios del almacén
+    en: The table of the warehouse's users
+  porque:
+    es: No forma parte de la estrella.
+    en: It is not part of the star.
+pistas:
+- es: Alrededor están la fecha, la carrera y el corredor.
+  en: Around it are the date, the race and the runner.
+explicacion:
+  es: '[[almacen-de-datos|Hechos]] en el centro y dimensiones alrededor.'
+  en: '[[almacen-de-datos|Facts]] in the centre and dimensions around.'

@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- duplicar-para-leer-rapido
+enunciado:
+  es: En una base de datos de documentos, cada carrera lleva dentro el nombre y el club de sus inscritos.
+    Bruno ha corrido 40 carreras y cambia de club. ¿Cuántos documentos hay que cambiar para que todos
+    digan el club nuevo?
+  en: In a document database, each race holds the name and club of its runners. Bruno has run 40 races
+    and changes club. How many documents must be changed for all of them to give the new club?
+respuestas:
+  es:
+  - '40'
+  en:
+  - '40'
+pistas:
+- es: ¿Dónde está escrito su club?
+  en: Where is the club written?
+explicacion:
+  es: El dato está repetido en cada carrera. Se lee muy rápido, pero [[duplicar-para-leer-rapido|cambiarlo
+    cuesta]]. En un modelo relacional sería una fila.
+  en: The data is repeated in each race. It is read very fast, but [[duplicar-para-leer-rapido|changing
+    it is costly]]. In a relational model it would be one row.

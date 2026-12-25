@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- elegir-la-base-de-datos
+- familias-nosql
+enunciado:
+  es: 'Una red social de corredores necesita: a) cobros de inscripciones, b) "gente que quizá conozcas",
+    c) la posición por GPS de 50 000 corredores cada segundo. ¿Qué reparto tiene más sentido?'
+  en: 'A social network for runners needs: a) entry payments, b) "people you may know", c) the GPS position
+    of 50 000 runners every second. Which split makes the most sense?'
+opciones:
+- texto:
+    es: a) relacional, b) grafos, c) columnas anchas
+    en: a) relational, b) graphs, c) wide columns
+  correcta: true
+  porque:
+    es: Garantías, niveles de relación y mucha escritura.
+    en: Guarantees, levels of relationship and a lot of writing.
+- texto:
+    es: a) columnas anchas, b) documentos, c) relacional
+    en: a) wide columns, b) documents, c) relational
+  porque:
+    es: Las posiciones por segundo son demasiadas escrituras para eso.
+    en: Positions per second are too many writes for that.
+- texto:
+    es: a) grafos, b) clave-valor, c) documentos
+    en: a) graphs, b) key-value, c) documents
+  porque:
+    es: Clave-valor no sabe recorrer relaciones.
+    en: Key-value cannot go through relationships.
+- texto:
+    es: a) clave-valor, b) relacional, c) grafos
+    en: a) key-value, b) relational, c) graphs
+  porque:
+    es: Los cobros necesitan transacciones y reglas.
+    en: Payments need transactions and rules.
+pistas:
+- es: ¿Qué es lo más importante en cada caso?
+  en: What matters most in each case?
+explicacion:
+  es: Se elige por lo que se [[elegir-la-base-de-datos|pide a los datos]]. Y cada sistema de más hay que
+    mantenerlo.
+  en: You choose by what is [[elegir-la-base-de-datos|asked of the data]]. And each extra system has to
+    be maintained.

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- familias-nosql
+enunciado:
+  es: Una web quiere guardar, por cada visitante, su sesión, y solo la busca por su identificador. ¿Qué
+    familia encaja mejor?
+  en: A website wants to store each visitor's session, and only looks it up by its identifier. Which family
+    fits best?
+opciones:
+- texto:
+    es: Grafos
+    en: Graphs
+  porque:
+    es: No hay relaciones que recorrer.
+    en: There are no relationships to go through.
+- texto:
+    es: Clave-valor
+    en: Key-value
+  correcta: true
+  porque:
+    es: Una clave, un valor, muy rápido.
+    en: A key, a value, very fast.
+- texto:
+    es: Documentos
+    en: Documents
+  porque:
+    es: Serviría, pero no hace falta buscar por los campos.
+    en: It would work, but there is no need to search by the fields.
+- texto:
+    es: Columnas anchas
+    en: Wide columns
+  porque:
+    es: Se piensa para escribir muchísimo, no para esto.
+    en: It is meant for writing a huge amount, not for this.
+pistas:
+- es: Se busca solo de una manera.
+  en: It is searched in only one way.
+explicacion:
+  es: Es el uso típico de [[familias-nosql|clave-valor]].
+  en: It is the typical use of [[familias-nosql|key-value]].

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- guardar-por-columnas
+enunciado:
+  es: Una tabla tiene 50 columnas y 100 millones de filas. ¿Por qué `SELECT sum(precio)` es mucho más
+    rápido si se guarda por columnas?
+  en: A table has 50 columns and 100 million rows. Why is `SELECT sum(price)` much faster if it is stored
+    by columns?
+opciones:
+- texto:
+    es: La suma ya está hecha y guardada en la cabecera
+    en: The sum is already done and stored in the header
+  porque:
+    es: Hay que calcularla igual.
+    en: It has to be calculated anyway.
+- texto:
+    es: La tabla cabe en memoria aunque sea más grande
+    en: The table fits in memory even if it is larger
+  porque:
+    es: No tiene por qué.
+    en: Not necessarily.
+- texto:
+    es: Por columnas se guardan menos filas de la tabla
+    en: Fewer rows of the table are stored by columns
+  porque:
+    es: Se guardan las mismas.
+    en: The same ones are stored.
+- texto:
+    es: Solo hay que leer los precios, no las otras 49 columnas
+    en: Only the prices have to be read, not the other 49 columns
+  correcta: true
+  porque:
+    es: Por filas se leería todo.
+    en: By rows, everything would be read.
+pistas:
+- es: ¿Cuánto hay que traer del disco?
+  en: How much must be brought from the disk?
+explicacion:
+  es: El [[guardar-por-columnas|almacenamiento por columnas]] brilla al analizar y sufre al insertar filas
+    sueltas.
+  en: '[[guardar-por-columnas|Column storage]] shines when analysing and suffers when inserting single
+    rows.'

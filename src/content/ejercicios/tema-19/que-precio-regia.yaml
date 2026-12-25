@@ -1,0 +1,48 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- datos-temporales
+enunciado:
+  es: '¿Qué devuelve la consulta?
+
+
+    | carrera | precio | desde | hasta |
+
+    |---|---|---|---|
+
+    | NOC | 6 | 2026-01-01 | 2026-04-01 |
+
+    | NOC | 8 | 2026-04-01 | 2026-06-01 |
+
+    | NOC | 11 | 2026-06-01 | 2026-06-20 |'
+  en: 'What does the query return?
+
+
+    | race | price | valid_from | valid_to |
+
+    |---|---|---|---|
+
+    | NOC | 6 | 2026-01-01 | 2026-04-01 |
+
+    | NOC | 8 | 2026-04-01 | 2026-06-01 |
+
+    | NOC | 11 | 2026-06-01 | 2026-06-20 |'
+figura:
+  codigo:
+    es: "SELECT precio\nFROM precio_vigente\nWHERE carrera = 'NOC'\n  AND desde <= '2026-04-01' AND '2026-04-01'\
+      \ < hasta;\n"
+    en: "SELECT price\nFROM price_in_force\nWHERE race = 'NOC'\n  AND valid_from <= '2026-04-01' AND '2026-04-01'\
+      \ < valid_to;"
+respuestas:
+  es:
+  - '8'
+  en:
+  - '8'
+pistas:
+- es: El 1 de abril, ¿es del primer periodo o del segundo?
+  en: Does 1 April belong to the first period or the second?
+explicacion:
+  es: '`desde` cuenta y `hasta`, no: el 1 de abril ya rige el segundo precio. Así los [[datos-temporales|periodos]]
+    se tocan sin solaparse.'
+  en: '`valid_from` counts and `valid_to` does not: on 1 April the second price is already in force. That
+    way the [[datos-temporales|periods]] touch without overlapping.'

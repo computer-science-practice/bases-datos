@@ -1,0 +1,34 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- json-en-una-columna
+enunciado:
+  es: La columna `extras`, de tipo `jsonb`, empieza vacía en las cuatro carreras. ¿Qué da la última consulta?
+  en: The column `extras`, of type `jsonb`, starts empty in the four races. What does the last query give?
+figura:
+  codigo:
+    es: 'UPDATE carrera SET extras = ''{"medalla": true}'' WHERE codigo IN (''PUE'', ''PIN'');
+
+      UPDATE carrera SET extras = ''{"medalla": false, "desnivel": 900}'' WHERE codigo = ''LAG'';
+
+      SELECT count(*) FROM carrera WHERE extras @> ''{"medalla": true}'';
+
+      '
+    en: 'UPDATE race SET extras = ''{"medal": true}'' WHERE code IN (''PUE'', ''PIN'');
+
+      UPDATE race SET extras = ''{"medal": false, "climb": 900}'' WHERE code = ''LAG'';
+
+      SELECT count(*) FROM race WHERE extras @> ''{"medal": true}'';'
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: '`@>` pregunta si contiene ese trozo.'
+  en: '`@>` asks whether it contains that piece.'
+explicacion:
+  es: '`PUE` y `PIN` lo contienen. `LAG` tiene otro valor y `NOC`, un nulo. Es una [[json-en-una-columna|columna
+    jsonb]].'
+  en: '`PUE` and `PIN` contain it. `LAG` has another value and `NOC`, a null. It is a [[json-en-una-columna|jsonb
+    column]].'

@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- consultas-recursivas
+enunciado:
+  es: Por un error, Carla figura como quien invitó a Alba, y Alba había invitado a Carla. ¿Por qué la
+    consulta recursiva del tema termina igualmente?
+  en: By mistake, Carla appears as having invited Alba, and Alba had invited Carla. Why does the topic's
+    recursive query end anyway?
+opciones:
+- texto:
+    es: Una tabla no puede tener dos filas que se apunten entre sí
+    en: A table cannot have two rows pointing at each other
+  porque:
+    es: Nada lo impide aquí.
+    en: Nothing prevents it here.
+- texto:
+    es: PostgreSQL corta toda consulta recursiva a los diez niveles
+    en: PostgreSQL cuts every recursive query at ten levels
+  porque:
+    es: No hay ese límite.
+    en: There is no such limit.
+- texto:
+    es: La consulta solo recorre dos niveles, el directo y el siguiente
+    en: The query only goes through two levels, the direct one and the next
+  porque:
+    es: Sigue mientras salga alguien nuevo.
+    en: It goes on while someone new comes out.
+- texto:
+    es: '`UNION` quita las filas repetidas, y llega un momento en que no sale nada nuevo'
+    en: '`UNION` removes repeated rows, and there comes a moment when nothing new comes out'
+  correcta: true
+  porque:
+    es: Con `UNION ALL` daría vueltas sin fin.
+    en: With `UNION ALL` it would go round endlessly.
+pistas:
+- es: ¿Qué hace `UNION` y no hace `UNION ALL`?
+  en: What does `UNION` do that `UNION ALL` does not?
+explicacion:
+  es: La [[consultas-recursivas|recursión]] acaba cuando una vuelta no aporta filas nuevas.
+  en: '[[consultas-recursivas|Recursion]] ends when a turn brings no new rows.'

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- familias-nosql
+enunciado:
+  es: '"Amigos de amigos de mis amigos". ¿Qué familia NoSQL está hecha para esa consulta?'
+  en: '"Friends of friends of my friends". Which NoSQL family is made for that query?'
+opciones:
+- texto:
+    es: Documentos
+    en: Documents
+  porque:
+    es: Habría que ir documento a documento.
+    en: You would have to go document by document.
+- texto:
+    es: Clave-valor
+    en: Key-value
+  porque:
+    es: No sabe qué hay dentro de los valores.
+    en: It does not know what is inside the values.
+- texto:
+    es: Grafos
+    en: Graphs
+  correcta: true
+  porque:
+    es: Recorrer relaciones es su trabajo.
+    en: Going through relationships is its job.
+- texto:
+    es: Columnas anchas
+    en: Wide columns
+  porque:
+    es: Solo busca bien por la clave.
+    en: It only searches well by the key.
+pistas:
+- es: Nodos y relaciones.
+  en: Nodes and relationships.
+explicacion:
+  es: Con muchos niveles, una base de datos de [[familias-nosql|grafos]] evita combinar tablas una y otra
+    vez.
+  en: With many levels, a [[familias-nosql|graph]] database avoids joining tables over and over.

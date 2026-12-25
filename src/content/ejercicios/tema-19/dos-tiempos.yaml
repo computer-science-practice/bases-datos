@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- datos-temporales
+enunciado:
+  es: 'El 10 de mayo alguien corrige un precio mal apuntado: desde el 1 de abril costaba 8 € y no 9 €.
+    ¿Qué tiempo es el 1 de abril y cuál el 10 de mayo?'
+  en: 'On 10 May someone corrects a wrongly recorded price: since 1 April it had cost €8 and not €9. Which
+    time is 1 April and which is 10 May?'
+opciones:
+- texto:
+    es: Los dos son tiempo válido
+    en: Both are valid time
+  porque:
+    es: El 10 de mayo no cambió el precio real.
+    en: On 10 May the real price did not change.
+- texto:
+    es: Tiempo válido y tiempo de transacción
+    en: Valid time and transaction time
+  correcta: true
+  porque:
+    es: Cuándo fue cierto y cuándo lo supo la base de datos.
+    en: When it was true and when the database knew it.
+- texto:
+    es: Los dos son tiempo de transacción
+    en: Both are transaction time
+  porque:
+    es: El 1 de abril no se tocó la base de datos.
+    en: On 1 April the database was not touched.
+- texto:
+    es: Tiempo de transacción y tiempo válido
+    en: Transaction time and valid time
+  porque:
+    es: Es al revés.
+    en: It is the other way round.
+pistas:
+- es: ¿Qué pasó en la realidad y qué en la base de datos?
+  en: What happened in reality and what in the database?
+explicacion:
+  es: Guardar los [[datos-temporales|dos tiempos]] permite responder también "¿qué creíamos en abril?".
+  en: Storing [[datos-temporales|both times]] also lets you answer "what did we believe in April?".

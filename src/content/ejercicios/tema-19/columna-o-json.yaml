@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- json-en-una-columna
+enunciado:
+  es: ¿Cuál de estos datos de una carrera pondrías en el JSON y no en una columna?
+  en: Which of these pieces of data about a race would you put in the JSON and not in a column?
+opciones:
+- texto:
+    es: El día, por el que se ordena la portada
+    en: The day, by which the front page is sorted
+  porque:
+    es: Se consulta en cada visita.
+    en: It is queried on every visit.
+- texto:
+    es: El club que la organiza, que está en otra tabla
+    en: The club that organises it, which is in another table
+  porque:
+    es: Perdería la clave foránea.
+    en: It would lose the foreign key.
+- texto:
+    es: El material que pide cada una, que es distinto en todas
+    en: The equipment each one asks for, which is different in all of them
+  correcta: true
+  porque:
+    es: Forma variable y poco consultado.
+    en: Variable shape and seldom queried.
+- texto:
+    es: El precio, que se suma en los informes
+    en: The price, which is added up in reports
+  porque:
+    es: Se usa siempre y tiene tipo y reglas.
+    en: It is always used and has a type and rules.
+pistas:
+- es: Secundario y de forma variable.
+  en: Secondary and of variable shape.
+explicacion:
+  es: Lo que tiene [[json-en-una-columna|reglas o se consulta mucho]] merece su columna.
+  en: What has [[json-en-una-columna|rules or is queried a lot]] deserves its own column.
