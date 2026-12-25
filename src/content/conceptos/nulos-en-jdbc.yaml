@@ -1,0 +1,6 @@
+nombre: { es: "Nulos en JDBC", en: "Nulls in JDBC" }
+tipo: regla
+definicion:
+  es: "`getInt` devuelve 0 si la columna es nula. Se distingue con `getObject(…, Integer.class)` o con `wasNull()`."
+  en: "`getInt` returns 0 if the column is null. It is told apart with `getObject(…, Integer.class)` or with `wasNull()`."
+relacionados: [leer-columnas, valor-nulo]

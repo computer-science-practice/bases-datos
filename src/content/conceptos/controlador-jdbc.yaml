@@ -1,0 +1,7 @@
+nombre: { es: "Controlador", en: "Driver" }
+tipo: definicion
+definicion:
+  es: "Biblioteca de cada SGBD que implementa las interfaces de JDBC."
+  en: "Each DBMS's library that implements the JDBC interfaces."
+alias: { es: ["driver"], en: ["JDBC driver"] }
+relacionados: [jdbc, url-de-conexion]

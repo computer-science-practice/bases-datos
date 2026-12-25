@@ -1,0 +1,6 @@
+nombre: { es: "URL de conexión", en: "Connection URL" }
+tipo: definicion
+definicion:
+  es: "Dirección con el controlador, el servidor, el puerto y la base de datos: `jdbc:postgresql://localhost:5432/carreras`."
+  en: "Address with the driver, the server, the port and the database: `jdbc:postgresql://localhost:5432/races`."
+relacionados: [abrir-una-conexion, controlador-jdbc]

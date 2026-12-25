@@ -38,6 +38,6 @@ A full explanation of each topic in the subject.
 
 ## From a program and beyond
 
-17. JDBC: connecting and querying
+17. [JDBC: connecting and querying](tema-17/)
 18. JDBC: parameters, SQL injection, errors and transactions
 19. Beyond the relational model

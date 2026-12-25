@@ -1,0 +1,6 @@
+nombre: { es: "Abrir una conexión", en: "Opening a connection" }
+tipo: metodo
+definicion:
+  es: "`DriverManager.getConnection(url, usuario, clave)` devuelve una `Connection`."
+  en: "`DriverManager.getConnection(url, user, password)` returns a `Connection`."
+relacionados: [url-de-conexion, cerrar-los-recursos, claves-fuera-del-codigo]

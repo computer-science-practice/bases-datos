@@ -1,0 +1,211 @@
+---
+title: 'Tema 17. JDBC: conectar y consultar'
+description: 'Cómo habla un programa de Java con la base de datos: controlador, conexión, consultas, recorrido de resultados y nulos.'
+sidebar:
+  label: '17. JDBC: conectar y consultar'
+  order: 17
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Quien se apunta a una carrera no escribe SQL: pulsa un botón. Detrás hay un programa que abre una conexión con el SGBD, le manda la instrucción, recoge las filas y las convierte en algo que se puede enseñar.
+
+En Java, eso se hace con JDBC. Las ideas valen para cualquier lenguaje. Este tema necesita saber Java: clases, métodos y excepciones, que se explican en [Diseño y Programación Orientada a Objetos](https://computer-science-practice.github.io/programacion-orientada-objetos/).
+
+## Las piezas
+
+<Explica concepto="jdbc">
+
+**JDBC** es la parte de la biblioteca de Java para usar bases de datos relacionales. Está en el paquete `java.sql` y casi todo en ella son **interfaces**: dicen qué se puede hacer, no cómo.
+
+</Explica>
+
+<Explica concepto="controlador-jdbc">
+
+El cómo lo pone el **controlador** (en inglés, *driver*) de cada SGBD: un archivo `.jar` que implementa esas interfaces y conoce el idioma de ese servidor. El de PostgreSQL se añade al proyecto como cualquier otra biblioteca.
+
+Gracias a eso, el programa es casi el mismo con PostgreSQL, MySQL u Oracle. Cambian el controlador, la dirección y los detalles de SQL que no sean estándar.
+
+</Explica>
+
+Los tres objetos que se usan siempre son:
+
+- **`Connection`**: la conversación con el SGBD.
+- **`Statement`**: lo que envía instrucciones.
+- **`ResultSet`**: las filas que devuelve una consulta.
+
+## Conectarse
+
+<Explica concepto="url-de-conexion">
+
+Para conectar hace falta una dirección, la **URL de conexión**, además del usuario y la contraseña:
+
+```text
+jdbc:postgresql://localhost:5432/carreras
+     │            │         │    └ base de datos
+     │            │         └ puerto
+     │            └ servidor
+     └ controlador
+```
+
+</Explica>
+
+<Explica concepto="abrir-una-conexion">
+
+`DriverManager` busca el controlador que entiende esa URL y abre la conexión:
+
+```java
+String url = System.getenv("BD_URL");
+String usuario = System.getenv("BD_USUARIO");
+String clave = System.getenv("BD_CLAVE");
+
+try (Connection conexion = DriverManager.getConnection(url, usuario, clave)) {
+    System.out.println("Conectado");
+}
+```
+
+</Explica>
+
+<Explica concepto="claves-fuera-del-codigo">
+
+La contraseña **no se escribe en el código**. Quien pueda leer el repositorio la tendría, y cambiarla obligaría a compilar otra vez. Aquí se lee de una variable de entorno con `System.getenv`.
+
+</Explica>
+
+## Consultar
+
+<Explica concepto="execute-query">
+
+Una consulta se manda con **`executeQuery`**, que devuelve un `ResultSet`:
+
+```java
+String sql = "SELECT codigo, nombre, precio FROM carrera ORDER BY dia";
+
+try (Statement sentencia = conexion.createStatement();
+     ResultSet filas = sentencia.executeQuery(sql)) {
+    while (filas.next()) {
+        String nombre = filas.getString("nombre");
+        BigDecimal precio = filas.getBigDecimal("precio");
+        System.out.println(nombre + ": " + precio + " €");
+    }
+}
+```
+
+</Explica>
+
+<Explica concepto="recorrer-un-resultset">
+
+El `ResultSet` señala **una fila cada vez**. Empieza **antes de la primera**. Cada `next()` avanza una y devuelve `true` si hay fila, o `false` si se han acabado. Por eso se recorre con `while (filas.next())`.
+
+Si la consulta devuelve como mucho una fila, basta un `if`:
+
+```java
+if (filas.next()) {
+    System.out.println(filas.getString("nombre"));
+} else {
+    System.out.println("No existe esa carrera");
+}
+```
+
+Pedir una columna sin haber llamado a `next()` da un error.
+
+</Explica>
+
+<Explica concepto="leer-columnas">
+
+Las columnas de la fila actual se leen con un método que depende del tipo:
+
+| En SQL | Método | En Java |
+|---|---|---|
+| `integer` | `getInt` | `int` |
+| `varchar`, `char` | `getString` | `String` |
+| `numeric` | `getBigDecimal` | `BigDecimal` |
+| `boolean` | `getBoolean` | `boolean` |
+| `date` | `getObject(…, LocalDate.class)` | `LocalDate` |
+
+Se piden por **nombre** o por **posición**. Las posiciones empiezan en **1**, no en 0. Con el nombre, el programa se lee mejor y no se rompe si cambia el orden del `SELECT`.
+
+</Explica>
+
+Para el dinero se usa `BigDecimal` y no `double`, que no guarda exactos muchos decimales, como 0,1.
+
+<Explica concepto="nulos-en-jdbc">
+
+Un `int` de Java no puede ser nulo. Si la columna vale nulo, `getInt` devuelve **0**, y `getString` o `getBigDecimal`, `null`. Un cero de verdad y un nulo se confunden. Hay dos arreglos:
+
+```java
+BigDecimal minutos = filas.getBigDecimal("minutos");
+if (minutos == null) {
+    System.out.println("sin tiempo");
+}
+
+Integer anio = filas.getObject("anio", Integer.class);
+```
+
+El segundo usa `Integer`, que sí admite `null`. También se puede llamar a `wasNull()` justo después de `getInt`.
+
+</Explica>
+
+## Cambiar datos
+
+<Explica concepto="execute-update">
+
+`INSERT`, `UPDATE`, `DELETE` y también `CREATE TABLE` van con **`executeUpdate`**. No devuelve filas, sino **cuántas** han cambiado:
+
+```java
+String sql = "UPDATE carrera SET precio = precio + 1 WHERE ciudad = 'Zamora'";
+
+try (Statement sentencia = conexion.createStatement()) {
+    int cambiadas = sentencia.executeUpdate(sql);
+    System.out.println(cambiadas + " filas");
+}
+```
+
+Ese número importa. Si esperabas cambiar una fila y sale 0, la fila no existía, y no ha habido ningún error que te avise.
+
+</Explica>
+
+## Cerrar
+
+<Explica concepto="cerrar-los-recursos">
+
+Cada conexión ocupa memoria y un proceso en el servidor, y las admite en número limitado. Si no se cierran, llega un momento en que no deja conectar a nadie.
+
+Por eso todo va en un **`try` con recursos**: lo que se declara entre sus paréntesis se cierra solo al salir, haya habido un error o no, y en orden inverso. Al cerrar el `Statement` se cierra también su `ResultSet`.
+
+</Explica>
+
+<Explica concepto="reserva-de-conexiones">
+
+Abrir una conexión tarda mucho más que una consulta sencilla. Una aplicación web, que atiende cientos de peticiones por segundo, no puede abrir una para cada una. Usa un **grupo de conexiones** (en inglés, *connection pool*): unas cuantas abiertas que se prestan y se devuelven. El programa sigue llamando a `close()`, pero lo que hace es devolverla.
+
+</Explica>
+
+## Que trabaje la base de datos
+
+<Explica concepto="trabajo-en-el-servidor">
+
+Este programa cuenta los corredores de Soria trayéndolos **todos** y mirando uno a uno en Java:
+
+```java
+String sql = "SELECT * FROM corredor JOIN club ON club = codigo";
+```
+
+Con un millón de corredores, viajan un millón de filas para obtener un número. Es mejor pedir solo la respuesta:
+
+```java
+String sql = "SELECT count(*) FROM corredor JOIN club ON club = codigo "
+           + "WHERE ciudad = 'Soria'";
+```
+
+Lo mismo pasa con una consulta **dentro de un bucle**: si por cada carrera se lanza otra para contar sus inscritos, son mil viajes donde bastaba uno con `GROUP BY`.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe el código que enseña el nombre y el año de nacimiento de cada corredor, del más joven al mayor.
+2. Cambia el anterior para que enseñe también el club, o "sin club".
+3. ¿Qué imprime un programa que recorre un `ResultSet` vacío con `while (filas.next())`?
+4. Escribe un programa que baje 2 € el precio de `LAG` y avise si no ha cambiado ninguna fila.
+5. ¿Qué pasa si se olvida cerrar las conexiones en un programa que se ejecuta una vez y termina? ¿Y en una aplicación web?

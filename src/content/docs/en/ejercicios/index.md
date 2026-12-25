@@ -37,3 +37,7 @@ you press "Run" it is downloaded.
 14. [Serialisability and recoverability](tema-14/) · [exam](tema-14/examen/)
 15. [Locks and deadlocks](tema-15/) · [exam](tema-15/examen/)
 16. [Isolation levels and recovery](tema-16/) · [exam](tema-16/examen/)
+
+## From a program and beyond
+
+17. [JDBC: connecting and querying](tema-17/) · [exam](tema-17/examen/)

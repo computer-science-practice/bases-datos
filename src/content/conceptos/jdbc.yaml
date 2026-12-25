@@ -1,0 +1,6 @@
+nombre: { es: "JDBC", en: "JDBC" }
+tipo: definicion
+definicion:
+  es: "Interfaces de la biblioteca de Java para trabajar con bases de datos relacionales."
+  en: "Interfaces in the Java library for working with relational databases."
+relacionados: [controlador-jdbc, execute-query]

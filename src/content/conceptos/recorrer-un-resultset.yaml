@@ -1,0 +1,9 @@
+nombre: { es: "Recorrer un ResultSet", en: "Going through a ResultSet" }
+tipo: metodo
+definicion:
+  es: "`while (filas.next())`: empieza antes de la primera fila, y cada `next()` avanza una y dice si hay fila."
+  en: "`while (rows.next())`: it starts before the first row, and each `next()` moves forward one and says whether there is a row."
+relacionados: [execute-query, leer-columnas]
+errores:
+  - es: "Llamar a `next()` antes del bucle y perder la primera fila."
+    en: "Calling `next()` before the loop and losing the first row."

@@ -1,0 +1,9 @@
+nombre: { es: "executeUpdate", en: "executeUpdate" }
+tipo: definicion
+definicion:
+  es: "Envía un cambio y devuelve cuántas filas ha afectado."
+  en: "Sends a change and returns how many rows it has affected."
+relacionados: [execute-query]
+errores:
+  - es: "No mirar el número: un 0 quiere decir que no se ha cambiado nada."
+    en: "Not looking at the number: a 0 means nothing has changed."

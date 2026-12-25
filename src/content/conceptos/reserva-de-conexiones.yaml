@@ -1,0 +1,7 @@
+nombre: { es: "Grupo de conexiones", en: "Connection pool" }
+tipo: definicion
+definicion:
+  es: "Conjunto de conexiones abiertas que se prestan y se devuelven, para no abrir una por petición."
+  en: "Set of open connections that are lent and returned, so as not to open one per request."
+alias: { es: ["connection pool"], en: ["pool"] }
+relacionados: [cerrar-los-recursos, abrir-una-conexion]

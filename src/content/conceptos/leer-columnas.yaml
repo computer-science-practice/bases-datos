@@ -1,0 +1,6 @@
+nombre: { es: "Leer las columnas", en: "Reading the columns" }
+tipo: metodo
+definicion:
+  es: "`getInt`, `getString`, `getBigDecimal`…, por nombre o por posición. Las posiciones empiezan en 1."
+  en: "`getInt`, `getString`, `getBigDecimal`…, by name or by position. Positions start at 1."
+relacionados: [recorrer-un-resultset, nulos-en-jdbc]

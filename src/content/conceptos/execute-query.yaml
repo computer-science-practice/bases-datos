@@ -1,0 +1,6 @@
+nombre: { es: "executeQuery", en: "executeQuery" }
+tipo: definicion
+definicion:
+  es: "Envía una consulta y devuelve un `ResultSet` con las filas."
+  en: "Sends a query and returns a `ResultSet` with the rows."
+relacionados: [recorrer-un-resultset, execute-update]

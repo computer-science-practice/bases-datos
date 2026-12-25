@@ -1,0 +1,6 @@
+nombre: { es: "Cerrar con try", en: "Closing with try" }
+tipo: metodo
+definicion:
+  es: "Un `try` con recursos cierra la conexión, el `Statement` y el `ResultSet` al salir, aunque haya un error."
+  en: "A `try` with resources closes the connection, the `Statement` and the `ResultSet` on leaving, even if there is an error."
+relacionados: [abrir-una-conexion, reserva-de-conexiones]

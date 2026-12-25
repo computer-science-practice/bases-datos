@@ -1,0 +1,6 @@
+nombre: { es: "Contraseñas fuera del código", en: "Passwords outside the code" }
+tipo: regla
+definicion:
+  es: "La contraseña se lee de la configuración o del entorno; nunca se escribe en el programa."
+  en: "The password is read from the configuration or the environment; it is never written in the program."
+relacionados: [abrir-una-conexion]

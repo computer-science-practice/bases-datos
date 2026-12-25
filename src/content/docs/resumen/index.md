@@ -38,6 +38,6 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Desde un programa y más allá
 
-17. JDBC: conectar y consultar
+17. [JDBC: conectar y consultar](tema-17/)
 18. JDBC: parámetros, inyección SQL, errores y transacciones
 19. Más allá del modelo relacional

@@ -1,0 +1,211 @@
+---
+title: 'Topic 17. JDBC: connecting and querying'
+description: 'How a Java program talks to the database: driver, connection, queries, going through results and nulls.'
+sidebar:
+  label: '17. JDBC: connecting and querying'
+  order: 17
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Someone entering a race does not write SQL: they press a button. Behind it there is a program that opens a connection with the DBMS, sends it the statement, collects the rows and turns them into something that can be shown.
+
+In Java, that is done with JDBC. The ideas work for any language. This topic requires knowing Java: classes, methods and exceptions, which are explained in [Object-Oriented Design and Programming](https://computer-science-practice.github.io/programacion-orientada-objetos/en/).
+
+## The pieces
+
+<Explica concepto="jdbc">
+
+**JDBC** is the part of the Java library for using relational databases. It is in the package `java.sql` and nearly everything in it is an **interface**: it says what can be done, not how.
+
+</Explica>
+
+<Explica concepto="controlador-jdbc">
+
+The how is provided by each DBMS's **driver**: a `.jar` file that implements those interfaces and knows that server's language. PostgreSQL's is added to the project like any other library.
+
+Thanks to that, the program is almost the same with PostgreSQL, MySQL or Oracle. What changes is the driver, the address and the SQL details that are not standard.
+
+</Explica>
+
+The three objects always used are:
+
+- **`Connection`**: the conversation with the DBMS.
+- **`Statement`**: what sends statements.
+- **`ResultSet`**: the rows a query returns.
+
+## Connecting
+
+<Explica concepto="url-de-conexion">
+
+To connect you need an address, the **connection URL**, as well as the user and the password:
+
+```text
+jdbc:postgresql://localhost:5432/races
+     │            │         │    └ database
+     │            │         └ port
+     │            └ server
+     └ driver
+```
+
+</Explica>
+
+<Explica concepto="abrir-una-conexion">
+
+`DriverManager` looks for the driver that understands that URL and opens the connection:
+
+```java
+String url = System.getenv("DB_URL");
+String user = System.getenv("DB_USER");
+String password = System.getenv("DB_PASSWORD");
+
+try (Connection connection = DriverManager.getConnection(url, user, password)) {
+    System.out.println("Connected");
+}
+```
+
+</Explica>
+
+<Explica concepto="claves-fuera-del-codigo">
+
+The password **is not written in the code**. Whoever can read the repository would have it, and changing it would mean compiling again. Here it is read from an environment variable with `System.getenv`.
+
+</Explica>
+
+## Querying
+
+<Explica concepto="execute-query">
+
+A query is sent with **`executeQuery`**, which returns a `ResultSet`:
+
+```java
+String sql = "SELECT code, name, price FROM race ORDER BY day";
+
+try (Statement statement = connection.createStatement();
+     ResultSet rows = statement.executeQuery(sql)) {
+    while (rows.next()) {
+        String name = rows.getString("name");
+        BigDecimal price = rows.getBigDecimal("price");
+        System.out.println(name + ": " + price + " €");
+    }
+}
+```
+
+</Explica>
+
+<Explica concepto="recorrer-un-resultset">
+
+The `ResultSet` points at **one row at a time**. It starts **before the first**. Each `next()` moves forward one and returns `true` if there is a row, or `false` if they have run out. That is why you go through it with `while (rows.next())`.
+
+If the query returns at most one row, an `if` is enough:
+
+```java
+if (rows.next()) {
+    System.out.println(rows.getString("name"));
+} else {
+    System.out.println("That race does not exist");
+}
+```
+
+Asking for a column without having called `next()` gives an error.
+
+</Explica>
+
+<Explica concepto="leer-columnas">
+
+The columns of the current row are read with a method that depends on the type:
+
+| In SQL | Method | In Java |
+|---|---|---|
+| `integer` | `getInt` | `int` |
+| `varchar`, `char` | `getString` | `String` |
+| `numeric` | `getBigDecimal` | `BigDecimal` |
+| `boolean` | `getBoolean` | `boolean` |
+| `date` | `getObject(…, LocalDate.class)` | `LocalDate` |
+
+They are asked for by **name** or by **position**. Positions start at **1**, not 0. With the name, the program reads better and does not break if the order of the `SELECT` changes.
+
+</Explica>
+
+For money, `BigDecimal` is used and not `double`, which does not store many decimals exactly, such as 0,1.
+
+<Explica concepto="nulos-en-jdbc">
+
+A Java `int` cannot be null. If the column is null, `getInt` returns **0**, and `getString` or `getBigDecimal`, `null`. A real zero and a null get confused. There are two fixes:
+
+```java
+BigDecimal minutes = rows.getBigDecimal("minutes");
+if (minutes == null) {
+    System.out.println("no time");
+}
+
+Integer birth_year = rows.getObject("birth_year", Integer.class);
+```
+
+The second uses `Integer`, which does accept `null`. You can also call `wasNull()` right after `getInt`.
+
+</Explica>
+
+## Changing data
+
+<Explica concepto="execute-update">
+
+`INSERT`, `UPDATE`, `DELETE` and also `CREATE TABLE` go with **`executeUpdate`**. It does not return rows, but **how many** have changed:
+
+```java
+String sql = "UPDATE race SET price = price + 1 WHERE city = 'Zamora'";
+
+try (Statement statement = connection.createStatement()) {
+    int changed = statement.executeUpdate(sql);
+    System.out.println(changed + " rows");
+}
+```
+
+That number matters. If you expected to change one row and it is 0, the row did not exist, and there has been no error to warn you.
+
+</Explica>
+
+## Closing
+
+<Explica concepto="cerrar-los-recursos">
+
+Each connection takes up memory and a process on the server, and it accepts a limited number. If they are not closed, there comes a moment when it lets nobody connect.
+
+That is why everything goes in a **`try` with resources**: what is declared between its brackets closes by itself on leaving, whether or not there has been an error, and in reverse order. When the `Statement` closes, its `ResultSet` closes too.
+
+</Explica>
+
+<Explica concepto="reserva-de-conexiones">
+
+Opening a connection takes much longer than a simple query. A web application, which serves hundreds of requests per second, cannot open one for each. It uses a **connection pool**: a few open ones that are lent and returned. The program still calls `close()`, but what it does is return it.
+
+</Explica>
+
+## Let the database do the work
+
+<Explica concepto="trabajo-en-el-servidor">
+
+This program counts the runners from Soria by bringing **all** of them and looking at them one by one in Java:
+
+```java
+String sql = "SELECT * FROM runner JOIN club ON club = code";
+```
+
+With a million runners, a million rows travel to obtain one number. It is better to ask only for the answer:
+
+```java
+String sql = "SELECT count(*) FROM runner JOIN club ON club = code "
+           + "WHERE city = 'Soria'";
+```
+
+The same happens with a query **inside a loop**: if for each race another is launched to count its entries, that is a thousand trips where one with `GROUP BY` was enough.
+
+</Explica>
+
+## To practise
+
+1. Write the code that shows the name and birth year of each runner, from the youngest to the oldest.
+2. Change the previous one so that it also shows the club, or "no club".
+3. What does a program that goes through an empty `ResultSet` with `while (rows.next())` print?
+4. Write a program that lowers the price of `LAG` by €2 and gives a warning if no row has changed.
+5. What happens if you forget to close the connections in a program that runs once and ends? And in a web application?

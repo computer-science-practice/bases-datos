@@ -1,0 +1,6 @@
+nombre: { es: "Que trabaje la base de datos", en: "Let the database do the work" }
+tipo: regla
+definicion:
+  es: "Se filtra, se ordena y se cuenta en SQL, y se trae solo la respuesta. Nada de una consulta por cada vuelta de un bucle."
+  en: "You filter, sort and count in SQL, and bring only the answer. No query for each turn of a loop."
+relacionados: [execute-query, group-by]
