@@ -1,0 +1,7 @@
+nombre: { es: "Modelo de datos", en: "Data model" }
+tipo: definicion
+definicion:
+  es: "Las estructuras, las operaciones y las reglas con que se construye una base de datos. El más usado es el relacional."
+  en: "The structures, operations and rules a database is built with. The most widely used is the relational one."
+alias: { es: ["modelo relacional", "jerárquico", "en red"], en: ["relational model", "hierarchical", "network"] }
+relacionados: [lenguaje-sql, base-de-datos]

@@ -32,7 +32,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ### El modelo relacional
 
-1. [Bases de datos y SGBD](temario/tema-1/) · [resumen](resumen/tema-1/)
+1. [Bases de datos y SGBD](temario/tema-1/) · [resumen](resumen/tema-1/) · [ejercicios](ejercicios/tema-1/) · [examen](ejercicios/tema-1/examen/)
 2. Relaciones, claves e integridad
 3. Álgebra relacional: conjuntos, selección y proyección
 4. Álgebra relacional: combinaciones

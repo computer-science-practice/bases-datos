@@ -33,7 +33,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### The relational model
 
-1. [Databases and DBMSs](temario/tema-1/) · [summary](resumen/tema-1/)
+1. [Databases and DBMSs](temario/tema-1/) · [summary](resumen/tema-1/) · [exercises](ejercicios/tema-1/) · [exam](ejercicios/tema-1/examen/)
 2. Relations, keys and integrity
 3. Relational algebra: sets, selection and projection
 4. Relational algebra: joins

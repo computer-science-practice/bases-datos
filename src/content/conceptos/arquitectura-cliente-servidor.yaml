@@ -1,0 +1,9 @@
+nombre: { es: "SGBD cliente-servidor", en: "Client-server DBMS" }
+tipo: definicion
+definicion:
+  es: "El SGBD es un servidor que espera peticiones; los programas, clientes que le envían SQL y reciben filas o errores."
+  en: "The DBMS is a server that waits for requests; programs are clients that send it SQL and receive rows or errors."
+relacionados: [sistema-gestor-de-bases-de-datos, { id: redes-computadores/cliente-servidor, nombre: { es: "Cliente-servidor", en: "Client-server" } }]
+errores:
+  - es: "Creer que el cliente abre los archivos de datos: no salen del servidor."
+    en: "Believing that the client opens the data files: they do not leave the server."

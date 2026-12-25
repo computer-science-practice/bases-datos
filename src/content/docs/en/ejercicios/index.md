@@ -1,0 +1,15 @@
+---
+title: Exercises
+description: Interactive exercises for Databases.
+sidebar:
+  order: 0
+tableOfContents: false
+---
+
+Interactive exercises, each linked to the concepts it practises. Some are questions, many about a piece of SQL, a
+transaction schedule or a program. In others you write SQL, which runs with PostgreSQL in your browser: the first time
+you press "Run" it is downloaded.
+
+## The relational model
+
+1. [Databases and DBMSs](tema-1/) · [exam](tema-1/examen/)

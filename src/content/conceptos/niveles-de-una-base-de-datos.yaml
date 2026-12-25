@@ -1,0 +1,7 @@
+nombre: { es: "Niveles de una base de datos", en: "Levels of a database" }
+tipo: definicion
+definicion:
+  es: "Externo (lo que ve cada grupo de usuarios), conceptual (todas las tablas y sus reglas) e interno (cómo se guardan)."
+  en: "External (what each group of users sees), conceptual (all the tables and their rules) and internal (how they are stored)."
+alias: { es: ["arquitectura ANSI/SPARC", "nivel externo", "nivel conceptual", "nivel interno"], en: ["ANSI/SPARC architecture", "external level", "conceptual level", "internal level"] }
+relacionados: [independencia-de-los-datos, esquema-y-datos]

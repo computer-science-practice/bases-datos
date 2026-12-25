@@ -1,0 +1,161 @@
+---
+title: 'Topic 1. Databases and DBMSs'
+description: "What a database is, which problems a DBMS solves, its three levels, data independence and who does what."
+sidebar:
+  label: '1. Databases and DBMSs'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+An association organises local running races. At first it writes people down in one spreadsheet per race. Alba runs three, so her name is in three spreadsheets, and in one of them it was misspelt. One afternoon two volunteers open the same spreadsheet, each adds a runner and, on saving, the second one wipes out what the first one did.
+
+It is not bad luck: these are the problems of keeping data in loose files. This subject is about the tool that solves them. The database of those races will stay with us until the end.
+
+## What a database is
+
+<Explica concepto="base-de-datos">
+
+A **database** is a set of related data, kept in an organised way so that several people and several programs can use it.
+
+The one for the races keeps runners, clubs, races and entries. The important word is **related**: Alba's entry does not repeat her name, it points to Alba.
+
+</Explica>
+
+<Explica concepto="sistema-gestor-de-bases-de-datos">
+
+The program that handles it is the **database management system**, or **DBMS**. Nobody opens the files directly: everything is asked of it. PostgreSQL, Oracle, MySQL and SQLite are DBMSs.
+
+They must not be confused. PostgreSQL is the DBMS; "the races database" is the data PostgreSQL keeps. A single DBMS can look after many databases.
+
+</Explica>
+
+## What a DBMS solves
+
+<Explica concepto="redundancia">
+
+There is **redundancy** when the same piece of data is stored several times. In the spreadsheets, Alba's year of birth is in every race she runs.
+
+Space is the least of it. The serious problem is **inconsistency**: if it is corrected in one place and not in the others, the database says two different things and nobody knows which one is right. In a well-made database, each piece of data is stored once and everything else points to it.
+
+</Explica>
+
+<Explica concepto="servicios-del-sgbd">
+
+Besides keeping the data, a DBMS takes care of what each program used to have to solve:
+
+- **Queries.** You ask for what you want, even if nobody had thought of it before: "the runners from Soria without any race this year". There is no need to write a program for each question.
+- **Integrity.** It enforces rules, such as that no two runners have the same number or that the distance is positive. Whatever breaks them does not get in.
+- **Concurrency.** Many people work at once without spoiling each other's work.
+- **Recovery.** If the power goes off halfway through a change, nothing is left half done when it comes back.
+- **Security.** Each user sees and changes only what they should.
+
+In exchange, it has to be installed, maintained and learnt. For a shopping list, it is too much.
+
+</Explica>
+
+## Schema and data
+
+<Explica concepto="esquema-y-datos">
+
+The **schema** is the description of the database: which tables there are, with which columns and which rules. It is decided when designing it and changes little.
+
+The **data** is what is inside at a given moment. It changes with every entry. That content is sometimes called the **state** or **extension** of the database.
+
+That a runner has a name is schema. That one of them is called Bruno is data. The DBMS itself keeps the schema in tables of its own, the **catalogue**, and looks at it every time it receives a request.
+
+</Explica>
+
+## The three levels
+
+<Explica concepto="niveles-de-una-base-de-datos">
+
+The same data can be looked at from three distances. The classic architecture, proposed by the ANSI/SPARC committee in the seventies, separates three levels:
+
+| Level | What it describes | In the races |
+|---|---|---|
+| **External** | What each group of users sees | The website shows bib numbers and times, without the years of birth |
+| **Conceptual** or logical | All the data, their relationships and their rules | The tables of runners, clubs, races and entries |
+| **Internal** or physical | How they are stored on disk | Files, pages and indexes |
+
+There is only one conceptual level and one internal level, but there can be many external ones, one for each way of looking at the data.
+
+</Explica>
+
+<Explica concepto="independencia-de-los-datos">
+
+Why separate them? To be able to change one without touching the ones above. This is **data independence**, and there are two kinds:
+
+- **Physical:** how the data is stored changes and the tables stay the same. Adding an index or moving to a faster disk does not force anyone to rewrite a query.
+- **Logical:** the tables change and what each user sees stays the same. Adding a column with the phone number does not affect the website that only shows times.
+
+The logical one is harder to achieve. If you delete a column that a program uses, no level can fix it.
+
+</Explica>
+
+## How to talk to the DBMS
+
+<Explica concepto="lenguaje-sql">
+
+Almost all relational DBMSs are handled with **SQL**. It is a **declarative** language: you say **what** you want, not **how** to find it. The DBMS decides the way.
+
+```sql
+SELECT name
+FROM runner
+WHERE birth_year = 1990;
+```
+
+Even if you have never seen it, you can understand it: the names of the runners who were born in 1990. Its statements are grouped by what they do:
+
+| Group | What for | Statements |
+|---|---|---|
+| **DDL**, data definition | Creating and changing the schema | `CREATE`, `ALTER`, `DROP` |
+| **DML**, data manipulation | Querying and changing the data | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
+| **DCL**, data control | Granting and removing permissions | `GRANT`, `REVOKE` |
+
+There is an SQL standard, but each DBMS follows it in its own way. Here we use PostgreSQL's, and we say so when something is not in the standard.
+
+</Explica>
+
+<Explica concepto="arquitectura-cliente-servidor">
+
+The DBMS usually works as a **server**: a program that waits for requests. The **clients** are the programs that make them: the entries website, a mobile app or the console where you type SQL.
+
+Client and server can be on the same computer or in different cities. The client sends SQL and receives rows or an error; the files do not leave the server. SQLite is a well-known exception: there is no server, and the DBMS goes inside the program itself.
+
+</Explica>
+
+## Who does what
+
+<Explica concepto="usuarios-de-una-base-de-datos">
+
+Around a database there are people with different jobs:
+
+- The **administrator** (*DBA*) keeps it running: installs it, grants permissions, makes backups and makes sure it is fast.
+- Whoever **designs** it decides the tables and their rules. That is studied in [Database Design](https://computer-science-practice.github.io/diseno-bases-datos/en/).
+- Whoever **programs** writes the applications that use it.
+- The **end users** use those applications, almost always without knowing there is a database behind them.
+
+In a small team, a single person can do the first three.
+
+</Explica>
+
+## Data models
+
+<Explica concepto="modelo-de-datos">
+
+A **data model** says which pieces a database is built with: which structures there are, which operations can be done and which rules can be required.
+
+The most widely used is the **relational** one: everything is a table, and the relationships between them are values that match. Edgar F. Codd proposed it in 1970. Before that, the **hierarchical** and **network** models were used, in which the program followed pointers from one record to another. Others have appeared since, such as document or graph models, which we will see in the last topic.
+
+From topic 2 to topic 18 we work with the relational one.
+
+</Explica>
+
+## To practise
+
+1. Find an app on your phone that uses a database. What data do you think it keeps? Which of it do you share with other users?
+2. In a spreadsheet of orders, the customer's address is repeated in every row. Write a change that leaves it inconsistent.
+3. Say whether it is schema or data: that races have a price; that the night race costs €8; that the price cannot be negative.
+4. Say which level each change belongs to: storing the tables on another disk; creating a screen just for the judges; adding the table of sponsors.
+5. Which problem from the introduction does concurrency control solve, and which one does not repeating data solve?

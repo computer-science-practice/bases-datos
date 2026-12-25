@@ -1,0 +1,10 @@
+nombre: { es: "Esquema y datos", en: "Schema and data" }
+tipo: definicion
+definicion:
+  es: "El esquema describe las tablas, sus columnas y sus reglas, y cambia poco. Los datos son lo que hay dentro en un momento dado."
+  en: "The schema describes the tables, their columns and their rules, and changes little. The data is what is inside at a given moment."
+ejemplo:
+  es: "Que una carrera tenga precio es esquema; que una cueste 8 € son datos."
+  en: "That a race has a price is schema; that one costs €8 is data."
+alias: { es: ["catálogo", "estado", "extensión"], en: ["catalogue", "state", "extension"] }
+relacionados: [base-de-datos, niveles-de-una-base-de-datos]

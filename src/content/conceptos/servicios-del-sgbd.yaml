@@ -1,0 +1,7 @@
+nombre: { es: "Servicios de un SGBD", en: "Services of a DBMS" }
+tipo: definicion
+definicion:
+  es: "Consultas no previstas, integridad de los datos, concurrencia, recuperación ante fallos y seguridad."
+  en: "Unplanned queries, data integrity, concurrency, recovery from failures and security."
+alias: { es: ["ventajas de un SGBD", "integridad", "concurrencia", "recuperación"], en: ["advantages of a DBMS", "integrity", "concurrency", "recovery"] }
+relacionados: [sistema-gestor-de-bases-de-datos, redundancia]

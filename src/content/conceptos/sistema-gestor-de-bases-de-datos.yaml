@@ -1,0 +1,10 @@
+nombre: { es: "Sistema gestor de bases de datos (SGBD)", en: "Database management system (DBMS)" }
+tipo: definicion
+definicion:
+  es: "Programa que guarda, consulta y protege las bases de datos. Todo lo que se hace con los datos pasa por él."
+  en: "Program that stores, queries and protects databases. Everything done with the data goes through it."
+ejemplo:
+  es: "PostgreSQL, Oracle, MySQL y SQLite."
+  en: "PostgreSQL, Oracle, MySQL and SQLite."
+alias: { es: ["SGBD", "gestor"], en: ["DBMS", "database engine"] }
+relacionados: [base-de-datos, servicios-del-sgbd, arquitectura-cliente-servidor]

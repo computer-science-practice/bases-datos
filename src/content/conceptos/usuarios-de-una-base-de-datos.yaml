@@ -1,0 +1,7 @@
+nombre: { es: "Usuarios de una base de datos", en: "Users of a database" }
+tipo: definicion
+definicion:
+  es: "Administrador, que la mantiene; quien la diseña; quien programa las aplicaciones, y usuarios finales."
+  en: "Administrator, who maintains it; whoever designs it; whoever programs the applications; and end users."
+alias: { es: ["administrador", "DBA"], en: ["administrator", "DBA"] }
+relacionados: [sistema-gestor-de-bases-de-datos]

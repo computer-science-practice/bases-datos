@@ -1,0 +1,10 @@
+nombre: { es: "Redundancia e inconsistencia", en: "Redundancy and inconsistency" }
+tipo: definicion
+definicion:
+  es: "Hay redundancia cuando el mismo dato se guarda varias veces, e inconsistencia cuando esas copias dicen cosas distintas."
+  en: "There is redundancy when the same piece of data is stored several times, and inconsistency when those copies say different things."
+alias: { es: ["datos repetidos", "duplicados"], en: ["repeated data", "duplicates"] }
+relacionados: [servicios-del-sgbd, base-de-datos]
+errores:
+  - es: "Creer que el problema es el espacio: es que las copias dejen de coincidir."
+    en: "Believing that the problem is space: it is that the copies stop matching."

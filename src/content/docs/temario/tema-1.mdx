@@ -1,0 +1,161 @@
+---
+title: 'Tema 1. Bases de datos y SGBD'
+description: "Qué es una base de datos, qué problemas resuelve un SGBD, sus tres niveles, la independencia de los datos y quién hace qué."
+sidebar:
+  label: '1. Bases de datos y SGBD'
+  order: 1
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Una asociación organiza carreras populares. Al principio apunta a la gente en una hoja de cálculo por carrera. Alba corre tres, así que su nombre está en tres hojas, y en una lo escribieron mal. Una tarde, dos voluntarios abren la misma hoja, cada uno añade a un corredor y, al guardar, el segundo borra lo que hizo el primero.
+
+No es mala suerte: son los problemas de guardar datos en archivos sueltos. Esta asignatura trata de la herramienta que los resuelve. La base de datos de esas carreras nos acompañará hasta el final.
+
+## Qué es una base de datos
+
+<Explica concepto="base-de-datos">
+
+Una **base de datos** es un conjunto de datos relacionados entre sí, guardado de forma organizada para que lo usen varias personas y varios programas.
+
+La de las carreras guarda corredores, clubes, carreras e inscripciones. Lo importante es la palabra **relacionados**: la inscripción de Alba no repite su nombre, sino que apunta a Alba.
+
+</Explica>
+
+<Explica concepto="sistema-gestor-de-bases-de-datos">
+
+El programa que la maneja es el **sistema gestor de bases de datos**, o **SGBD**. Nadie abre los archivos directamente: todo se le pide a él. PostgreSQL, Oracle, MySQL y SQLite son SGBD.
+
+No hay que confundirlos. PostgreSQL es el SGBD; "la base de datos de las carreras" son los datos que PostgreSQL guarda. Un mismo SGBD puede llevar muchas bases de datos.
+
+</Explica>
+
+## Qué resuelve un SGBD
+
+<Explica concepto="redundancia">
+
+Hay **redundancia** cuando el mismo dato está guardado varias veces. En las hojas de cálculo, el año de nacimiento de Alba está en cada carrera que corre.
+
+El espacio es lo de menos. Lo grave es la **inconsistencia**: si se corrige en un sitio y no en los demás, la base de datos dice dos cosas distintas y no se sabe cuál es la buena. En una base de datos bien hecha, cada dato se guarda una vez y lo demás apunta a él.
+
+</Explica>
+
+<Explica concepto="servicios-del-sgbd">
+
+Además de guardar los datos, un SGBD se ocupa de lo que antes tenía que resolver cada programa:
+
+- **Consultas.** Se pide lo que se quiere, aunque a nadie se le hubiera ocurrido antes: "los corredores de Soria sin ninguna carrera este año". No hay que escribir un programa para cada pregunta.
+- **Integridad.** Hace cumplir reglas, como que no haya dos corredores con el mismo número o que la distancia sea positiva. Lo que no las cumple no entra.
+- **Concurrencia.** Muchas personas trabajan a la vez sin estropearse el trabajo.
+- **Recuperación.** Si se va la luz a mitad de un cambio, al volver no queda nada a medias.
+- **Seguridad.** Cada usuario ve y cambia solo lo que le corresponde.
+
+A cambio hay que instalarlo, mantenerlo y saber usarlo. Para una lista de la compra, sobra.
+
+</Explica>
+
+## Esquema y datos
+
+<Explica concepto="esquema-y-datos">
+
+El **esquema** es la descripción de la base de datos: qué tablas hay, con qué columnas y con qué reglas. Se decide al diseñarla y cambia poco.
+
+Los **datos** son lo que hay dentro en un momento dado. Cambian con cada inscripción. A ese contenido se le llama a veces **estado** o **extensión** de la base de datos.
+
+Que un corredor tenga nombre es esquema. Que uno se llame Bruno son datos. El propio SGBD guarda el esquema en unas tablas suyas, el **catálogo**, y lo consulta cada vez que recibe una petición.
+
+</Explica>
+
+## Los tres niveles
+
+<Explica concepto="niveles-de-una-base-de-datos">
+
+Un mismo dato se puede mirar desde tres distancias. La arquitectura clásica, propuesta por el comité ANSI/SPARC en los años setenta, separa tres niveles:
+
+| Nivel | Qué describe | En las carreras |
+|---|---|---|
+| **Externo** | Lo que ve cada grupo de usuarios | La web enseña dorsales y tiempos, sin los años de nacimiento |
+| **Conceptual** o lógico | Todos los datos, sus relaciones y sus reglas | Las tablas de corredores, clubes, carreras e inscripciones |
+| **Interno** o físico | Cómo se guardan en el disco | Archivos, páginas e índices |
+
+Hay un solo nivel conceptual y uno interno, pero puede haber muchos externos, uno por cada forma de mirar los datos.
+
+</Explica>
+
+<Explica concepto="independencia-de-los-datos">
+
+¿Para qué separarlos? Para poder cambiar uno sin tocar los de encima. Es la **independencia de los datos**, y hay dos:
+
+- **Física:** se cambia cómo se guardan los datos y las tablas siguen igual. Añadir un índice o pasar a un disco más rápido no obliga a reescribir ninguna consulta.
+- **Lógica:** se cambian las tablas y lo que ve cada usuario sigue igual. Añadir una columna con el teléfono no afecta a la web que solo enseña tiempos.
+
+La lógica es más difícil de conseguir. Si se borra una columna que un programa usa, no hay nivel que lo arregle.
+
+</Explica>
+
+## Cómo se habla con el SGBD
+
+<Explica concepto="lenguaje-sql">
+
+Casi todos los SGBD relacionales se manejan con **SQL**. Es un lenguaje **declarativo**: se dice **qué** se quiere, no **cómo** encontrarlo. El SGBD decide el camino.
+
+```sql
+SELECT nombre
+FROM corredor
+WHERE anio = 1990;
+```
+
+Aunque no lo hayas visto nunca, se entiende: los nombres de los corredores que nacieron en 1990. Sus instrucciones se agrupan por lo que hacen:
+
+| Grupo | Para qué | Instrucciones |
+|---|---|---|
+| **LDD**, definición de datos | Crear y cambiar el esquema | `CREATE`, `ALTER`, `DROP` |
+| **LMD**, manipulación de datos | Consultar y cambiar los datos | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
+| **LCD**, control de datos | Dar y quitar permisos | `GRANT`, `REVOKE` |
+
+Hay un estándar de SQL, pero cada SGBD lo sigue a su manera. Aquí usamos el de PostgreSQL, y avisamos cuando algo no es del estándar.
+
+</Explica>
+
+<Explica concepto="arquitectura-cliente-servidor">
+
+El SGBD suele funcionar como un **servidor**: un programa que espera peticiones. Los **clientes** son los programas que se las hacen: la web de las inscripciones, una aplicación del móvil o la consola donde se escribe SQL.
+
+Cliente y servidor pueden estar en el mismo ordenador o en ciudades distintas. El cliente envía SQL y recibe filas o un error; los archivos no salen del servidor. SQLite es una excepción conocida: no hay servidor, y el SGBD va dentro del propio programa.
+
+</Explica>
+
+## Quién hace qué
+
+<Explica concepto="usuarios-de-una-base-de-datos">
+
+Alrededor de una base de datos hay personas con trabajos distintos:
+
+- El **administrador** (en inglés, *DBA*) la mantiene en marcha: instala, da permisos, hace copias de seguridad y vigila que vaya rápido.
+- Quien la **diseña** decide las tablas y sus reglas. Se estudia en [Diseño de Bases de Datos](https://computer-science-practice.github.io/diseno-bases-datos/).
+- Quien **programa** escribe las aplicaciones que la usan.
+- Los **usuarios finales** usan esas aplicaciones, casi siempre sin saber que detrás hay una base de datos.
+
+En un equipo pequeño, una sola persona puede hacer los tres primeros.
+
+</Explica>
+
+## Modelos de datos
+
+<Explica concepto="modelo-de-datos">
+
+Un **modelo de datos** dice con qué piezas se construye una base de datos: qué estructuras hay, qué operaciones se pueden hacer y qué reglas se pueden pedir.
+
+El más usado es el **relacional**: todo son tablas, y las relaciones entre ellas son valores que coinciden. Lo propuso Edgar F. Codd en 1970. Antes se usaban los modelos **jerárquico** y **en red**, en los que el programa seguía punteros de un registro a otro. Después han aparecido otros, como los de documentos o los de grafos, que veremos en el último tema.
+
+Del tema 2 al 18 trabajamos con el relacional.
+
+</Explica>
+
+## Para practicar
+
+1. Busca en tu móvil una aplicación que use una base de datos. ¿Qué datos crees que guarda? ¿Cuáles compartes con otros usuarios?
+2. En una hoja de cálculo de pedidos se repite la dirección del cliente en cada fila. Escribe un cambio que la deje inconsistente.
+3. Di si es esquema o datos: que las carreras tengan un precio; que la nocturna cueste 8 €; que el precio no pueda ser negativo.
+4. Di de qué nivel es cada cambio: guardar las tablas en otro disco; crear una pantalla solo para los jueces; añadir la tabla de patrocinadores.
+5. ¿Qué problema de la introducción resuelve el control de la concurrencia y cuál resuelve no repetir los datos?

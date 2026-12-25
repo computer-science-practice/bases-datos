@@ -1,0 +1,13 @@
+nombre: { es: "Independencia de los datos", en: "Data independence" }
+tipo: definicion
+definicion:
+  es: "Poder cambiar un nivel sin tocar los de encima. Física: cambia cómo se guardan los datos. Lógica: cambian las tablas."
+  en: "Being able to change one level without touching the ones above. Physical: how the data is stored changes. Logical: the tables change."
+ejemplo:
+  es: "Añadir un índice sin tocar ninguna consulta es independencia física."
+  en: "Adding an index without touching any query is physical independence."
+alias: { es: ["independencia física", "independencia lógica"], en: ["physical independence", "logical independence"] }
+relacionados: [niveles-de-una-base-de-datos]
+errores:
+  - es: "Confundirlas: la física protege las tablas de los cambios en el disco; la lógica, a los usuarios de los cambios en las tablas."
+    en: "Mixing them up: the physical one protects the tables from changes on disk; the logical one, the users from changes in the tables."

@@ -1,0 +1,10 @@
+nombre: { es: "SQL", en: "SQL" }
+tipo: definicion
+definicion:
+  es: "Lenguaje declarativo de las bases de datos relacionales: se dice qué se quiere, no cómo encontrarlo."
+  en: "Declarative language of relational databases: you say what you want, not how to find it."
+alias: { es: ["LDD", "LMD", "LCD", "declarativo"], en: ["DDL", "DML", "DCL", "declarative"] }
+relacionados: [sistema-gestor-de-bases-de-datos, modelo-de-datos]
+errores:
+  - es: "Pensar que `SELECT` cambia los datos: solo los consulta."
+    en: "Thinking that `SELECT` changes the data: it only queries it."

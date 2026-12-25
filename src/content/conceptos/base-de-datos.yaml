@@ -1,0 +1,10 @@
+nombre: { es: "Base de datos", en: "Database" }
+tipo: definicion
+definicion:
+  es: "Conjunto de datos relacionados entre sí, guardado de forma organizada para que lo usen varias personas y varios programas."
+  en: "A set of related data, kept in an organised way so that several people and several programs can use it."
+alias: { es: ["BD"], en: ["DB"] }
+relacionados: [sistema-gestor-de-bases-de-datos, esquema-y-datos]
+errores:
+  - es: "Llamar \"base de datos\" a PostgreSQL: es el SGBD que la maneja."
+    en: "Calling PostgreSQL \"a database\": it is the DBMS that handles it."
