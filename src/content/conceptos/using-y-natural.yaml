@@ -1,0 +1,6 @@
+nombre: { es: "USING y NATURAL JOIN", en: "USING and NATURAL JOIN" }
+tipo: teorema
+definicion:
+  es: "`USING (columna)` compara una columna que se llama igual en las dos. `NATURAL JOIN` compara todas, y es mejor evitarlo."
+  en: "`USING (column)` compares a column with the same name in both. `NATURAL JOIN` compares them all, and is best avoided."
+relacionados: [join-on, combinacion-natural, peligro-de-la-natural]

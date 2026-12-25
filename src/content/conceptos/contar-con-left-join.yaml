@@ -1,0 +1,9 @@
+nombre: { es: "Contar también los que tienen cero", en: "Counting those with zero too" }
+tipo: metodo
+definicion:
+  es: "`LEFT JOIN` y `count` de una columna de la derecha que no pueda ser nula."
+  en: "`LEFT JOIN` and `count` of a column on the right that cannot be null."
+relacionados: [left-join, count-y-sus-formas]
+errores:
+  - es: "Usar `count(*)`: la fila sin pareja también cuenta, y sale un 1."
+    en: "Using `count(*)`: the row without a partner counts too, and gives a 1."

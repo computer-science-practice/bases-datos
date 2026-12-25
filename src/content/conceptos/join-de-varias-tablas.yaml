@@ -1,0 +1,6 @@
+nombre: { es: "Juntar varias tablas", en: "Joining several tables" }
+tipo: metodo
+definicion:
+  es: "Un `JOIN` por cada tabla que se añade, siguiendo las claves foráneas. Con n tablas hacen falta n − 1 condiciones."
+  en: "One `JOIN` for each table added, following the foreign keys. With n tables, n − 1 conditions are needed."
+relacionados: [join-on, cadena-de-combinaciones]

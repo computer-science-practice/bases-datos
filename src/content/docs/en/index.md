@@ -43,7 +43,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 5. [Creating tables and changing data](temario/tema-5/) · [summary](resumen/tema-5/) · [exercises](ejercicios/tema-5/) · [exam](ejercicios/tema-5/examen/)
 6. [Querying one table](temario/tema-6/) · [summary](resumen/tema-6/) · [exercises](ejercicios/tema-6/) · [exam](ejercicios/tema-6/examen/)
 7. [Grouping and summarising](temario/tema-7/) · [summary](resumen/tema-7/) · [exercises](ejercicios/tema-7/) · [exam](ejercicios/tema-7/examen/)
-8. Joining tables
+8. [Joining tables](temario/tema-8/) · [summary](resumen/tema-8/) · [exercises](ejercicios/tema-8/) · [exam](ejercicios/tema-8/examen/)
 9. Subqueries, and from algebra to SQL
 
 ### Programming in the database

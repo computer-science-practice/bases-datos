@@ -1,0 +1,7 @@
+nombre: { es: "LEFT JOIN", en: "LEFT JOIN" }
+tipo: teorema
+definicion:
+  es: "Conserva todas las filas de la izquierda y pone nulos donde no hay pareja. `RIGHT JOIN` conserva la derecha y `FULL JOIN`, las dos."
+  en: "Keeps all the rows on the left and puts nulls where there is no partner. `RIGHT JOIN` keeps the right and `FULL JOIN`, both."
+alias: { es: ["LEFT OUTER JOIN", "RIGHT JOIN", "FULL JOIN"], en: ["LEFT OUTER JOIN", "RIGHT JOIN", "FULL JOIN"] }
+relacionados: [combinacion-externa, filas-sin-pareja, on-o-where]

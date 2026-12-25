@@ -1,0 +1,6 @@
+nombre: { es: "Encontrar lo que no tiene pareja", en: "Finding what has no partner" }
+tipo: metodo
+definicion:
+  es: "`LEFT JOIN` y, en `WHERE`, que la clave de la derecha sea nula."
+  en: "`LEFT JOIN` and, in `WHERE`, that the key on the right is null."
+relacionados: [left-join, diferencia-para-lo-que-falta]

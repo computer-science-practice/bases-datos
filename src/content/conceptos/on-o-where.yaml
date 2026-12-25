@@ -1,0 +1,6 @@
+nombre: { es: "Condición en ON o en WHERE", en: "Condition in ON or in WHERE" }
+tipo: regla
+definicion:
+  es: "En un `LEFT JOIN`, `ON` decide quién es pareja y `WHERE` quita filas después. Una condición sobre la derecha en `WHERE` lo convierte en un `JOIN`."
+  en: "In a `LEFT JOIN`, `ON` decides who is a partner and `WHERE` removes rows afterwards. A condition on the right-hand table in `WHERE` turns it into a `JOIN`."
+relacionados: [left-join, join-on]

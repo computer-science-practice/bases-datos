@@ -1,0 +1,220 @@
+---
+title: 'Topic 8. Joining tables'
+description: "Inner and outer JOIN, aliases, a table with itself, and counting properly when several tables are joined."
+sidebar:
+  label: '8. Joining tables'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The query in the previous topic said that runner 1 has three entries. Nobody wants a report with numbers: they want to read "Alba". The name is in another table, and they have to be joined.
+
+In algebra the symbol ⋈ did it. In SQL `JOIN` does, and it is the tool you will use most.
+
+## JOIN
+
+<Explica concepto="join-on">
+
+`JOIN` joins two tables, and `ON` says which rows go with which:
+
+```sql
+SELECT runner.name, club.city
+FROM runner
+JOIN club ON runner.club = club.code;
+```
+
+| name | city |
+|---|---|
+| Alba | Soria |
+| Bruno | Zamora |
+| Diego | Soria |
+| Elsa | Zamora |
+
+It is the inner join: Carla and Fidel have no club, and do not come out. It is also written `INNER JOIN`.
+
+</Explica>
+
+<Explica concepto="alias-de-tabla">
+
+To write less, each table is given an **alias**, after its name:
+
+```sql
+SELECT c.name, k.name AS club
+FROM runner c
+JOIN club k ON c.club = k.code;
+```
+
+Both tables have a column `name`. You must say which one you mean, `c.name` or `k.name`; otherwise, the DBMS answers that the name is ambiguous. It is best to put it whenever there is more than one table.
+
+Once the alias is given, the original name can no longer be used in that query.
+
+</Explica>
+
+<Explica concepto="join-de-varias-tablas">
+
+To add another table, add another `JOIN`. Who has entered some race in Zamora:
+
+```sql
+SELECT DISTINCT r.name
+FROM race c
+JOIN entry i ON i.race = c.code
+JOIN runner r ON r.number = i.runner
+WHERE c.city = 'Zamora';
+```
+
+Alba, Bruno, Carla and Elsa come out. You go from `race` to `runner` through `entry`, which points to both. To join 3 tables, 2 conditions are needed; if one is missing, everything is mixed with everything.
+
+`DISTINCT` is needed because Alba, Bruno and Carla are in both races in Zamora.
+
+</Explica>
+
+<Explica concepto="join-antiguo">
+
+In old code you will see the tables separated by commas and the condition in the `WHERE`:
+
+```sql
+SELECT c.name, k.city
+FROM runner c, club k
+WHERE c.club = k.code;
+```
+
+It does the same: a product and a selection. The danger is forgetting the condition: there is no error, and 6 · 3 = 18 rows come out. With `JOIN`, if the `ON` is missing, the DBMS tells you. When the product is really wanted, it is written `CROSS JOIN`.
+
+</Explica>
+
+<Explica concepto="using-y-natural">
+
+If the columns have the same name in both tables, `JOIN t USING (column)` saves writing the condition.
+
+`NATURAL JOIN` goes further and compares all those with the same name, as in algebra. It is best avoided: the day someone adds a column with the same name to both, the query changes its result without warning.
+
+</Explica>
+
+## Keeping the rows without a partner
+
+<Explica concepto="left-join">
+
+`LEFT JOIN` keeps all the rows of the table on the left, the one named first. Where there is no partner, it puts nulls:
+
+```sql
+SELECT c.name, k.city
+FROM runner c
+LEFT JOIN club k ON c.club = k.code;
+```
+
+Now all six runners come out, Carla and Fidel with a null city. `RIGHT JOIN` keeps the right and `FULL JOIN`, both. `RIGHT JOIN` is rarely used: it is enough to swap the tables.
+
+</Explica>
+
+<Explica concepto="filas-sin-pareja">
+
+`LEFT JOIN` finds **what is missing**. The races with no entries:
+
+```sql
+SELECT c.name
+FROM race c
+LEFT JOIN entry i ON i.race = c.code
+WHERE i.race IS NULL;
+```
+
+"Cinco lagunas" comes out. It is the algebra's difference: all are kept and then the ones that found no partner are chosen. You ask about a column that cannot be null for any other reason, such as the key.
+
+</Explica>
+
+<Explica concepto="on-o-where">
+
+In a `LEFT JOIN` it is not the same to put a condition in `ON` as in `WHERE`:
+
+- In **`ON`** it decides who is a partner. Whoever is left without one comes out anyway, with nulls.
+- In **`WHERE`** it is checked afterwards, and removes rows.
+
+```sql
+SELECT c.name, i.bib
+FROM runner c
+LEFT JOIN entry i ON i.runner = c.number AND i.race = 'NOC';
+```
+
+All six runners come out, with their bib number in the night race or a null. If `i.race = 'NOC'` is moved to the `WHERE`, only three come out: for the others, the comparison with the null is not true, and the `LEFT JOIN` becomes just a `JOIN`.
+
+In an inner `JOIN` one place is as good as the other.
+
+</Explica>
+
+## A table with itself
+
+<Explica concepto="self-join">
+
+With two aliases, a table can be joined **with itself**, as if there were two copies. The pairs of runners from the same club:
+
+```sql
+SELECT a.name, b.name
+FROM runner a
+JOIN runner b ON a.club = b.club AND a.number < b.number;
+```
+
+| name | name |
+|---|---|
+| Alba | Diego |
+| Bruno | Elsa |
+
+With `<` each pair comes out only once and nobody comes out with themselves.
+
+</Explica>
+
+## Joining and grouping
+
+<Explica concepto="join-y-group-by">
+
+First the tables are joined and then grouped. How many entries each runner has, with their name:
+
+```sql
+SELECT r.name, count(*) AS how_many
+FROM runner r
+JOIN entry i ON i.runner = r.number
+GROUP BY r.number, r.name;
+```
+
+It is grouped by number as well as by name: if there were two Albas, grouping only by name would add them up together.
+
+</Explica>
+
+<Explica concepto="contar-con-left-join">
+
+Fidel does not come out in the previous query. To make him come out with a 0, two changes are needed:
+
+```sql
+SELECT r.name, count(i.runner) AS how_many
+FROM runner r
+LEFT JOIN entry i ON i.runner = r.number
+GROUP BY r.number, r.name;
+```
+
+The `LEFT JOIN` keeps him, and `count(i.runner)` does not count the null. With `count(*)` he would have a 1, because his row exists, even if it is empty on the right.
+
+</Explica>
+
+<Explica concepto="filas-multiplicadas">
+
+When joining, a row **is repeated as many times as it has partners**. That spoils sums. This query wants to know how many places are offered in each city:
+
+```sql
+SELECT c.city, sum(c.places)
+FROM race c
+JOIN entry i ON i.race = c.code
+GROUP BY c.city;
+```
+
+For Zamora it gives 2700, and there are 800. The bridge race comes out 4 times, once per entry, and the night race, 3: 4 · 300 + 3 · 500. Here the table `entry` is not needed.
+
+Before adding up, ask yourself **what each row represents** after joining. If it is an entry, the places of the race cannot be added up.
+
+</Explica>
+
+## To practise
+
+1. Get the name of each runner with the name of each race they have entered.
+2. Get the clubs that have no runners.
+3. Get the name of each race and how many entries it has, including those with none.
+4. Get the pairs of races that are run in the same city.
+5. Get, for each club, how much its runners have paid in total for entries.

@@ -1,0 +1,6 @@
+nombre: { es: "Juntar y después agrupar", en: "Joining and then grouping" }
+tipo: metodo
+definicion:
+  es: "Se juntan las tablas y se agrupa por la clave, además de por el nombre que se quiera enseñar."
+  en: "The tables are joined and grouped by the key, as well as by the name to be shown."
+relacionados: [group-by, join-on, filas-multiplicadas]

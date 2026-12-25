@@ -1,0 +1,6 @@
+nombre: { es: "Juntar una tabla consigo misma", en: "Joining a table with itself" }
+tipo: metodo
+definicion:
+  es: "Se nombra dos veces con dos alias. Con `<` entre las claves, cada pareja sale una vez."
+  en: "It is named twice with two aliases. With `<` between the keys, each pair comes out once."
+relacionados: [alias-de-tabla, combinar-consigo-misma]

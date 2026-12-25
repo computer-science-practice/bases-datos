@@ -1,0 +1,6 @@
+nombre: { es: "Filas que se repiten al juntar", en: "Rows repeated when joining" }
+tipo: regla
+definicion:
+  es: "Cada fila sale una vez por pareja. Sumar una columna de la tabla repetida la cuenta varias veces."
+  en: "Each row comes out once per partner. Adding up a column of the repeated table counts it several times."
+relacionados: [join-y-group-by, tamano-de-una-combinacion]

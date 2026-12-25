@@ -20,7 +20,7 @@ A condensed version of each topic, for revision.
 5. [Creating tables and changing data](tema-5/)
 6. [Querying one table](tema-6/)
 7. [Grouping and summarising](tema-7/)
-8. Joining tables
+8. [Joining tables](tema-8/)
 9. Subqueries, and from algebra to SQL
 
 ## Programming in the database

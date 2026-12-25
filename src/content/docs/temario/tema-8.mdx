@@ -1,0 +1,220 @@
+---
+title: 'Tema 8. Combinar tablas'
+description: "JOIN interno y externo, alias, una tabla consigo misma, y contar bien cuando se juntan varias tablas."
+sidebar:
+  label: '8. Combinar tablas'
+  order: 8
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+La consulta del tema anterior decía que el corredor 1 tiene tres inscripciones. Nadie quiere un informe con números: quiere leer "Alba". El nombre está en otra tabla, y hay que juntarlas.
+
+En álgebra lo hacía el símbolo ⋈. En SQL lo hace `JOIN`, y es la herramienta que más usarás.
+
+## JOIN
+
+<Explica concepto="join-on">
+
+`JOIN` junta dos tablas, y `ON` dice qué filas van con cuáles:
+
+```sql
+SELECT corredor.nombre, club.ciudad
+FROM corredor
+JOIN club ON corredor.club = club.codigo;
+```
+
+| nombre | ciudad |
+|---|---|
+| Alba | Soria |
+| Bruno | Zamora |
+| Diego | Soria |
+| Elsa | Zamora |
+
+Es la combinación interna: Carla y Fidel no tienen club, y no salen. También se escribe `INNER JOIN`.
+
+</Explica>
+
+<Explica concepto="alias-de-tabla">
+
+Para escribir menos, a cada tabla se le da un **alias**, detrás de su nombre:
+
+```sql
+SELECT c.nombre, k.nombre AS club
+FROM corredor c
+JOIN club k ON c.club = k.codigo;
+```
+
+Las dos tablas tienen una columna `nombre`. Hay que decir de cuál se habla, `c.nombre` o `k.nombre`; si no, el SGBD contesta que el nombre es ambiguo. Conviene ponerlo siempre que haya más de una tabla.
+
+Una vez dado el alias, el nombre original ya no se puede usar en esa consulta.
+
+</Explica>
+
+<Explica concepto="join-de-varias-tablas">
+
+Para añadir otra tabla se añade otro `JOIN`. Quién se ha apuntado a alguna carrera de Zamora:
+
+```sql
+SELECT DISTINCT r.nombre
+FROM carrera c
+JOIN inscripcion i ON i.carrera = c.codigo
+JOIN corredor r ON r.numero = i.corredor
+WHERE c.ciudad = 'Zamora';
+```
+
+Salen Alba, Bruno, Carla y Elsa. Se va de `carrera` a `corredor` pasando por `inscripcion`, que apunta a las dos. Para juntar 3 tablas hacen falta 2 condiciones; si falta una, se mezcla todo con todo.
+
+`DISTINCT` hace falta porque Alba, Bruno y Carla están en las dos carreras de Zamora.
+
+</Explica>
+
+<Explica concepto="join-antiguo">
+
+En código antiguo verás las tablas separadas por comas y la condición en el `WHERE`:
+
+```sql
+SELECT c.nombre, k.ciudad
+FROM corredor c, club k
+WHERE c.club = k.codigo;
+```
+
+Hace lo mismo: un producto y una selección. El peligro es olvidar la condición: no hay ningún error, y salen 6 · 3 = 18 filas. Con `JOIN`, si falta el `ON`, el SGBD avisa. Cuando de verdad se quiere el producto, se escribe `CROSS JOIN`.
+
+</Explica>
+
+<Explica concepto="using-y-natural">
+
+Si las columnas se llaman igual en las dos tablas, `JOIN t USING (columna)` ahorra escribir la condición.
+
+`NATURAL JOIN` va más lejos y compara todas las que se llaman igual, como en álgebra. Mejor evitarlo: el día que alguien añada una columna con el mismo nombre en las dos, la consulta cambia de resultado sin avisar.
+
+</Explica>
+
+## Conservar las filas sin pareja
+
+<Explica concepto="left-join">
+
+`LEFT JOIN` conserva todas las filas de la tabla de la izquierda, la que se nombra antes. Donde no hay pareja, pone nulos:
+
+```sql
+SELECT c.nombre, k.ciudad
+FROM corredor c
+LEFT JOIN club k ON c.club = k.codigo;
+```
+
+Ahora salen los seis corredores, y Carla y Fidel con la ciudad nula. `RIGHT JOIN` conserva la derecha y `FULL JOIN`, las dos. `RIGHT JOIN` se usa poco: basta con cambiar las tablas de sitio.
+
+</Explica>
+
+<Explica concepto="filas-sin-pareja">
+
+Con `LEFT JOIN` se encuentra **lo que falta**. Las carreras sin inscripciones:
+
+```sql
+SELECT c.nombre
+FROM carrera c
+LEFT JOIN inscripcion i ON i.carrera = c.codigo
+WHERE i.carrera IS NULL;
+```
+
+Sale "Cinco lagunas". Es la diferencia del álgebra: se conservan todas y después se eligen las que no encontraron pareja. Se pregunta por una columna que no pueda ser nula por otro motivo, como la clave.
+
+</Explica>
+
+<Explica concepto="on-o-where">
+
+En un `LEFT JOIN` no es lo mismo poner una condición en `ON` que en `WHERE`:
+
+- En **`ON`** decide quién es pareja. Quien se queda sin ella sale igualmente, con nulos.
+- En **`WHERE`** se mira después, y quita filas.
+
+```sql
+SELECT c.nombre, i.dorsal
+FROM corredor c
+LEFT JOIN inscripcion i ON i.corredor = c.numero AND i.carrera = 'NOC';
+```
+
+Salen los seis corredores, con su dorsal en la nocturna o un nulo. Si `i.carrera = 'NOC'` se pasa al `WHERE`, solo salen tres: para los demás, la comparación con el nulo no es verdadera, y el `LEFT JOIN` se queda en un `JOIN`.
+
+En un `JOIN` interno da lo mismo un sitio que otro.
+
+</Explica>
+
+## Una tabla consigo misma
+
+<Explica concepto="self-join">
+
+Con dos alias, una tabla se puede juntar **consigo misma**, como si hubiera dos copias. Las parejas de corredores del mismo club:
+
+```sql
+SELECT a.nombre, b.nombre
+FROM corredor a
+JOIN corredor b ON a.club = b.club AND a.numero < b.numero;
+```
+
+| nombre | nombre |
+|---|---|
+| Alba | Diego |
+| Bruno | Elsa |
+
+Con `<` cada pareja sale una sola vez y nadie sale consigo mismo.
+
+</Explica>
+
+## Juntar y agrupar
+
+<Explica concepto="join-y-group-by">
+
+Primero se juntan las tablas y después se agrupa. Cuántas inscripciones tiene cada corredor, con su nombre:
+
+```sql
+SELECT r.nombre, count(*) AS cuantas
+FROM corredor r
+JOIN inscripcion i ON i.corredor = r.numero
+GROUP BY r.numero, r.nombre;
+```
+
+Se agrupa por el número, además de por el nombre: si hubiera dos Albas, agrupar solo por el nombre las sumaría.
+
+</Explica>
+
+<Explica concepto="contar-con-left-join">
+
+Fidel no sale en la consulta anterior. Para que salga con un 0 hacen falta dos cambios:
+
+```sql
+SELECT r.nombre, count(i.corredor) AS cuantas
+FROM corredor r
+LEFT JOIN inscripcion i ON i.corredor = r.numero
+GROUP BY r.numero, r.nombre;
+```
+
+El `LEFT JOIN` lo conserva, y `count(i.corredor)` no cuenta el nulo. Con `count(*)` tendría un 1, porque su fila existe, aunque esté vacía por la derecha.
+
+</Explica>
+
+<Explica concepto="filas-multiplicadas">
+
+Al juntar, una fila **se repite tantas veces como parejas tiene**. Eso estropea las sumas. Esta consulta quiere saber cuántas plazas se ofrecen en cada ciudad:
+
+```sql
+SELECT c.ciudad, sum(c.plazas)
+FROM carrera c
+JOIN inscripcion i ON i.carrera = c.codigo
+GROUP BY c.ciudad;
+```
+
+En Zamora da 2700 y son 800. La vuelta al puente sale 4 veces, una por inscrito, y la nocturna, 3: 4 · 300 + 3 · 500. Aquí sobra la tabla `inscripcion`.
+
+Antes de sumar, pregúntate **qué representa cada fila** después de juntar. Si es una inscripción, no se pueden sumar las plazas de la carrera.
+
+</Explica>
+
+## Para practicar
+
+1. Saca el nombre de cada corredor con el nombre de cada carrera a la que se ha apuntado.
+2. Saca los clubes que no tienen ningún corredor.
+3. Saca el nombre de cada carrera y cuántos inscritos tiene, también las que no tienen ninguno.
+4. Saca las parejas de carreras que se corren en la misma ciudad.
+5. Saca, para cada club, cuánto han pagado en total sus corredores en inscripciones.

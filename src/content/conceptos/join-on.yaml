@@ -1,0 +1,7 @@
+nombre: { es: "JOIN … ON", en: "JOIN … ON" }
+tipo: teorema
+definicion:
+  es: "Junta las filas de dos tablas que cumplen la condición. Las que no tienen pareja no salen."
+  en: "Joins the rows of two tables that meet the condition. Those without a partner do not come out."
+alias: { es: ["INNER JOIN"], en: ["INNER JOIN"] }
+relacionados: [combinacion, left-join, alias-de-tabla]

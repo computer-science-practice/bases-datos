@@ -1,0 +1,7 @@
+nombre: { es: "Juntar con comas", en: "Joining with commas" }
+tipo: teorema
+definicion:
+  es: "Tablas separadas por comas y la condición en `WHERE`. Si se olvida, sale el producto sin ningún aviso."
+  en: "Tables separated by commas and the condition in `WHERE`. If it is forgotten, the product comes out with no warning."
+alias: { es: ["CROSS JOIN", "producto cartesiano"], en: ["CROSS JOIN", "Cartesian product"] }
+relacionados: [join-on, producto-de-relaciones]
