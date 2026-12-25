@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- prepared-statement
+enunciado:
+  es: ¿Cuál es la manera correcta de evitar la inyección SQL?
+  en: What is the correct way to avoid SQL injection?
+opciones:
+- texto:
+    es: Comprobar los datos con JavaScript en el navegador
+    en: Checking the data with JavaScript in the browser
+  porque:
+    es: El atacante no tiene por qué usar tu página.
+    en: The attacker does not have to use your page.
+- texto:
+    es: Pasar los datos como parámetros de un `PreparedStatement`
+    en: Passing the data as parameters of a `PreparedStatement`
+  correcta: true
+  porque:
+    es: Nunca se interpretan como SQL.
+    en: They are never interpreted as SQL.
+- texto:
+    es: Quitar las comillas simples de lo que escribe la gente
+    en: Removing single quotes from what people type
+  porque:
+    es: Siempre se escapa algún caso, y estropea nombres buenos.
+    en: Some case always slips through, and it spoils good names.
+- texto:
+    es: Limitar a 20 letras lo que se puede escribir en la web
+    en: Limiting to 20 letters what can be typed on the website
+  porque:
+    es: Se puede atacar con pocas letras.
+    en: You can attack with few letters.
+pistas:
+- es: El dato, por un lado; la instrucción, por otro.
+  en: The data on one side; the statement on the other.
+explicacion:
+  es: Los [[prepared-statement|parámetros]] separan instrucción y datos.
+  en: '[[prepared-statement|Parameters]] separate statement and data.'

@@ -1,0 +1,29 @@
+tipo: test
+dificultad: media
+conceptos:
+- capas-por-encima-de-jdbc
+enunciado:
+  es: ¿Verdadero o falso? Con un ORM ya no hace falta saber de transacciones ni de inyección SQL.
+  en: True or false? With an ORM there is no longer any need to know about transactions or SQL injection.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Qué hay debajo?
+  en: What is underneath?
+explicacion:
+  es: Un [[capas-por-encima-de-jdbc|ORM]] escribe el SQL sencillo, pero las transacciones las decide el
+    programa, y pegar textos en una consulta sigue siendo peligroso.
+  en: An [[capas-por-encima-de-jdbc|ORM]] writes the simple SQL, but transactions are decided by the program,
+    and pasting strings into a query is still dangerous.

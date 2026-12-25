@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- no-tragarse-los-errores
+enunciado:
+  es: ¿Qué tiene de malo `catch (SQLException e) { }`?
+  en: What is wrong with `catch (SQLException e) { }`?
+opciones:
+- texto:
+    es: El SGBD se queda esperando una respuesta
+    en: The DBMS is left waiting for a reply
+  porque:
+    es: El SGBD ya ha respondido con el error.
+    en: The DBMS has already replied with the error.
+- texto:
+    es: El programa no compila
+    en: The program does not compile
+  porque:
+    es: 'Compila sin problema: ese es el peligro.'
+    en: 'It compiles without trouble: that is the danger.'
+- texto:
+    es: Nadie se entera de que ha fallado
+    en: Nobody finds out that it has failed
+  correcta: true
+  porque:
+    es: El programa sigue como si se hubiera guardado.
+    en: The program goes on as if it had been saved.
+- texto:
+    es: La excepción se vuelve a lanzar sola
+    en: The exception is thrown again by itself
+  porque:
+    es: Se ha atrapado, y ahí acaba.
+    en: It has been caught, and that is where it ends.
+pistas:
+- es: ¿Qué ve la persona que ha pulsado el botón?
+  en: What does the person who pressed the button see?
+explicacion:
+  es: Un error [[no-tragarse-los-errores|escondido]] sale más caro después.
+  en: A [[no-tragarse-los-errores|hidden]] error costs more later.

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- codigos-de-error
+enunciado:
+  es: '`inscripcion` tiene `PRIMARY KEY (carrera, corredor)` y `UNIQUE (carrera, dorsal)`. ¿Cómo distingue
+    el programa si se ha repetido el corredor o el dorsal?'
+  en: '`entry` has `PRIMARY KEY (race, runner)` and `UNIQUE (race, bib)`. How does the program tell whether
+    the runner or the bib has been repeated?'
+opciones:
+- texto:
+    es: 'Con el código: la clave primaria da `23503` y el `UNIQUE`, `23505`'
+    en: 'With the code: the primary key gives `23503` and the `UNIQUE`, `23505`'
+  porque:
+    es: '`23503` es de las claves foráneas.'
+    en: '`23503` is for foreign keys.'
+- texto:
+    es: Mirando antes con un `SELECT` si el dorsal ya está cogido
+    en: Looking first with a `SELECT` whether the bib is already taken
+  porque:
+    es: Entre mirar e insertar cabe otra persona.
+    en: Between looking and inserting there is room for another person.
+- texto:
+    es: 'No se puede: un `INSERT` solo dice si ha ido bien o mal'
+    en: 'It cannot: an `INSERT` only says whether it went well or badly'
+  porque:
+    es: La excepción lleva más detalles.
+    en: The exception carries more details.
+- texto:
+    es: Con el nombre de la restricción, porque el código es el mismo
+    en: With the constraint name, because the code is the same
+  correcta: true
+  porque:
+    es: Las dos dan `23505`.
+    en: Both give `23505`.
+pistas:
+- es: ¿Qué `SQLState` da cada una?
+  en: Which `SQLState` does each give?
+explicacion:
+  es: El [[codigos-de-error|código]] dice el tipo de fallo. Para saber cuál, conviene dar un nombre propio
+    a cada restricción.
+  en: The [[codigos-de-error|code]] says the type of failure. To know which one, it is best to give each
+    constraint a name of its own.

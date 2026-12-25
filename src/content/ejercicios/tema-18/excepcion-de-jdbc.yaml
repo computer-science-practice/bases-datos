@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- sqlexception
+enunciado:
+  es: ¿Qué excepción lanza JDBC cuando el SGBD devuelve un error?
+  en: Which exception does JDBC throw when the DBMS returns an error?
+respuestas:
+  es:
+  - SQLException
+  - java.sql.SQLException
+  en:
+  - SQLException
+  - java.sql.SQLException
+pistas:
+- es: Lleva las tres letras del lenguaje.
+  en: It has the three letters of the language.
+explicacion:
+  es: La [[sqlexception|SQLException]] lleva un mensaje y un código, el `SQLState`.
+  en: '[[sqlexception|SQLException]] carries a message and a code, the `SQLState`.'

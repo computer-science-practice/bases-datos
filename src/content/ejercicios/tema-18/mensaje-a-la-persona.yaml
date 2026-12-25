@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- no-tragarse-los-errores
+enunciado:
+  es: Una web enseña tal cual el mensaje de la `SQLException` en la página. ¿Cuál es el mejor cambio?
+  en: A website shows the `SQLException` message as it is on the page. What is the best change?
+opciones:
+- texto:
+    es: No enseñar nada y seguir como si hubiera ido bien
+    en: Show nothing and go on as if it had gone well
+  porque:
+    es: La persona creería que se ha guardado.
+    en: The person would believe it has been saved.
+- texto:
+    es: Guardarlo en un registro y enseñar un mensaje propio
+    en: Save it in a log and show a message of its own
+  correcta: true
+  porque:
+    es: La persona lo entiende y el atacante no aprende nada.
+    en: The person understands it and the attacker learns nothing.
+- texto:
+    es: Traducirlo al español antes de enseñarlo
+    en: Translate it before showing it
+  porque:
+    es: Seguiría hablando de tablas y restricciones.
+    en: It would still talk about tables and constraints.
+- texto:
+    es: Enseñar solo el `SQLState`
+    en: Show only the `SQLState`
+  porque:
+    es: '`23505` no le dice nada a nadie.'
+    en: '`23505` says nothing to anyone.'
+pistas:
+- es: Hay dos lectores distintos.
+  en: There are two different readers.
+explicacion:
+  es: El detalle, [[no-tragarse-los-errores|para quien programa]]; una frase clara, para quien usa la
+    web.
+  en: The detail, [[no-tragarse-los-errores|for whoever programs]]; a clear sentence, for whoever uses
+    the website.

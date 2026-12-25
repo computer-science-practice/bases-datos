@@ -1,0 +1,55 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-de-transaccion
+- codigos-de-error
+enunciado:
+  es: El club `TRO` ya existe. En PostgreSQL, imprime `23505 25P02`. ¿Qué quiere decir el segundo?
+  en: The club `TRO` already exists. In PostgreSQL, it prints `23505 25P02`. What does the second one
+    mean?
+figura:
+  java:
+    es: "conexion.setAutoCommit(false);\nStatement s1 = conexion.createStatement();\ntry {\n    s1.executeUpdate(\"\
+      DELETE FROM inscripcion WHERE carrera = 'PUE'\");\n    s1.executeUpdate(\"INSERT INTO club VALUES\
+      \ ('TRO', 'Otro', 'Soria')\");\n    conexion.commit();\n} catch (SQLException e) {\n    System.out.print(e.getSQLState()\
+      \ + \" \");\n}\ntry {\n    s1.executeQuery(\"SELECT 1\");\n} catch (SQLException e) {\n    System.out.println(e.getSQLState());\n\
+      }\n"
+    en: "connection.setAutoCommit(false);\nStatement s1 = connection.createStatement();\ntry {\n    s1.executeUpdate(\"\
+      DELETE FROM entry WHERE race = 'PUE'\");\n    s1.executeUpdate(\"INSERT INTO club VALUES ('TRO',\
+      \ 'Otro', 'Soria')\");\n    connection.commit();\n} catch (SQLException e) {\n    System.out.print(e.getSQLState()\
+      \ + \" \");\n}\ntry {\n    s1.executeQuery(\"SELECT 1\");\n} catch (SQLException e) {\n    System.out.println(e.getSQLState());\n\
+      }"
+opciones:
+- texto:
+    es: El `DELETE` se ha confirmado y no se puede seguir
+    en: The `DELETE` has been committed and it is not possible to go on
+  porque:
+    es: No se ha confirmado nada.
+    en: Nothing has been committed.
+- texto:
+    es: El `SELECT 1` está mal escrito, porque le falta una tabla
+    en: The `SELECT 1` is badly written, because it lacks a table
+  porque:
+    es: '`SELECT 1` es correcto.'
+    en: '`SELECT 1` is correct.'
+- texto:
+    es: La conexión se ha cerrado sola al fallar el `INSERT`
+    en: The connection has closed itself when the `INSERT` failed
+  porque:
+    es: Sigue abierta, pero en una transacción que ya no vale.
+    en: It is still open, but in a transaction that is no longer valid.
+- texto:
+    es: La transacción está anulada y falta un `rollback`
+    en: The transaction is cancelled and a `rollback` is missing
+  correcta: true
+  porque:
+    es: Hasta entonces, todo da ese error.
+    en: Until then, everything gives that error.
+pistas:
+- es: ¿Qué hace PostgreSQL con una transacción después de un error?
+  en: What does PostgreSQL do with a transaction after an error?
+explicacion:
+  es: Al `catch` le falta un [[patron-de-transaccion|rollback]]. Con un grupo de conexiones, la siguiente
+    petición podría heredar el problema.
+  en: The `catch` lacks a [[patron-de-transaccion|rollback]]. With a connection pool, the next request
+    could inherit the problem.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- autocommit-en-jdbc
+enunciado:
+  es: ¿Qué hace `conexion.setAutoCommit(false)`?
+  en: What does `connection.setAutoCommit(false)` do?
+opciones:
+- texto:
+    es: Impide que el programa pueda confirmar
+    en: It prevents the program from committing
+  porque:
+    es: 'Al revés: ahora decide él cuándo.'
+    en: 'On the contrary: it now decides when.'
+- texto:
+    es: Deshace todo lo que se había hecho en la conexión
+    en: It undoes everything that had been done in the connection
+  porque:
+    es: Eso es `rollback()`.
+    en: That is `rollback()`.
+- texto:
+    es: Confirma lo hecho hasta ahora y cierra la conexión
+    en: It commits what has been done so far and closes the connection
+  porque:
+    es: No cierra nada.
+    en: It closes nothing.
+- texto:
+    es: Las instrucciones siguientes van en una misma transacción
+    en: The following statements go in a single transaction
+  correcta: true
+  porque:
+    es: Hasta un `commit()` o un `rollback()`.
+    en: Until a `commit()` or a `rollback()`.
+pistas:
+- es: Es la confirmación automática.
+  en: It is autocommit.
+explicacion:
+  es: Por omisión, en JDBC [[autocommit-en-jdbc|cada instrucción se confirma sola]].
+  en: By default, in JDBC [[autocommit-en-jdbc|each statement commits on its own]].

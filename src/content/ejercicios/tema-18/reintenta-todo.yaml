@@ -1,0 +1,50 @@
+tipo: test
+dificultad: alta
+conceptos:
+- reintentar-en-java
+- no-tragarse-los-errores
+enunciado:
+  es: ¿Qué tiene de malo este bucle?
+  en: What is wrong with this loop?
+figura:
+  java:
+    es: "int intentos = 0;\nboolean hecho = false;\nwhile (!hecho && intentos < 3) {\n    try {\n    \
+      \    mover(conexion);\n        conexion.commit();\n        hecho = true;\n    } catch (SQLException\
+      \ e) {\n        conexion.rollback();\n        intentos = intentos + 1;\n    }\n}\n"
+    en: "int attempts = 0;\nboolean done = false;\nwhile (!done && attempts < 3) {\n    try {\n      \
+      \  move(connection);\n        connection.commit();\n        done = true;\n    } catch (SQLException\
+      \ e) {\n        connection.rollback();\n        attempts = attempts + 1;\n    }\n}"
+opciones:
+- texto:
+    es: 'No hay que repetir: basta con volver a llamar a `commit()`'
+    en: 'There is no need to repeat: calling `commit()` again is enough'
+  porque:
+    es: Después del `rollback` no queda nada que confirmar.
+    en: After the `rollback` there is nothing left to commit.
+- texto:
+    es: Solo lo intenta una vez, porque el `rollback` cierra la conexión
+    en: It only tries once, because the `rollback` closes the connection
+  porque:
+    es: El `rollback` no la cierra.
+    en: The `rollback` does not close it.
+- texto:
+    es: Deja a medias los cambios de los intentos que han fallado
+    en: It leaves the changes of the failed attempts halfway
+  porque:
+    es: Cada intento fallido se deshace.
+    en: Each failed attempt is undone.
+- texto:
+    es: Repite con cualquier error y, si no lo consigue, no avisa
+    en: It repeats with any error and, if it does not succeed, gives no warning
+  correcta: true
+  porque:
+    es: Un dorsal repetido fallará las tres veces, y nadie se entera.
+    en: A repeated bib will fail all three times, and nobody finds out.
+pistas:
+- es: ¿Con qué errores tiene sentido repetir?
+  en: With which errors does it make sense to repeat?
+explicacion:
+  es: Se [[reintentar-en-java|repite]] solo con `40001` y `40P01`; los demás errores, y el último intento,
+    se lanzan.
+  en: You [[reintentar-en-java|repeat]] only with `40001` and `40P01`; the other errors, and the last
+    attempt, are thrown.

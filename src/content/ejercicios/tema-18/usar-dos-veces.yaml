@@ -1,0 +1,75 @@
+tipo: test
+dificultad: media
+conceptos:
+- prepared-statement
+enunciado:
+  es: ¿Qué imprime? No hay ninguna carrera `XXX`.
+  en: What does it print? There is no race `XXX`.
+figura:
+  java:
+    es: 'String sql = "UPDATE carrera SET plazas = ? WHERE codigo = ?";
+
+      PreparedStatement sentencia = conexion.prepareStatement(sql);
+
+      sentencia.setInt(1, 90);
+
+      sentencia.setString(2, "LAG");
+
+      int a = sentencia.executeUpdate();
+
+      sentencia.setString(2, "XXX");
+
+      int c = sentencia.executeUpdate();
+
+      System.out.println(a + " " + c);
+
+      '
+    en: 'String sql = "UPDATE race SET places = ? WHERE code = ?";
+
+      PreparedStatement statement = connection.prepareStatement(sql);
+
+      statement.setInt(1, 90);
+
+      statement.setString(2, "LAG");
+
+      int a = statement.executeUpdate();
+
+      statement.setString(2, "XXX");
+
+      int c = statement.executeUpdate();
+
+      System.out.println(a + " " + c);'
+opciones:
+- texto:
+    es: '`90 0`'
+    en: '`90 0`'
+  porque:
+    es: Devuelve cuántas filas cambian, no el valor.
+    en: It returns how many rows change, not the value.
+- texto:
+    es: '`1 1`'
+    en: '`1 1`'
+  porque:
+    es: El segundo código no existe.
+    en: The second code does not exist.
+- texto:
+    es: '`1 0`'
+    en: '`1 0`'
+  correcta: true
+  porque:
+    es: La primera cambia `LAG`; la segunda no encuentra nada.
+    en: The first changes `LAG`; the second finds nothing.
+- texto:
+    es: '`1` y después un error, porque falta el parámetro 1'
+    en: '`1` and then an error, because parameter 1 is missing'
+  porque:
+    es: Conserva el valor que se le dio antes.
+    en: It keeps the value it was given before.
+pistas:
+- es: Una instrucción preparada se puede ejecutar varias veces.
+  en: A prepared statement can be run several times.
+explicacion:
+  es: Los parámetros que no se cambian [[prepared-statement|conservan su valor]]. Es útil para repetir
+    la misma instrucción con otros datos.
+  en: The parameters that are not changed [[prepared-statement|keep their value]]. It is useful for repeating
+    the same statement with other data.

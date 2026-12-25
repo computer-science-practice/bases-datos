@@ -1,0 +1,46 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- parametros-nulos
+enunciado:
+  es: Carla y Fidel no tienen club. ¿Qué imprime?
+  en: Carla and Fidel have no club. What does it print?
+figura:
+  java:
+    es: 'String sql = "SELECT count(*) FROM corredor WHERE club = ?";
+
+      PreparedStatement sentencia = conexion.prepareStatement(sql);
+
+      sentencia.setString(1, null);
+
+      ResultSet filas = sentencia.executeQuery();
+
+      filas.next();
+
+      System.out.println(filas.getInt(1));
+
+      '
+    en: 'String sql = "SELECT count(*) FROM runner WHERE club = ?";
+
+      PreparedStatement statement = connection.prepareStatement(sql);
+
+      statement.setString(1, null);
+
+      ResultSet rows = statement.executeQuery();
+
+      rows.next();
+
+      System.out.println(rows.getInt(1));'
+respuestas:
+  es:
+  - '0'
+  en:
+  - '0'
+pistas:
+- es: Es como escribir `club = NULL`.
+  en: It is like writing `club = NULL`.
+explicacion:
+  es: Comparar con un nulo da desconocido, y no sale ninguna fila. Hace falta otra consulta, con [[parametros-nulos|IS
+    NULL]].
+  en: Comparing with a null gives unknown, and no row comes out. Another query is needed, with [[parametros-nulos|IS
+    NULL]].

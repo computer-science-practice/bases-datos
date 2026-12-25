@@ -1,0 +1,49 @@
+tipo: test
+dificultad: baja
+conceptos:
+- prepared-statement
+enunciado:
+  es: 'En Soria hay dos carreras: Entre pinos (21,1 km) y Cinco lagunas (42,2 km). ¿Qué imprime?'
+  en: 'There are two races in Soria: Entre pinos (21,1 km) and Cinco lagunas (42,2 km). What does it print?'
+figura:
+  java:
+    es: "String sql = \"SELECT nombre FROM carrera WHERE ciudad = ? AND distancia < ?\";\nPreparedStatement\
+      \ sentencia = conexion.prepareStatement(sql);\nsentencia.setString(1, \"Soria\");\nsentencia.setInt(2,\
+      \ 30);\nResultSet filas = sentencia.executeQuery();\nwhile (filas.next()) {\n    System.out.println(filas.getString(\"\
+      nombre\"));\n}\n"
+    en: "String sql = \"SELECT name FROM race WHERE city = ? AND distance < ?\";\nPreparedStatement statement\
+      \ = connection.prepareStatement(sql);\nstatement.setString(1, \"Soria\");\nstatement.setInt(2, 30);\n\
+      ResultSet rows = statement.executeQuery();\nwhile (rows.next()) {\n    System.out.println(rows.getString(\"\
+      name\"));\n}"
+opciones:
+- texto:
+    es: '`Entre pinos` y `Cinco lagunas`'
+    en: '`Entre pinos` and `Cinco lagunas`'
+  porque:
+    es: Se tienen que cumplir las dos condiciones.
+    en: Both conditions must be met.
+- texto:
+    es: '`Entre pinos`'
+    en: '`Entre pinos`'
+  correcta: true
+  porque:
+    es: Es de Soria y mide menos de 30 km.
+    en: It is in Soria and is less than 30 km long.
+- texto:
+    es: '`Cinco lagunas`'
+    en: '`Cinco lagunas`'
+  porque:
+    es: Mide 42,2 km.
+    en: It is 42,2 km long.
+- texto:
+    es: 'Un error: faltan las comillas de Soria'
+    en: 'An error: the quotes around Soria are missing'
+  porque:
+    es: Con un `?` no se ponen.
+    en: With a `?` they are not used.
+pistas:
+- es: Pon los valores en los huecos.
+  en: Put the values in the gaps.
+explicacion:
+  es: Se buscan las de `Soria` con menos de `30` km. Los [[prepared-statement|valores]] van aparte.
+  en: Those in `Soria` with less than `30` km are searched. The [[prepared-statement|values]] go separately.

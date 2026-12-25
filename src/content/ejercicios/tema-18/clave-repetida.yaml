@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- codigos-de-error
+enunciado:
+  es: ¿Qué ha pasado si el `SQLState` es `23505`?
+  en: What has happened if the `SQLState` is `23505`?
+opciones:
+- texto:
+    es: Se ha repetido una clave o un valor `UNIQUE`
+    en: A key or a `UNIQUE` value has been repeated
+  correcta: true
+  porque:
+    es: Los `23…` son restricciones, y el 505, las de no repetir.
+    en: The `23…` are constraints, and 505, those of not repeating.
+- texto:
+    es: Hay que repetir la transacción desde el principio
+    en: The transaction must be repeated from the beginning
+  porque:
+    es: Esos empiezan por 40.
+    en: Those start with 40.
+- texto:
+    es: Se ha cortado la conexión con el servidor
+    en: The connection with the server has been cut
+  porque:
+    es: Esos empiezan por 08.
+    en: Those start with 08.
+- texto:
+    es: No existe la tabla en la que se quería insertar
+    en: The table to insert into does not exist
+  porque:
+    es: Ese es otro código, que empieza por 42.
+    en: That is another code, starting with 42.
+pistas:
+- es: Los que empiezan por 23 son restricciones.
+  en: Those starting with 23 are constraints.
+explicacion:
+  es: 'Es uno de los [[codigos-de-error|códigos]] que más se tratan: permite decir "ya está apuntado".'
+  en: 'It is one of the most handled [[codigos-de-error|codes]]: it lets you say "already entered".'

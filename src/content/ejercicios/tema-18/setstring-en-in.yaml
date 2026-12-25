@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- lo-que-no-puede-ser-parametro
+- prepared-statement
+enunciado:
+  es: Un programa prepara `WHERE codigo IN (?)` y hace `setString(1, "PUE,PIN")`. ¿Qué carreras encuentra?
+  en: A program prepares `WHERE code IN (?)` and does `setString(1, "PUE,PIN")`. Which races does it find?
+opciones:
+- texto:
+    es: Solo `PUE`, que es la primera
+    en: Only `PUE`, which is the first
+  porque:
+    es: No se parte por la coma.
+    en: It is not split at the comma.
+- texto:
+    es: Las dos carreras, `PUE` y `PIN`
+    en: Both races, `PUE` and `PIN`
+  porque:
+    es: 'Harían falta dos huecos: `IN (?, ?)`.'
+    en: 'Two gaps would be needed: `IN (?, ?)`.'
+- texto:
+    es: Todas las carreras de la tabla
+    en: All the races in the table
+  porque:
+    es: No hay ninguna condición que sea siempre verdadera.
+    en: There is no condition that is always true.
+- texto:
+    es: 'Ninguna: busca una de código `PUE,PIN`'
+    en: 'None: it looks for one with code `PUE,PIN`'
+  correcta: true
+  porque:
+    es: Un `?` es un solo valor.
+    en: A `?` is a single value.
+pistas:
+- es: ¿Cuántos valores caben en un `?`?
+  en: How many values fit in a `?`?
+explicacion:
+  es: Un [[prepared-statement|parámetro]] es **un** valor, nunca un trozo de SQL.
+  en: A [[prepared-statement|parameter]] is **one** value, never a piece of SQL.

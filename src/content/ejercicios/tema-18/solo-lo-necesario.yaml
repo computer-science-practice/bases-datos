@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- minimo-privilegio
+enunciado:
+  es: ¿Con qué usuario de la base de datos se conecta la aplicación web?
+  en: Which database user does the web application connect with?
+opciones:
+- texto:
+    es: Con el administrador, para que no falle nada
+    en: The administrator, so that nothing fails
+  porque:
+    es: Un fallo podría borrarlo todo.
+    en: A mistake could delete everything.
+- texto:
+    es: Con uno que solo tiene los permisos que necesita
+    en: One that only has the permissions it needs
+  correcta: true
+  porque:
+    es: Un fallo hará menos daño.
+    en: A mistake will do less harm.
+- texto:
+    es: Con uno distinto en cada consulta
+    en: A different one for each query
+  porque:
+    es: No aporta nada y complica el programa.
+    en: It adds nothing and complicates the program.
+- texto:
+    es: Con el de la persona que visita la página
+    en: That of the person visiting the page
+  porque:
+    es: Esas personas no son usuarios del SGBD.
+    en: Those people are not DBMS users.
+pistas:
+- es: ¿Qué puede hacer un atacante que se cuele?
+  en: What can an attacker who gets in do?
+explicacion:
+  es: 'Es el [[minimo-privilegio|mínimo privilegio]]: otra barrera, además de los parámetros.'
+  en: 'It is [[minimo-privilegio|least privilege]]: another barrier, besides parameters.'

@@ -41,3 +41,4 @@ la primera vez que pulses "Ejecutar" se descarga.
 ## Desde un programa y más allá
 
 17. [JDBC: conectar y consultar](tema-17/) · [examen](tema-17/examen/)
+18. [JDBC: parámetros, inyección SQL, errores y transacciones](tema-18/) · [examen](tema-18/examen/)

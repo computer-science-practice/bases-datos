@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- por-que-evita-la-inyeccion
+enunciado:
+  es: El nombre de un club se guarda bien, con un `?`. Meses después, un informe lo lee de la tabla y
+    lo pega en otra consulta. ¿Hay peligro?
+  en: A club's name is saved properly, with a `?`. Months later, a report reads it from the table and
+    pastes it into another query. Is there danger?
+opciones:
+- texto:
+    es: 'No: solo hay inyección con datos de un formulario'
+    en: 'No: there is only injection with data from a form'
+  porque:
+    es: Importa cómo se usa, no de dónde llega.
+    en: What matters is how it is used, not where it comes from.
+- texto:
+    es: Sí, pero solo si el informe borra o cambia datos
+    en: Yes, but only if the report deletes or changes data
+  porque:
+    es: Leer datos ajenos también es grave.
+    en: Reading other people's data is also serious.
+- texto:
+    es: 'No: al guardarlo con un `?` quedó limpio para siempre'
+    en: 'No: saving it with a `?` left it clean forever'
+  porque:
+    es: El `?` lo guarda tal cual, con sus comillas.
+    en: The `?` saves it as it is, with its quotes.
+- texto:
+    es: 'Sí: ese nombre lo escribió alguien de fuera'
+    en: 'Yes: that name was typed by someone from outside'
+  correcta: true
+  porque:
+    es: Que esté en la tabla no lo hace de fiar.
+    en: Being in the table does not make it trustworthy.
+pistas:
+- es: ¿Quién eligió ese texto?
+  en: Who chose that text?
+explicacion:
+  es: Los datos van en un `?` [[por-que-evita-la-inyeccion|cada vez que se usan]], también los que salen
+    de la base de datos.
+  en: Data goes in a `?` [[por-que-evita-la-inyeccion|each time it is used]], including data that comes
+    out of the database.

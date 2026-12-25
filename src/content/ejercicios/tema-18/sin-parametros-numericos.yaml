@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inyeccion-sql
+- por-que-evita-la-inyeccion
+enunciado:
+  es: '`texto` viene de la dirección de la página y es un `String`. ¿Es segura esta consulta?'
+  en: '`text` comes from the page address and is a `String`. Is this query safe?'
+figura:
+  java:
+    es: 'String sql = "DELETE FROM inscripcion WHERE corredor = " + texto;
+
+      '
+    en: String sql = "DELETE FROM entry WHERE runner = " + text;
+opciones:
+- texto:
+    es: 'No: con `1 OR 1 = 1` se borran todas'
+    en: 'No: with `1 OR 1 = 1` they are all deleted'
+  correcta: true
+  porque:
+    es: No hacen falta comillas para inyectar.
+    en: No quotes are needed to inject.
+- texto:
+    es: 'No: en un `DELETE` no se pueden pegar textos'
+    en: 'No: strings cannot be pasted in a `DELETE`'
+  porque:
+    es: Se pueden pegar, y ese es el problema.
+    en: They can be pasted, and that is the problem.
+- texto:
+    es: 'Sí: el SGBD rechaza lo que no sea un número'
+    en: 'Yes: the DBMS rejects anything that is not a number'
+  porque:
+    es: Recibe una condición correcta, no un valor.
+    en: It receives a correct condition, not a value.
+- texto:
+    es: 'Sí: como no lleva comillas, no hay nada que cerrar'
+    en: 'Yes: as it has no quotes, there is nothing to close'
+  porque:
+    es: Es aún más fácil añadir una condición.
+    en: It is even easier to add a condition.
+pistas:
+- es: ¿Qué pasa si no escriben un número?
+  en: What happens if they do not type a number?
+explicacion:
+  es: La [[inyeccion-sql|inyección]] no depende de las comillas. Con un `?` y `setInt`, un texto así ni
+    siquiera se podría pasar.
+  en: '[[inyeccion-sql|Injection]] does not depend on quotes. With a `?` and `setInt`, text like that
+    could not even be passed.'

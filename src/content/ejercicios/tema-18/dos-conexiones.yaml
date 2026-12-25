@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-de-transaccion
+enunciado:
+  es: Bruno (2) solo está apuntado a otras carreras, no a `PIN`. ¿Qué queda después de llamar a este método?
+  en: Bruno (2) is only entered in other races, not in `PIN`. What remains after calling this method?
+figura:
+  java:
+    es: "void mover(DataSource grupo) throws SQLException {\n    try (Connection a = grupo.getConnection();\
+      \ Connection c = grupo.getConnection()) {\n        a.setAutoCommit(false);\n        a.createStatement().executeUpdate(\"\
+      DELETE FROM inscripcion WHERE corredor = 2\");\n        c.createStatement().executeUpdate(\"INSERT\
+      \ INTO inscripcion VALUES ('PIN', 2, 24, NULL)\");\n        a.rollback();\n    }\n}\n"
+    en: "void move(DataSource grupo) throws SQLException {\n    try (Connection a = grupo.getConnection();\
+      \ Connection c = grupo.getConnection()) {\n        a.setAutoCommit(false);\n        a.createStatement().executeUpdate(\"\
+      DELETE FROM entry WHERE runner = 2\");\n        c.createStatement().executeUpdate(\"INSERT INTO\
+      \ entry VALUES ('PIN', 2, 24, NULL)\");\n        a.rollback();\n    }\n}"
+opciones:
+- texto:
+    es: Ninguna inscripción
+    en: No entry
+  porque:
+    es: El borrado se deshace y el `INSERT` se confirma.
+    en: The deletion is undone and the `INSERT` is committed.
+- texto:
+    es: 'Sus inscripciones de antes: se ha deshecho todo'
+    en: 'The entries from before: everything has been undone'
+  porque:
+    es: El `INSERT` va por otra conexión.
+    en: The `INSERT` goes through another connection.
+- texto:
+    es: Sus inscripciones de antes y además la de `PIN`
+    en: The entries from before and also the one in `PIN`
+  correcta: true
+  porque:
+    es: '`c` confirma sola; el `rollback` solo afecta a `a`.'
+    en: '`c` commits on its own; the `rollback` only affects `a`.'
+- texto:
+    es: Solo la inscripción de `PIN`
+    en: Only the entry in `PIN`
+  porque:
+    es: El borrado se deshace.
+    en: The deletion is undone.
+pistas:
+- es: ¿De quién es una transacción?
+  en: Who does a transaction belong to?
+explicacion:
+  es: 'Una transacción es de **una** conexión: [[patron-de-transaccion|todos los pasos]] tienen que ir
+    por la misma.'
+  en: 'A transaction belongs to **one** connection: [[patron-de-transaccion|all the steps]] must go through
+    the same one.'

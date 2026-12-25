@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- minimo-privilegio
+- inyeccion-sql
+enunciado:
+  es: Un buscador tiene un fallo de inyección. El usuario del SGBD que usa la web solo tiene permiso de
+    `SELECT` sobre `carrera` y `club`. ¿Qué puede conseguir el atacante?
+  en: A search box has an injection flaw. The DBMS user the website uses only has `SELECT` permission
+    on `race` and `club`. What can the attacker get?
+opciones:
+- texto:
+    es: Borrar `carrera`, porque puede leerla
+    en: Delete `race`, because it can be read
+  porque:
+    es: Leer y borrar son permisos distintos.
+    en: Reading and deleting are different permissions.
+- texto:
+    es: Leer cualquier tabla, porque la inyección se salta los permisos
+    en: Read any table, because injection bypasses permissions
+  porque:
+    es: Se ejecuta con los permisos de ese usuario.
+    en: It runs with that user's permissions.
+- texto:
+    es: 'Nada: sin permisos de escritura no hay inyección'
+    en: 'Nothing: without write permissions there is no injection'
+  porque:
+    es: La hay, pero hace menos daño.
+    en: There is, but it does less harm.
+- texto:
+    es: Leer esas dos tablas, y nada más
+    en: Read those two tables, and nothing else
+  correcta: true
+  porque:
+    es: El SGBD rechaza lo que el usuario no puede hacer.
+    en: The DBMS rejects what the user cannot do.
+pistas:
+- es: ¿Con qué permisos se ejecuta el SQL inyectado?
+  en: With which permissions does the injected SQL run?
+explicacion:
+  es: El [[minimo-privilegio|mínimo privilegio]] no arregla el fallo, pero lo encierra. Hay que arreglar
+    también la consulta.
+  en: '[[minimo-privilegio|Least privilege]] does not fix the flaw, but it contains it. The query must
+    be fixed too.'

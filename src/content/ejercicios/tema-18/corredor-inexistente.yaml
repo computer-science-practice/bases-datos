@@ -1,0 +1,50 @@
+tipo: test
+dificultad: media
+conceptos:
+- codigos-de-error
+- sqlexception
+enunciado:
+  es: No existe ningún corredor con el número 9. ¿Qué imprime?
+  en: There is no runner with number 9. What does it print?
+figura:
+  java:
+    es: "String sql = \"INSERT INTO inscripcion VALUES ('PUE', ?, ?, NULL)\";\ntry (PreparedStatement\
+      \ sentencia = conexion.prepareStatement(sql)) {\n    sentencia.setInt(1, 9);\n    sentencia.setInt(2,\
+      \ 50);\n    sentencia.executeUpdate();\n    System.out.println(\"Hecho\");\n} catch (SQLException\
+      \ e) {\n    System.out.println(e.getSQLState());\n}\n"
+    en: "String sql = \"INSERT INTO entry VALUES ('PUE', ?, ?, NULL)\";\ntry (PreparedStatement statement\
+      \ = connection.prepareStatement(sql)) {\n    statement.setInt(1, 9);\n    statement.setInt(2, 50);\n\
+      \    statement.executeUpdate();\n    System.out.println(\"Done\");\n} catch (SQLException e) {\n\
+      \    System.out.println(e.getSQLState());\n}"
+opciones:
+- texto:
+    es: '`23502`'
+    en: '`23502`'
+  porque:
+    es: Ese es de un valor obligatorio que falta; los minutos pueden ser nulos.
+    en: That one is for a missing mandatory value; the minutes can be null.
+- texto:
+    es: '`Hecho`'
+    en: '`Done`'
+  porque:
+    es: El `INSERT` falla, y esa línea no se ejecuta.
+    en: The `INSERT` fails, and that line does not run.
+- texto:
+    es: '`23503`'
+    en: '`23503`'
+  correcta: true
+  porque:
+    es: La clave foránea apunta a un corredor que no existe.
+    en: The foreign key points to a runner that does not exist.
+- texto:
+    es: '`23505`'
+    en: '`23505`'
+  porque:
+    es: Ese es de un valor repetido.
+    en: That one is for a repeated value.
+pistas:
+- es: ¿Qué restricción no se cumple?
+  en: Which constraint is not met?
+explicacion:
+  es: Los [[codigos-de-error|códigos]] `23…` dicen qué tipo de restricción ha fallado.
+  en: The `23…` [[codigos-de-error|codes]] say which type of constraint has failed.

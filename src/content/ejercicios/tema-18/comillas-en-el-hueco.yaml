@@ -1,0 +1,57 @@
+tipo: test
+dificultad: media
+conceptos:
+- prepared-statement
+enunciado:
+  es: ¿Qué busca esta consulta?
+  en: What does this query look for?
+figura:
+  java:
+    es: 'String sql = "SELECT count(*) FROM corredor WHERE nombre = ''?''";
+
+      ResultSet filas = conexion.prepareStatement(sql).executeQuery();
+
+      filas.next();
+
+      System.out.println(filas.getInt(1));
+
+      '
+    en: 'String sql = "SELECT count(*) FROM runner WHERE name = ''?''";
+
+      ResultSet rows = connection.prepareStatement(sql).executeQuery();
+
+      rows.next();
+
+      System.out.println(rows.getInt(1));'
+opciones:
+- texto:
+    es: El corredor cuyo nombre se dé con `setString`
+    en: The runner whose name is given with `setString`
+  porque:
+    es: '`setString(1, …)` daría un error: no hay huecos.'
+    en: '`setString(1, …)` would give an error: there are no gaps.'
+- texto:
+    es: Un corredor que se llame, literalmente, `?`
+    en: A runner literally called `?`
+  correcta: true
+  porque:
+    es: Entre comillas es un texto normal, no un hueco.
+    en: In quotes it is ordinary text, not a gap.
+- texto:
+    es: 'Cualquier corredor: un `?` vacío vale por todos'
+    en: 'Any runner: an empty `?` stands for all'
+  porque:
+    es: No es un comodín.
+    en: It is not a wildcard.
+- texto:
+    es: 'Nada: da un error por no dar el parámetro'
+    en: 'Nothing: it gives an error for not giving the parameter'
+  porque:
+    es: 'No hay ningún parámetro: está entre comillas.'
+    en: 'There is no parameter: it is in quotes.'
+pistas:
+- es: Los huecos van sin comillas.
+  en: Gaps go without quotes.
+explicacion:
+  es: El `?` de un [[prepared-statement|PreparedStatement]] no lleva comillas aunque sea un texto.
+  en: The `?` in a [[prepared-statement|PreparedStatement]] has no quotes even if it is a string.

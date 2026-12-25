@@ -1,0 +1,41 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- inyeccion-sql
+enunciado:
+  es: Nadie se llama `x`, y en `RIB` están Bruno y Elsa. ¿Qué imprime?
+  en: Nobody is called `x`, and Bruno and Elsa are in `RIB`. What does it print?
+figura:
+  java:
+    es: 'String texto = "x'' OR club = ''RIB";
+
+      String sql = "SELECT count(*) FROM corredor WHERE nombre = ''" + texto + "''";
+
+      ResultSet filas = conexion.createStatement().executeQuery(sql);
+
+      filas.next();
+
+      System.out.println(filas.getInt(1));
+
+      '
+    en: 'String text = "x'' OR club = ''RIB";
+
+      String sql = "SELECT count(*) FROM runner WHERE name = ''" + text + "''";
+
+      ResultSet rows = connection.createStatement().executeQuery(sql);
+
+      rows.next();
+
+      System.out.println(rows.getInt(1));'
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Escribe el SQL que recibe el SGBD.
+  en: Write the SQL the DBMS receives.
+explicacion:
+  es: 'Recibe `… WHERE nombre = ''x'' OR club = ''RIB''`. El texto ha añadido una condición: es una [[inyeccion-sql|inyección]].'
+  en: 'It receives `… WHERE name = ''x'' OR club = ''RIB''`. The text has added a condition: it is an
+    [[inyeccion-sql|injection]].'

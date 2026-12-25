@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- llamar-a-un-procedimiento
+enunciado:
+  es: ¿Verdadero o falso? Se puede llamar a un procedimiento desde Java con un `PreparedStatement` y el
+    texto `CALL apunta(?, ?, ?)`.
+  en: True or false? A procedure can be called from Java with a `PreparedStatement` and the string `CALL
+    sign_up(?, ?, ?)`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: '`CALL` es una instrucción de SQL como las demás.'
+  en: '`CALL` is an SQL statement like the others.'
+explicacion:
+  es: Los [[llamar-a-un-procedimiento|parámetros]] del procedimiento se dan con `setString`, `setInt`…
+  en: The procedure's [[llamar-a-un-procedimiento|parameters]] are given with `setString`, `setInt`…

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- inyeccion-sql
+enunciado:
+  es: ¿Qué es una inyección SQL?
+  en: What is an SQL injection?
+opciones:
+- texto:
+    es: Que se inserten demasiadas filas de una vez y el servidor se pare
+    en: Too many rows being inserted at once and the server stopping
+  porque:
+    es: Eso es un problema de carga.
+    en: That is a load problem.
+- texto:
+    es: Que alguien robe la contraseña del administrador del SGBD
+    en: Someone stealing the DBMS administrator's password
+  porque:
+    es: Es otro ataque; este entra por un formulario.
+    en: It is another attack; this one comes in through a form.
+- texto:
+    es: Que el SGBD ejecute un procedimiento sin que nadie lo llame
+    en: The DBMS running a procedure without anyone calling it
+  porque:
+    es: Eso se parece a un disparador.
+    en: That resembles a trigger.
+- texto:
+    es: Que un dato escrito por alguien se convierta en parte de la instrucción
+    en: Data typed by someone becoming part of the statement
+  correcta: true
+  porque:
+    es: El programa ha pegado textos.
+    en: The program has pasted strings.
+pistas:
+- es: Lo que tenía que ser un valor deja de serlo.
+  en: What had to be a value stops being one.
+explicacion:
+  es: En una [[inyeccion-sql|inyección]] el atacante escribe SQL donde se esperaba un nombre o un número.
+  en: In an [[inyeccion-sql|injection]] the attacker types SQL where a name or a number was expected.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- lo-que-no-puede-ser-parametro
+enunciado:
+  es: La persona elige por qué columna ordenar las carreras. ¿Cómo se hace bien?
+  en: The person chooses which column to sort the races by. How is it done properly?
+opciones:
+- texto:
+    es: Comparar con una lista de columnas permitidas y escribir la que toque
+    en: Compare with a list of allowed columns and write the right one
+  correcta: true
+  porque:
+    es: El texto que llega de fuera no entra en el SQL.
+    en: The text coming from outside does not enter the SQL.
+- texto:
+    es: '`ORDER BY ?` con `setString(1, columna)`'
+    en: '`ORDER BY ?` with `setString(1, column)`'
+  porque:
+    es: Ordenaría por un texto fijo, igual en todas las filas.
+    en: It would sort by a fixed text, the same in every row.
+- texto:
+    es: Pegarla en el texto después de quitarle los espacios y las comillas
+    en: Paste it into the string after removing its spaces and quotes
+  porque:
+    es: Se puede atacar sin ninguna de las dos cosas.
+    en: You can attack without either.
+- texto:
+    es: Pegar la columna en el texto, porque no es un valor
+    en: Paste the column into the string, because it is not a value
+  porque:
+    es: Se podría inyectar cualquier cosa.
+    en: Anything could be injected.
+pistas:
+- es: Un `?` solo ocupa el sitio de un valor.
+  en: A `?` only takes the place of a value.
+explicacion:
+  es: Para nombres de tablas y columnas, [[lo-que-no-puede-ser-parametro|lista de valores permitidos]].
+  en: For names of tables and columns, a [[lo-que-no-puede-ser-parametro|list of allowed values]].

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- patron-de-transaccion
+enunciado:
+  es: En el patrón de una transacción, alguien pone `conexion.commit()` en un `finally`, para "asegurarse
+    de que se guarda". ¿Qué pasa si falla la segunda de tres instrucciones, en un SGBD que solo deshace
+    la que falla?
+  en: In the transaction pattern, someone puts `connection.commit()` in a `finally`, "to make sure it
+    is saved". What happens if the second of three statements fails, in a DBMS that only undoes the one
+    that fails?
+opciones:
+- texto:
+    es: No se confirma nada, porque la excepción impide el `finally`
+    en: Nothing is committed, because the exception prevents the `finally`
+  porque:
+    es: El `finally` se ejecuta siempre.
+    en: The `finally` always runs.
+- texto:
+    es: 'Se confirma solo la primera: el trabajo queda a medias'
+    en: 'Only the first is committed: the work is left halfway'
+  correcta: true
+  porque:
+    es: El `finally` se ejecuta también cuando hay un error.
+    en: The `finally` also runs when there is an error.
+- texto:
+    es: Se confirman las tres, porque `finally` repite la que falló
+    en: All three are committed, because `finally` repeats the one that failed
+  porque:
+    es: Un `finally` no repite nada.
+    en: A `finally` repeats nothing.
+- texto:
+    es: Se confirman la primera y la tercera, sin la segunda
+    en: The first and third are committed, without the second
+  porque:
+    es: Tras la excepción no se llega a la tercera.
+    en: After the exception the third is not reached.
+pistas:
+- es: ¿Qué camino lleva al `finally`?
+  en: Which path leads to the `finally`?
+explicacion:
+  es: El `commit` va al final del [[patron-de-transaccion|camino bueno]]; en el malo, `rollback`.
+  en: The `commit` goes at the end of the [[patron-de-transaccion|good path]]; on the bad one, `rollback`.

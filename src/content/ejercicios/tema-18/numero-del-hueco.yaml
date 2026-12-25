@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- prepared-statement
+enunciado:
+  es: En `WHERE ciudad = ? AND distancia < ?`, ¿qué número tiene el hueco de la distancia?
+  en: In `WHERE city = ? AND distance < ?`, what number does the distance gap have?
+respuestas:
+  es:
+  - '2'
+  en:
+  - '2'
+pistas:
+- es: Se cuentan de izquierda a derecha, desde 1.
+  en: They are counted from left to right, from 1.
+explicacion:
+  es: 'El primer `?` es el 1 y el segundo, el 2: [[prepared-statement|setString(1, …)]] y `setInt(2, …)`.'
+  en: 'The first `?` is 1 and the second, 2: [[prepared-statement|setString(1, …)]] and `setInt(2, …)`.'

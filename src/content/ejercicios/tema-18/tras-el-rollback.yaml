@@ -1,0 +1,60 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- autocommit-en-jdbc
+- patron-de-transaccion
+enunciado:
+  es: 'Hay 10 inscripciones: 4 en `PUE`, 3 en `PIN` y 3 en `NOC`. ¿Qué imprime?'
+  en: 'There are 10 entries: 4 in `PUE`, 3 in `PIN` and 3 in `NOC`. What does it print?'
+figura:
+  java:
+    es: 'conexion.setAutoCommit(false);
+
+      Statement sentencia = conexion.createStatement();
+
+      sentencia.executeUpdate("DELETE FROM inscripcion WHERE carrera = ''PUE''");
+
+      conexion.rollback();
+
+      sentencia.executeUpdate("DELETE FROM inscripcion WHERE carrera = ''NOC''");
+
+      conexion.commit();
+
+      ResultSet filas = sentencia.executeQuery("SELECT count(*) FROM inscripcion");
+
+      filas.next();
+
+      System.out.println(filas.getInt(1));
+
+      '
+    en: 'connection.setAutoCommit(false);
+
+      Statement statement = connection.createStatement();
+
+      statement.executeUpdate("DELETE FROM entry WHERE race = ''PUE''");
+
+      connection.rollback();
+
+      statement.executeUpdate("DELETE FROM entry WHERE race = ''NOC''");
+
+      connection.commit();
+
+      ResultSet rows = statement.executeQuery("SELECT count(*) FROM entry");
+
+      rows.next();
+
+      System.out.println(rows.getInt(1));'
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: ¿Qué borrado se confirma?
+  en: Which deletion is committed?
+explicacion:
+  es: 'El `rollback` recupera las 4 de `PUE`. El segundo borrado va en una transacción nueva, que se confirma:
+    10 - 3 = 7. Con la [[autocommit-en-jdbc|confirmación automática]] desactivada no hay que escribir
+    `BEGIN`.'
+  en: 'The `rollback` recovers the 4 of `PUE`. The second deletion goes in a new transaction, which is
+    committed: 10 - 3 = 7. With [[autocommit-en-jdbc|autocommit]] off there is no need to write `BEGIN`.'

@@ -1,0 +1,50 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- por-que-evita-la-inyeccion
+enunciado:
+  es: El mismo texto, ahora con un parámetro. ¿Qué imprime?
+  en: The same text, now with a parameter. What does it print?
+figura:
+  java:
+    es: 'String texto = "x'' OR club = ''RIB";
+
+      String sql = "SELECT count(*) FROM corredor WHERE nombre = ?";
+
+      PreparedStatement sentencia = conexion.prepareStatement(sql);
+
+      sentencia.setString(1, texto);
+
+      ResultSet filas = sentencia.executeQuery();
+
+      filas.next();
+
+      System.out.println(filas.getInt(1));
+
+      '
+    en: 'String text = "x'' OR club = ''RIB";
+
+      String sql = "SELECT count(*) FROM runner WHERE name = ?";
+
+      PreparedStatement statement = connection.prepareStatement(sql);
+
+      statement.setString(1, text);
+
+      ResultSet rows = statement.executeQuery();
+
+      rows.next();
+
+      System.out.println(rows.getInt(1));'
+respuestas:
+  es:
+  - '0'
+  en:
+  - '0'
+pistas:
+- es: ¿Hay alguien que se llame exactamente así?
+  en: Is there anyone called exactly that?
+explicacion:
+  es: Busca un corredor de nombre `x' OR club = 'RIB`, y no hay ninguno. El texto [[por-que-evita-la-inyeccion|es
+    solo un valor]].
+  en: It looks for a runner named `x' OR club = 'RIB`, and there is none. The text [[por-que-evita-la-inyeccion|is
+    only a value]].

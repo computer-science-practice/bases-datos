@@ -1,0 +1,31 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- autocommit-en-jdbc
+enunciado:
+  es: Hay 10 inscripciones, 4 en `PUE`, y el club `TRO` ya existe. ¿Qué número imprime detrás de `23505`?
+  en: There are 10 entries, 4 in `PUE`, and the club `TRO` already exists. Which number does it print
+    after `23505`?
+figura:
+  java:
+    es: "Statement s1 = conexion.createStatement();\ntry {\n    s1.executeUpdate(\"DELETE FROM inscripcion\
+      \ WHERE carrera = 'PUE'\");\n    s1.executeUpdate(\"INSERT INTO club VALUES ('TRO', 'Otro', 'Soria')\"\
+      );\n} catch (SQLException e) {\n    System.out.print(e.getSQLState() + \" \");\n}\nResultSet filas\
+      \ = s1.executeQuery(\"SELECT count(*) FROM inscripcion\");\nfilas.next();\nSystem.out.println(filas.getInt(1));\n"
+    en: "Statement s1 = connection.createStatement();\ntry {\n    s1.executeUpdate(\"DELETE FROM entry\
+      \ WHERE race = 'PUE'\");\n    s1.executeUpdate(\"INSERT INTO club VALUES ('TRO', 'Otro', 'Soria')\"\
+      );\n} catch (SQLException e) {\n    System.out.print(e.getSQLState() + \" \");\n}\nResultSet rows\
+      \ = s1.executeQuery(\"SELECT count(*) FROM entry\");\nrows.next();\nSystem.out.println(rows.getInt(1));"
+respuestas:
+  es:
+  - '6'
+  en:
+  - '6'
+pistas:
+- es: ¿Cuándo se confirma el `DELETE`?
+  en: When is the `DELETE` committed?
+explicacion:
+  es: 'Con la [[autocommit-en-jdbc|confirmación automática]], el `DELETE` se confirmó antes de que fallara
+    el `INSERT`: el trabajo queda a medias.'
+  en: 'With [[autocommit-en-jdbc|autocommit]], the `DELETE` was committed before the `INSERT` failed:
+    the work is left halfway.'
