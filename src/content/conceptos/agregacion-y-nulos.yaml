@@ -1,0 +1,6 @@
+nombre: { es: "Agregación y nulos", en: "Aggregation and nulls" }
+tipo: regla
+definicion:
+  es: "Las funciones se saltan los nulos. Si no queda ningún valor, `count` da 0 y las demás, un nulo."
+  en: "The functions skip nulls. If no value is left, `count` gives 0 and the others, a null."
+relacionados: [funciones-de-agregacion, valor-nulo, funciones-de-sql]

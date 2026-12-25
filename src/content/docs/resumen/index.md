@@ -19,7 +19,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 5. [Crear tablas y cambiar datos](tema-5/)
 6. [Consultar una tabla](tema-6/)
-7. Agrupar y resumir
+7. [Agrupar y resumir](tema-7/)
 8. Combinar tablas
 9. Subconsultas, y del álgebra a SQL
 

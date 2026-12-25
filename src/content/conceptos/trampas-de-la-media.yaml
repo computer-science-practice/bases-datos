@@ -1,0 +1,6 @@
+nombre: { es: "Errores al resumir", en: "Mistakes when summarising" }
+tipo: regla
+definicion:
+  es: "La media de las medias no es la media, los nulos no cuentan como cero y no se puede meter una función de agregación dentro de otra."
+  en: "The average of the averages is not the average, nulls do not count as zero, and one aggregate function cannot go inside another."
+relacionados: [funciones-de-agregacion, agregacion-y-nulos]

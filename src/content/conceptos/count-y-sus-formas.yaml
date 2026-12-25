@@ -1,0 +1,9 @@
+nombre: { es: "count(*), count(x) y count(DISTINCT x)", en: "count(*), count(x) and count(DISTINCT x)" }
+tipo: teorema
+definicion:
+  es: "La primera cuenta filas; la segunda, las filas en las que x no es nulo; la tercera, los valores distintos de x."
+  en: "The first counts rows; the second, the rows in which x is not null; the third, the different values of x."
+relacionados: [funciones-de-agregacion, distinct]
+errores:
+  - es: "Usar `count(x)` para contar filas cuando x puede ser nulo."
+    en: "Using `count(x)` to count rows when x can be null."

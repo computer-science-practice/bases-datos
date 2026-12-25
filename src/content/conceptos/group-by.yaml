@@ -1,0 +1,9 @@
+nombre: { es: "GROUP BY", en: "GROUP BY" }
+tipo: teorema
+definicion:
+  es: "Reparte las filas en grupos con el mismo valor y calcula las funciones en cada uno. Sale una fila por grupo."
+  en: "Splits the rows into groups with the same value and calculates the functions in each one. One row per group comes out."
+relacionados: [funciones-de-agregacion, regla-del-group-by, having]
+errores:
+  - es: "Esperar un grupo con cero filas: lo que no está en la tabla no sale."
+    en: "Expecting a group with zero rows: what is not in the table does not come out."

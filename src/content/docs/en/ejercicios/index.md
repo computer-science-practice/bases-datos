@@ -21,3 +21,4 @@ you press "Run" it is downloaded.
 
 5. [Creating tables and changing data](tema-5/) · [exam](tema-5/examen/)
 6. [Querying one table](tema-6/) · [exam](tema-6/examen/)
+7. [Grouping and summarising](tema-7/) · [exam](tema-7/examen/)

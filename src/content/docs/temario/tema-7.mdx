@@ -1,0 +1,207 @@
+---
+title: 'Tema 7. Agrupar y resumir'
+description: "Funciones de agregación, GROUP BY y HAVING: contar, sumar y sacar medias de toda una tabla o de cada grupo."
+sidebar:
+  label: '7. Agrupar y resumir'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+¿Cuántas personas se han apuntado a cada carrera? ¿Cuál es el mejor tiempo de la nocturna? Hasta ahora, cada fila del resultado salía de una fila de la tabla. Estas preguntas son de otra clase: muchas filas se resumen en una.
+
+Usaremos sobre todo `inscripcion`:
+
+| carrera | corredor | dorsal | minutos |
+|---|---|---|---|
+| PUE | 1 | 11 | 48.5 |
+| PUE | 2 | 12 | 52.0 |
+| PUE | 3 | 13 | 45.2 |
+| PUE | 5 | 14 | NULL |
+| PIN | 1 | 21 | 104.0 |
+| PIN | 4 | 22 | 98.5 |
+| PIN | 5 | 23 | 121.3 |
+| NOC | 2 | 31 | 24.1 |
+| NOC | 3 | 32 | 21.0 |
+| NOC | 1 | 33 | 23.4 |
+
+## Resumir toda la tabla
+
+<Explica concepto="funciones-de-agregacion">
+
+Las **funciones de agregación** toman muchos valores y dan uno:
+
+| Función | Qué da |
+|---|---|
+| `count` | Cuántos hay |
+| `sum` | La suma |
+| `avg` | La media |
+| `min`, `max` | El menor y el mayor |
+
+```sql
+SELECT count(*) AS cuantas, min(minutos) AS mejor
+FROM inscripcion
+WHERE carrera = 'NOC';
+```
+
+| cuantas | mejor |
+|---|---|
+| 3 | 21.0 |
+
+El `WHERE` va antes: se eligen las filas y después se resumen. `min` y `max` sirven también con textos y fechas.
+
+</Explica>
+
+<Explica concepto="count-y-sus-formas">
+
+`count` se escribe de tres formas, y no dan lo mismo:
+
+| Se escribe | Qué cuenta | En la tabla |
+|---|---|---|
+| `count(*)` | Filas | 10 |
+| `count(minutos)` | Filas en las que `minutos` no es nulo | 9 |
+| `count(DISTINCT corredor)` | Corredores distintos | 5 |
+
+</Explica>
+
+<Explica concepto="agregacion-y-nulos">
+
+Las demás funciones **se saltan los nulos**. La media de los tiempos de la vuelta al puente es la de los tres que tienen tiempo, (48,5 + 52 + 45,2) / 3, no entre cuatro.
+
+Si no hay ningún valor, `sum`, `avg`, `min` y `max` dan un nulo. `count` da 0. Para que una suma vacía sea 0 se escribe `coalesce(sum(x), 0)`.
+
+</Explica>
+
+## Resumir por grupos
+
+<Explica concepto="group-by">
+
+`GROUP BY` reparte las filas en grupos, uno por cada valor distinto, y las funciones se calculan **en cada grupo**. Sale una fila por grupo:
+
+```sql
+SELECT carrera, count(*) AS cuantas, min(minutos) AS mejor
+FROM inscripcion
+GROUP BY carrera;
+```
+
+| carrera | cuantas | mejor |
+|---|---|---|
+| PUE | 4 | 45.2 |
+| PIN | 3 | 98.5 |
+| NOC | 3 | 21.0 |
+
+La carrera LAG no está. No tiene inscripciones, así que no hay ninguna fila con la que formar su grupo.
+
+</Explica>
+
+<Explica concepto="regla-del-group-by">
+
+En una consulta con grupos, en `SELECT` solo puede haber dos cosas: **columnas del `GROUP BY`** y **funciones de agregación**.
+
+```sql
+SELECT carrera, corredor, min(minutos)       -- error
+FROM inscripcion
+GROUP BY carrera;
+```
+
+El grupo PUE tiene cuatro corredores. ¿Cuál pondría en la fila? El SGBD no lo adivina y da un error. Tampoco dice quién hizo el mejor tiempo: esa consulta la haremos en el tema 9.
+
+PostgreSQL hace una excepción: si se agrupa por la clave primaria, deja poner las demás columnas de esa tabla, porque en cada grupo solo tienen un valor.
+
+</Explica>
+
+<Explica concepto="group-by-varias-columnas">
+
+Se puede agrupar por **varias columnas**: hay un grupo por cada combinación distinta que aparece. También por un cálculo, como el año de una fecha:
+
+```sql
+SELECT ciudad, extract(year FROM dia) AS anio, count(*)
+FROM carrera
+GROUP BY ciudad, extract(year FROM dia);
+```
+
+Cuantas más columnas, más grupos y más pequeños.
+
+Los nulos forman **un grupo propio**. Al agrupar corredores por club, los que no tienen salen juntos, en una fila con el club nulo. Aquí SQL los trata como iguales, al contrario que en una comparación.
+
+</Explica>
+
+## Elegir grupos
+
+<Explica concepto="having">
+
+`WHERE` elige filas. Para elegir **grupos** está `HAVING`, que puede usar las funciones:
+
+```sql
+SELECT corredor, count(*) AS cuantas
+FROM inscripcion
+GROUP BY corredor
+HAVING count(*) >= 2;
+```
+
+| corredor | cuantas |
+|---|---|
+| 1 | 3 |
+| 2 | 2 |
+| 3 | 2 |
+| 5 | 2 |
+
+El corredor 4 solo tiene una inscripción, y su grupo se descarta.
+
+</Explica>
+
+<Explica concepto="where-o-having">
+
+¿Cuál toca? Pregúntate qué hay que mirar para decidir:
+
+- **Una fila** basta: `WHERE`. "Las inscripciones con tiempo".
+- **El grupo entero**: `HAVING`. "Las carreras con más de tres inscritos".
+
+En `WHERE` no se puede escribir `count(*) > 3`, porque los grupos aún no existen. Se pueden usar los dos en la misma consulta. Esta busca las carreras con al menos dos corredores que bajaron de 50 minutos:
+
+```sql
+SELECT carrera, count(*)
+FROM inscripcion
+WHERE minutos < 50
+GROUP BY carrera
+HAVING count(*) >= 2;
+```
+
+Salen PUE, con 2, y NOC, con 3.
+
+</Explica>
+
+<Explica concepto="orden-con-grupos">
+
+Con los grupos, el orden en que se hace una consulta queda así:
+
+1. `FROM`: la tabla.
+2. `WHERE`: se eligen filas.
+3. `GROUP BY`: se forman los grupos.
+4. `HAVING`: se eligen grupos.
+5. `SELECT`: se calcula lo que se enseña.
+6. `ORDER BY` y `LIMIT`: se ordena y se corta.
+
+`ORDER BY count(*) DESC` está permitido: cuando se ordena, los grupos ya existen.
+
+</Explica>
+
+## Errores al resumir
+
+<Explica concepto="trampas-de-la-media">
+
+Tres descuidos frecuentes con las medias:
+
+- **La media de las medias no es la media.** Si una carrera tiene 100 corredores y otra 2, cada media pesa igual aunque resuman grupos muy distintos. Hay que calcularla sobre todas las filas.
+- **Los nulos no cuentan como cero.** Si un nulo quiere decir "nada", como en unos puntos no conseguidos, se escribe `avg(coalesce(puntos, 0))`.
+- **Una función dentro de otra no vale**: `max(count(*))` da error. Para la carrera con más inscritos se puede ordenar por `count(*)` y cortar con `LIMIT 1`, aunque eso esconde los empates.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe cuántas carreras hay en cada ciudad y cuál es su precio medio.
+2. Escribe cuántos corredores tiene cada club, sin contar a los que no tienen.
+3. Saca las carreras en las que la diferencia entre el mejor y el peor tiempo es de más de 5 minutos.
+4. ¿Qué dan `count(*)`, `count(club)` y `count(DISTINCT club)` en la tabla `corredor`? Hazlo sin ordenador.
+5. Saca el año de nacimiento que más se repite entre los corredores.

@@ -1,0 +1,207 @@
+---
+title: 'Topic 7. Grouping and summarising'
+description: "Aggregate functions, GROUP BY and HAVING: counting, adding and averaging a whole table or each group."
+sidebar:
+  label: '7. Grouping and summarising'
+  order: 7
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+How many people have entered each race? What is the best time in the night race? Until now, each row of the result came from one row of the table. These questions are of another kind: many rows are summarised in one.
+
+We will mostly use `entry`:
+
+| race | runner | bib | minutes |
+|---|---|---|---|
+| PUE | 1 | 11 | 48.5 |
+| PUE | 2 | 12 | 52.0 |
+| PUE | 3 | 13 | 45.2 |
+| PUE | 5 | 14 | NULL |
+| PIN | 1 | 21 | 104.0 |
+| PIN | 4 | 22 | 98.5 |
+| PIN | 5 | 23 | 121.3 |
+| NOC | 2 | 31 | 24.1 |
+| NOC | 3 | 32 | 21.0 |
+| NOC | 1 | 33 | 23.4 |
+
+## Summarising the whole table
+
+<Explica concepto="funciones-de-agregacion">
+
+**Aggregate functions** take many values and give one:
+
+| Function | What it gives |
+|---|---|
+| `count` | How many there are |
+| `sum` | The sum |
+| `avg` | The average |
+| `min`, `max` | The smallest and the largest |
+
+```sql
+SELECT count(*) AS how_many, min(minutes) AS best
+FROM entry
+WHERE race = 'NOC';
+```
+
+| how_many | best |
+|---|---|
+| 3 | 21.0 |
+
+`WHERE` comes first: the rows are chosen and then summarised. `min` and `max` also work with texts and dates.
+
+</Explica>
+
+<Explica concepto="count-y-sus-formas">
+
+`count` is written in three ways, and they do not give the same:
+
+| You write | What it counts | In the table |
+|---|---|---|
+| `count(*)` | Rows | 10 |
+| `count(minutes)` | Rows in which `minutes` is not null | 9 |
+| `count(DISTINCT runner)` | Different runners | 5 |
+
+</Explica>
+
+<Explica concepto="agregacion-y-nulos">
+
+The other functions **skip the nulls**. The average of the times in the bridge race is that of the three who have a time, (48,5 + 52 + 45,2) / 3, not divided by four.
+
+If there are no values, `sum`, `avg`, `min` and `max` give a null. `count` gives 0. To make an empty sum 0, write `coalesce(sum(x), 0)`.
+
+</Explica>
+
+## Summarising by groups
+
+<Explica concepto="group-by">
+
+`GROUP BY` splits the rows into groups, one for each different value, and the functions are calculated **in each group**. One row per group comes out:
+
+```sql
+SELECT race, count(*) AS how_many, min(minutes) AS best
+FROM entry
+GROUP BY race;
+```
+
+| race | how_many | best |
+|---|---|---|
+| PUE | 4 | 45.2 |
+| PIN | 3 | 98.5 |
+| NOC | 3 | 21.0 |
+
+Race LAG is not there. It has no entries, so there is no row to form its group with.
+
+</Explica>
+
+<Explica concepto="regla-del-group-by">
+
+In a query with groups, `SELECT` can only contain two things: **columns of the `GROUP BY`** and **aggregate functions**.
+
+```sql
+SELECT race, runner, min(minutes)       -- error
+FROM entry
+GROUP BY race;
+```
+
+Group PUE has four runners. Which one would it put in the row? The DBMS does not guess and gives an error. Nor does it say who got the best time: we will write that query in topic 9.
+
+PostgreSQL makes one exception: if you group by the primary key, it lets you put the other columns of that table, because in each group they only have one value.
+
+</Explica>
+
+<Explica concepto="group-by-varias-columnas">
+
+You can group by **several columns**: there is one group for each different combination that appears. Also by a calculation, such as the year of a date:
+
+```sql
+SELECT city, extract(year FROM day) AS year, count(*)
+FROM race
+GROUP BY city, extract(year FROM day);
+```
+
+The more columns, the more groups and the smaller they are.
+
+Nulls form **a group of their own**. When grouping runners by club, those with none come out together, in a row with a null club. Here SQL treats them as equal, unlike in a comparison.
+
+</Explica>
+
+## Choosing groups
+
+<Explica concepto="having">
+
+`WHERE` chooses rows. To choose **groups** there is `HAVING`, which can use the functions:
+
+```sql
+SELECT runner, count(*) AS how_many
+FROM entry
+GROUP BY runner
+HAVING count(*) >= 2;
+```
+
+| runner | how_many |
+|---|---|
+| 1 | 3 |
+| 2 | 2 |
+| 3 | 2 |
+| 5 | 2 |
+
+Runner 4 has only one entry, and their group is discarded.
+
+</Explica>
+
+<Explica concepto="where-o-having">
+
+Which one is needed? Ask yourself what has to be looked at in order to decide:
+
+- **One row** is enough: `WHERE`. "The entries with a time".
+- **The whole group**: `HAVING`. "The races with more than three entries".
+
+You cannot write `count(*) > 3` in `WHERE`, because the groups do not exist yet. Both can be used in the same query. This one looks for the races with at least two runners who finished in under 50 minutes:
+
+```sql
+SELECT race, count(*)
+FROM entry
+WHERE minutes < 50
+GROUP BY race
+HAVING count(*) >= 2;
+```
+
+PUE comes out, with 2, and NOC, with 3.
+
+</Explica>
+
+<Explica concepto="orden-con-grupos">
+
+With groups, the order in which a query is done is as follows:
+
+1. `FROM`: the table.
+2. `WHERE`: rows are chosen.
+3. `GROUP BY`: the groups are formed.
+4. `HAVING`: groups are chosen.
+5. `SELECT`: what is shown is calculated.
+6. `ORDER BY` and `LIMIT`: it is sorted and cut.
+
+`ORDER BY count(*) DESC` is allowed: when sorting, the groups already exist.
+
+</Explica>
+
+## Mistakes when summarising
+
+<Explica concepto="trampas-de-la-media">
+
+Three frequent slips with averages:
+
+- **The average of the averages is not the average.** If one race has 100 runners and another 2, each average weighs the same even though they summarise very different groups. It must be calculated over all the rows.
+- **Nulls do not count as zero.** If a null means "nothing", as in points not scored, write `avg(coalesce(points, 0))`.
+- **One function inside another is not valid**: `max(count(*))` gives an error. For the race with the most entries you can sort by `count(*)` and cut with `LIMIT 1`, although that hides ties.
+
+</Explica>
+
+## To practise
+
+1. Write how many races there are in each city and what their average price is.
+2. Write how many runners each club has, without counting those with none.
+3. Get the races in which the difference between the best and the worst time is more than 5 minutes.
+4. What do `count(*)`, `count(club)` and `count(DISTINCT club)` give on the table `runner`? Do it without a computer.
+5. Get the year of birth that is most repeated among the runners.

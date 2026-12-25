@@ -1,0 +1,6 @@
+nombre: { es: "Qué puede ir en SELECT con grupos", en: "What can go in SELECT with groups" }
+tipo: regla
+definicion:
+  es: "Solo columnas del `GROUP BY` y funciones de agregación. Lo demás tendría varios valores en cada grupo."
+  en: "Only columns of the `GROUP BY` and aggregate functions. Anything else would have several values in each group."
+relacionados: [group-by]

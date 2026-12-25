@@ -1,0 +1,6 @@
+nombre: { es: "HAVING", en: "HAVING" }
+tipo: teorema
+definicion:
+  es: "Elige grupos, después de formarlos. Puede usar funciones de agregación."
+  en: "Chooses groups, after they are formed. It can use aggregate functions."
+relacionados: [where-o-having, group-by]

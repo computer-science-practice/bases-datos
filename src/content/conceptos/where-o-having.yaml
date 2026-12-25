@@ -1,0 +1,9 @@
+nombre: { es: "¿WHERE o HAVING?", en: "WHERE or HAVING?" }
+tipo: regla
+definicion:
+  es: "`WHERE` si basta mirar una fila; `HAVING` si hay que mirar el grupo entero."
+  en: "`WHERE` if looking at one row is enough; `HAVING` if the whole group must be looked at."
+relacionados: [having, select-from-where]
+errores:
+  - es: "Escribir `WHERE count(*) > 3`: los grupos aún no existen."
+    en: "Writing `WHERE count(*) > 3`: the groups do not exist yet."

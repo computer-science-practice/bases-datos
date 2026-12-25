@@ -1,0 +1,7 @@
+nombre: { es: "Funciones de agregación", en: "Aggregate functions" }
+tipo: definicion
+definicion:
+  es: "`count`, `sum`, `avg`, `min` y `max`: toman los valores de muchas filas y dan uno."
+  en: "`count`, `sum`, `avg`, `min` and `max`: they take the values of many rows and give one."
+alias: { es: ["count", "sum", "avg", "min", "max"], en: ["count", "sum", "avg", "min", "max"] }
+relacionados: [group-by, agregacion-y-nulos, count-y-sus-formas]

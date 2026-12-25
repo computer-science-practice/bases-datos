@@ -1,0 +1,6 @@
+nombre: { es: "Orden de una consulta con grupos", en: "Order of a query with groups" }
+tipo: regla
+definicion:
+  es: "`FROM`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, `ORDER BY` y `LIMIT`."
+  en: "`FROM`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, `ORDER BY` and `LIMIT`."
+relacionados: [orden-de-las-partes, having]
