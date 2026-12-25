@@ -1,0 +1,6 @@
+nombre: { es: "Relación entre horarios", en: "Relationship between schedules" }
+tipo: regla
+definicion:
+  es: "Estricto implica sin cascada, y sin cascada implica recuperable. Seriable no depende de ninguna de las tres."
+  en: "Strict implies cascadeless, and cascadeless implies recoverable. Serialisable does not depend on any of the three."
+relacionados: [horario-estricto, horario-sin-cascada, horario-recuperable, horario-seriable]

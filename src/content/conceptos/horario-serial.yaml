@@ -1,0 +1,6 @@
+nombre: { es: "Horario serial", en: "Serial schedule" }
+tipo: definicion
+definicion:
+  es: "Horario en el que las transacciones van una detrás de otra, sin mezclarse."
+  en: "Schedule in which the transactions go one after another, without mixing."
+relacionados: [horario-seriable, orden-serial-equivalente]

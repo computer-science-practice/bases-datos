@@ -1,0 +1,9 @@
+nombre: { es: "Horario seriable", en: "Serialisable schedule" }
+tipo: definicion
+definicion:
+  es: "Horario equivalente a alguno serial. Es el que se considera correcto."
+  en: "Schedule equivalent to some serial one. It is the one considered correct."
+relacionados: [seriable-si-no-hay-ciclos, horario-serial]
+errores:
+  - es: "Creer que solo vale uno de los órdenes seriales."
+    en: "Believing that only one of the serial orders is valid."

@@ -34,3 +34,4 @@ you press "Run" it is downloaded.
 ## Transactions
 
 13. [Transactions and interference](tema-13/) · [exam](tema-13/examen/)
+14. [Serialisability and recoverability](tema-14/) · [exam](tema-14/examen/)

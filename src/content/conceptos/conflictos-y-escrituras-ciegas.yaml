@@ -1,0 +1,6 @@
+nombre: { es: "El grafo es prudente", en: "The graph is cautious" }
+tipo: regla
+definicion:
+  es: "Puede rechazar algún horario que daría un resultado bueno, pero nunca acepta uno malo."
+  en: "It may reject a schedule that would give a good result, but it never accepts a bad one."
+relacionados: [seriable-si-no-hay-ciclos, horario-seriable]

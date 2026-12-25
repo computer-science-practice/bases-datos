@@ -1,0 +1,6 @@
+nombre: { es: "Interferencias y ciclos", en: "Interference and cycles" }
+tipo: regla
+definicion:
+  es: "La actualización perdida, la lectura no repetible y el análisis inconsistente forman ciclos. La lectura no confirmada, no."
+  en: "The lost update, the non-repeatable read and the inconsistent analysis form cycles. The dirty read does not."
+relacionados: [reconocer-la-interferencia, grafo-de-precedencias, fantasma]

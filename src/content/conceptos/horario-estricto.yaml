@@ -1,0 +1,6 @@
+nombre: { es: "Horario estricto", en: "Strict schedule" }
+tipo: definicion
+definicion:
+  es: "Ni se lee ni se escribe un grano hasta que termina la última transacción que lo escribió."
+  en: "A granule is neither read nor written until the last transaction that wrote it finishes."
+relacionados: [horario-sin-cascada, relacion-entre-horarios]

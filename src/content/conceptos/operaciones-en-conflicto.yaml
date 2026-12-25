@@ -1,0 +1,9 @@
+nombre: { es: "Operaciones en conflicto", en: "Operations in conflict" }
+tipo: definicion
+definicion:
+  es: "Dos operaciones de transacciones distintas sobre el mismo grano, con al menos una escritura."
+  en: "Two operations of different transactions on the same granule, with at least one write."
+relacionados: [grafo-de-precedencias, leer-y-escribir]
+errores:
+  - es: "Contar dos lecturas del mismo grano como conflicto."
+    en: "Counting two reads of the same granule as a conflict."

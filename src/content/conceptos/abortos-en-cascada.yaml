@@ -1,0 +1,6 @@
+nombre: { es: "Abortos en cascada", en: "Cascading aborts" }
+tipo: definicion
+definicion:
+  es: "Al abortar una transacción hay que abortar también las que han leído de ella, y las que han leído de esas."
+  en: "When a transaction aborts, those that have read from it must also be aborted, and those that have read from those."
+relacionados: [horario-sin-cascada, horario-recuperable]

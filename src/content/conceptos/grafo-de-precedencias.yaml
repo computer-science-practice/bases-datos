@@ -1,0 +1,6 @@
+nombre: { es: "Grafo de precedencias", en: "Precedence graph" }
+tipo: metodo
+definicion:
+  es: "Un nodo por transacción y una flecha `Ti → Tj` por cada conflicto en el que Ti va primero."
+  en: "One node per transaction and an arrow `Ti → Tj` for each conflict in which Ti goes first."
+relacionados: [operaciones-en-conflicto, seriable-si-no-hay-ciclos]

@@ -1,0 +1,7 @@
+nombre: { es: "Horario", en: "Schedule" }
+tipo: definicion
+definicion:
+  es: "Orden en que se ejecutan las operaciones de varias transacciones."
+  en: "Order in which the operations of several transactions run."
+alias: { es: ["grano"], en: ["granule"] }
+relacionados: [horario-serial, horario-seriable, operaciones-en-conflicto]

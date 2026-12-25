@@ -1,0 +1,6 @@
+nombre: { es: "Orden serial equivalente", en: "Equivalent serial order" }
+tipo: metodo
+definicion:
+  es: "Se elige una transacción a la que no llegue ninguna flecha, se quita y se repite."
+  en: "Choose a transaction that no arrow reaches, remove it and repeat."
+relacionados: [seriable-si-no-hay-ciclos, horario-serial]

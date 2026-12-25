@@ -1,0 +1,6 @@
+nombre: { es: "Horario recuperable", en: "Recoverable schedule" }
+tipo: definicion
+definicion:
+  es: "Nadie confirma antes que las transacciones de las que ha leído."
+  en: "Nobody commits before the transactions they have read from."
+relacionados: [abortos-en-cascada, horario-sin-cascada, relacion-entre-horarios]

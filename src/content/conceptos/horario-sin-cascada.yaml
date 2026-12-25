@@ -1,0 +1,6 @@
+nombre: { es: "Horario sin cascada", en: "Cascadeless schedule" }
+tipo: definicion
+definicion:
+  es: "Solo se leen datos ya confirmados."
+  en: "Only data already committed is read."
+relacionados: [abortos-en-cascada, horario-estricto, lectura-no-confirmada]

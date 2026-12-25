@@ -1,0 +1,6 @@
+nombre: { es: "Sin ciclos, seriable", en: "Without cycles, serialisable" }
+tipo: regla
+definicion:
+  es: "Si el grafo de precedencias no tiene ciclos, el horario es seriable."
+  en: "If the precedence graph has no cycles, the schedule is serialisable."
+relacionados: [grafo-de-precedencias, orden-serial-equivalente, conflictos-y-escrituras-ciegas]

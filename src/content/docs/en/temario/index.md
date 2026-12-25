@@ -32,7 +32,7 @@ A full explanation of each topic in the subject.
 ## Transactions
 
 13. [Transactions and interference](tema-13/)
-14. Serialisability and recoverability
+14. [Serialisability and recoverability](tema-14/)
 15. Locks and deadlocks
 16. Isolation levels and recovery
 

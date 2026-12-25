@@ -1,0 +1,204 @@
+---
+title: 'Topic 14. Serialisability and recoverability'
+description: 'How to know whether a mix of transactions is correct: conflicts, precedence graph, and recoverable, cascadeless and strict schedules.'
+sidebar:
+  label: '14. Serialisability and recoverability'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+In the previous topic we looked at a table and searched by eye for what went wrong. With two transactions and one piece of data it can be done. With five transactions and thirty operations, it cannot.
+
+This topic gives a mechanical method: write down the conflicts, draw some arrows and see whether there is a cycle. Then another, different question remains: can a transaction be undone without spoiling the others?
+
+## Schedules
+
+<Explica concepto="horario">
+
+A **schedule** is the order in which the operations of several transactions run. Within each transaction its order is respected; between them they can be mixed in any way.
+
+The piece of data that is read or written is called a **granule**. It can be a row, a disk page or a whole table. Here the granules are A, B, C.
+
+</Explica>
+
+<Explica concepto="horario-serial">
+
+A schedule is **serial** if the transactions go one after another, without mixing. With two transactions there are two: T1, T2 and T2, T1. With three there are six.
+
+They are all taken as **correct**, even if they give different results. If two people ask for the last place, it is correct for either of them to get it.
+
+</Explica>
+
+<Explica concepto="horario-seriable">
+
+A schedule is **serialisable** if it is equivalent to **some** serial one. The operations are mixed, but nobody could notice it in the result. That is what is asked of isolation.
+
+</Explica>
+
+## Conflicts
+
+<Explica concepto="operaciones-en-conflicto">
+
+Two operations are **in conflict** if all three hold:
+
+1. They belong to **different transactions**.
+2. They are on the **same granule**.
+3. At least one **writes**.
+
+| | `R(A)` | `W(A)` |
+|---|---|---|
+| `R(A)` | No | Yes |
+| `W(A)` | Yes | Yes |
+
+If they are in conflict, it matters which goes first. If they are not, their order can be changed without anything changing.
+
+</Explica>
+
+## The precedence graph
+
+<Explica concepto="grafo-de-precedencias">
+
+The **precedence graph** sums up the conflicts. It has one node per transaction and an arrow `Ti → Tj` if some operation of Ti is in conflict with a **later** one of Tj. The arrow reads "Ti goes before Tj".
+
+| | T1 | T2 | T3 |
+|---|---|---|---|
+| 1 | `R(A)` | | |
+| 2 | | `R(B)` | |
+| 3 | `W(A)` | | |
+| 4 | | `R(A)` | |
+| 5 | | `W(B)` | |
+| 6 | | | `R(B)` |
+| 7 | | | `W(C)` |
+
+Granule by granule:
+
+- **A**: T1 writes in 3 and T2 reads in 4. Arrow `T1 → T2`.
+- **B**: T2 writes in 5 and T3 reads in 6. Arrow `T2 → T3`.
+- **C**: only T3 touches it. No arrow.
+
+</Explica>
+
+<Explica concepto="seriable-si-no-hay-ciclos">
+
+**If the graph has no cycles, the schedule is serialisable.** A cycle is a path of arrows that returns to the starting point.
+
+Above there are no cycles: it is serialisable. A lost update, on the other hand, gives a cycle: T1 reads A before T2 writes it, and T2 reads it before T1 writes it. Each would have to go before the other, and that cannot be in any row.
+
+```text
+T1 → T2   (T1 reads A in 1, T2 writes it in 4)
+T2 → T1   (T2 reads A in 2, T1 writes it in 3)
+```
+
+</Explica>
+
+<Explica concepto="orden-serial-equivalente">
+
+Without cycles, the **equivalent serial order** is obtained by following the arrows:
+
+1. Choose a transaction that no arrow reaches. It is the next in the row.
+2. Remove it, with its arrows.
+3. Repeat until none is left.
+
+In the example it comes out as T1, T2, T3. If at some step there are several to choose from, there are several equivalent orders, and all are valid.
+
+</Explica>
+
+<Explica concepto="conflictos-y-escrituras-ciegas">
+
+There are schedules with a cycle whose result, by chance, does match that of a serial one. It happens with writes that nobody gets to read. Checking it in general is very costly, so in practice the graph is used: it may reject a good one, but it **never accepts a bad one**.
+
+</Explica>
+
+## What the graph says about each interference
+
+<Explica concepto="interferencias-y-ciclos">
+
+When all the transactions commit, an interference is seen as a cycle:
+
+| Interference | Conflicts that form the cycle |
+|---|---|
+| Lost update | Reading and writing the same granule, in both directions |
+| Non-repeatable read | T1 reads, T2 writes, T1 reads again |
+| Inconsistent analysis | One granule gives an arrow and another granule, the opposite one |
+
+Two are not seen like this. The **dirty read** depends on one aborting, and the graph does not look at that. The **phantom** is not in any granule read: the condition itself must be counted as one more granule, for example, "the entries of `PUE`". Whoever queries reads it and whoever inserts writes it.
+
+</Explica>
+
+## Being able to undo
+
+A schedule being serialisable is not enough. It must also be possible to abort.
+
+<Explica concepto="horario-recuperable">
+
+If T2 has **read from** T1 (it reads something T1 has written) and T1 aborts, T2 has worked with false data and must be aborted too. But if T2 **had already committed**, it cannot be: what is committed is not undone.
+
+A schedule is **recoverable** if nobody commits before those from whom they have read. This one is not:
+
+| | T1 | T2 |
+|---|---|---|
+| 1 | `W(A)` | |
+| 2 | | `R(A)` |
+| 3 | | `COMMIT` |
+| 4 | `ROLLBACK` | |
+
+</Explica>
+
+<Explica concepto="abortos-en-cascada">
+
+If T2 waits for T1 before committing, the schedule is now recoverable. But if T1 aborts, T2 aborts; if T3 had read from T2, T3 aborts. They are **cascading aborts**, and they throw away the work of many.
+
+</Explica>
+
+<Explica concepto="horario-sin-cascada">
+
+They are avoided by reading **only committed data**. Such a schedule is **cascadeless**, and for that very reason it is recoverable: nobody has read from a transaction that may abort.
+
+</Explica>
+
+<Explica concepto="horario-estricto">
+
+It is **strict** if nothing is **written** over something uncommitted either: neither reading nor writing a granule until the last one that wrote it has finished.
+
+Why does it matter? Undoing is putting back the previous value. If T1 writes A, T2 writes over it and T1 aborts, putting back T1's previous value would also erase T2's. In a strict schedule that never happens, and undoing is simple.
+
+</Explica>
+
+<Explica concepto="relacion-entre-horarios">
+
+Each condition includes the previous one:
+
+```text
+strict  ⇒  cascadeless  ⇒  recoverable
+```
+
+The other way round does not hold. And being serialisable is **another question**: there are strict schedules that are not serialisable, such as a non-repeatable read, and serialisable ones that are not recoverable. A DBMS seeks both things: **serialisable and strict**.
+
+</Explica>
+
+## A complete example
+
+| | T1 | T2 |
+|---|---|---|
+| 1 | `R(A)` | |
+| 2 | `W(A)` | |
+| 3 | | `R(A)` |
+| 4 | | `W(A)` |
+| 5 | `COMMIT` | |
+| 6 | | `COMMIT` |
+
+- **Conflicts**: 1 with 4, 2 with 3 and 2 with 4. All go from T1 to T2.
+- **Graph**: `T1 → T2`. No cycles: serialisable, and equivalent to T1, T2.
+- **Recoverable**: T2 reads from T1, and T1 commits before. Yes.
+- **Cascadeless**: T2 reads A in 3 and T1 does not commit until 5. No.
+- **Strict**: not either, because it is not cascadeless.
+
+## To practise
+
+1. Draw the graph of the first four examples in the previous topic and look for the cycles.
+2. Invent a schedule of three transactions whose graph has a cycle that goes through all three.
+3. How many equivalent serial orders does a schedule of three transactions without any conflict have?
+4. Move one operation of the complete example so that it is cascadeless.
+5. Invent a serialisable schedule that is not recoverable.
+6. Why is a schedule in which nobody writes always serialisable?

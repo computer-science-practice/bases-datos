@@ -1,0 +1,204 @@
+---
+title: 'Tema 14. Seriabilidad y recuperabilidad'
+description: 'Cómo saber si una mezcla de transacciones es correcta: conflictos, grafo de precedencias, y horarios recuperables, sin cascada y estrictos.'
+sidebar:
+  label: '14. Seriabilidad y recuperabilidad'
+  order: 14
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En el tema anterior mirábamos una tabla y buscábamos a ojo qué salía mal. Con dos transacciones y un dato se puede. Con cinco transacciones y treinta operaciones, no.
+
+Este tema da un método mecánico: se apuntan los conflictos, se dibujan unas flechas y se mira si hay un ciclo. Después queda otra pregunta, distinta: ¿se puede deshacer una transacción sin estropear las demás?
+
+## Horarios
+
+<Explica concepto="horario">
+
+Un **horario** (en inglés, *schedule*) es el orden en que se ejecutan las operaciones de varias transacciones. Dentro de cada transacción se respeta su orden; entre unas y otras se pueden mezclar de cualquier manera.
+
+El dato que se lee o se escribe se llama **grano**. Puede ser una fila, una página del disco o una tabla entera. Aquí los granos son A, B, C.
+
+</Explica>
+
+<Explica concepto="horario-serial">
+
+Un horario es **serial** si las transacciones van una detrás de otra, sin mezclarse. Con dos transacciones hay dos: T1, T2 y T2, T1. Con tres hay seis.
+
+Todos se dan por **correctos**, aunque den resultados distintos. Si dos personas piden la última plaza, es correcto que la consiga cualquiera de las dos.
+
+</Explica>
+
+<Explica concepto="horario-seriable">
+
+Un horario es **seriable** si equivale a **alguno** de los seriales. Las operaciones están mezcladas, pero nadie podría notarlo en el resultado. Eso es lo que se le pide al aislamiento.
+
+</Explica>
+
+## Conflictos
+
+<Explica concepto="operaciones-en-conflicto">
+
+Dos operaciones están **en conflicto** si se cumplen las tres cosas:
+
+1. Son de **transacciones distintas**.
+2. Son sobre el **mismo grano**.
+3. Al menos una **escribe**.
+
+| | `R(A)` | `W(A)` |
+|---|---|---|
+| `R(A)` | No | Sí |
+| `W(A)` | Sí | Sí |
+
+Si están en conflicto, importa cuál va primero. Si no lo están, se pueden cambiar de orden sin que cambie nada.
+
+</Explica>
+
+## El grafo de precedencias
+
+<Explica concepto="grafo-de-precedencias">
+
+El **grafo de precedencias** resume los conflictos. Tiene un nodo por transacción y una flecha `Ti → Tj` si alguna operación de Ti está en conflicto con otra **posterior** de Tj. La flecha se lee "Ti va antes que Tj".
+
+| | T1 | T2 | T3 |
+|---|---|---|---|
+| 1 | `R(A)` | | |
+| 2 | | `R(B)` | |
+| 3 | `W(A)` | | |
+| 4 | | `R(A)` | |
+| 5 | | `W(B)` | |
+| 6 | | | `R(B)` |
+| 7 | | | `W(C)` |
+
+Grano a grano:
+
+- **A**: T1 escribe en 3 y T2 lee en 4. Flecha `T1 → T2`.
+- **B**: T2 escribe en 5 y T3 lee en 6. Flecha `T2 → T3`.
+- **C**: solo la toca T3. Ninguna flecha.
+
+</Explica>
+
+<Explica concepto="seriable-si-no-hay-ciclos">
+
+**Si el grafo no tiene ciclos, el horario es seriable.** Un ciclo es un camino de flechas que vuelve al punto de partida.
+
+Arriba no hay ciclos: es seriable. Una actualización perdida, en cambio, da un ciclo: T1 lee A antes de que escriba T2, y T2 la lee antes de que escriba T1. Cada una tendría que ir antes que la otra, y eso no puede ser en ninguna fila.
+
+```text
+T1 → T2   (T1 lee A en 1, T2 la escribe en 4)
+T2 → T1   (T2 lee A en 2, T1 la escribe en 3)
+```
+
+</Explica>
+
+<Explica concepto="orden-serial-equivalente">
+
+Sin ciclos, el **orden serial equivalente** se saca siguiendo las flechas:
+
+1. Elige una transacción a la que no llegue ninguna flecha. Es la siguiente de la fila.
+2. Quítala, con sus flechas.
+3. Repite hasta que no quede ninguna.
+
+En el ejemplo sale T1, T2, T3. Si en algún paso hay varias para elegir, hay varios órdenes equivalentes, y todos valen.
+
+</Explica>
+
+<Explica concepto="conflictos-y-escrituras-ciegas">
+
+Hay horarios con un ciclo cuyo resultado, por casualidad, sí coincide con el de uno serial. Pasa con escrituras que nadie llega a leer. Comprobarlo en general es muy costoso, así que en la práctica se usa el grafo: puede rechazar alguno bueno, pero **nunca acepta uno malo**.
+
+</Explica>
+
+## Qué dice el grafo de cada interferencia
+
+<Explica concepto="interferencias-y-ciclos">
+
+Cuando todas las transacciones confirman, una interferencia se ve como un ciclo:
+
+| Interferencia | Conflictos que forman el ciclo |
+|---|---|
+| Actualización perdida | Leer y escribir el mismo grano, en los dos sentidos |
+| Lectura no repetible | T1 lee, T2 escribe, T1 vuelve a leer |
+| Análisis inconsistente | Un grano da una flecha y otro grano, la contraria |
+
+Dos no se ven así. La **lectura no confirmada** depende de que una aborte, y el grafo no mira eso. El **fantasma** no está en ningún grano leído: hay que contar como un grano más la propia condición, por ejemplo, "las inscripciones de `PUE`". Quien consulta la lee y quien inserta la escribe.
+
+</Explica>
+
+## Poder deshacer
+
+Que un horario sea seriable no basta. Falta poder abortar.
+
+<Explica concepto="horario-recuperable">
+
+Si T2 ha **leído de** T1 (lee algo que T1 ha escrito) y T1 aborta, T2 ha trabajado con un dato falso y también hay que abortarla. Pero si T2 **ya había confirmado**, no se puede: lo confirmado no se deshace.
+
+Un horario es **recuperable** si nadie confirma antes que aquellos de quienes ha leído. Este no lo es:
+
+| | T1 | T2 |
+|---|---|---|
+| 1 | `W(A)` | |
+| 2 | | `R(A)` |
+| 3 | | `COMMIT` |
+| 4 | `ROLLBACK` | |
+
+</Explica>
+
+<Explica concepto="abortos-en-cascada">
+
+Si T2 espera a T1 para confirmar, el horario ya es recuperable. Pero si T1 aborta, aborta T2; si T3 había leído de T2, aborta T3. Son **abortos en cascada**, y tiran el trabajo de muchas.
+
+</Explica>
+
+<Explica concepto="horario-sin-cascada">
+
+Se evitan leyendo **solo datos confirmados**. Un horario así es **sin cascada**, y por eso mismo es recuperable: nadie ha leído de una transacción que pueda abortar.
+
+</Explica>
+
+<Explica concepto="horario-estricto">
+
+Es **estricto** si tampoco se **escribe** encima de algo sin confirmar: ni leer ni escribir un grano mientras no termine la última que lo escribió.
+
+¿Por qué importa? Deshacer es volver a poner el valor de antes. Si T1 escribe A, T2 escribe encima y T1 aborta, poner el valor anterior de T1 borraría también lo de T2. En un horario estricto eso no ocurre nunca, y deshacer es sencillo.
+
+</Explica>
+
+<Explica concepto="relacion-entre-horarios">
+
+Cada condición incluye a la anterior:
+
+```text
+estricto  ⇒  sin cascada  ⇒  recuperable
+```
+
+Al revés no se cumple. Y ser seriable es **otra pregunta**: hay horarios estrictos que no son seriables, como una lectura no repetible, y seriables que no son recuperables. Un SGBD busca las dos cosas: **seriables y estrictos**.
+
+</Explica>
+
+## Un ejemplo completo
+
+| | T1 | T2 |
+|---|---|---|
+| 1 | `R(A)` | |
+| 2 | `W(A)` | |
+| 3 | | `R(A)` |
+| 4 | | `W(A)` |
+| 5 | `COMMIT` | |
+| 6 | | `COMMIT` |
+
+- **Conflictos**: 1 con 4, 2 con 3 y 2 con 4. Todos van de T1 a T2.
+- **Grafo**: `T1 → T2`. Sin ciclos: seriable, y equivale a T1, T2.
+- **Recuperable**: T2 lee de T1, y T1 confirma antes. Sí.
+- **Sin cascada**: T2 lee A en 3 y T1 no confirma hasta 5. No.
+- **Estricto**: tampoco, porque no es sin cascada.
+
+## Para practicar
+
+1. Dibuja el grafo de los cuatro primeros ejemplos del tema anterior y busca los ciclos.
+2. Inventa un horario de tres transacciones cuyo grafo tenga un ciclo que pase por las tres.
+3. ¿Cuántos órdenes seriales equivalentes tiene un horario de tres transacciones sin ningún conflicto?
+4. Cambia de sitio una operación del ejemplo completo para que sea sin cascada.
+5. Inventa un horario seriable que no sea recuperable.
+6. ¿Por qué un horario en el que nadie escribe es siempre seriable?
