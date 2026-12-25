@@ -1,0 +1,6 @@
+nombre: { es: "Ventajas e inconvenientes", en: "Advantages and drawbacks" }
+tipo: regla
+definicion:
+  es: "A favor: una sola versión, menos viajes por la red y permisos más finos. En contra: el lenguaje cambia de un SGBD a otro y carga el servidor."
+  en: "In favour: a single version, fewer trips over the network and finer permissions. Against: the language changes from one DBMS to another and it loads the server."
+relacionados: [procedimiento-almacenado]

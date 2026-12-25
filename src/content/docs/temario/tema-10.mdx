@@ -1,0 +1,249 @@
+---
+title: 'Tema 10. Procedimientos almacenados'
+description: 'Guardar programas dentro de la base de datos: procedimientos y funciones con parámetros, decisiones, bucles y errores.'
+sidebar:
+  label: '10. Procedimientos almacenados'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Apuntar a alguien a una carrera no es solo un `INSERT`. Hay que mirar si quedan plazas, buscar el siguiente dorsal y, entonces sí, añadir la fila. Lo hacen la web, la aplicación del móvil y la persona que atiende en la mesa. Si cada programa lo escribe por su cuenta, tarde o temprano uno se olvidará de mirar las plazas.
+
+La alternativa es escribirlo una vez y guardarlo donde están los datos.
+
+## Qué es un procedimiento almacenado
+
+<Explica concepto="procedimiento-almacenado">
+
+Un **procedimiento almacenado** es un programa que se guarda en la base de datos y se ejecuta en el servidor. Los clientes solo lo llaman por su nombre:
+
+```sql
+CALL apunta('NOC', 4);
+```
+
+Está escrito en SQL más lo que a SQL le falta: variables, decisiones y bucles. El lenguaje depende del SGBD. En PostgreSQL es **PL/pgSQL**; en Oracle, PL/SQL, que se le parece mucho; en SQL Server, T-SQL.
+
+</Explica>
+
+## El primero
+
+<Explica concepto="crear-un-procedimiento">
+
+Este cambia el precio de una carrera:
+
+```sql
+CREATE PROCEDURE sube(p_carrera char(3), p_cuanto numeric)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  UPDATE carrera
+  SET precio = precio + p_cuanto
+  WHERE codigo = p_carrera;
+END;
+$$;
+```
+
+Las piezas son siempre las mismas:
+
+- El nombre y, entre paréntesis, los parámetros con su tipo.
+- `LANGUAGE plpgsql`, el lenguaje.
+- El cuerpo, entre `$$` y `$$`. Son unas comillas especiales, para poder escribir dentro comillas simples sin líos.
+- `BEGIN` y `END`, donde van las instrucciones, cada una con su punto y coma.
+
+Se usa con `CALL sube('NOC', 2);`. Para cambiarlo se escribe `CREATE OR REPLACE PROCEDURE`, y para borrarlo, `DROP PROCEDURE`.
+
+</Explica>
+
+<Explica concepto="parametros-de-un-procedimiento">
+
+Los **parámetros** son los datos que recibe. Se les pone un prefijo, aquí `p_`, para que no se confundan con las columnas. Si el parámetro se llamara `precio`, en `SET precio = precio + 1` no se sabría de cuál se habla, y PostgreSQL daría un error.
+
+Son de entrada, `IN`, si no se dice otra cosa. Un procedimiento puede devolver valores con parámetros `INOUT` u `OUT`, pero para eso suele ser más cómoda una función.
+
+</Explica>
+
+## Variables y decisiones
+
+<Explica concepto="variables-y-select-into">
+
+Las variables se declaran antes del `BEGIN`, en `DECLARE`, y reciben valor con `:=`. Para guardar el resultado de una consulta se usa **`SELECT … INTO`**:
+
+```sql
+CREATE FUNCTION plazas_libres(p_carrera char(3)) RETURNS integer
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_plazas     integer;
+  v_inscritas  integer;
+BEGIN
+  SELECT plazas INTO v_plazas
+  FROM carrera
+  WHERE codigo = p_carrera;
+
+  SELECT count(*) INTO v_inscritas
+  FROM inscripcion
+  WHERE carrera = p_carrera;
+
+  RETURN v_plazas - v_inscritas;
+END;
+$$;
+```
+
+La consulta tiene que dar una sola fila. Si no da ninguna, la variable se queda a nulo y no hay error. La variable especial **`FOUND`** dice si la última instrucción encontró o cambió alguna fila.
+
+</Explica>
+
+<Explica concepto="funcion-almacenada">
+
+Lo anterior es una **función**: devuelve un valor con `RETURN`, y se dice de qué tipo con `RETURNS`. Se usa dentro de una consulta, como `round` o `upper`:
+
+```sql
+SELECT nombre, plazas_libres(codigo)
+FROM carrera;
+```
+
+| | Procedimiento | Función |
+|---|---|---|
+| Se usa con | `CALL` | `SELECT`, en cualquier expresión |
+| Para qué | Hacer algo: cambiar datos | Calcular algo y devolverlo |
+
+En PostgreSQL una función también puede cambiar datos, pero quien lee un `SELECT` no lo espera.
+
+</Explica>
+
+<Explica concepto="condicionales-en-plpgsql">
+
+Las decisiones se escriben con `IF`:
+
+```sql
+IF v_libres = 0 THEN
+  v_nota := 'completa';
+ELSIF v_libres < 10 THEN
+  v_nota := 'casi llena';
+ELSE
+  v_nota := 'con plazas';
+END IF;
+```
+
+`ELSIF` y `ELSE` son opcionales. Si la condición es desconocida, por un nulo, se va al `ELSE`, como si fuera falsa.
+
+</Explica>
+
+## Avisar de un error
+
+<Explica concepto="raise-exception">
+
+Cuando algo no se puede hacer, el procedimiento tiene que decirlo y **parar**. Para eso está `RAISE EXCEPTION`:
+
+```sql
+CREATE PROCEDURE apunta(p_carrera char(3), p_corredor integer)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_dorsal  integer;
+BEGIN
+  IF plazas_libres(p_carrera) <= 0 THEN
+    RAISE EXCEPTION 'No quedan plazas';
+  END IF;
+
+  SELECT coalesce(max(dorsal), 0) + 1 INTO v_dorsal
+  FROM inscripcion
+  WHERE carrera = p_carrera;
+
+  INSERT INTO inscripcion (carrera, corredor, dorsal)
+  VALUES (p_carrera, p_corredor, v_dorsal);
+END;
+$$;
+```
+
+Al lanzar el error, lo que el procedimiento haya hecho antes **se deshace**. Quien lo llamó recibe el mensaje.
+
+No hace falta comprobar si el corredor existe o si ya estaba apuntado: lo hacen la clave foránea y la clave primaria. Las reglas que ya están en las tablas no se repiten.
+
+Queda un problema. Si dos personas piden la última plaza en el mismo instante, las dos pueden ver que queda una. Lo resolveremos con las transacciones.
+
+</Explica>
+
+<Explica concepto="capturar-errores">
+
+Un error se puede capturar con `EXCEPTION`, al final del bloque, para hacer otra cosa en lugar de parar:
+
+```sql
+BEGIN
+  INSERT INTO inscripcion (carrera, corredor, dorsal)
+  VALUES (p_carrera, p_corredor, v_dorsal);
+EXCEPTION
+  WHEN unique_violation THEN
+    RAISE NOTICE 'Ya estaba apuntado';
+END;
+```
+
+`RAISE NOTICE` solo escribe un aviso y sigue. Lo que hizo el bloque hasta el error se deshace. Captura solo los errores que sepas arreglar: esconder los demás hace que parezca que todo fue bien.
+
+</Explica>
+
+## Repetir
+
+<Explica concepto="bucles-en-plpgsql">
+
+Para repetir hay `WHILE condición LOOP … END LOOP` y `FOR`. El más útil recorre las filas de una consulta:
+
+```sql
+DECLARE
+  r  record;
+BEGIN
+  FOR r IN SELECT corredor FROM inscripcion
+           WHERE carrera = 'PUE'
+           ORDER BY minutos
+  LOOP
+    RAISE NOTICE 'Corredor %', r.corredor;
+  END LOOP;
+END;
+```
+
+En cada vuelta, `r` tiene una fila, y sus columnas se piden con un punto. El tipo `record` admite cualquier fila.
+
+En otros SGBD esto se hace con un **cursor**, que hay que abrir, leer fila a fila y cerrar. El `FOR` de PostgreSQL lo hace por ti.
+
+</Explica>
+
+<Explica concepto="instruccion-o-bucle">
+
+Antes de escribir un bucle, piensa si basta una instrucción. Para subir un 10 % los precios de Soria no hay que recorrer nada:
+
+```sql
+UPDATE carrera
+SET precio = precio * 1.1
+WHERE ciudad = 'Soria';
+```
+
+SQL trabaja con conjuntos de filas. Es más corto y mucho más rápido que ir una a una. El bucle queda para cuando el cálculo de una fila depende de la anterior, o cuando con cada una hay que hacer pasos distintos.
+
+</Explica>
+
+## Cuándo merece la pena
+
+<Explica concepto="ventajas-de-los-procedimientos">
+
+**A favor:**
+
+- La lógica está en un solo sitio, y todos los programas hacen lo mismo.
+- Varios pasos se hacen con una sola petición, sin viajes por la red.
+- Se puede dar permiso para llamar al procedimiento sin darlo sobre las tablas. Se explica en [Diseño de Bases de Datos](https://computer-science-practice.github.io/diseno-bases-datos/).
+
+**En contra:**
+
+- Cada SGBD tiene su lenguaje: cambiar de uno a otro obliga a reescribir.
+- Es más difícil de probar y de seguir en un control de versiones que el código de la aplicación.
+- El trabajo recae en el servidor, que es uno para todos.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe un procedimiento que cambie de club a un corredor y dé un error si el corredor no existe. Usa `FOUND`.
+2. Escribe una función que reciba un corredor y devuelva cuánto ha pagado en inscripciones.
+3. ¿Qué pasa si llamas a `plazas_libres` con una carrera que no existe?
+4. Escribe un procedimiento que apunte a todos los corredores de un club a una carrera.
+5. ¿Qué parte del ejercicio 4 se puede hacer sin bucle?

@@ -24,3 +24,7 @@ you press "Run" it is downloaded.
 7. [Grouping and summarising](tema-7/) · [exam](tema-7/examen/)
 8. [Joining tables](tema-8/) · [exam](tema-8/examen/)
 9. [Subqueries, and from algebra to SQL](tema-9/) · [exam](tema-9/examen/)
+
+## Programming in the database
+
+10. [Stored procedures](tema-10/) · [exam](tema-10/examen/)

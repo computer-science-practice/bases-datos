@@ -1,0 +1,6 @@
+nombre: { es: "¿Una instrucción o un bucle?", en: "One statement or a loop?" }
+tipo: metodo
+definicion:
+  es: "Si una sola instrucción de SQL cambia todas las filas, es mejor que un bucle: más corta y más rápida."
+  en: "If a single SQL statement changes all the rows, it is better than a loop: shorter and faster."
+relacionados: [bucles-en-plpgsql, update-de-filas]

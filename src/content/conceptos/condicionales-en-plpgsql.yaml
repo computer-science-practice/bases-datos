@@ -1,0 +1,6 @@
+nombre: { es: "IF en PL/pgSQL", en: "IF in PL/pgSQL" }
+tipo: teorema
+definicion:
+  es: "`IF … THEN … ELSIF … ELSE … END IF;`. Una condición desconocida cuenta como falsa."
+  en: "`IF … THEN … ELSIF … ELSE … END IF;`. An unknown condition counts as false."
+relacionados: [variables-y-select-into, case]

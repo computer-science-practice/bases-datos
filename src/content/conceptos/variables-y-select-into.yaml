@@ -1,0 +1,10 @@
+nombre: { es: "Variables y SELECT INTO", en: "Variables and SELECT INTO" }
+tipo: teorema
+definicion:
+  es: "Se declaran en `DECLARE`. `SELECT … INTO` guarda en ellas una fila; si no hay ninguna, quedan a nulo y `FOUND` es falso."
+  en: "They are declared in `DECLARE`. `SELECT … INTO` stores a row in them; if there is none, they are left as null and `FOUND` is false."
+alias: { es: ["FOUND", "DECLARE"], en: ["FOUND", "DECLARE"] }
+relacionados: [crear-un-procedimiento, condicionales-en-plpgsql]
+errores:
+  - es: "Esperar un error cuando la consulta no da filas: no lo hay."
+    en: "Expecting an error when the query gives no rows: there is none."

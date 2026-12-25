@@ -1,0 +1,9 @@
+nombre: { es: "EXCEPTION WHEN", en: "EXCEPTION WHEN" }
+tipo: teorema
+definicion:
+  es: "Al final de un bloque, captura un error y hace otra cosa. Lo que hizo el bloque se deshace."
+  en: "At the end of a block, it catches an error and does something else. What the block did is undone."
+relacionados: [raise-exception]
+errores:
+  - es: "Capturarlos todos y no decir nada: los fallos pasan sin que nadie se entere."
+    en: "Catching them all and saying nothing: failures go unnoticed."

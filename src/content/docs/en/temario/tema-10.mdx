@@ -1,0 +1,249 @@
+---
+title: 'Topic 10. Stored procedures'
+description: 'Keeping programs inside the database: procedures and functions with parameters, decisions, loops and errors.'
+sidebar:
+  label: '10. Stored procedures'
+  order: 10
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Entering someone in a race is not just an `INSERT`. You have to see whether there are places left, find the next bib number and only then add the row. The website, the mobile app and the person at the desk all do it. If each program writes it on its own, sooner or later one will forget to check the places.
+
+The alternative is to write it once and keep it where the data is.
+
+## What a stored procedure is
+
+<Explica concepto="procedimiento-almacenado">
+
+A **stored procedure** is a program that is kept in the database and runs on the server. Clients only call it by its name:
+
+```sql
+CALL sign_up('NOC', 4);
+```
+
+It is written in SQL plus what SQL lacks: variables, decisions and loops. The language depends on the DBMS. In PostgreSQL it is **PL/pgSQL**; in Oracle, PL/SQL, which is very similar; in SQL Server, T-SQL.
+
+</Explica>
+
+## The first one
+
+<Explica concepto="crear-un-procedimiento">
+
+This one changes the price of a race:
+
+```sql
+CREATE PROCEDURE raise_price(p_race char(3), p_amount numeric)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  UPDATE race
+  SET price = price + p_amount
+  WHERE code = p_race;
+END;
+$$;
+```
+
+The pieces are always the same:
+
+- The name and, in brackets, the parameters with their type.
+- `LANGUAGE plpgsql`, the language.
+- The body, between `$$` and `$$`. They are special quotes, so that single quotes can be written inside without trouble.
+- `BEGIN` and `END`, where the statements go, each with its semicolon.
+
+It is used with `CALL raise_price('NOC', 2);`. To change it, write `CREATE OR REPLACE PROCEDURE`, and to delete it, `DROP PROCEDURE`.
+
+</Explica>
+
+<Explica concepto="parametros-de-un-procedimiento">
+
+**Parameters** are the data it receives. They are given a prefix, here `p_`, so that they are not confused with the columns. If the parameter were called `price`, in `SET price = price + 1` there would be no knowing which one is meant, and PostgreSQL would give an error.
+
+They are input parameters, `IN`, unless something else is said. A procedure can return values with `INOUT` or `OUT` parameters, but a function is usually more convenient for that.
+
+</Explica>
+
+## Variables and decisions
+
+<Explica concepto="variables-y-select-into">
+
+Variables are declared before the `BEGIN`, in `DECLARE`, and receive a value with `:=`. To store the result of a query, **`SELECT … INTO`** is used:
+
+```sql
+CREATE FUNCTION free_places(p_race char(3)) RETURNS integer
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_places   integer;
+  v_entered  integer;
+BEGIN
+  SELECT places INTO v_places
+  FROM race
+  WHERE code = p_race;
+
+  SELECT count(*) INTO v_entered
+  FROM entry
+  WHERE race = p_race;
+
+  RETURN v_places - v_entered;
+END;
+$$;
+```
+
+The query must give a single row. If it gives none, the variable is left as null and there is no error. The special variable **`FOUND`** says whether the last statement found or changed any row.
+
+</Explica>
+
+<Explica concepto="funcion-almacenada">
+
+The one above is a **function**: it returns a value with `RETURN`, and its type is given with `RETURNS`. It is used inside a query, like `round` or `upper`:
+
+```sql
+SELECT name, free_places(code)
+FROM race;
+```
+
+| | Procedure | Function |
+|---|---|---|
+| Used with | `CALL` | `SELECT`, in any expression |
+| What for | Doing something: changing data | Calculating something and returning it |
+
+In PostgreSQL a function can change data too, but whoever reads a `SELECT` does not expect it.
+
+</Explica>
+
+<Explica concepto="condicionales-en-plpgsql">
+
+Decisions are written with `IF`:
+
+```sql
+IF v_free = 0 THEN
+  v_note := 'full';
+ELSIF v_free < 10 THEN
+  v_note := 'almost full';
+ELSE
+  v_note := 'places left';
+END IF;
+```
+
+`ELSIF` and `ELSE` are optional. If the condition is unknown, because of a null, it goes to the `ELSE`, as if it were false.
+
+</Explica>
+
+## Reporting an error
+
+<Explica concepto="raise-exception">
+
+When something cannot be done, the procedure must say so and **stop**. That is what `RAISE EXCEPTION` is for:
+
+```sql
+CREATE PROCEDURE sign_up(p_race char(3), p_runner integer)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_bib  integer;
+BEGIN
+  IF free_places(p_race) <= 0 THEN
+    RAISE EXCEPTION 'No places left';
+  END IF;
+
+  SELECT coalesce(max(bib), 0) + 1 INTO v_bib
+  FROM entry
+  WHERE race = p_race;
+
+  INSERT INTO entry (race, runner, bib)
+  VALUES (p_race, p_runner, v_bib);
+END;
+$$;
+```
+
+When the error is raised, whatever the procedure had done before **is undone**. Whoever called it receives the message.
+
+There is no need to check whether the runner exists or was already entered: the foreign key and the primary key do that. The rules that are already in the tables are not repeated.
+
+One problem remains. If two people ask for the last place at the same instant, both may see that there is one left. We will solve it with transactions.
+
+</Explica>
+
+<Explica concepto="capturar-errores">
+
+An error can be caught with `EXCEPTION`, at the end of the block, to do something else instead of stopping:
+
+```sql
+BEGIN
+  INSERT INTO entry (race, runner, bib)
+  VALUES (p_race, p_runner, v_bib);
+EXCEPTION
+  WHEN unique_violation THEN
+    RAISE NOTICE 'Already entered';
+END;
+```
+
+`RAISE NOTICE` only writes a notice and carries on. What the block did up to the error is undone. Only catch the errors you know how to fix: hiding the others makes it look as if everything went well.
+
+</Explica>
+
+## Repeating
+
+<Explica concepto="bucles-en-plpgsql">
+
+To repeat there are `WHILE condition LOOP … END LOOP` and `FOR`. The most useful one goes through the rows of a query:
+
+```sql
+DECLARE
+  r  record;
+BEGIN
+  FOR r IN SELECT runner FROM entry
+           WHERE race = 'PUE'
+           ORDER BY minutes
+  LOOP
+    RAISE NOTICE 'Runner %', r.runner;
+  END LOOP;
+END;
+```
+
+On each turn, `r` holds a row, and its columns are asked for with a dot. The type `record` accepts any row.
+
+In other DBMSs this is done with a **cursor**, which must be opened, read row by row and closed. PostgreSQL's `FOR` does it for you.
+
+</Explica>
+
+<Explica concepto="instruccion-o-bucle">
+
+Before writing a loop, think whether one statement is enough. To raise prices in Soria by 10% there is nothing to go through:
+
+```sql
+UPDATE race
+SET price = price * 1.1
+WHERE city = 'Soria';
+```
+
+SQL works with sets of rows. It is shorter and much faster than going one by one. Loops are for when the calculation of one row depends on the previous one, or when different steps have to be done with each one.
+
+</Explica>
+
+## When it is worth it
+
+<Explica concepto="ventajas-de-los-procedimientos">
+
+**In favour:**
+
+- The logic is in a single place, and all programs do the same.
+- Several steps are done with a single request, without trips over the network.
+- Permission can be granted to call the procedure without granting it on the tables. It is explained in [Database Design](https://computer-science-practice.github.io/diseno-bases-datos/en/).
+
+**Against:**
+
+- Each DBMS has its own language: changing from one to another means rewriting.
+- It is harder to test and to follow in version control than the application's code.
+- The work falls on the server, which is shared by everyone.
+
+</Explica>
+
+## To practise
+
+1. Write a procedure that changes a runner's club and gives an error if the runner does not exist. Use `FOUND`.
+2. Write a function that receives a runner and returns how much they have paid for entries.
+3. What happens if you call `free_places` with a race that does not exist?
+4. Write a procedure that enters all the runners of a club in a race.
+5. Which part of exercise 4 can be done without a loop?

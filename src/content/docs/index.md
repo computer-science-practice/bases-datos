@@ -47,7 +47,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ### Programar en la base de datos
 
-10. Procedimientos almacenados
+10. [Procedimientos almacenados](temario/tema-10/) · [resumen](resumen/tema-10/) · [ejercicios](ejercicios/tema-10/) · [examen](ejercicios/tema-10/examen/)
 11. Disparadores
 12. ¿Restricción, disparador o procedimiento?
 

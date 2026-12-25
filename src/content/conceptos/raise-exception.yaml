@@ -1,0 +1,6 @@
+nombre: { es: "RAISE EXCEPTION", en: "RAISE EXCEPTION" }
+tipo: teorema
+definicion:
+  es: "Lanza un error con un mensaje: el procedimiento se para y lo que había hecho se deshace."
+  en: "Raises an error with a message: the procedure stops and what it had done is undone."
+relacionados: [capturar-errores, error-de-restriccion]

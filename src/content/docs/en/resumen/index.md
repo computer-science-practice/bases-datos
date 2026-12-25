@@ -25,7 +25,7 @@ A condensed version of each topic, for revision.
 
 ## Programming in the database
 
-10. Stored procedures
+10. [Stored procedures](tema-10/)
 11. Triggers
 12. Constraint, trigger or procedure?
 

@@ -1,0 +1,7 @@
+nombre: { es: "Bucles en PL/pgSQL", en: "Loops in PL/pgSQL" }
+tipo: teorema
+definicion:
+  es: "`FOR r IN consulta LOOP … END LOOP;` recorre las filas de una consulta. También hay `WHILE`."
+  en: "`FOR r IN query LOOP … END LOOP;` goes through the rows of a query. There is `WHILE` too."
+alias: { es: ["cursor", "WHILE", "LOOP"], en: ["cursor", "WHILE", "LOOP"] }
+relacionados: [instruccion-o-bucle]

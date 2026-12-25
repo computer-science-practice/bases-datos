@@ -1,0 +1,7 @@
+nombre: { es: "Procedimiento almacenado", en: "Stored procedure" }
+tipo: definicion
+definicion:
+  es: "Programa que se guarda en la base de datos y se ejecuta en el servidor. Se llama con `CALL`."
+  en: "Program that is kept in the database and runs on the server. It is called with `CALL`."
+alias: { es: ["CALL", "PL/pgSQL", "PL/SQL"], en: ["CALL", "PL/pgSQL", "PL/SQL"] }
+relacionados: [crear-un-procedimiento, funcion-almacenada, ventajas-de-los-procedimientos]

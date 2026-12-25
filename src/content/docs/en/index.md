@@ -48,7 +48,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Programming in the database
 
-10. Stored procedures
+10. [Stored procedures](temario/tema-10/) · [summary](resumen/tema-10/) · [exercises](ejercicios/tema-10/) · [exam](ejercicios/tema-10/examen/)
 11. Triggers
 12. Constraint, trigger or procedure?
 

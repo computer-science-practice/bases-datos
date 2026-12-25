@@ -1,0 +1,7 @@
+nombre: { es: "Función almacenada", en: "Stored function" }
+tipo: teorema
+definicion:
+  es: "Calcula un valor y lo devuelve con `RETURN`. Se usa dentro de una consulta."
+  en: "Calculates a value and returns it with `RETURN`. It is used inside a query."
+alias: { es: ["CREATE FUNCTION", "RETURNS"], en: ["CREATE FUNCTION", "RETURNS"] }
+relacionados: [procedimiento-almacenado, funciones-de-sql]

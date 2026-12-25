@@ -25,7 +25,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 ## Programar en la base de datos
 
-10. Procedimientos almacenados
+10. [Procedimientos almacenados](tema-10/)
 11. Disparadores
 12. ¿Restricción, disparador o procedimiento?
 
