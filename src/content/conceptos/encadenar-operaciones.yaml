@@ -1,0 +1,9 @@
+nombre: { es: "Encadenar operaciones", en: "Chaining operations" }
+tipo: metodo
+definicion:
+  es: "El resultado de una operación es la entrada de otra. Se lee de dentro hacia fuera, y los pasos intermedios pueden llevar nombre."
+  en: "The result of one operation is the input of another. It is read from the inside out, and intermediate steps can be named."
+relacionados: [algebra-relacional]
+errores:
+  - es: "Proyectar antes de seleccionar por una columna que ya se ha quitado."
+    en: "Projecting before selecting on a column that has already been removed."

@@ -1,0 +1,6 @@
+nombre: { es: "Producto cartesiano, ×", en: "Cartesian product, ×" }
+tipo: definicion
+definicion:
+  es: "Junta cada tupla de una relación con cada tupla de la otra: r · s tuplas y los atributos de las dos."
+  en: "Pairs each tuple of one relation with each tuple of the other: r · s tuples and the attributes of both."
+relacionados: [renombrar, tamano-de-un-resultado, { id: grafos/producto-cartesiano, nombre: { es: "Producto cartesiano", en: "Cartesian product" } }]

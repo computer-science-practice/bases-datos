@@ -1,0 +1,13 @@
+nombre: { es: "Selección, σ", en: "Selection, σ" }
+tipo: definicion
+definicion:
+  es: "Se queda con las tuplas que cumplen una condición. No cambia los atributos."
+  en: "Keeps the tuples that meet a condition. It does not change the attributes."
+ejemplo:
+  es: "`σ[precio < 10](carrera)` da las carreras de menos de 10 €."
+  en: "`σ[price < 10](race)` gives the races that cost less than €10."
+alias: { es: ["sigma", "filtrar filas", "restricción"], en: ["sigma", "filter rows", "restriction"] }
+relacionados: [condiciones-de-seleccion, proyeccion]
+errores:
+  - es: "Confundirla con el `SELECT` de SQL, que elige columnas: eso es la proyección."
+    en: "Confusing it with SQL's `SELECT`, which chooses columns: that is projection."

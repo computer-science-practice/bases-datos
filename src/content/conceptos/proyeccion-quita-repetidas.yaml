@@ -1,0 +1,7 @@
+nombre: { es: "La proyección quita las repetidas", en: "Projection removes repeats" }
+tipo: regla
+definicion:
+  es: "Si al quitar columnas quedan tuplas iguales, cada una sale una sola vez, porque el resultado es un conjunto."
+  en: "If removing columns leaves equal tuples, each one comes out only once, because the result is a set."
+alias: { es: ["duplicados"], en: ["duplicates"] }
+relacionados: [proyeccion, propiedades-de-una-relacion]

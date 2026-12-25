@@ -1,0 +1,10 @@
+nombre: { es: "Renombrar, ρ", en: "Renaming, ρ" }
+tipo: definicion
+definicion:
+  es: "Cambia el nombre de una relación o de sus atributos, sin cambiar los datos."
+  en: "Changes the name of a relation or of its attributes, without changing the data."
+ejemplo:
+  es: "`ρ[codigo → carrera](carrera)`."
+  en: "`ρ[code → race](race)`."
+alias: { es: ["rho", "renombramiento"], en: ["rho", "rename"] }
+relacionados: [producto-de-relaciones]

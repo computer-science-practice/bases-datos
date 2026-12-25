@@ -1,0 +1,6 @@
+nombre: { es: "Selecciones equivalentes", en: "Equivalent selections" }
+tipo: regla
+definicion:
+  es: "Dos selecciones seguidas dan lo mismo que una con las dos condiciones unidas con ∧, y su orden no importa."
+  en: "Two selections in a row give the same as one with both conditions joined with ∧, and their order does not matter."
+relacionados: [seleccion, encadenar-operaciones, { id: diseno-bases-datos/optimizacion-heuristica, nombre: { es: "Optimización heurística", en: "Heuristic optimisation" } }]

@@ -1,0 +1,9 @@
+nombre: { es: "Operaciones básicas", en: "Basic operations" }
+tipo: regla
+definicion:
+  es: "Selección, proyección, unión, diferencia y producto, más el renombramiento. Las demás se construyen con ellas."
+  en: "Selection, projection, union, difference and product, plus renaming. The others are built from them."
+ejemplo:
+  es: "R ∩ S = R − (R − S)."
+  en: "R ∩ S = R − (R − S)."
+relacionados: [algebra-relacional, union-interseccion-diferencia]

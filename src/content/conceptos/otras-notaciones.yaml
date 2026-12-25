@@ -1,0 +1,6 @@
+nombre: { es: "Otra notación del álgebra", en: "Another notation for algebra" }
+tipo: regla
+definicion:
+  es: "En algunos libros, R(condición) es la selección y R[atributos], la proyección. Se lee de izquierda a derecha."
+  en: "In some books, R(condition) is selection and R[attributes], projection. It is read from left to right."
+relacionados: [seleccion, proyeccion]

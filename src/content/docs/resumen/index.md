@@ -12,7 +12,7 @@ Versión condensada de cada tema, pensada para repasar.
 
 1. [Bases de datos y SGBD](tema-1/)
 2. [Relaciones, claves e integridad](tema-2/)
-3. Álgebra relacional: conjuntos, selección y proyección
+3. [Álgebra relacional: conjuntos, selección y proyección](tema-3/)
 4. Álgebra relacional: combinaciones
 
 ## SQL

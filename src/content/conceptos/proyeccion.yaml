@@ -1,0 +1,10 @@
+nombre: { es: "Proyección, π", en: "Projection, π" }
+tipo: definicion
+definicion:
+  es: "Se queda con los atributos que se piden y quita los demás."
+  en: "Keeps the attributes asked for and removes the rest."
+ejemplo:
+  es: "`π[nombre, precio](carrera)`."
+  en: "`π[name, price](race)`."
+alias: { es: ["pi", "elegir columnas"], en: ["pi", "choose columns"] }
+relacionados: [proyeccion-quita-repetidas, seleccion]

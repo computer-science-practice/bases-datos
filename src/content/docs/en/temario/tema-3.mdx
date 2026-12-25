@@ -1,0 +1,285 @@
+---
+title: 'Topic 3. Relational algebra: sets, selection and projection'
+description: "Union, intersection, difference, product, selection and projection: the operations behind every query."
+sidebar:
+  label: '3. Relational algebra: sets, selection and projection'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Who ran the bridge race but not the pine one? With pencil and paper you would do it like this: you write down those in one, you write down those in the other and you cross out the ones in both. These are operations on sets, and they can be written with symbols.
+
+That is relational algebra: a handful of operations that take tables and give tables. SQL is built on it. If you understand it, you know what you are asking for when you write a query.
+
+## What relational algebra is
+
+<Explica concepto="algebra-relacional">
+
+**Relational algebra** is a set of operations on relations. Each one takes one or two relations, and its result is **another relation**.
+
+As the result is a relation, another operation can be applied to it, just as in (3 + 4) · 2. This is how complicated queries are built from simple pieces.
+
+Unlike SQL, here you write the steps: what is done first and what comes next.
+
+</Explica>
+
+We will work with these tables, cut down to the columns we need:
+
+`race`:
+
+| code | name | city | distance | price |
+|---|---|---|---|---|
+| PUE | Vuelta al puente | Zamora | 10 | 12 |
+| PIN | Entre pinos | Soria | 21,1 | 20 |
+| NOC | Nocturna | Zamora | 5 | 8 |
+| LAG | Cinco lagunas | Soria | 42,2 | 35 |
+
+`entry`, without bib numbers or times:
+
+| race | runner |
+|---|---|
+| PUE | 1 |
+| PUE | 2 |
+| PUE | 3 |
+| PUE | 5 |
+| PIN | 1 |
+| PIN | 4 |
+| PIN | 5 |
+| NOC | 1 |
+| NOC | 2 |
+| NOC | 3 |
+
+## Selection: choosing rows
+
+<Explica concepto="seleccion">
+
+**Selection** keeps the tuples that meet a condition. Its symbol is the Greek letter sigma, σ. In books the condition is written small, below; here we put it in square brackets:
+
+```text
+σ[city = 'Zamora'](race)
+```
+
+| code | name | city | distance | price |
+|---|---|---|---|---|
+| PUE | Vuelta al puente | Zamora | 10 | 12 |
+| NOC | Nocturna | Zamora | 5 | 8 |
+
+It does not change the attributes: the result has the same columns as the table. Anything from no rows to all of them comes out.
+
+</Explica>
+
+<Explica concepto="condiciones-de-seleccion">
+
+The condition compares attributes with each other or with values, using =, ≠, \<, >, ≤ and ≥. Comparisons are joined with the operators of logic: ∧ (and), ∨ (or) and ¬ (not).
+
+```text
+σ[city = 'Zamora' ∧ price < 10](race)     → NOC
+σ[city = 'Soria' ∨ price < 10](race)      → PIN, NOC, LAG
+```
+
+The condition is checked **tuple by tuple**. You cannot ask for "the most expensive one", because to know that you have to see the others. And if the value is null, the comparison is not met.
+
+</Explica>
+
+## Projection: choosing columns
+
+<Explica concepto="proyeccion">
+
+**Projection** keeps some attributes and removes the rest. Its symbol is π:
+
+```text
+π[name, price](race)
+```
+
+| name | price |
+|---|---|
+| Vuelta al puente | 12 |
+| Entre pinos | 20 |
+| Nocturna | 8 |
+| Cinco lagunas | 35 |
+
+</Explica>
+
+<Explica concepto="proyeccion-quita-repetidas">
+
+When columns are removed, some tuples may become equal. As a relation is a set, **each one is kept only once**:
+
+```text
+π[city](race)
+```
+
+| city |
+|---|
+| Zamora |
+| Soria |
+
+Four races give two rows. If the chosen attributes include a key, there can be no repeats and all of them come out.
+
+</Explica>
+
+## Chaining operations
+
+<Explica concepto="encadenar-operaciones">
+
+To get the names of the races in Zamora, you select and then project. It is read **from the inside out**:
+
+```text
+π[name](σ[city = 'Zamora'](race))
+```
+
+Order matters. If you project first, the city is no longer there and the condition cannot be checked:
+
+```text
+σ[city = 'Zamora'](π[name](race))        ← error: there is no city
+```
+
+When the expression gets long, the intermediate results are given a name with an arrow:
+
+```text
+inZamora ← σ[city = 'Zamora'](race)
+π[name](inZamora)
+```
+
+</Explica>
+
+<Explica concepto="equivalencias-de-seleccion">
+
+The same query can be written in several ways. Two selections in a row are one with both conditions, and it does not matter which goes first:
+
+```text
+σ[city = 'Zamora'](σ[price < 10](race)) = σ[city = 'Zamora' ∧ price < 10](race)
+```
+
+This helps the DBMS choose the fastest of the forms that give the same result.
+
+</Explica>
+
+## Set operations
+
+<Explica concepto="relaciones-compatibles">
+
+To unite, intersect or subtract two relations, they must be **compatible**: the same number of attributes and, one by one, compatible domains. You cannot unite a list of races with one of runners.
+
+Let us call the runners of each race P and Q:
+
+```text
+P ← π[runner](σ[race = 'PUE'](entry))      → 1, 2, 3, 5
+Q ← π[runner](σ[race = 'PIN'](entry))      → 1, 4, 5
+```
+
+Both have a single attribute, with runner numbers. They are compatible.
+
+</Explica>
+
+<Explica concepto="union-interseccion-diferencia">
+
+The three operations are those of sets:
+
+| Operation | What it gives | Result |
+|---|---|---|
+| **Union**, P ∪ Q | Those in one or the other | 1, 2, 3, 4, 5 |
+| **Intersection**, P ∩ Q | Those in both | 1, 5 |
+| **Difference**, P − Q | Those in P and not in Q | 2, 3 |
+
+In the union, those in both come out once. The difference is the only one that depends on the order: Q − P is just 4. The question at the start was P − Q.
+
+</Explica>
+
+<Explica concepto="diferencia-para-lo-que-falta">
+
+Difference answers questions with "not" or "none": **all of them except the ones that do**. The races with no entries are:
+
+```text
+π[code](race) − π[race](entry)          → LAG
+```
+
+A typical mistake is to look for the races Alba does not run with `σ[runner ≠ 1](entry)`. That gives everyone else's entries, and the races she takes part in come out there too.
+
+</Explica>
+
+## Cartesian product
+
+<Explica concepto="producto-de-relaciones">
+
+The **Cartesian product**, R × S, pairs each tuple of R with each one of S. It has the attributes of both and every possible pair.
+
+If R has 4 tuples and 3 attributes, and S has 5 tuples and 2 attributes, R × S has 4 · 5 = 20 tuples and 3 + 2 = 5 attributes.
+
+On its own it is almost never useful: it pairs Alba with every race, even the ones she does not run. In the next topic we will combine it with a selection to keep the pairs that make sense.
+
+</Explica>
+
+<Explica concepto="renombrar">
+
+If both relations have an attribute with the same name, it is told apart by putting the relation's name in front: `race.name` and `club.name`.
+
+Sometimes that is not enough, for example when pairing a table with itself. That is what **renaming**, ρ, is for: it changes the name of a relation or of its attributes:
+
+```text
+ρ[r2](runner)                the relation is now called r2
+ρ[code → race](race)         the attribute code is now called race
+```
+
+The data does not change, only the names.
+
+</Explica>
+
+## How many rows come out
+
+<Explica concepto="tamano-de-un-resultado">
+
+With R of r tuples and S of s tuples, we know the limits of the result:
+
+| Operation | Minimum | Maximum |
+|---|---|---|
+| σ(R) | 0 | r |
+| π(R) | 1, if R is not empty | r |
+| R ∪ S | the larger of r and s | r + s |
+| R ∩ S | 0 | the smaller of r and s |
+| R − S | 0, or r − s if r > s | r |
+| R × S | r · s | r · s |
+
+It is a good check: if a query gives more rows than possible, it is badly written.
+
+</Explica>
+
+<Explica concepto="operaciones-basicas">
+
+With five operations (selection, projection, union, difference and product), plus renaming, all the others can be built. They are the **basic operations**.
+
+Intersection, for example, comes from difference:
+
+```text
+R ∩ S = R − (R − S)
+```
+
+Those not in S are removed from R, and the common ones remain.
+
+</Explica>
+
+## Other ways of writing it
+
+<Explica concepto="otras-notaciones">
+
+Some books do not use Greek letters. The operations are the same:
+
+| Operation | Here | With round and square brackets |
+|---|---|---|
+| Selection | `σ[city = 'Soria'](race)` | `race(city = 'Soria')` |
+| Projection | `π[name, price](race)` | `race[name, price]` |
+| Both | `π[name](σ[price < 10](race))` | `race(price < 10)[name]` |
+
+The second form is read from left to right, in the order in which it is done.
+
+</Explica>
+
+## To practise
+
+Write in algebra, with the tables of this topic:
+
+1. The names of the races longer than 10 km.
+2. The cities with some race that costs less than €15.
+3. The runners who have entered the night race and also the pine one.
+4. The runners who have only entered the bridge race.
+5. How many tuples and how many attributes does `race × entry` have, with the tables of this topic?

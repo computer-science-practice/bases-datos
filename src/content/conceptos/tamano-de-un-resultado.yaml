@@ -1,0 +1,6 @@
+nombre: { es: "Cuántas tuplas puede dar una operación", en: "How many tuples an operation can give" }
+tipo: regla
+definicion:
+  es: "Selección y proyección, como mucho las que había; unión, como mucho la suma; intersección, como mucho la menor; producto, justo la multiplicación."
+  en: "Selection and projection, at most those there were; union, at most the sum; intersection, at most the smaller; product, exactly the multiplication."
+relacionados: [grado-y-cardinalidad, producto-de-relaciones, union-interseccion-diferencia]

@@ -1,0 +1,9 @@
+nombre: { es: "Condiciones de una selección", en: "Conditions of a selection" }
+tipo: definicion
+definicion:
+  es: "Comparaciones entre atributos o con valores, unidas con ∧, ∨ y ¬. Se miran tupla a tupla, y con un nulo no se cumplen."
+  en: "Comparisons between attributes or with values, joined with ∧, ∨ and ¬. They are checked tuple by tuple, and with a null they are not met."
+relacionados: [seleccion, valor-nulo]
+errores:
+  - es: "Escribir ciudad = 'Soria' ∧ ciudad = 'Zamora': ninguna tupla tiene dos ciudades."
+    en: "Writing city = 'Soria' ∧ city = 'Zamora': no tuple has two cities."

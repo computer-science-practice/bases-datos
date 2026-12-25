@@ -1,0 +1,10 @@
+nombre: { es: "Unión, intersección y diferencia", en: "Union, intersection and difference" }
+tipo: definicion
+definicion:
+  es: "R ∪ S tiene las tuplas de cualquiera de las dos; R ∩ S, las que están en ambas; R − S, las de R que no están en S."
+  en: "R ∪ S has the tuples of either; R ∩ S, those in both; R − S, those of R that are not in S."
+alias: { es: ["unión", "intersección", "diferencia", "resta"], en: ["union", "intersection", "difference", "minus"] }
+relacionados: [relaciones-compatibles, diferencia-para-lo-que-falta]
+errores:
+  - es: "Creer que R − S es lo mismo que S − R."
+    en: "Believing that R − S is the same as S − R."

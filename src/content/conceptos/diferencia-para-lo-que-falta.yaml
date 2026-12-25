@@ -1,0 +1,12 @@
+nombre: { es: "Buscar lo que falta con una diferencia", en: "Finding what is missing with a difference" }
+tipo: metodo
+definicion:
+  es: "Para \"los que no…\" o \"los que ninguno…\" se restan de todos los que sí."
+  en: "For \"those that do not…\" or \"those with none…\", subtract the ones that do from all of them."
+ejemplo:
+  es: "`π[codigo](carrera)` − `π[carrera](inscripcion)`: las carreras sin inscritos."
+  en: "`π[code](race)` − `π[race](entry)`: the races with no entries."
+relacionados: [union-interseccion-diferencia]
+errores:
+  - es: "Usar σ con ≠: quita filas, pero no quita a quien tiene otras filas."
+    en: "Using σ with ≠: it removes rows, but not whoever has other rows."

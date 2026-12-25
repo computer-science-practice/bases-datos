@@ -1,0 +1,285 @@
+---
+title: 'Tema 3. Álgebra relacional: conjuntos, selección y proyección'
+description: "Unión, intersección, diferencia, producto, selección y proyección: las operaciones que hay detrás de cada consulta."
+sidebar:
+  label: '3. Álgebra relacional: conjuntos, selección y proyección'
+  order: 3
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+¿Quién corrió la vuelta al puente pero no la de los pinos? Con papel y lápiz lo harías así: apuntas los de una, apuntas los de la otra y tachas los que están en las dos. Son operaciones con conjuntos, y se pueden escribir con símbolos.
+
+Eso es el álgebra relacional: un puñado de operaciones que toman tablas y dan tablas. SQL se apoya en ella. Quien la entiende sabe qué está pidiendo cuando escribe una consulta.
+
+## Qué es el álgebra relacional
+
+<Explica concepto="algebra-relacional">
+
+El **álgebra relacional** es un conjunto de operaciones sobre relaciones. Cada una toma una o dos relaciones y su resultado es **otra relación**.
+
+Como el resultado es una relación, se le puede aplicar otra operación, igual que en (3 + 4) · 2. Así se construyen consultas complicadas con piezas sencillas.
+
+A diferencia de SQL, aquí se escriben los pasos: qué se hace primero y qué después.
+
+</Explica>
+
+Trabajaremos con estas tablas, reducidas a las columnas que hacen falta:
+
+`carrera`:
+
+| codigo | nombre | ciudad | distancia | precio |
+|---|---|---|---|---|
+| PUE | Vuelta al puente | Zamora | 10 | 12 |
+| PIN | Entre pinos | Soria | 21,1 | 20 |
+| NOC | Nocturna | Zamora | 5 | 8 |
+| LAG | Cinco lagunas | Soria | 42,2 | 35 |
+
+`inscripcion`, sin dorsales ni tiempos:
+
+| carrera | corredor |
+|---|---|
+| PUE | 1 |
+| PUE | 2 |
+| PUE | 3 |
+| PUE | 5 |
+| PIN | 1 |
+| PIN | 4 |
+| PIN | 5 |
+| NOC | 1 |
+| NOC | 2 |
+| NOC | 3 |
+
+## Selección: elegir filas
+
+<Explica concepto="seleccion">
+
+La **selección** se queda con las tuplas que cumplen una condición. Su símbolo es la letra griega sigma, σ. En los libros la condición se escribe en pequeño, abajo; aquí la ponemos entre corchetes:
+
+```text
+σ[ciudad = 'Zamora'](carrera)
+```
+
+| codigo | nombre | ciudad | distancia | precio |
+|---|---|---|---|---|
+| PUE | Vuelta al puente | Zamora | 10 | 12 |
+| NOC | Nocturna | Zamora | 5 | 8 |
+
+No cambia los atributos: el resultado tiene las mismas columnas que la tabla. Sale entre cero filas y todas.
+
+</Explica>
+
+<Explica concepto="condiciones-de-seleccion">
+
+En la condición se comparan atributos entre sí o con valores, con =, ≠, \<, >, ≤ y ≥. Las comparaciones se unen con los operadores de la lógica: ∧ (y), ∨ (o) y ¬ (no).
+
+```text
+σ[ciudad = 'Zamora' ∧ precio < 10](carrera)     → NOC
+σ[ciudad = 'Soria' ∨ precio < 10](carrera)      → PIN, NOC, LAG
+```
+
+La condición se mira **tupla a tupla**. No se puede preguntar por "la más cara", porque para saberlo hay que ver las demás. Y si el valor es nulo, la comparación no se cumple.
+
+</Explica>
+
+## Proyección: elegir columnas
+
+<Explica concepto="proyeccion">
+
+La **proyección** se queda con unos atributos y quita los demás. Su símbolo es π:
+
+```text
+π[nombre, precio](carrera)
+```
+
+| nombre | precio |
+|---|---|
+| Vuelta al puente | 12 |
+| Entre pinos | 20 |
+| Nocturna | 8 |
+| Cinco lagunas | 35 |
+
+</Explica>
+
+<Explica concepto="proyeccion-quita-repetidas">
+
+Al quitar columnas pueden quedar tuplas iguales. Como una relación es un conjunto, **cada una queda una sola vez**:
+
+```text
+π[ciudad](carrera)
+```
+
+| ciudad |
+|---|
+| Zamora |
+| Soria |
+
+De cuatro carreras salen dos filas. Si entre los atributos elegidos hay una clave, no puede haber repetidas y salen todas.
+
+</Explica>
+
+## Encadenar operaciones
+
+<Explica concepto="encadenar-operaciones">
+
+Para saber el nombre de las carreras de Zamora se selecciona y después se proyecta. Se lee **de dentro hacia fuera**:
+
+```text
+π[nombre](σ[ciudad = 'Zamora'](carrera))
+```
+
+El orden importa. Si se proyecta antes, la ciudad ya no está y la condición no se puede comprobar:
+
+```text
+σ[ciudad = 'Zamora'](π[nombre](carrera))        ← error: no hay ciudad
+```
+
+Cuando la expresión se alarga, se da nombre a los resultados intermedios con una flecha:
+
+```text
+deZamora ← σ[ciudad = 'Zamora'](carrera)
+π[nombre](deZamora)
+```
+
+</Explica>
+
+<Explica concepto="equivalencias-de-seleccion">
+
+La misma consulta se puede escribir de varias formas. Dos selecciones seguidas son una con las dos condiciones, y da igual cuál vaya primero:
+
+```text
+σ[ciudad = 'Zamora'](σ[precio < 10](carrera)) = σ[ciudad = 'Zamora' ∧ precio < 10](carrera)
+```
+
+Al SGBD le sirve para elegir la forma más rápida de las que dan el mismo resultado.
+
+</Explica>
+
+## Operaciones de conjuntos
+
+<Explica concepto="relaciones-compatibles">
+
+Para unir, cortar o restar dos relaciones tienen que ser **compatibles**: el mismo número de atributos y, uno a uno, dominios compatibles. No se puede unir una lista de carreras con una de corredores.
+
+Llamemos P y Q a los corredores de cada carrera:
+
+```text
+P ← π[corredor](σ[carrera = 'PUE'](inscripcion))      → 1, 2, 3, 5
+Q ← π[corredor](σ[carrera = 'PIN'](inscripcion))      → 1, 4, 5
+```
+
+Las dos tienen un solo atributo, con números de corredor. Son compatibles.
+
+</Explica>
+
+<Explica concepto="union-interseccion-diferencia">
+
+Las tres operaciones son las de los conjuntos:
+
+| Operación | Qué da | Resultado |
+|---|---|---|
+| **Unión**, P ∪ Q | Los que están en una o en la otra | 1, 2, 3, 4, 5 |
+| **Intersección**, P ∩ Q | Los que están en las dos | 1, 5 |
+| **Diferencia**, P − Q | Los que están en P y no en Q | 2, 3 |
+
+En la unión, los que están en las dos salen una vez. La diferencia es la única que depende del orden: Q − P es solo el 4. La pregunta del principio era P − Q.
+
+</Explica>
+
+<Explica concepto="diferencia-para-lo-que-falta">
+
+La diferencia responde a las preguntas con "no" o "ninguno": **todos menos los que sí**. Las carreras sin inscritos son:
+
+```text
+π[codigo](carrera) − π[carrera](inscripcion)          → LAG
+```
+
+Un error típico es buscar con `σ[corredor ≠ 1](inscripcion)` las carreras que no corre Alba. Eso da las inscripciones de los demás, y ahí salen también las carreras en las que ella participa.
+
+</Explica>
+
+## Producto cartesiano
+
+<Explica concepto="producto-de-relaciones">
+
+El **producto cartesiano**, R × S, junta cada tupla de R con cada una de S. Tiene los atributos de las dos y todas las parejas posibles.
+
+Si R tiene 4 tuplas y 3 atributos, y S tiene 5 tuplas y 2 atributos, R × S tiene 4 · 5 = 20 tuplas y 3 + 2 = 5 atributos.
+
+Solo, casi nunca sirve: junta a Alba con todas las carreras, también con las que no corre. En el tema siguiente lo combinaremos con una selección para quedarnos con las parejas que tienen sentido.
+
+</Explica>
+
+<Explica concepto="renombrar">
+
+Si las dos relaciones tienen un atributo con el mismo nombre, se distingue con el de su relación delante: `carrera.nombre` y `club.nombre`.
+
+A veces no basta, por ejemplo al juntar una tabla consigo misma. Para eso está el **renombramiento**, ρ, que cambia el nombre de una relación o de sus atributos:
+
+```text
+ρ[c2](corredor)                      la relación pasa a llamarse c2
+ρ[codigo → carrera](carrera)         el atributo codigo pasa a llamarse carrera
+```
+
+Los datos no cambian, solo los nombres.
+
+</Explica>
+
+## Cuántas filas salen
+
+<Explica concepto="tamano-de-un-resultado">
+
+Con R de r tuplas y S de s tuplas se sabe entre qué límites está el resultado:
+
+| Operación | Mínimo | Máximo |
+|---|---|---|
+| σ(R) | 0 | r |
+| π(R) | 1, si R no está vacía | r |
+| R ∪ S | la mayor de r y s | r + s |
+| R ∩ S | 0 | la menor de r y s |
+| R − S | 0, o r − s si r > s | r |
+| R × S | r · s | r · s |
+
+Es una buena comprobación: si una consulta da más filas de las posibles, está mal escrita.
+
+</Explica>
+
+<Explica concepto="operaciones-basicas">
+
+Con cinco operaciones (selección, proyección, unión, diferencia y producto), más el renombramiento, se construyen todas las demás. Son las **operaciones básicas**.
+
+La intersección, por ejemplo, sale de la diferencia:
+
+```text
+R ∩ S = R − (R − S)
+```
+
+Se quitan de R los que no están en S, y quedan los comunes.
+
+</Explica>
+
+## Otras formas de escribirlo
+
+<Explica concepto="otras-notaciones">
+
+Algunos libros no usan letras griegas. Las operaciones son las mismas:
+
+| Operación | Aquí | Con paréntesis y corchetes |
+|---|---|---|
+| Selección | `σ[ciudad = 'Soria'](carrera)` | `carrera(ciudad = 'Soria')` |
+| Proyección | `π[nombre, precio](carrera)` | `carrera[nombre, precio]` |
+| Las dos | `π[nombre](σ[precio < 10](carrera))` | `carrera(precio < 10)[nombre]` |
+
+En la segunda forma se lee de izquierda a derecha, en el orden en que se hace.
+
+</Explica>
+
+## Para practicar
+
+Escribe en álgebra, con las tablas de este tema:
+
+1. Los nombres de las carreras de más de 10 km.
+2. Las ciudades con alguna carrera de menos de 15 €.
+3. Los corredores que se han apuntado a la nocturna y también a la de los pinos.
+4. Los corredores que solo se han apuntado a la vuelta al puente.
+5. ¿Cuántas tuplas y cuántos atributos tiene `carrera × inscripcion`, con las tablas de este tema?

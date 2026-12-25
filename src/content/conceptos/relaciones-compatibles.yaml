@@ -1,0 +1,6 @@
+nombre: { es: "Relaciones compatibles", en: "Compatible relations" }
+tipo: definicion
+definicion:
+  es: "Tienen el mismo número de atributos y dominios compatibles uno a uno. Hace falta para la unión, la intersección y la diferencia."
+  en: "They have the same number of attributes and compatible domains one by one. It is required for union, intersection and difference."
+relacionados: [union-interseccion-diferencia, dominio]

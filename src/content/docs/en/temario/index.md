@@ -12,7 +12,7 @@ A full explanation of each topic in the subject.
 
 1. [Databases and DBMSs](tema-1/)
 2. [Relations, keys and integrity](tema-2/)
-3. Relational algebra: sets, selection and projection
+3. [Relational algebra: sets, selection and projection](tema-3/)
 4. Relational algebra: joins
 
 ## SQL

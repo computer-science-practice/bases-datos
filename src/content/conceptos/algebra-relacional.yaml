@@ -1,0 +1,6 @@
+nombre: { es: "Álgebra relacional", en: "Relational algebra" }
+tipo: definicion
+definicion:
+  es: "Conjunto de operaciones que toman una o dos relaciones y dan otra relación, así que se pueden encadenar."
+  en: "Set of operations that take one or two relations and give another relation, so they can be chained."
+relacionados: [seleccion, proyeccion, operaciones-basicas]
