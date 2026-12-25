@@ -1,0 +1,108 @@
+tipo: test
+dificultad: baja
+conceptos:
+- combinacion
+- tipos-de-condicion
+enunciado:
+  es: '¿Qué expresión da el nombre de cada corredor con la ciudad de su club?
+
+
+    `π[numero, nombre, club](corredor)`:
+
+
+    | numero | nombre | club |
+
+    |---|---|---|
+
+    | 1 | Alba | TRO |
+
+    | 2 | Bruno | RIB |
+
+    | 3 | Carla | NULL |
+
+    | 4 | Diego | TRO |
+
+    | 5 | Elsa | RIB |
+
+    | 6 | Fidel | NULL |
+
+
+    `club`:
+
+
+    | codigo | nombre | ciudad |
+
+    |---|---|---|
+
+    | TRO | Trotamontes | Soria |
+
+    | RIB | Ribera | Zamora |
+
+    | LLA | Llanura | Albacete |'
+  en: 'Which expression gives the name of each runner with the city of their club?
+
+
+    `π[number, name, club](runner)`:
+
+
+    | number | name | club |
+
+    |---|---|---|
+
+    | 1 | Alba | TRO |
+
+    | 2 | Bruno | RIB |
+
+    | 3 | Carla | NULL |
+
+    | 4 | Diego | TRO |
+
+    | 5 | Elsa | RIB |
+
+    | 6 | Fidel | NULL |
+
+
+    `club`:
+
+
+    | code | name | city |
+
+    |---|---|---|
+
+    | TRO | Trotamontes | Soria |
+
+    | RIB | Ribera | Zamora |
+
+    | LLA | Llanura | Albacete |'
+opciones:
+- texto:
+    es: '`π[nombre, club](corredor)`'
+    en: '`π[name, club](runner)`'
+  porque:
+    es: Da el código del club, no su ciudad.
+    en: It gives the club's code, not its city.
+- texto:
+    es: '`π[corredor.nombre, ciudad](corredor ⋈[corredor.club = club.codigo] club)`'
+    en: '`π[runner.name, city](runner ⋈[runner.club = club.code] club)`'
+  correcta: true
+  porque:
+    es: Une la clave foránea con la clave.
+    en: It joins the foreign key with the key.
+- texto:
+    es: '`π[corredor.nombre, ciudad](corredor ⋈[corredor.nombre = club.nombre] club)`'
+    en: '`π[runner.name, city](runner ⋈[runner.name = club.name] club)`'
+  porque:
+    es: Compara el nombre de la persona con el del club.
+    en: It compares the person's name with the club's.
+- texto:
+    es: '`π[corredor.nombre, ciudad](corredor × club)`'
+    en: '`π[runner.name, city](runner × club)`'
+  porque:
+    es: Sin condición, cada corredor sale con todas las ciudades.
+    en: Without a condition, each runner comes out with every city.
+pistas:
+- es: ¿Qué dos atributos relacionan las tablas?
+  en: Which two attributes relate the tables?
+explicacion:
+  es: La [[combinacion|combinación]] compara `corredor.club` con `club.codigo`.
+  en: The [[combinacion|join]] compares `runner.club` with `club.code`.

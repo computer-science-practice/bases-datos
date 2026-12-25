@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- division-con-operaciones-basicas
+enunciado:
+  es: 'Se calcula R ÷ S con operaciones básicas. R tiene los pares (corredor, carrera): (1, PUE), (1,
+    NOC), (2, PUE), (3, NOC). S es {PUE, NOC} y A = {1, 2, 3}. ¿Cuántas tuplas tiene `(A × S) − R`?'
+  en: 'R ÷ S is calculated with basic operations. R has the pairs (runner, race): (1, PUE), (1, NOC),
+    (2, PUE), (3, NOC). S is {PUE, NOC} and A = {1, 2, 3}. How many tuples does `(A × S) − R` have?'
+respuestas:
+  es:
+  - '2'
+  - dos
+  en:
+  - '2'
+  - two
+pistas:
+- es: Escribe las 6 parejas de A × S y tacha las que están en R.
+  en: Write the 6 pairs of A × S and cross out those in R.
+explicacion:
+  es: 'Quedan (2, NOC) y (3, PUE): [[division-con-operaciones-basicas|las que faltan]]. Al quitar a 2
+    y a 3 de A queda el 1, que es R ÷ S.'
+  en: '(2, NOC) and (3, PUE) remain: [[division-con-operaciones-basicas|the missing ones]]. Removing 2
+    and 3 from A leaves 1, which is R ÷ S.'

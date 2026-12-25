@@ -1,0 +1,114 @@
+tipo: test
+dificultad: baja
+conceptos:
+- combinacion
+- tuplas-sin-pareja
+enunciado:
+  es: '¿Cuántas tuplas da esta expresión?
+
+
+    `π[numero, nombre, club](corredor)`:
+
+
+    | numero | nombre | club |
+
+    |---|---|---|
+
+    | 1 | Alba | TRO |
+
+    | 2 | Bruno | RIB |
+
+    | 3 | Carla | NULL |
+
+    | 4 | Diego | TRO |
+
+    | 5 | Elsa | RIB |
+
+    | 6 | Fidel | NULL |
+
+
+    `club`:
+
+
+    | codigo | nombre | ciudad |
+
+    |---|---|---|
+
+    | TRO | Trotamontes | Soria |
+
+    | RIB | Ribera | Zamora |
+
+    | LLA | Llanura | Albacete |'
+  en: 'How many tuples does this expression give?
+
+
+    `π[number, name, club](runner)`:
+
+
+    | number | name | club |
+
+    |---|---|---|
+
+    | 1 | Alba | TRO |
+
+    | 2 | Bruno | RIB |
+
+    | 3 | Carla | NULL |
+
+    | 4 | Diego | TRO |
+
+    | 5 | Elsa | RIB |
+
+    | 6 | Fidel | NULL |
+
+
+    `club`:
+
+
+    | code | name | city |
+
+    |---|---|---|
+
+    | TRO | Trotamontes | Soria |
+
+    | RIB | Ribera | Zamora |
+
+    | LLA | Llanura | Albacete |'
+figura:
+  codigo:
+    es: 'corredor ⋈[corredor.club = club.codigo] club
+
+      '
+    en: runner ⋈[runner.club = club.code] club
+opciones:
+- texto:
+    es: '6'
+    en: '6'
+  porque:
+    es: Los que tienen `NULL` no casan con ningún club.
+    en: Those with `NULL` match no club.
+- texto:
+    es: '3'
+    en: '3'
+  porque:
+    es: Un club sale una vez por cada corredor suyo.
+    en: A club comes out once for each of its runners.
+- texto:
+    es: '18'
+    en: '18'
+  porque:
+    es: Eso es el producto, sin la condición.
+    en: That is the product, without the condition.
+- texto:
+    es: '4'
+    en: '4'
+  correcta: true
+  porque:
+    es: Cuatro corredores tienen club, y cada uno casa con uno.
+    en: Four runners have a club, and each one matches one.
+pistas:
+- es: Busca el club de cada corredor, fila a fila.
+  en: Look up each runner's club, row by row.
+explicacion:
+  es: Alba, Bruno, Diego y Elsa tienen pareja. Carla y Fidel [[tuplas-sin-pareja|no salen]].
+  en: Alba, Bruno, Diego and Elsa have a partner. Carla and Fidel [[tuplas-sin-pareja|do not come out]].

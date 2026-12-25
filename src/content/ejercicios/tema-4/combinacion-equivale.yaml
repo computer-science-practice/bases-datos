@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- combinacion
+enunciado:
+  es: ¿A qué equivale `R ⋈[C] S`?
+  en: What is `R ⋈[C] S` equivalent to?
+opciones:
+- texto:
+    es: '`σ[C](R ∪ S)`'
+    en: '`σ[C](R ∪ S)`'
+  porque:
+    es: 'No se unen filas de tablas iguales: se emparejan.'
+    en: 'Rows of matching tables are not united: they are paired.'
+- texto:
+    es: '`σ[C](R) × σ[C](S)`'
+    en: '`σ[C](R) × σ[C](S)`'
+  porque:
+    es: La condición compara atributos de las dos, y por separado no se puede mirar.
+    en: The condition compares attributes of both, and it cannot be checked separately.
+- texto:
+    es: '`π[C](R × S)`'
+    en: '`π[C](R × S)`'
+  porque:
+    es: C es una condición, no una lista de atributos.
+    en: C is a condition, not a list of attributes.
+- texto:
+    es: '`σ[C](R × S)`'
+    en: '`σ[C](R × S)`'
+  correcta: true
+  porque:
+    es: Todas las parejas y, de ellas, las que cumplen C.
+    en: Every pair and, out of those, the ones that meet C.
+pistas:
+- es: Primero se juntan todas y después se eligen.
+  en: First they are all paired and then some are chosen.
+explicacion:
+  es: Una [[combinacion|combinación]] es un producto seguido de una selección.
+  en: A [[combinacion|join]] is a product followed by a selection.

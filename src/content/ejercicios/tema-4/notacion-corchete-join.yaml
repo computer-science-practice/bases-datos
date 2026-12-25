@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- notacion-de-combinaciones
+enunciado:
+  es: En un libro lees `corredor[club = codigo]club`. ¿Qué operación es?
+  en: In a book you read `runner[club = code]club`. Which operation is it?
+opciones:
+- texto:
+    es: Una combinación con condición
+    en: A join with a condition
+  correcta: true
+  porque:
+    es: La condición va entre las dos relaciones.
+    en: The condition goes between the two relations.
+- texto:
+    es: Una selección sobre `corredor`
+    en: A selection on `runner`
+  porque:
+    es: La selección llevaría paréntesis y no tendría otra relación detrás.
+    en: The selection would use round brackets and have no other relation after it.
+- texto:
+    es: Una combinación natural
+    en: A natural join
+  porque:
+    es: La natural no lleva condición.
+    en: The natural one has no condition.
+- texto:
+    es: Una proyección sobre dos atributos
+    en: A projection onto two attributes
+  porque:
+    es: Dentro hay una comparación, y detrás, otra relación.
+    en: There is a comparison inside and another relation after it.
+pistas:
+- es: Hay una relación a cada lado.
+  en: There is a relation on each side.
+explicacion:
+  es: Es la [[notacion-de-combinaciones|otra notación]] de `corredor ⋈[club = codigo] club`.
+  en: It is the [[notacion-de-combinaciones|other notation]] for `runner ⋈[club = code] club`.

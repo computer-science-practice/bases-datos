@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- division
+enunciado:
+  es: ¿Qué operación del álgebra responde a "los socios que han leído todos los libros de Lorca"? Escribe
+    su nombre.
+  en: Which algebra operation answers "the members who have read all the books by Lorca"? Write its name.
+respuestas:
+  es:
+  - división
+  - la división
+  - division
+  en:
+  - division
+  - the division
+pistas:
+- es: La palabra clave es "todos".
+  en: The key word is "all".
+explicacion:
+  es: Las preguntas con "todos" se responden con la [[division|división]].
+  en: Questions with "all" are answered with [[division|division]].

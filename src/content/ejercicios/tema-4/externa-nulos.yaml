@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- combinacion-externa
+enunciado:
+  es: En una combinación externa, ¿qué se pone en las columnas de la otra tabla cuando una tupla no tiene
+    pareja?
+  en: In an outer join, what goes in the other table's columns when a tuple has no partner?
+opciones:
+- texto:
+    es: Nulos
+    en: Nulls
+  correcta: true
+  porque:
+    es: No hay ningún valor que poner.
+    en: There is no value to put.
+- texto:
+    es: Ceros
+    en: Zeros
+  porque:
+    es: Un cero es un valor, y sería inventado.
+    en: A zero is a value, and it would be made up.
+- texto:
+    es: Los valores de la primera tupla
+    en: The values of the first tuple
+  porque:
+    es: Las tuplas no tienen orden, y ese dato sería falso.
+    en: Tuples have no order, and that data would be false.
+- texto:
+    es: 'Nada: la tupla se quita'
+    en: 'Nothing: the tuple is removed'
+  porque:
+    es: Eso pasa en la interna.
+    en: That is what happens in the inner join.
+pistas:
+- es: ¿Hay algún dato que poner?
+  en: Is there any data to put?
+explicacion:
+  es: En una [[combinacion-externa|externa]] las columnas sin pareja quedan a `NULL`.
+  en: In an [[combinacion-externa|outer join]] the columns without a partner are left as `NULL`.

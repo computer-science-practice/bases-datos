@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- peligro-de-la-natural
+enunciado:
+  es: ¿Por qué `corredor ⋈ club`, sin condición, no da los corredores con su club?
+  en: Why does `runner ⋈ club`, without a condition, not give the runners with their club?
+opciones:
+- texto:
+    es: Porque `club` tiene menos filas que `corredor`
+    en: Because `club` has fewer rows than `runner`
+  porque:
+    es: El número de filas no importa.
+    en: The number of rows does not matter.
+- texto:
+    es: Porque en `corredor` hay nulos
+    en: Because there are nulls in `runner`
+  porque:
+    es: Aunque no los hubiera, compararía los nombres.
+    en: Even if there were none, it would compare the names.
+- texto:
+    es: Porque la natural solo sirve con tres tablas
+    en: Because the natural join only works with three tables
+  porque:
+    es: Junta dos relaciones, como las demás.
+    en: It joins two relations, like the others.
+- texto:
+    es: Porque lo que se llama igual en las dos es `nombre`
+    en: Because what has the same name in both is `name`
+  correcta: true
+  porque:
+    es: Busca personas que se llamen como un club.
+    en: It looks for people called the same as a club.
+pistas:
+- es: ¿Qué atributo comparten `corredor(numero, nombre, anio, club)` y `club(codigo, nombre, ciudad)`?
+  en: Which attribute do `runner(number, name, birth_year, club)` and `club(code, name, city)` share?
+explicacion:
+  es: La [[peligro-de-la-natural|natural]] compara los nombres comunes, tengan sentido o no. Aquí conviene
+    escribir la condición.
+  en: The [[peligro-de-la-natural|natural join]] compares the common names, whether or not they make sense.
+    Here it is better to write the condition.

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- division
+enunciado:
+  es: ¿Por qué `inscripcion(carrera, corredor, dorsal)` hay que proyectarla sobre corredor y carrera antes
+    de dividirla por una lista de carreras?
+  en: Why must `entry(race, runner, bib)` be projected onto runner and race before dividing it by a list
+    of races?
+opciones:
+- texto:
+    es: Porque el dorsal es una clave candidata y no se puede dividir
+    en: Because the bib number is a candidate key and cannot be divided
+  porque:
+    es: Por sí solo ni siquiera es clave.
+    en: On its own it is not even a key.
+- texto:
+    es: Porque la división no admite atributos con números
+    en: Because division does not allow numeric attributes
+  porque:
+    es: El tipo del atributo no importa.
+    en: The type of the attribute does not matter.
+- texto:
+    es: Porque si no, se pediría el mismo dorsal en todas las carreras
+    en: Because otherwise the same bib number would be required in all the races
+  correcta: true
+  porque:
+    es: El resultado sería de parejas (corredor, dorsal), y cada una tendría que salir con todas.
+    en: The result would be pairs (runner, bib), and each would have to appear with all of them.
+- texto:
+    es: Porque la división solo admite relaciones con dos atributos
+    en: Because division only allows relations with two attributes
+  porque:
+    es: Admite los que sean, pero todos cuentan.
+    en: It allows any number, but they all count.
+pistas:
+- es: ¿Qué atributos tiene el resultado de la división?
+  en: Which attributes does the result of the division have?
+explicacion:
+  es: El resultado de la [[division|división]] tiene todos los atributos que no están en el divisor. Si
+    queda el dorsal, tiene que coincidir en todas las carreras.
+  en: The result of a [[division|division]] has all the attributes that are not in the divisor. If the
+    bib number stays, it must match in all the races.

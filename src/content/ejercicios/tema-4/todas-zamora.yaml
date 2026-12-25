@@ -1,0 +1,127 @@
+tipo: test
+dificultad: alta
+conceptos:
+- division
+enunciado:
+  es: '¿Qué expresión da los corredores apuntados a todas las carreras de menos de 15 €?
+
+
+    `inscripcion`:
+
+
+    | carrera | corredor |
+
+    |---|---|
+
+    | PUE | 1 |
+
+    | PUE | 2 |
+
+    | PUE | 3 |
+
+    | PUE | 5 |
+
+    | PIN | 1 |
+
+    | PIN | 4 |
+
+    | PIN | 5 |
+
+    | NOC | 2 |
+
+    | NOC | 3 |
+
+    | NOC | 1 |
+
+
+    `carrera`:
+
+
+    | codigo | nombre | ciudad | precio |
+
+    |---|---|---|---|
+
+    | PUE | Vuelta al puente | Zamora | 12 |
+
+    | PIN | Entre pinos | Soria | 20 |
+
+    | NOC | Nocturna | Zamora | 8 |
+
+    | LAG | Cinco lagunas | Soria | 35 |'
+  en: 'Which expression gives the runners entered in all the races that cost less than €15?
+
+
+    `entry`:
+
+
+    | race | runner |
+
+    |---|---|
+
+    | PUE | 1 |
+
+    | PUE | 2 |
+
+    | PUE | 3 |
+
+    | PUE | 5 |
+
+    | PIN | 1 |
+
+    | PIN | 4 |
+
+    | PIN | 5 |
+
+    | NOC | 2 |
+
+    | NOC | 3 |
+
+    | NOC | 1 |
+
+
+    `race`:
+
+
+    | code | name | city | price |
+
+    |---|---|---|---|
+
+    | PUE | Vuelta al puente | Zamora | 12 |
+
+    | PIN | Entre pinos | Soria | 20 |
+
+    | NOC | Nocturna | Zamora | 8 |
+
+    | LAG | Cinco lagunas | Soria | 35 |'
+opciones:
+- texto:
+    es: '`inscripcion ÷ ρ[codigo → carrera](π[codigo](σ[precio < 15](carrera)))`'
+    en: '`entry ÷ ρ[code → race](π[code](σ[price < 15](race)))`'
+  correcta: true
+  porque:
+    es: El divisor son los códigos de esas carreras.
+    en: The divisor is the codes of those races.
+- texto:
+    es: '`π[corredor](inscripcion ⋈[inscripcion.carrera = carrera.codigo] σ[precio < 15](carrera))`'
+    en: '`π[runner](entry ⋈[entry.race = race.code] σ[price < 15](race))`'
+  porque:
+    es: Da los que corren alguna, no todas.
+    en: It gives those who run some, not all of them.
+- texto:
+    es: '`inscripcion ÷ σ[precio < 15](carrera)`'
+    en: '`entry ÷ σ[price < 15](race)`'
+  porque:
+    es: El divisor tiene atributos que `inscripcion` no tiene.
+    en: The divisor has attributes that `entry` does not have.
+- texto:
+    es: '`inscripcion ÷ ρ[codigo → carrera](π[codigo](carrera))`'
+    en: '`entry ÷ ρ[code → race](π[code](race))`'
+  porque:
+    es: Pide todas las carreras, también las caras.
+    en: It asks for all the races, the expensive ones too.
+pistas:
+- es: El divisor tiene que tener un solo atributo, con el mismo nombre que en `inscripcion`.
+  en: The divisor must have a single attribute, with the same name as in `entry`.
+explicacion:
+  es: En una [[division|división]] el divisor es la lista de lo que hay que tener completo.
+  en: In a [[division|division]] the divisor is the list of what must be complete.

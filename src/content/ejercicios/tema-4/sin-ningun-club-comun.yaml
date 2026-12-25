@@ -1,0 +1,149 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cadena-de-combinaciones
+- diferencia-para-lo-que-falta
+enunciado:
+  es: '¿Qué expresión da los nombres de los socios que no han pedido ningún libro de poesía (POE)?
+
+
+    `libro`:
+
+
+    | codigo | titulo | genero |
+
+    |---|---|---|
+
+    | L1 | Faro | NOV |
+
+    | L2 | Bruma | POE |
+
+    | L3 | Isla | NOV |
+
+    | L4 | Trenes | ENS |
+
+
+    `prestamo`:
+
+
+    | socio | libro |
+
+    |---|---|
+
+    | 1 | L1 |
+
+    | 1 | L2 |
+
+    | 1 | L4 |
+
+    | 2 | L1 |
+
+    | 2 | L3 |
+
+    | 3 | L1 |
+
+    | 3 | L2 |
+
+
+    `socio`:
+
+
+    | numero | nombre |
+
+    |---|---|
+
+    | 1 | Gema |
+
+    | 2 | Hugo |
+
+    | 3 | Iris |
+
+    | 4 | Jon |'
+  en: 'Which expression gives the names of the members who have not borrowed any poetry book (POE)?
+
+
+    `book`:
+
+
+    | code | title | genre |
+
+    |---|---|---|
+
+    | L1 | Faro | NOV |
+
+    | L2 | Bruma | POE |
+
+    | L3 | Isla | NOV |
+
+    | L4 | Trenes | ENS |
+
+
+    `loan`:
+
+
+    | member | book |
+
+    |---|---|
+
+    | 1 | L1 |
+
+    | 1 | L2 |
+
+    | 1 | L4 |
+
+    | 2 | L1 |
+
+    | 2 | L3 |
+
+    | 3 | L1 |
+
+    | 3 | L2 |
+
+
+    `member`:
+
+
+    | number | name |
+
+    |---|---|
+
+    | 1 | Gema |
+
+    | 2 | Hugo |
+
+    | 3 | Iris |
+
+    | 4 | Jon |'
+opciones:
+- texto:
+    es: '`π[nombre](prestamo ⋈[prestamo.socio = numero] socio) − π[nombre]((σ[genero = ''POE''](libro)
+      ⋈[codigo = prestamo.libro] prestamo) ⋈[prestamo.socio = numero] socio)`'
+    en: '`π[name](loan ⋈[loan.member = number] member) − π[name]((σ[genre = ''POE''](book) ⋈[code = loan.book]
+      loan) ⋈[loan.member = number] member)`'
+  porque:
+    es: Se olvida de Jon, que no ha pedido nada.
+    en: It forgets Jon, who has borrowed nothing.
+- texto:
+    es: '`π[nombre](socio) − π[nombre]((σ[genero = ''POE''](libro) ⋈[codigo = prestamo.libro] prestamo)
+      ⋈[prestamo.socio = numero] socio)`'
+    en: '`π[name](member) − π[name]((σ[genre = ''POE''](book) ⋈[code = loan.book] loan) ⋈[loan.member
+      = number] member)`'
+  correcta: true
+  porque:
+    es: Todos menos los que han pedido alguno.
+    en: All of them except those who have borrowed some.
+- texto:
+    es: '`π[nombre]((σ[genero ≠ ''POE''](libro) ⋈[codigo = prestamo.libro] prestamo) ⋈[prestamo.socio
+      = numero] socio)`'
+    en: '`π[name]((σ[genre ≠ ''POE''](book) ⋈[code = loan.book] loan) ⋈[loan.member = number] member)`'
+  porque:
+    es: Da los que han pedido algo de otro género, aunque también hayan pedido poesía.
+    en: It gives those who have borrowed something of another genre, even if they have borrowed poetry
+      too.
+pistas:
+- es: '¿Quién no ha pedido nada: tiene que salir?'
+  en: 'Someone who has borrowed nothing: should they come out?'
+explicacion:
+  es: 'Son [[diferencia-para-lo-que-falta|todos los socios menos]] los que han pedido poesía: Hugo y Jon.'
+  en: 'They are [[diferencia-para-lo-que-falta|all the members except]] those who have borrowed poetry:
+    Hugo and Jon.'

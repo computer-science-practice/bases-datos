@@ -1,0 +1,29 @@
+tipo: test
+dificultad: alta
+conceptos:
+- division
+enunciado:
+  es: ¿Verdadero o falso? Si S no está vacía, `(A × S) ÷ S` es siempre A.
+  en: True or false? If S is not empty, `(A × S) ÷ S` is always A.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Con qué tuplas de S está cada una de A en el producto?
+  en: Which tuples of S does each one of A appear with in the product?
+explicacion:
+  es: En el producto cada tupla de A está con todas las de S, así que pasa la [[division|división]]. De
+    ahí viene el nombre.
+  en: In the product each tuple of A is with all those of S, so it passes the [[division|division]]. That
+    is where the name comes from.

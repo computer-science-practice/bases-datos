@@ -1,0 +1,110 @@
+tipo: test
+dificultad: media
+conceptos:
+- combinacion-externa
+enunciado:
+  es: '¿Cuántas tuplas da esta expresión?
+
+
+    `r`:
+
+
+    | a | b |
+
+    |---|---|
+
+    | 1 | x |
+
+    | 2 | y |
+
+    | 3 | y |
+
+    | 4 | NULL |
+
+
+    `s`:
+
+
+    | b | c |
+
+    |---|---|
+
+    | x | 10 |
+
+    | y | 20 |
+
+    | y | 30 |
+
+    | z | 40 |'
+  en: 'How many tuples does this expression give?
+
+
+    `r`:
+
+
+    | a | b |
+
+    |---|---|
+
+    | 1 | x |
+
+    | 2 | y |
+
+    | 3 | y |
+
+    | 4 | NULL |
+
+
+    `s`:
+
+
+    | b | c |
+
+    |---|---|
+
+    | x | 10 |
+
+    | y | 20 |
+
+    | y | 30 |
+
+    | z | 40 |'
+figura:
+  codigo:
+    es: 'r ⟗ s
+
+      '
+    en: r ⟗ s
+opciones:
+- texto:
+    es: '8'
+    en: '8'
+  porque:
+    es: Es la suma de las filas de las dos tablas, no de las parejas.
+    en: That is the sum of the rows of both tables, not of the pairs.
+- texto:
+    es: '7'
+    en: '7'
+  correcta: true
+  porque:
+    es: Las cinco parejas, la del nulo de `r` y la z de `s`.
+    en: The five pairs, the one with the null in `r` and the z in `s`.
+- texto:
+    es: '5'
+    en: '5'
+  porque:
+    es: 'Son las de la interna: faltan las que no tienen pareja.'
+    en: 'Those are the ones in the inner join: the ones without a partner are missing.'
+- texto:
+    es: '6'
+    en: '6'
+  porque:
+    es: 'Falta la z de `s`: la completa conserva los dos lados.'
+    en: 'The z in `s` is missing: the full one keeps both sides.'
+pistas:
+- es: Cuenta las parejas y después las que se quedan solas en cada lado.
+  en: Count the pairs and then those left alone on each side.
+explicacion:
+  es: '5 parejas, más (4, nulo) de `r`, más (z, 40) de `s`: 7. Es la [[combinacion-externa|externa completa]].'
+  en: '5 pairs, plus (4, null) from `r`, plus (z, 40) from `s`: 7. It is the [[combinacion-externa|full
+    outer join]].'

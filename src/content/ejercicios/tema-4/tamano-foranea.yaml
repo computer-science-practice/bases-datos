@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- tamano-de-una-combinacion
+enunciado:
+  es: '`pedido` tiene 200 tuplas y `cliente`, 40. Todo pedido tiene un cliente, y ninguno es nulo. ¿Cuántas
+    tuplas da su combinación por la clave foránea?'
+  en: '`order` has 200 tuples and `customer`, 40. Every order has a customer, and none is null. How many
+    tuples does their join on the foreign key give?'
+respuestas:
+  es:
+  - '200'
+  en:
+  - '200'
+pistas:
+- es: ¿Cuántas parejas tiene cada pedido?
+  en: How many partners does each order have?
+explicacion:
+  es: Cada pedido casa [[tamano-de-una-combinacion|exactamente con un cliente]]. Los clientes sin pedidos
+    no salen.
+  en: Each order matches [[tamano-de-una-combinacion|exactly one customer]]. Customers with no orders
+    do not come out.

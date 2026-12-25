@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- combinar-consigo-misma
+enunciado:
+  es: Se combinan dos copias de `carrera` para sacar las parejas de la misma ciudad. ¿Qué condición hace
+    que cada pareja salga una sola vez?
+  en: Two copies of `race` are joined to get the pairs in the same city. Which condition makes each pair
+    come out only once?
+opciones:
+- texto:
+    es: '`carrera.ciudad = c2.ciudad ∧ carrera.codigo < c2.codigo`'
+    en: '`race.city = r2.city ∧ race.code < r2.code`'
+  correcta: true
+  porque:
+    es: De A-B y B-A solo una tiene el código menor delante.
+    en: Of A-B and B-A only one has the smaller code first.
+- texto:
+    es: '`carrera.ciudad = c2.ciudad ∧ carrera.codigo = c2.codigo`'
+    en: '`race.city = r2.city ∧ race.code = r2.code`'
+  porque:
+    es: Cada carrera sale consigo misma.
+    en: Each race comes out with itself.
+- texto:
+    es: '`carrera.ciudad = c2.ciudad ∧ carrera.codigo ≠ c2.codigo`'
+    en: '`race.city = r2.city ∧ race.code ≠ r2.code`'
+  porque:
+    es: Salen A-B y B-A.
+    en: Both A-B and B-A come out.
+- texto:
+    es: '`carrera.ciudad = c2.ciudad`'
+    en: '`race.city = r2.city`'
+  porque:
+    es: Salen dos veces y, además, cada una consigo misma.
+    en: They come out twice and, besides, each one with itself.
+pistas:
+- es: Prueba con dos carreras de Soria, LAG y PIN.
+  en: Try with two races in Soria, LAG and PIN.
+explicacion:
+  es: Comparar las claves con < deja [[combinar-consigo-misma|una sola]] de las dos formas de escribir
+    la pareja.
+  en: Comparing the keys with < leaves [[combinar-consigo-misma|only one]] of the two ways of writing
+    the pair.

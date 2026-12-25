@@ -1,0 +1,143 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cadena-de-combinaciones
+enunciado:
+  es: '¿Qué clubes da esta expresión?
+
+
+    `π[numero, nombre, club](corredor)`:
+
+
+    | numero | nombre | club |
+
+    |---|---|---|
+
+    | 1 | Alba | TRO |
+
+    | 2 | Bruno | RIB |
+
+    | 3 | Carla | NULL |
+
+    | 4 | Diego | TRO |
+
+    | 5 | Elsa | RIB |
+
+    | 6 | Fidel | NULL |
+
+
+    `inscripcion`:
+
+
+    | carrera | corredor |
+
+    |---|---|
+
+    | PUE | 1 |
+
+    | PUE | 2 |
+
+    | PUE | 3 |
+
+    | PUE | 5 |
+
+    | PIN | 1 |
+
+    | PIN | 4 |
+
+    | PIN | 5 |
+
+    | NOC | 2 |
+
+    | NOC | 3 |
+
+    | NOC | 1 |'
+  en: 'Which clubs does this expression give?
+
+
+    `π[number, name, club](runner)`:
+
+
+    | number | name | club |
+
+    |---|---|---|
+
+    | 1 | Alba | TRO |
+
+    | 2 | Bruno | RIB |
+
+    | 3 | Carla | NULL |
+
+    | 4 | Diego | TRO |
+
+    | 5 | Elsa | RIB |
+
+    | 6 | Fidel | NULL |
+
+
+    `entry`:
+
+
+    | race | runner |
+
+    |---|---|
+
+    | PUE | 1 |
+
+    | PUE | 2 |
+
+    | PUE | 3 |
+
+    | PUE | 5 |
+
+    | PIN | 1 |
+
+    | PIN | 4 |
+
+    | PIN | 5 |
+
+    | NOC | 2 |
+
+    | NOC | 3 |
+
+    | NOC | 1 |'
+figura:
+  codigo:
+    es: 'π[club](corredor ⋈[numero = inscripcion.corredor] σ[carrera = ''PIN''](inscripcion))
+
+      '
+    en: π[club](runner ⋈[number = entry.runner] σ[race = 'PIN'](entry))
+opciones:
+- texto:
+    es: LLA, RIB, TRO
+    en: LLA, RIB, TRO
+  porque:
+    es: El LLA no tiene corredores.
+    en: LLA has no runners.
+- texto:
+    es: TRO
+    en: TRO
+  porque:
+    es: También corre Elsa, que es del RIB.
+    en: Elsa runs too, and she is from RIB.
+- texto:
+    es: RIB, TRO
+    en: RIB, TRO
+  correcta: true
+  porque:
+    es: Alba y Diego son del TRO y Elsa, del RIB.
+    en: Alba and Diego are from TRO and Elsa, from RIB.
+- texto:
+    es: TRO, TRO, RIB
+    en: TRO, TRO, RIB
+  porque:
+    es: En una relación no se repiten las tuplas.
+    en: In a relation tuples are not repeated.
+pistas:
+- es: Busca quién corre PIN y después su club.
+  en: Find who runs PIN and then their club.
+explicacion:
+  es: En PIN están los corredores 1, 4 y 5. Al [[cadena-de-combinaciones|combinar y proyectar]] quedan
+    dos clubes.
+  en: Runners 1, 4 and 5 are in PIN. When [[cadena-de-combinaciones|joining and projecting]], two clubs
+    remain.

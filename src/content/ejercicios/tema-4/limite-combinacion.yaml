@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- tamano-de-una-combinacion
+enunciado:
+  es: R tiene 6 tuplas y S tiene 8, y se combinan por igualdad de dos atributos que no son clave. ¿Cuántas
+    tuplas puede dar como máximo?
+  en: R has 6 tuples and S has 8, and they are joined on the equality of two attributes that are not keys.
+    How many tuples can it give at most?
+respuestas:
+  es:
+  - '48'
+  en:
+  - '48'
+pistas:
+- es: Imagina que todos los valores son el mismo.
+  en: Imagine that all the values are the same.
+explicacion:
+  es: 'Si todas tienen el mismo valor, cada una de R casa con todas las de S: 6 · 8 = 48. Las claves son
+    las que [[tamano-de-una-combinacion|limitan el tamaño]].'
+  en: 'If they all have the same value, each one of R matches all those of S: 6 · 8 = 48. Keys are what
+    [[tamano-de-una-combinacion|limits the size]].'

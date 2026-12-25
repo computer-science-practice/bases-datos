@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- combinacion-natural
+- renombrar
+enunciado:
+  es: '`inscripcion` tiene `corredor`, y `corredor` tiene `numero`, `nombre`, `anio` y `club`. ¿Qué hay
+    que hacer antes de usar la combinación natural?'
+  en: '`entry` has `runner`, and `runner` has `number`, `name`, `birth_year` and `club`. What must be
+    done before using the natural join?'
+opciones:
+- texto:
+    es: Proyectar `corredor` sobre `nombre`
+    en: Project `runner` onto `name`
+  porque:
+    es: Se perdería el número, que es lo que las une.
+    en: The number, which links them, would be lost.
+- texto:
+    es: 'Nada: tienen la misma clave'
+    en: 'Nothing: they have the same key'
+  porque:
+    es: La natural solo mira los nombres, y no hay ninguno común.
+    en: The natural join only looks at names, and there is none in common.
+- texto:
+    es: Renombrar `nombre` como `corredor`
+    en: Rename `name` as `runner`
+  porque:
+    es: '`inscripcion` guarda el número, no el nombre.'
+    en: '`entry` holds the number, not the name.'
+- texto:
+    es: Renombrar `numero` como `corredor`
+    en: Rename `number` as `runner`
+  correcta: true
+  porque:
+    es: Así tienen en común el atributo que las une.
+    en: That way they share the attribute that links them.
+pistas:
+- es: La natural compara por el nombre del atributo.
+  en: The natural join compares by the attribute's name.
+explicacion:
+  es: '`inscripcion ⋈ ρ[numero → corredor](corredor)`: al [[combinacion-natural|igualar los nombres]],
+    la natural compara lo que toca.'
+  en: '`entry ⋈ ρ[number → runner](runner)`: with [[combinacion-natural|matching names]], the natural
+    join compares the right thing.'

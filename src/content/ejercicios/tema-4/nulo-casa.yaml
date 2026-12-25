@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- tuplas-sin-pareja
+- valor-nulo
+enunciado:
+  es: ¿Verdadero o falso? En `corredor ⋈[corredor.club = club.codigo] club` sale también quien tiene `club`
+    a `NULL`.
+  en: True or false? In `runner ⋈[runner.club = club.code] club`, someone whose `club` is `NULL` also
+    comes out.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿A qué código es igual un nulo?
+  en: Which code is a null equal to?
+explicacion:
+  es: Un nulo no es igual a nada, así que esa fila [[tuplas-sin-pareja|no tiene pareja]] y no sale.
+  en: A null is not equal to anything, so that row [[tuplas-sin-pareja|has no partner]] and does not come
+    out.

@@ -1,0 +1,111 @@
+tipo: test
+dificultad: media
+conceptos:
+- combinacion-natural
+enunciado:
+  es: '¿Cuántas tuplas da `r ⋈ s`?
+
+
+    `r`:
+
+
+    | a | b |
+
+    |---|---|
+
+    | 1 | x |
+
+    | 2 | y |
+
+    | 3 | y |
+
+    | 4 | NULL |
+
+
+    `s`:
+
+
+    | b | c |
+
+    |---|---|
+
+    | x | 10 |
+
+    | y | 20 |
+
+    | y | 30 |
+
+    | z | 40 |'
+  en: 'How many tuples does `r ⋈ s` give?
+
+
+    `r`:
+
+
+    | a | b |
+
+    |---|---|
+
+    | 1 | x |
+
+    | 2 | y |
+
+    | 3 | y |
+
+    | 4 | NULL |
+
+
+    `s`:
+
+
+    | b | c |
+
+    |---|---|
+
+    | x | 10 |
+
+    | y | 20 |
+
+    | y | 30 |
+
+    | z | 40 |'
+figura:
+  codigo:
+    es: 'r ⋈ s
+
+      '
+    en: r ⋈ s
+opciones:
+- texto:
+    es: '16'
+    en: '16'
+  porque:
+    es: Eso es el producto.
+    en: That is the product.
+- texto:
+    es: '5'
+    en: '5'
+  correcta: true
+  porque:
+    es: x casa una vez, y cada una de las dos y casa con dos.
+    en: x matches once, and each of the two y matches two.
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: Una tupla de `r` puede salir más de una vez, y la del nulo no sale.
+    en: A tuple of `r` can come out more than once, and the one with the null does not come out.
+- texto:
+    es: '6'
+    en: '6'
+  porque:
+    es: La del nulo no tiene pareja y no sale en la interna.
+    en: The one with the null has no partner and does not come out of the inner join.
+pistas:
+- es: Para cada tupla de `r`, cuenta con cuántas de `s` casa.
+  en: For each tuple of `r`, count how many of `s` it matches.
+explicacion:
+  es: '(1, x) casa con una; (2, y) y (3, y), con dos cada una: 1 + 2 + 2 = 5. En la [[combinacion-natural|natural]]
+    se comparan los valores de b.'
+  en: '(1, x) matches one; (2, y) and (3, y), two each: 1 + 2 + 2 = 5. The [[combinacion-natural|natural
+    join]] compares the values of b.'

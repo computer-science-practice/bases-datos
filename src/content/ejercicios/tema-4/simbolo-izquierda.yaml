@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- combinacion-externa
+enunciado:
+  es: ¿Qué operación conserva todas las tuplas de R, tengan o no pareja en S?
+  en: Which operation keeps all the tuples of R, whether or not they have a partner in S?
+opciones:
+- texto:
+    es: '`R ⟕ S`'
+    en: '`R ⟕ S`'
+  correcta: true
+  porque:
+    es: Es la externa izquierda.
+    en: It is the left outer join.
+- texto:
+    es: '`R ⋈ S`'
+    en: '`R ⋈ S`'
+  porque:
+    es: 'Es la interna: sin pareja no salen.'
+    en: 'It is the inner one: without a partner they do not come out.'
+- texto:
+    es: '`R ÷ S`'
+    en: '`R ÷ S`'
+  porque:
+    es: La división sirve para las preguntas con "todos".
+    en: Division is for questions with "all".
+- texto:
+    es: '`R ⟖ S`'
+    en: '`R ⟖ S`'
+  porque:
+    es: Conserva todas las de S.
+    en: It keeps all those of S.
+pistas:
+- es: R está a la izquierda.
+  en: R is on the left.
+explicacion:
+  es: La [[combinacion-externa|combinación externa]] izquierda, ⟕, conserva las de la izquierda y pone
+    nulos donde falta la pareja.
+  en: The left [[combinacion-externa|outer join]], ⟕, keeps those on the left and puts nulls where the
+    partner is missing.

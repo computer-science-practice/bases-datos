@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- peligro-de-la-natural
+enunciado:
+  es: R(a, b) tiene 3 tuplas y S(c, d) tiene 5. ¿Cuántas tuplas da `R ⋈ S`?
+  en: R(a, b) has 3 tuples and S(c, d) has 5. How many tuples does `R ⋈ S` give?
+respuestas:
+  es:
+  - '15'
+  en:
+  - '15'
+pistas:
+- es: ¿Qué atributos se comparan?
+  en: Which attributes are compared?
+explicacion:
+  es: 'No hay nombres en común, así que no hay nada que comparar y [[peligro-de-la-natural|sale el producto]]:
+    3 · 5 = 15.'
+  en: 'There are no names in common, so there is nothing to compare and [[peligro-de-la-natural|the product
+    comes out]]: 3 · 5 = 15.'

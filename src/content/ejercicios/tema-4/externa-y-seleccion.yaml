@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- combinacion-externa
+- tuplas-sin-pareja
+enunciado:
+  es: Se quieren los clubes sin ningún corredor. ¿Cuál lo consigue?
+  en: The clubs with no runners are wanted. Which one achieves it?
+opciones:
+- texto:
+    es: '`π[codigo](club ⋈[codigo = corredor.club] corredor)`'
+    en: '`π[code](club ⋈[code = runner.club] runner)`'
+  porque:
+    es: La interna da justo los que sí tienen.
+    en: The inner join gives precisely those that do have some.
+- texto:
+    es: '`π[codigo](club) − π[club](corredor)`'
+    en: '`π[code](club) − π[club](runner)`'
+  correcta: true
+  porque:
+    es: Todos los clubes menos los que tienen alguno.
+    en: All the clubs except those with some.
+- texto:
+    es: '`π[codigo](club ⟕[codigo = corredor.club] corredor)`'
+    en: '`π[code](club ⟕[code = runner.club] runner)`'
+  porque:
+    es: Da todos los clubes, tengan corredores o no.
+    en: It gives all the clubs, whether or not they have runners.
+- texto:
+    es: '`π[codigo](σ[corredor.club ≠ codigo](club × corredor))`'
+    en: '`π[code](σ[runner.club ≠ code](club × runner))`'
+  porque:
+    es: Da los clubes para los que existe alguien de otro club.
+    en: It gives the clubs for which there is someone from another club.
+pistas:
+- es: '"Sin ninguno" es "todos menos los que tienen alguno".'
+  en: '"With none" is "all except those with some".'
+explicacion:
+  es: La externa los conserva, pero mezclados con los demás; la diferencia los separa. En la [[combinacion-externa|externa]]
+    se reconocen porque sus columnas de `corredor` son nulas.
+  en: The outer join keeps them, but mixed with the rest; the difference separates them. In the [[combinacion-externa|outer
+    join]] they can be recognised because their `runner` columns are null.

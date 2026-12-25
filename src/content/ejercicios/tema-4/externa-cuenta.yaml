@@ -1,0 +1,113 @@
+tipo: test
+dificultad: baja
+conceptos:
+- combinacion-externa
+enunciado:
+  es: '¿Cuántas tuplas da esta expresión?
+
+
+    `π[numero, nombre, club](corredor)`:
+
+
+    | numero | nombre | club |
+
+    |---|---|---|
+
+    | 1 | Alba | TRO |
+
+    | 2 | Bruno | RIB |
+
+    | 3 | Carla | NULL |
+
+    | 4 | Diego | TRO |
+
+    | 5 | Elsa | RIB |
+
+    | 6 | Fidel | NULL |
+
+
+    `club`:
+
+
+    | codigo | nombre | ciudad |
+
+    |---|---|---|
+
+    | TRO | Trotamontes | Soria |
+
+    | RIB | Ribera | Zamora |
+
+    | LLA | Llanura | Albacete |'
+  en: 'How many tuples does this expression give?
+
+
+    `π[number, name, club](runner)`:
+
+
+    | number | name | club |
+
+    |---|---|---|
+
+    | 1 | Alba | TRO |
+
+    | 2 | Bruno | RIB |
+
+    | 3 | Carla | NULL |
+
+    | 4 | Diego | TRO |
+
+    | 5 | Elsa | RIB |
+
+    | 6 | Fidel | NULL |
+
+
+    `club`:
+
+
+    | code | name | city |
+
+    |---|---|---|
+
+    | TRO | Trotamontes | Soria |
+
+    | RIB | Ribera | Zamora |
+
+    | LLA | Llanura | Albacete |'
+figura:
+  codigo:
+    es: 'corredor ⟕[corredor.club = club.codigo] club
+
+      '
+    en: runner ⟕[runner.club = club.code] club
+opciones:
+- texto:
+    es: '3'
+    en: '3'
+  porque:
+    es: Se conservan los corredores, no los clubes.
+    en: Runners are kept, not clubs.
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: 'Esas son las de la interna: faltan los que no tienen club.'
+    en: 'Those are the ones in the inner join: those with no club are missing.'
+- texto:
+    es: '7'
+    en: '7'
+  porque:
+    es: El club LLA, sin corredores, solo sale en la completa.
+    en: Club LLA, with no runners, only comes out in the full one.
+- texto:
+    es: '6'
+    en: '6'
+  correcta: true
+  porque:
+    es: Cuatro con club y dos con nulos.
+    en: Four with a club and two with nulls.
+pistas:
+- es: ¿Qué lado se conserva entero?
+  en: Which side is kept whole?
+explicacion:
+  es: La [[combinacion-externa|externa izquierda]] conserva a los seis corredores.
+  en: The [[combinacion-externa|left outer join]] keeps all six runners.

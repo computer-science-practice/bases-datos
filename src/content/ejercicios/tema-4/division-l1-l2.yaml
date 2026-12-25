@@ -1,0 +1,89 @@
+tipo: test
+dificultad: media
+conceptos:
+- division
+enunciado:
+  es: '¿Qué socios da esta expresión?
+
+
+    `prestamo`:
+
+
+    | socio | libro |
+
+    |---|---|
+
+    | 1 | L1 |
+
+    | 1 | L2 |
+
+    | 1 | L4 |
+
+    | 2 | L1 |
+
+    | 2 | L3 |
+
+    | 3 | L1 |
+
+    | 3 | L2 |'
+  en: 'Which members does this expression give?
+
+
+    `loan`:
+
+
+    | member | book |
+
+    |---|---|
+
+    | 1 | L1 |
+
+    | 1 | L2 |
+
+    | 1 | L4 |
+
+    | 2 | L1 |
+
+    | 2 | L3 |
+
+    | 3 | L1 |
+
+    | 3 | L2 |'
+figura:
+  codigo:
+    es: 'prestamo ÷ π[libro](σ[libro = ''L1'' ∨ libro = ''L2''](prestamo))
+
+      '
+    en: loan ÷ π[book](σ[book = 'L1' ∨ book = 'L2'](loan))
+opciones:
+- texto:
+    es: 1, 3
+    en: 1, 3
+  correcta: true
+  porque:
+    es: Son los que tienen L1 y también L2.
+    en: They are the ones who have L1 and also L2.
+- texto:
+    es: 1, 2, 3
+    en: 1, 2, 3
+  porque:
+    es: Hacen falta los dos libros, no uno cualquiera.
+    en: Both books are needed, not just any one.
+- texto:
+    es: '2'
+    en: '2'
+  porque:
+    es: Al socio 2 le falta L2.
+    en: Member 2 is missing L2.
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: Da igual que hayan pedido más libros.
+    en: It does not matter if they have borrowed more books.
+pistas:
+- es: El divisor es {L1, L2}. Comprueba socio a socio.
+  en: The divisor is {L1, L2}. Check member by member.
+explicacion:
+  es: La [[division|división]] da los socios que salen con L1 y con L2.
+  en: The [[division|division]] gives the members who appear with L1 and with L2.

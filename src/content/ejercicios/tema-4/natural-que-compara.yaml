@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- combinacion-natural
+enunciado:
+  es: ¿Qué compara la combinación natural `R ⋈ S`?
+  en: What does the natural join `R ⋈ S` compare?
+opciones:
+- texto:
+    es: El primer atributo de cada una
+    en: The first attribute of each one
+  porque:
+    es: El orden de los atributos no cuenta.
+    en: The order of the attributes does not matter.
+- texto:
+    es: Los atributos que se llaman igual
+    en: The attributes with the same name
+  correcta: true
+  porque:
+    es: Todos ellos, con =.
+    en: All of them, with =.
+- texto:
+    es: 'Nada: junta todas las parejas'
+    en: 'Nothing: it pairs everything'
+  porque:
+    es: Eso solo ocurre si no hay nombres en común.
+    en: That only happens if there are no names in common.
+- texto:
+    es: La clave primaria de cada una
+    en: The primary key of each one
+  porque:
+    es: No mira las claves, solo los nombres.
+    en: It does not look at the keys, only at the names.
+pistas:
+- es: No lleva condición, así que la saca de los nombres.
+  en: It has no condition, so it takes it from the names.
+explicacion:
+  es: La [[combinacion-natural|combinación natural]] iguala todos los atributos con el mismo nombre.
+  en: The [[combinacion-natural|natural join]] equates all the attributes with the same name.

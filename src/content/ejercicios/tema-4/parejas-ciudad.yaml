@@ -1,0 +1,79 @@
+tipo: test
+dificultad: media
+conceptos:
+- combinar-consigo-misma
+enunciado:
+  es: '¿Cuántas tuplas da esta expresión?
+
+
+    `carrera`:
+
+
+    | codigo | nombre | ciudad | precio |
+
+    |---|---|---|---|
+
+    | PUE | Vuelta al puente | Zamora | 12 |
+
+    | PIN | Entre pinos | Soria | 20 |
+
+    | NOC | Nocturna | Zamora | 8 |
+
+    | LAG | Cinco lagunas | Soria | 35 |'
+  en: 'How many tuples does this expression give?
+
+
+    `race`:
+
+
+    | code | name | city | price |
+
+    |---|---|---|---|
+
+    | PUE | Vuelta al puente | Zamora | 12 |
+
+    | PIN | Entre pinos | Soria | 20 |
+
+    | NOC | Nocturna | Zamora | 8 |
+
+    | LAG | Cinco lagunas | Soria | 35 |'
+figura:
+  codigo:
+    es: 'carrera ⋈[carrera.ciudad = c2.ciudad ∧ carrera.codigo ≠ c2.codigo] ρ[c2](carrera)
+
+      '
+    en: race ⋈[race.city = c2.city ∧ race.code ≠ c2.code] ρ[c2](race)
+opciones:
+- texto:
+    es: '4'
+    en: '4'
+  correcta: true
+  porque:
+    es: Cada una de las cuatro casa con la otra de su ciudad.
+    en: Each of the four matches the other one in its city.
+- texto:
+    es: '16'
+    en: '16'
+  porque:
+    es: Ese es el producto entero.
+    en: That is the whole product.
+- texto:
+    es: '8'
+    en: '8'
+  porque:
+    es: La condición ≠ quita las parejas de una carrera consigo misma.
+    en: The ≠ condition removes the pairs of a race with itself.
+- texto:
+    es: '2'
+    en: '2'
+  porque:
+    es: Con ≠ cada pareja sale dos veces, una en cada orden.
+    en: With ≠ each pair comes out twice, once in each order.
+pistas:
+- es: Empareja cada carrera con las demás de su ciudad.
+  en: Pair each race with the others in its city.
+explicacion:
+  es: Hay dos parejas, PUE-NOC y PIN-LAG, y al comparar con ≠ [[combinar-consigo-misma|cada una sale dos
+    veces]].
+  en: There are two pairs, PUE-NOC and PIN-LAG, and when comparing with ≠ [[combinar-consigo-misma|each
+    one comes out twice]].

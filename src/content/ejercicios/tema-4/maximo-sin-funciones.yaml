@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- combinar-consigo-misma
+- diferencia-para-lo-que-falta
+enunciado:
+  es: ¿Qué da `π[precio](carrera) − π[carrera.precio](carrera ⋈[carrera.precio < c2.precio] ρ[c2](carrera))`?
+  en: What does `π[price](race) − π[race.price](race ⋈[race.price < r2.price] ρ[r2](race))` give?
+opciones:
+- texto:
+    es: Todos los precios menos el más alto
+    en: All the prices except the highest
+  porque:
+    es: Eso es justo lo que se resta.
+    en: That is precisely what is subtracted.
+- texto:
+    es: Ninguna tupla
+    en: No tuples
+  porque:
+    es: El mayor no tiene ninguno por encima y se queda.
+    en: The largest has none above it and stays.
+- texto:
+    es: El precio más alto
+    en: The highest price
+  correcta: true
+  porque:
+    es: Se quitan todos los precios que tienen otro mayor.
+    en: All the prices with a larger one are removed.
+- texto:
+    es: El precio más bajo
+    en: The lowest price
+  porque:
+    es: Ese tiene otros mayores, así que es de los que se quitan.
+    en: That one has larger ones, so it is among those removed.
+pistas:
+- es: ¿Qué precios salen en la combinación?
+  en: Which prices come out of the join?
+explicacion:
+  es: Una selección sola no puede encontrar el máximo, pero [[combinar-consigo-misma|combinando la tabla
+    consigo misma]] y restando sí se puede.
+  en: A selection alone cannot find the maximum, but [[combinar-consigo-misma|joining the table with itself]]
+    and subtracting can.

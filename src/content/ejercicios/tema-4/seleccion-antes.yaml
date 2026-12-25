@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cadena-de-combinaciones
+- equivalencias-de-seleccion
+enunciado:
+  es: '`σ[ciudad = ''Soria''](corredor ⋈[corredor.club = club.codigo] club)` da lo mismo que…'
+  en: '`σ[city = ''Soria''](runner ⋈[runner.club = club.code] club)` gives the same as…'
+opciones:
+- texto:
+    es: '`corredor ⟕[corredor.club = club.codigo] σ[ciudad = ''Soria''](club)`'
+    en: '`runner ⟕[runner.club = club.code] σ[city = ''Soria''](club)`'
+  porque:
+    es: Conserva también a los corredores que no son de Soria.
+    en: It also keeps the runners who are not from Soria.
+- texto:
+    es: '`corredor × σ[ciudad = ''Soria''](club)`'
+    en: '`runner × σ[city = ''Soria''](club)`'
+  porque:
+    es: Falta la condición que los relaciona.
+    en: The condition that relates them is missing.
+- texto:
+    es: '`corredor ⋈[corredor.club = club.codigo] σ[ciudad = ''Soria''](club)`'
+    en: '`runner ⋈[runner.club = club.code] σ[city = ''Soria''](club)`'
+  correcta: true
+  porque:
+    es: 'La ciudad es de `club`: se puede filtrar antes.'
+    en: 'The city belongs to `club`: it can be filtered earlier.'
+- texto:
+    es: '`σ[ciudad = ''Soria''](corredor) ⋈[corredor.club = club.codigo] club`'
+    en: '`σ[city = ''Soria''](runner) ⋈[runner.club = club.code] club`'
+  porque:
+    es: '`corredor` no tiene ciudad.'
+    en: '`runner` has no city.'
+pistas:
+- es: ¿De qué tabla es la ciudad?
+  en: Which table does the city belong to?
+explicacion:
+  es: Si la condición es de una sola tabla, se puede [[cadena-de-combinaciones|seleccionar antes]]. El
+    SGBD lo hace para juntar menos filas.
+  en: If the condition belongs to a single table, you can [[cadena-de-combinaciones|select earlier]].
+    The DBMS does so to join fewer rows.
