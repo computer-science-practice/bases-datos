@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- vista-antes-que-dato-derivado
+enunciado:
+  es: Una web pregunta 20 veces al día cuántos inscritos tiene cada una de sus 15 carreras. ¿Qué conviene?
+  en: A website asks 20 times a day how many people have entered each of its 15 races. What is best?
+opciones:
+- texto:
+    es: Una columna `ocupadas` mantenida con tres disparadores
+    en: A `taken` column kept with three triggers
+  porque:
+    es: Mucho código que mantener para ahorrar casi nada.
+    en: A lot of code to maintain to save almost nothing.
+- texto:
+    es: Contar al consultar, quizá con una vista
+    en: Counting when querying, perhaps with a view
+  correcta: true
+  porque:
+    es: Es poco trabajo y siempre está al día.
+    en: It is little work and it is always up to date.
+- texto:
+    es: Un `CHECK` que compare las inscripciones con las plazas
+    en: A `CHECK` comparing the entries with the places
+  porque:
+    es: Un `CHECK` no da un número, y tampoco puede mirar otra tabla.
+    en: A `CHECK` does not give a number, and cannot look at another table either.
+- texto:
+    es: Una columna generada `ocupadas` en la tabla `carrera`
+    en: A generated column `taken` in the `race` table
+  porque:
+    es: Una columna generada no puede contar filas de otra tabla.
+    en: A generated column cannot count rows of another table.
+pistas:
+- es: ¿Se ha medido que contar sea lento?
+  en: Has counting been measured to be slow?
+explicacion:
+  es: Un dato que se puede calcular [[vista-antes-que-dato-derivado|se calcula]], salvo que se demuestre
+    que no da tiempo.
+  en: Data that can be calculated [[vista-antes-que-dato-derivado|is calculated]], unless it is proven
+    that there is no time.

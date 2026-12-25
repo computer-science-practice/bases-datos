@@ -29,3 +29,4 @@ la primera vez que pulses "Ejecutar" se descarga.
 
 10. [Procedimientos almacenados](tema-10/) · [examen](tema-10/examen/)
 11. [Disparadores](tema-11/) · [examen](tema-11/examen/)
+12. [¿Restricción, disparador o procedimiento?](tema-12/) · [examen](tema-12/examen/)

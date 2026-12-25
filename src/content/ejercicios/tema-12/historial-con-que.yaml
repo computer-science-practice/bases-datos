@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuando-un-disparador
+enunciado:
+  es: Hay que anotar quién cambia un precio, lo haga desde donde lo haga. ¿Con qué?
+  en: Whoever changes a price must be written down, wherever they do it from. With what?
+opciones:
+- texto:
+    es: Con un procedimiento
+    en: With a procedure
+  porque:
+    es: Un `UPDATE` directo se lo saltaría.
+    en: A direct `UPDATE` would get around it.
+- texto:
+    es: Con un CHECK
+    en: With a CHECK
+  porque:
+    es: Solo acepta o rechaza; no anota.
+    en: It only accepts or rejects; it does not write anything down.
+- texto:
+    es: Con una columna generada
+    en: With a generated column
+  porque:
+    es: No guarda los valores anteriores.
+    en: It does not keep previous values.
+- texto:
+    es: Con un disparador
+    en: With a trigger
+  correcta: true
+  porque:
+    es: Salta siempre, venga el cambio de donde venga.
+    en: It always fires, wherever the change comes from.
+pistas:
+- es: '"Lo haga desde donde lo haga".'
+  en: '"Wherever they do it from".'
+explicacion:
+  es: 'Tiene que pasar siempre y no se puede declarar: [[cuando-un-disparador|disparador]].'
+  en: 'It must always happen and cannot be declared: [[cuando-un-disparador|trigger]].'

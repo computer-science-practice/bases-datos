@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- limites-de-un-check
+enunciado:
+  es: Un `CHECK` de `inscripcion` llama a una función que mira si la carrera tiene plazas. Después alguien
+    baja las plazas de esa carrera a 1 con un `UPDATE` en `carrera`. ¿Qué pasa?
+  en: A `CHECK` on `entry` calls a function that looks at whether the race has places. Later someone lowers
+    the places of that race to 1 with an `UPDATE` on `race`. What happens?
+opciones:
+- texto:
+    es: El cambio se rechaza, porque el CHECK ya no se cumple
+    en: The change is rejected, because the CHECK is no longer met
+  porque:
+    es: Solo se mira al cambiar una fila de `inscripcion`.
+    en: It is only looked at when a row of `entry` changes.
+- texto:
+    es: El cambio se acepta y quedan más inscripciones que plazas
+    en: The change is accepted and there are more entries than places left
+  correcta: true
+  porque:
+    es: El `CHECK` es de otra tabla y no se vuelve a comprobar.
+    en: The `CHECK` belongs to another table and is not checked again.
+- texto:
+    es: Se borran las inscripciones que sobran en esa carrera
+    en: The surplus entries in that race are deleted
+  porque:
+    es: Un `CHECK` no borra nada.
+    en: A `CHECK` deletes nothing.
+- texto:
+    es: El CHECK se convierte en un disparador sobre las dos tablas
+    en: The CHECK becomes a trigger on both tables
+  porque:
+    es: El SGBD no hace esa conversión.
+    en: The DBMS does not make that conversion.
+pistas:
+- es: ¿Cuándo se comprueba un CHECK?
+  en: When is a CHECK checked?
+explicacion:
+  es: Un [[limites-de-un-check|CHECK]] se comprueba al insertar o cambiar **su** fila. Las funciones que
+    miran otras tablas dan una garantía falsa.
+  en: A [[limites-de-un-check|CHECK]] is checked when **its** row is inserted or changed. Functions that
+    look at other tables give a false guarantee.

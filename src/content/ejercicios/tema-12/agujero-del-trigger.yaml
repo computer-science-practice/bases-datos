@@ -1,0 +1,49 @@
+tipo: test
+dificultad: alta
+conceptos:
+- declarar-o-programar
+enunciado:
+  es: Este disparador quiere impedir los precios negativos. ¿Por dónde se cuela uno?
+  en: This trigger is meant to prevent negative prices. Where can one get through?
+figura:
+  codigo:
+    es: "CREATE FUNCTION impide() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  IF NEW.precio < 0\
+      \ THEN\n    RAISE EXCEPTION 'El precio no puede ser negativo';\n  END IF;\n  RETURN NEW;\nEND;\n\
+      $$;\n\nCREATE TRIGGER impide\nBEFORE UPDATE ON carrera\nFOR EACH ROW\nEXECUTE FUNCTION impide();\n"
+    en: "CREATE FUNCTION prevent() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  IF NEW.price < 0\
+      \ THEN\n    RAISE EXCEPTION 'The price cannot be negative';\n  END IF;\n  RETURN NEW;\nEND;\n$$;\n\
+      \nCREATE TRIGGER prevent\nBEFORE UPDATE ON race\nFOR EACH ROW\nEXECUTE FUNCTION prevent();"
+opciones:
+- texto:
+    es: Al cambiar el precio y el nombre a la vez
+    en: When changing the price and the name at once
+  porque:
+    es: Salta con cualquier `UPDATE` de la tabla.
+    en: It fires with any `UPDATE` on the table.
+- texto:
+    es: Al cambiar varios precios con un solo UPDATE
+    en: When changing several prices with a single UPDATE
+  porque:
+    es: Salta por cada fila.
+    en: It fires for each row.
+- texto:
+    es: Al insertar una carrera nueva
+    en: When inserting a new race
+  correcta: true
+  porque:
+    es: El disparador solo vigila `UPDATE`.
+    en: The trigger only watches `UPDATE`.
+- texto:
+    es: Al cambiar el precio desde un procedimiento
+    en: When changing the price from a procedure
+  porque:
+    es: Dentro hay un `UPDATE`, y también lo dispara.
+    en: There is an `UPDATE` inside, and it fires too.
+pistas:
+- es: ¿Qué sucesos pueden dejar un precio en la tabla?
+  en: Which events can leave a price in the table?
+explicacion:
+  es: 'Al [[declarar-o-programar|declarar]] un `CHECK (precio >= 0)` no hay que acordarse de los sucesos:
+    vale para todos.'
+  en: 'When a `CHECK (price >= 0)` is [[declarar-o-programar|declared]] there is no need to remember the
+    events: it works for all of them.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- limites-de-un-check
+enunciado:
+  es: ¿Cuál de estas reglas se puede escribir con un `CHECK`?
+  en: Which of these rules can be written with a `CHECK`?
+opciones:
+- texto:
+    es: La distancia está entre 1 y 200 km
+    en: The distance is between 1 and 200 km
+  correcta: true
+  porque:
+    es: Basta mirar esa fila.
+    en: Looking at that row is enough.
+- texto:
+    es: El nombre no lo tiene otra carrera
+    en: No other race has the name
+  porque:
+    es: 'Hay que mirar otras filas: es un `UNIQUE`.'
+    en: 'Other rows must be looked at: it is a `UNIQUE`.'
+- texto:
+    es: No hay más inscripciones que plazas
+    en: There are no more entries than places
+  porque:
+    es: Hay que contar filas de otra tabla.
+    en: Rows of another table must be counted.
+- texto:
+    es: La distancia no puede disminuir
+    en: The distance cannot decrease
+  porque:
+    es: Hay que conocer el valor de antes.
+    en: The previous value must be known.
+pistas:
+- es: ¿Cuál se comprueba con una sola fila delante?
+  en: Which can be checked with a single row in front of you?
+explicacion:
+  es: Un [[limites-de-un-check|CHECK]] mira una sola fila, tal como queda.
+  en: A [[limites-de-un-check|CHECK]] looks at a single row, as it ends up.

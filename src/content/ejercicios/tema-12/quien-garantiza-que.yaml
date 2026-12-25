@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- combinar-mecanismos
+enunciado:
+  es: '`apunta` calcula el siguiente dorsal e inserta. Por un fallo, da un dorsal que ya existe en esa
+    carrera. ¿Qué lo impide?'
+  en: '`sign_up` works out the next bib and inserts. Due to a mistake, it gives a bib that already exists
+    in that race. What prevents it?'
+opciones:
+- texto:
+    es: '`UNIQUE (carrera, dorsal)`'
+    en: '`UNIQUE (race, bib)`'
+  correcta: true
+  porque:
+    es: No depende de que el procedimiento esté bien.
+    en: It does not depend on the procedure being right.
+- texto:
+    es: 'Nada: el procedimiento manda'
+    en: 'Nothing: the procedure is in charge'
+  porque:
+    es: Las restricciones se comprueban también dentro de un procedimiento.
+    en: Constraints are also checked inside a procedure.
+- texto:
+    es: La clave ajena a `carrera`
+    en: The foreign key to `race`
+  porque:
+    es: Esa comprueba que la carrera existe.
+    en: That one checks that the race exists.
+- texto:
+    es: '`PRIMARY KEY (carrera, corredor)`'
+    en: '`PRIMARY KEY (race, runner)`'
+  porque:
+    es: Esa impide repetir corredor, no dorsal.
+    en: That one prevents repeating a runner, not a bib.
+pistas:
+- es: Mira qué columnas no se pueden repetir juntas.
+  en: See which columns cannot be repeated together.
+explicacion:
+  es: 'Por eso [[combinar-mecanismos|se combinan]]: aunque falle el código, la restricción aguanta.'
+  en: 'That is why [[combinar-mecanismos|they are combined]]: even if the code fails, the constraint holds.'

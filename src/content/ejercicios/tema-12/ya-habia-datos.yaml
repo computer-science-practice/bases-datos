@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- declarar-o-programar
+enunciado:
+  es: Se añade un `CHECK` a una tabla con filas que no lo cumplen. ¿Qué pasa en PostgreSQL?
+  en: A `CHECK` is added to a table with rows that do not meet it. What happens in PostgreSQL?
+opciones:
+- texto:
+    es: Se añade y borra las filas que no cumplen
+    en: It is added and deletes the rows that do not meet it
+  porque:
+    es: Una restricción nunca borra datos.
+    en: A constraint never deletes data.
+- texto:
+    es: Se añade y solo vigila los cambios nuevos
+    en: It is added and only watches new changes
+  porque:
+    es: Eso es lo que haría un disparador.
+    en: That is what a trigger would do.
+- texto:
+    es: Da un error y la restricción no se añade
+    en: It gives an error and the constraint is not added
+  correcta: true
+  porque:
+    es: Primero hay que arreglar esas filas.
+    en: Those rows must be fixed first.
+- texto:
+    es: Se añade y pone un nulo en esos valores
+    en: It is added and sets those values to null
+  porque:
+    es: No cambia ningún valor.
+    en: It changes no value.
+pistas:
+- es: ¿Mira las filas que ya había?
+  en: Does it look at the rows already there?
+explicacion:
+  es: Al [[declarar-o-programar|declarar]] una restricción, el SGBD revisa lo que hay. Un disparador solo
+    ve lo que llega después.
+  en: When a constraint is [[declarar-o-programar|declared]], the DBMS checks what is there. A trigger
+    only sees what comes afterwards.

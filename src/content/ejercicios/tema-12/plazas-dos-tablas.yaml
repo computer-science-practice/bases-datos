@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- cuando-un-disparador
+enunciado:
+  es: Para garantizar "nunca más inscripciones que plazas", ¿sobre qué cambios hay que poner vigilancia?
+  en: To guarantee "never more entries than places", which changes must be watched?
+opciones:
+- texto:
+    es: Insertar inscripciones y borrar carreras con plazas libres
+    en: Inserting entries and deleting races with free places
+  porque:
+    es: Borrar una carrera no deja inscripciones de más.
+    en: Deleting a race does not leave surplus entries.
+- texto:
+    es: Insertar y borrar inscripciones, que cambian la cuenta
+    en: Inserting and deleting entries, which change the count
+  porque:
+    es: Borrar nunca rompe esta regla.
+    en: Deleting never breaks this rule.
+- texto:
+    es: Insertar o mover inscripciones, y bajar las plazas de una carrera
+    en: Inserting or moving entries, and lowering a race's places
+  correcta: true
+  porque:
+    es: Las dos tablas pueden romper la regla.
+    en: Both tables can break the rule.
+- texto:
+    es: Solo insertar inscripciones, que es como se llena una carrera
+    en: Only inserting entries, which is how a race fills up
+  porque:
+    es: Se olvidan los `UPDATE` de las dos tablas.
+    en: The `UPDATE`s on both tables are forgotten.
+pistas:
+- es: Piensa en cada lado de la comparación.
+  en: Think of each side of the comparison.
+explicacion:
+  es: Una regla entre dos tablas se puede romper desde las dos. Con una aserción se declararía; con [[cuando-un-disparador|disparadores]],
+    hay que pensar en cada camino.
+  en: A rule between two tables can be broken from both. With an assertion it would be declared; with
+    [[cuando-un-disparador|triggers]], each path must be thought of.

@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- unique-de-varias-columnas
+enunciado:
+  es: '`corredor` tiene un `UNIQUE (club, dorsal_club)`. ¿Cuántas filas con el club `TRO` y `dorsal_club`
+    nulo se admiten en PostgreSQL, si no se dice nada más?'
+  en: '`runner` has a `UNIQUE (club, club_bib)`. How many rows with club `TRO` and a null `club_bib` does
+    PostgreSQL allow, if nothing else is said?'
+opciones:
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: '`UNIQUE` admite nulos.'
+    en: '`UNIQUE` allows nulls.'
+- texto:
+    es: Una por cada club
+    en: One for each club
+  porque:
+    es: Con el nulo, la pareja no se compara.
+    en: With the null, the pair is not compared.
+- texto:
+    es: Las que se quiera
+    en: As many as you like
+  correcta: true
+  porque:
+    es: Dos nulos no se consideran iguales.
+    en: Two nulls are not considered equal.
+- texto:
+    es: Una
+    en: One
+  porque:
+    es: Sería así si dos nulos se consideraran iguales.
+    en: It would be so if two nulls were considered equal.
+pistas:
+- es: ¿Un nulo es igual a otro nulo?
+  en: Is a null equal to another null?
+explicacion:
+  es: En un [[unique-de-varias-columnas|UNIQUE]], una fila con un nulo no choca con ninguna. Si no se
+    quiere, `NOT NULL`.
+  en: In a [[unique-de-varias-columnas|UNIQUE]], a row with a null clashes with none. If that is not wanted,
+    `NOT NULL`.

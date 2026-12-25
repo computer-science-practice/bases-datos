@@ -1,0 +1,31 @@
+tipo: test
+dificultad: media
+conceptos:
+- columna-generada
+- vista-antes-que-dato-derivado
+enunciado:
+  es: ¿Verdadero o falso? El número de inscritos de una carrera se puede tener en `carrera` como columna
+    generada.
+  en: True or false? The number of people entered in a race can be kept in `race` as a generated column.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿De dónde sale ese número?
+  en: Where does that number come from?
+explicacion:
+  es: Una [[columna-generada|columna generada]] solo usa su propia fila, y ese número sale de `inscripcion`.
+    Se calcula al consultar o con una [[vista-antes-que-dato-derivado|vista]].
+  en: A [[columna-generada|generated column]] only uses its own row, and that number comes from `entry`.
+    It is calculated when querying or with a [[vista-antes-que-dato-derivado|view]].

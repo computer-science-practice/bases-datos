@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- regla-de-negocio
+enunciado:
+  es: La regla "no más inscripciones que plazas" solo se comprueba en la aplicación web. ¿Cuál es el problema?
+  en: The rule "no more entries than places" is only checked in the web application. What is the problem?
+opciones:
+- texto:
+    es: Las aplicaciones web no pueden contar las filas de una tabla
+    en: Web applications cannot count the rows of a table
+  porque:
+    es: Pueden, con una consulta.
+    en: They can, with a query.
+- texto:
+    es: El SGBD rechaza los cambios que ya se han comprobado fuera
+    en: The DBMS rejects changes already checked outside
+  porque:
+    es: El SGBD no sabe nada de eso.
+    en: The DBMS knows nothing about that.
+- texto:
+    es: Otro programa puede cambiar los datos sin comprobarla
+    en: Another program can change the data without checking it
+  correcta: true
+  porque:
+    es: La regla depende de que todos se acuerden.
+    en: The rule depends on everyone remembering.
+- texto:
+    es: Es ilegal comprobar las reglas en dos sitios distintos
+    en: It is illegal to check rules in two different places
+  porque:
+    es: Hacerlo en los dos sitios es lo habitual.
+    en: Doing it in both places is usual.
+pistas:
+- es: ¿Quién más puede escribir en la tabla?
+  en: Who else can write to the table?
+explicacion:
+  es: 'Lo que tiene que cumplirse siempre va en la base de datos: [[regla-de-negocio|así nadie se lo salta]].'
+  en: 'What must always be met goes in the database: [[regla-de-negocio|that way nobody gets around it]].'

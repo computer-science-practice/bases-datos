@@ -1,0 +1,23 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- elegir-el-mecanismo
+enunciado:
+  es: 'Reglas: a) el tiempo es positivo; b) un corredor no repite carrera; c) las plazas de una carrera
+    no bajan de las inscripciones que ya tiene; d) la carrera de una inscripción existe. ¿Cuántas necesitan
+    un disparador?'
+  en: 'Rules: a) the time is positive; b) a runner does not repeat a race; c) the places of a race do
+    not go below the entries it already has; d) the race of an entry exists. How many need a trigger?'
+respuestas:
+  es:
+  - '1'
+  en:
+  - '1'
+pistas:
+- es: Ve una por una con la lista de preguntas del tema.
+  en: Go one by one with the topic's list of questions.
+explicacion:
+  es: 'Solo la c, que mira otra tabla. Las demás se declaran: `CHECK`, `PRIMARY KEY` y `FOREIGN KEY`.
+    Es el [[elegir-el-mecanismo|orden de preguntas]] del tema.'
+  en: 'Only c, which looks at another table. The rest are declared: `CHECK`, `PRIMARY KEY` and `FOREIGN
+    KEY`. It is the topic''s [[elegir-el-mecanismo|order of questions]].'

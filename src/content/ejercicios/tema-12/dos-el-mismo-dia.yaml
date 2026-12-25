@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-el-mecanismo
+enunciado:
+  es: '"Un corredor no puede apuntarse a dos carreras del mismo día". El día está en `carrera`. ¿Con qué
+    se hace, sin cambiar las tablas?'
+  en: '"A runner cannot enter two races on the same day". The day is in `race`. How is it done, without
+    changing the tables?'
+opciones:
+- texto:
+    es: Con una clave ajena más en `inscripcion`
+    en: With one more foreign key on `entry`
+  porque:
+    es: Comprobaría que algo existe, no que no se repite.
+    en: It would check that something exists, not that it is not repeated.
+- texto:
+    es: Con un `CHECK` en `inscripcion`
+    en: With a `CHECK` on `entry`
+  porque:
+    es: No ve las otras inscripciones.
+    en: It does not see the other entries.
+- texto:
+    es: Con `UNIQUE (corredor, dia)` en `inscripcion`
+    en: With `UNIQUE (runner, day)` on `entry`
+  porque:
+    es: El día no está en esa tabla.
+    en: The day is not in that table.
+- texto:
+    es: Con un disparador sobre `inscripcion`
+    en: With a trigger on `entry`
+  correcta: true
+  porque:
+    es: Hay que mirar otras filas y otra tabla.
+    en: Other rows and another table must be looked at.
+pistas:
+- es: ¿Están en una misma tabla las columnas que no se pueden repetir?
+  en: Are the columns that cannot be repeated in the same table?
+explicacion:
+  es: Sería un `UNIQUE` si el día estuviera en `inscripcion`. Como no está, [[cuando-un-disparador|disparador]].
+  en: It would be a `UNIQUE` if the day were in `entry`. As it is not, [[cuando-un-disparador|trigger]].

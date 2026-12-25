@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- combinar-mecanismos
+- declarar-o-programar
+enunciado:
+  es: En `inscripcion` hay `UNIQUE (carrera, dorsal)`, un disparador por fila que da un error si el dorsal
+    ya existe y el procedimiento `apunta`, que calcula el dorsal. ¿Qué quitarías?
+  en: In `entry` there are `UNIQUE (race, bib)`, a per-row trigger that gives an error if the bib already
+    exists and the procedure `sign_up`, which works out the bib. What would you remove?
+opciones:
+- texto:
+    es: 'El disparador: repite lo que ya hace el UNIQUE'
+    en: 'The trigger: it repeats what the UNIQUE already does'
+  correcta: true
+  porque:
+    es: Cuesta tiempo en cada fila y no añade nada.
+    en: It costs time on each row and adds nothing.
+- texto:
+    es: 'Nada: cuantas más comprobaciones, mejor'
+    en: 'Nothing: the more checks, the better'
+  porque:
+    es: Repetir la misma comprobación solo la hace más lenta.
+    en: Repeating the same check only makes it slower.
+- texto:
+    es: 'El UNIQUE: el disparador ya comprueba el dorsal'
+    en: 'The UNIQUE: the trigger already checks the bib'
+  porque:
+    es: El disparador falla con dos peticiones a la vez.
+    en: The trigger fails with two requests at once.
+- texto:
+    es: 'El procedimiento: con el UNIQUE ya no hace falta'
+    en: 'The procedure: with the UNIQUE it is no longer needed'
+  porque:
+    es: Calcula el dorsal, algo que el `UNIQUE` no hace.
+    en: It works out the bib, something the `UNIQUE` does not do.
+pistas:
+- es: Busca dos que hagan lo mismo.
+  en: Look for two that do the same.
+explicacion:
+  es: Cada pieza tiene un papel al [[combinar-mecanismos|combinarlas]]. La que repite una restricción
+    sobra.
+  en: Each piece has a role when [[combinar-mecanismos|combining them]]. The one that repeats a constraint
+    is superfluous.

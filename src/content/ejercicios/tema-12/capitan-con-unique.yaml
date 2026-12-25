@@ -1,0 +1,44 @@
+tipo: test
+dificultad: media
+conceptos:
+- indice-unico-parcial
+- unique-de-varias-columnas
+enunciado:
+  es: Para que cada club tenga un solo capitán, alguien declara `UNIQUE (club, capitan)`, donde `capitan`
+    es verdadero o falso. ¿Qué pasa?
+  en: So that each club has a single captain, someone declares `UNIQUE (club, captain)`, where `captain`
+    is true or false. What happens?
+opciones:
+- texto:
+    es: Se admiten varios capitanes por club
+    en: Several captains per club are allowed
+  porque:
+    es: Dos parejas iguales con verdadero no caben.
+    en: Two equal pairs with true do not fit.
+- texto:
+    es: Funciona como se quería
+    en: It works as intended
+  porque:
+    es: También limita a quienes no son capitanes.
+    en: It also limits those who are not captains.
+- texto:
+    es: PostgreSQL no admite verdadero o falso en un UNIQUE
+    en: PostgreSQL does not allow true or false in a UNIQUE
+  porque:
+    es: Se admite cualquier tipo que se pueda comparar por igualdad.
+    en: Any type that can be compared for equality is allowed.
+- texto:
+    es: Cada club queda limitado a dos corredores
+    en: Each club is limited to two runners
+  correcta: true
+  porque:
+    es: Uno con verdadero y otro con falso.
+    en: One with true and another with false.
+pistas:
+- es: ¿Cuántas parejas distintas hay para un mismo club?
+  en: How many different pairs are there for the same club?
+explicacion:
+  es: Hay dos parejas posibles por club. Lo que hace falta es un [[indice-unico-parcial|índice único parcial]],
+    que solo mire a los capitanes.
+  en: There are two possible pairs per club. What is needed is a [[indice-unico-parcial|partial unique
+    index]], which only looks at captains.

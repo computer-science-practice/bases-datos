@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- cuando-un-procedimiento
+enunciado:
+  es: '"El organizador pulsa un botón y se renumeran todos los dorsales de una carrera". ¿Qué encaja mejor?'
+  en: '"The organiser presses a button and all the bibs of a race are renumbered". What fits best?'
+opciones:
+- texto:
+    es: Una vista
+    en: A view
+  porque:
+    es: Una vista enseña datos, no los cambia.
+    en: A view shows data, it does not change it.
+- texto:
+    es: Un disparador
+    en: A trigger
+  porque:
+    es: No tiene que pasar solo, sino cuando se pide.
+    en: It must not happen on its own, but when asked for.
+- texto:
+    es: Una restricción
+    en: A constraint
+  porque:
+    es: No se trata de comprobar nada.
+    en: It is not about checking anything.
+- texto:
+    es: Un procedimiento
+    en: A procedure
+  correcta: true
+  porque:
+    es: Alguien pide una operación.
+    en: Someone asks for an operation.
+pistas:
+- es: ¿Ocurre siempre o cuando alguien lo pide?
+  en: Does it always happen or when someone asks for it?
+explicacion:
+  es: Una operación [[cuando-un-procedimiento|que alguien pide]], quizá con varios pasos, es un procedimiento.
+  en: An operation [[cuando-un-procedimiento|that someone asks for]], perhaps with several steps, is a
+    procedure.

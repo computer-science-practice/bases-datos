@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- limites-de-un-check
+- elegir-el-mecanismo
+enunciado:
+  es: Una carrera pasa de "abierta" a "cerrada" y no puede volver atrás. ¿Con qué se garantizan los valores
+    posibles y con qué la prohibición de volver?
+  en: A race goes from "open" to "closed" and cannot go back. What guarantees the possible values and
+    what the ban on going back?
+opciones:
+- texto:
+    es: Un solo `CHECK` para las dos cosas
+    en: A single `CHECK` for both
+  porque:
+    es: No ve de qué valor se viene.
+    en: It does not see which value you come from.
+- texto:
+    es: '`UNIQUE` para los valores y `CHECK` para no volver'
+    en: '`UNIQUE` for the values and `CHECK` for not going back'
+  porque:
+    es: '`UNIQUE` impediría dos carreras cerradas.'
+    en: '`UNIQUE` would prevent two closed races.'
+- texto:
+    es: Una columna generada para las dos cosas
+    en: A generated column for both
+  porque:
+    es: El estado lo decide una persona, no una fórmula.
+    en: The state is decided by a person, not a formula.
+- texto:
+    es: '`CHECK` para los valores y disparador para no volver'
+    en: '`CHECK` for the values and a trigger for not going back'
+  correcta: true
+  porque:
+    es: El `CHECK` no conoce el valor anterior.
+    en: The `CHECK` does not know the previous value.
+pistas:
+- es: Una mira cómo queda la fila; la otra, de dónde viene.
+  en: One looks at how the row ends up; the other, where it comes from.
+explicacion:
+  es: Lo que se declara, se declara, y solo el resto se programa. Los [[limites-de-un-check|límites del
+    CHECK]] marcan dónde empieza el disparador.
+  en: What can be declared is declared, and only the rest is programmed. The [[limites-de-un-check|limits
+    of the CHECK]] mark where the trigger begins.

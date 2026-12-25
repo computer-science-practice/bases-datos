@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- combinar-mecanismos
+enunciado:
+  es: Dos personas piden en el mismo instante el dorsal 40 de la misma carrera, desde dos conexiones.
+    ¿Qué garantiza que solo una lo consigue?
+  en: Two people ask at the same instant for bib 40 of the same race, from two connections. What guarantees
+    that only one gets it?
+opciones:
+- texto:
+    es: Un procedimiento que consulta antes de insertar
+    en: A procedure that queries before inserting
+  porque:
+    es: Los dos consultan, no lo ven y lo insertan.
+    en: Both query, do not see it and insert it.
+- texto:
+    es: Un `CHECK` que llama a una función que lo busca
+    en: A `CHECK` that calls a function that looks for it
+  porque:
+    es: Tampoco ve lo que el otro está haciendo.
+    en: It does not see what the other is doing either.
+- texto:
+    es: Un disparador que busca si el dorsal existe
+    en: A trigger that looks for whether the bib exists
+  porque:
+    es: Ninguno de los dos ve todavía la fila del otro.
+    en: Neither of them sees the other's row yet.
+- texto:
+    es: '`UNIQUE (carrera, dorsal)`'
+    en: '`UNIQUE (race, bib)`'
+  correcta: true
+  porque:
+    es: El SGBD la hace cumplir aunque lleguen a la vez.
+    en: The DBMS enforces it even if they arrive at once.
+pistas:
+- es: ¿Cuál no depende de mirar antes?
+  en: Which one does not depend on looking first?
+explicacion:
+  es: Mirar y después escribir deja un hueco entre medias. Es una razón más para [[declarar-o-programar|declarar]].
+  en: Looking and then writing leaves a gap in between. It is one more reason to [[declarar-o-programar|declare]].

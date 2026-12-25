@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- elegir-el-mecanismo
+enunciado:
+  es: '"El club de un corredor tiene que ser uno de los que hay en la tabla `club`". ¿Con qué se garantiza?'
+  en: '"A runner''s club must be one of those in the `club` table". What guarantees it?'
+opciones:
+- texto:
+    es: Con un UNIQUE
+    en: With a UNIQUE
+  porque:
+    es: Impediría que dos corredores fueran del mismo club.
+    en: It would prevent two runners from belonging to the same club.
+- texto:
+    es: Con un CHECK
+    en: With a CHECK
+  porque:
+    es: No puede mirar otra tabla.
+    en: It cannot look at another table.
+- texto:
+    es: Con una clave ajena
+    en: With a foreign key
+  correcta: true
+  porque:
+    es: Es justo para lo que sirve.
+    en: It is exactly what it is for.
+- texto:
+    es: Con una columna generada
+    en: With a generated column
+  porque:
+    es: Esa calcula un valor, no comprueba nada.
+    en: That calculates a value, it does not check anything.
+pistas:
+- es: Tiene que existir en otra tabla.
+  en: It must exist in another table.
+explicacion:
+  es: '"Tiene que existir en otra tabla" es siempre una [[elegir-el-mecanismo|clave ajena]].'
+  en: '"It must exist in another table" is always a [[elegir-el-mecanismo|foreign key]].'

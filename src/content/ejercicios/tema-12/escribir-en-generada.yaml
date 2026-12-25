@@ -1,0 +1,31 @@
+tipo: test
+dificultad: baja
+conceptos:
+- columna-generada
+enunciado:
+  es: ¿Verdadero o falso? En una columna generada con `GENERATED ALWAYS AS (…) STORED` se puede escribir
+    un valor a mano con `UPDATE`.
+  en: True or false? In a column generated with `GENERATED ALWAYS AS (…) STORED` a value can be written
+    by hand with `UPDATE`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: ¿Quién calcula el valor?
+  en: Who calculates the value?
+explicacion:
+  es: El valor lo pone siempre el SGBD; por eso una [[columna-generada|columna generada]] no puede dejar
+    de coincidir.
+  en: The value is always set by the DBMS; that is why a [[columna-generada|generated column]] cannot
+    cease to match.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: media
+conceptos:
+- cuando-un-procedimiento
+enunciado:
+  es: El procedimiento `apunta` comprueba las plazas antes de insertar. No hay nada más. ¿Está garantizada
+    la regla?
+  en: The procedure `sign_up` checks the places before inserting. There is nothing else. Is the rule guaranteed?
+opciones:
+- texto:
+    es: 'Sí: PostgreSQL obliga a usar el procedimiento'
+    en: 'Yes: PostgreSQL forces the procedure to be used'
+  porque:
+    es: Nada obliga, salvo que se quiten los permisos.
+    en: Nothing forces it, unless permissions are removed.
+- texto:
+    es: 'No: un procedimiento no puede contar filas'
+    en: 'No: a procedure cannot count rows'
+  porque:
+    es: Sí puede, con un `SELECT`.
+    en: It can, with a `SELECT`.
+- texto:
+    es: 'No: quien pueda insertar en la tabla se lo salta'
+    en: 'No: whoever can insert into the table gets around it'
+  correcta: true
+  porque:
+    es: El procedimiento es una comodidad, no una barrera.
+    en: The procedure is a convenience, not a barrier.
+- texto:
+    es: 'Sí: el procedimiento se ejecuta con cada INSERT'
+    en: 'Yes: the procedure runs with each INSERT'
+  porque:
+    es: Eso sería un disparador.
+    en: That would be a trigger.
+pistas:
+- es: ¿Qué pasa con un INSERT directo?
+  en: What about a direct INSERT?
+explicacion:
+  es: Un [[cuando-un-procedimiento|procedimiento]] no impone nada. Hacen falta permisos o un disparador.
+  en: A [[cuando-un-procedimiento|procedure]] imposes nothing. Permissions or a trigger are needed.

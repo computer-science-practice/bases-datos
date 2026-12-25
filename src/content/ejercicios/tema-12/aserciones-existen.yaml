@@ -1,0 +1,40 @@
+tipo: test
+dificultad: baja
+conceptos:
+- aserciones
+enunciado:
+  es: ¿Qué pasa con `CREATE ASSERTION`?
+  en: What about `CREATE ASSERTION`?
+opciones:
+- texto:
+    es: Se quitó del estándar cuando aparecieron los disparadores
+    en: It was removed from the standard when triggers appeared
+  porque:
+    es: Sigue en el estándar.
+    en: It is still in the standard.
+- texto:
+    es: Es una orden de PostgreSQL que otros SGBD han copiado después
+    en: It is a PostgreSQL command that other DBMSs have copied later
+  porque:
+    es: PostgreSQL no la tiene.
+    en: PostgreSQL does not have it.
+- texto:
+    es: Está en el estándar, pero los SGBD más usados no la tienen
+    en: It is in the standard, but the most widely used DBMSs do not have it
+  correcta: true
+  porque:
+    es: Comprobarla en cada cambio puede ser muy costoso.
+    en: Checking it on each change can be very costly.
+- texto:
+    es: Es el nombre que da PostgreSQL a un CHECK de varias columnas
+    en: It is the name PostgreSQL gives to a CHECK over several columns
+  porque:
+    es: Eso sigue siendo un `CHECK`.
+    en: That is still a `CHECK`.
+pistas:
+- es: El estándar y lo que hay en la práctica no siempre coinciden.
+  en: The standard and what there is in practice do not always match.
+explicacion:
+  es: Una [[aserciones|aserción]] permitiría declarar reglas entre tablas. Sin ella se usan disparadores.
+  en: An [[aserciones|assertion]] would allow rules between tables to be declared. Without it, triggers
+    are used.
