@@ -40,7 +40,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 ### SQL
 
 5. [Crear tablas y cambiar datos](temario/tema-5/) · [resumen](resumen/tema-5/) · [ejercicios](ejercicios/tema-5/) · [examen](ejercicios/tema-5/examen/)
-6. Consultar una tabla
+6. [Consultar una tabla](temario/tema-6/) · [resumen](resumen/tema-6/) · [ejercicios](ejercicios/tema-6/) · [examen](ejercicios/tema-6/examen/)
 7. Agrupar y resumir
 8. Combinar tablas
 9. Subconsultas, y del álgebra a SQL

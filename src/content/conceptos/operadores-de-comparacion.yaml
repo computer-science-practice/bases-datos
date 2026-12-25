@@ -1,0 +1,7 @@
+nombre: { es: "Comparaciones en WHERE", en: "Comparisons in WHERE" }
+tipo: teorema
+definicion:
+  es: "`=`, `<>`, `<`, `>`, `<=`, `>=`, `BETWEEN`, que incluye los extremos, e `IN`, que busca en una lista."
+  en: "`=`, `<>`, `<`, `>`, `<=`, `>=`, `BETWEEN`, which includes the ends, and `IN`, which looks in a list."
+alias: { es: ["BETWEEN", "IN"], en: ["BETWEEN", "IN"] }
+relacionados: [select-from-where, precedencia-and-or]

@@ -1,0 +1,7 @@
+nombre: { es: "LIKE", en: "LIKE" }
+tipo: teorema
+definicion:
+  es: "Compara un texto con un patrón: `%` es cualquier trozo, también vacío, y `_`, una sola letra."
+  en: "Compares a text with a pattern: `%` is any piece, even an empty one, and `_`, a single letter."
+alias: { es: ["ILIKE", "patrón"], en: ["ILIKE", "pattern"] }
+relacionados: [operadores-de-comparacion]

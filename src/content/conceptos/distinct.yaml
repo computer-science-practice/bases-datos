@@ -1,0 +1,6 @@
+nombre: { es: "DISTINCT", en: "DISTINCT" }
+tipo: teorema
+definicion:
+  es: "Quita las filas repetidas del resultado. Mira la fila entera, no una columna."
+  en: "Removes the repeated rows from the result. It looks at the whole row, not one column."
+relacionados: [proyeccion-quita-repetidas, select-from-where]

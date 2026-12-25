@@ -1,0 +1,9 @@
+nombre: { es: "Cálculos y alias", en: "Calculations and aliases" }
+tipo: teorema
+definicion:
+  es: "En `SELECT` se pueden calcular columnas y darles nombre con `AS`. Ese alias vale en `ORDER BY`, pero no en `WHERE`."
+  en: "`SELECT` can calculate columns and name them with `AS`. That alias works in `ORDER BY`, but not in `WHERE`."
+relacionados: [funciones-de-sql, orden-de-las-partes]
+errores:
+  - es: "Dividir dos enteros y esperar decimales: `7 / 2` da 3."
+    en: "Dividing two whole numbers and expecting decimals: `7 / 2` gives 3."

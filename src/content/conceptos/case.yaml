@@ -1,0 +1,6 @@
+nombre: { es: "CASE", en: "CASE" }
+tipo: teorema
+definicion:
+  es: "Elige un valor según la primera condición que se cumple. Sin `ELSE`, si no se cumple ninguna, da un nulo."
+  en: "Chooses a value according to the first condition that is met. Without `ELSE`, if none is met, it gives a null."
+relacionados: [expresiones-y-alias]

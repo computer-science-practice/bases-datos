@@ -1,0 +1,6 @@
+nombre: { es: "IS NULL", en: "IS NULL" }
+tipo: teorema
+definicion:
+  es: "Pregunta si falta el valor. `= NULL` no se cumple nunca."
+  en: "Asks whether the value is missing. `= NULL` is never met."
+relacionados: [valor-nulo, logica-de-tres-valores]

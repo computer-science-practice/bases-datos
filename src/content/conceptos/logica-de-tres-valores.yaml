@@ -1,0 +1,9 @@
+nombre: { es: "Lógica de tres valores", en: "Three-valued logic" }
+tipo: regla
+definicion:
+  es: "Comparar con un nulo da \"desconocido\". `WHERE` solo deja pasar las filas en las que la condición es verdadera."
+  en: "Comparing with a null gives \"unknown\". `WHERE` only lets through the rows for which the condition is true."
+relacionados: [is-null, valor-nulo, restriccion-check]
+errores:
+  - es: "Esperar que `club <> 'TRO'` dé también a los que no tienen club."
+    en: "Expecting `club <> 'TRO'` to give those with no club too."

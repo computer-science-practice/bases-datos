@@ -1,0 +1,9 @@
+nombre: { es: "SELECT, FROM y WHERE", en: "SELECT, FROM and WHERE" }
+tipo: teorema
+definicion:
+  es: "Las tres partes básicas de una consulta: qué columnas, de qué tabla y qué filas."
+  en: "The three basic parts of a query: which columns, from which table and which rows."
+relacionados: [seleccion, proyeccion, orden-de-las-partes]
+errores:
+  - es: "Creer que `SELECT` es la selección del álgebra: esa es `WHERE`."
+    en: "Believing that `SELECT` is the algebra's selection: that is `WHERE`."

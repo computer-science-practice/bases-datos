@@ -1,0 +1,260 @@
+---
+title: 'Tema 6. Consultar una tabla'
+description: "Consultas sobre una tabla: elegir columnas y filas, ordenar, evitar repetidas, tratar los nulos y calcular con expresiones."
+sidebar:
+  label: '6. Consultar una tabla'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Las tablas ya están creadas y llenas. Ahora viene lo que más se hace con una base de datos: preguntarle cosas. Todas las preguntas de SQL empiezan por la misma palabra, `SELECT`.
+
+En este tema basta con una tabla cada vez. Usamos sobre todo `carrera`:
+
+| codigo | nombre | ciudad | dia | distancia | plazas | precio |
+|---|---|---|---|---|---|---|
+| PUE | Vuelta al puente | Zamora | 2026-03-08 | 10.0 | 300 | 12.00 |
+| PIN | Entre pinos | Soria | 2026-04-19 | 21.1 | 150 | 20.00 |
+| NOC | Nocturna | Zamora | 2026-06-20 | 5.0 | 500 | 8.00 |
+| LAG | Cinco lagunas | Soria | 2026-09-13 | 42.2 | 80 | 35.00 |
+
+## La forma de una consulta
+
+<Explica concepto="select-from-where">
+
+Una consulta dice qué columnas se quieren, de qué tabla y con qué condición:
+
+```sql
+SELECT nombre, precio
+FROM carrera
+WHERE ciudad = 'Soria';
+```
+
+| nombre | precio |
+|---|---|
+| Entre pinos | 20.00 |
+| Cinco lagunas | 35.00 |
+
+`SELECT` hace la proyección del álgebra, y `WHERE`, la selección. El nombre engaña: `SELECT` elige **columnas**.
+
+Con `SELECT *` salen todas las columnas. Va bien para echar un vistazo; en un programa conviene nombrarlas.
+
+</Explica>
+
+<Explica concepto="distinct">
+
+Hay una diferencia con el álgebra: **SQL no quita las filas repetidas**. `SELECT ciudad FROM carrera` da cuatro filas, con cada ciudad dos veces. Para quitarlas se pide con `DISTINCT`:
+
+```sql
+SELECT DISTINCT ciudad
+FROM carrera;
+```
+
+`DISTINCT` se aplica a la fila entera. `SELECT DISTINCT ciudad, precio` da cuatro filas, porque ninguna pareja se repite.
+
+</Explica>
+
+## Las condiciones
+
+<Explica concepto="operadores-de-comparacion">
+
+En `WHERE` se compara con `=`, `<>` (distinto), `<`, `>`, `<=` y `>=`, y las comparaciones se unen con `AND`, `OR` y `NOT`. Hay formas cortas para lo más frecuente:
+
+| Se escribe | Equivale a |
+|---|---|
+| `precio BETWEEN 10 AND 20` | `precio >= 10 AND precio <= 20` |
+| `ciudad IN ('Soria', 'Zamora')` | `ciudad = 'Soria' OR ciudad = 'Zamora'` |
+
+`BETWEEN` incluye los dos extremos.
+
+</Explica>
+
+<Explica concepto="precedencia-and-or">
+
+**`AND` se hace antes que `OR`**, como la multiplicación antes que la suma. Esta consulta parece buscar carreras baratas en las dos ciudades:
+
+```sql
+SELECT nombre
+FROM carrera
+WHERE ciudad = 'Soria' OR ciudad = 'Zamora' AND precio < 10;
+```
+
+Pero da "Entre pinos", "Cinco lagunas" y "Nocturna". El precio solo se le pide a las de Zamora. Con paréntesis dice lo que se quería:
+
+```sql
+WHERE (ciudad = 'Soria' OR ciudad = 'Zamora') AND precio < 10
+```
+
+Si mezclas `AND` y `OR`, pon siempre paréntesis.
+
+</Explica>
+
+<Explica concepto="like">
+
+`LIKE` compara un texto con un patrón. El `%` vale por cualquier trozo, también vacío, y el `_`, por una letra exacta:
+
+| Patrón | Encaja con |
+|---|---|
+| `'V%'` | Lo que empieza por V |
+| `'%pinos'` | Lo que acaba en "pinos" |
+| `'%lag%'` | Lo que tiene "lag" en algún sitio |
+| `'_o%'` | Lo que tiene una "o" en la segunda letra: Nocturna |
+
+Distingue mayúsculas. PostgreSQL tiene además `ILIKE`, que no las distingue, pero no es del estándar.
+
+</Explica>
+
+## Los nulos
+
+<Explica concepto="is-null">
+
+¿Qué corredores no tienen club? Esto **no** sirve:
+
+```sql
+SELECT nombre FROM corredor WHERE club = NULL;
+```
+
+No da ninguna fila, aunque Carla y Fidel no tienen club. Un nulo no es igual a nada, ni a otro nulo. Para preguntar por él está `IS NULL`, y para lo contrario, `IS NOT NULL`:
+
+```sql
+SELECT nombre FROM corredor WHERE club IS NULL;
+```
+
+</Explica>
+
+<Explica concepto="logica-de-tres-valores">
+
+Al comparar con un nulo, el resultado no es verdadero ni falso, sino **desconocido**. Con él, las operaciones quedan así:
+
+| Operación | Resultado |
+|---|---|
+| verdadero `AND` desconocido | desconocido |
+| falso `AND` desconocido | falso |
+| verdadero `OR` desconocido | verdadero |
+| falso `OR` desconocido | desconocido |
+| `NOT` desconocido | desconocido |
+
+Basta pensar si el dato que falta podría cambiar la respuesta. **`WHERE` solo deja pasar lo que es verdadero.**
+
+Por eso `WHERE club <> 'TRO'` no da a Carla: no se sabe si su club es otro. Si se la quiere, hay que decirlo: `WHERE club <> 'TRO' OR club IS NULL`.
+
+</Explica>
+
+## Ordenar
+
+<Explica concepto="order-by">
+
+Una tabla no tiene orden, así que las filas pueden salir en cualquiera. Si importa, se pide con `ORDER BY`:
+
+```sql
+SELECT nombre, ciudad, precio
+FROM carrera
+ORDER BY ciudad, precio DESC;
+```
+
+| nombre | ciudad | precio |
+|---|---|---|
+| Cinco lagunas | Soria | 35.00 |
+| Entre pinos | Soria | 20.00 |
+| Vuelta al puente | Zamora | 12.00 |
+| Nocturna | Zamora | 8.00 |
+
+Primero ordena por ciudad y, dentro de la misma, por precio. `DESC` es de mayor a menor y solo afecta a la columna que lo lleva; sin él, de menor a mayor. En PostgreSQL los nulos salen al final en orden ascendente.
+
+</Explica>
+
+<Explica concepto="limit">
+
+Para quedarse con las primeras filas se añade `LIMIT`. Las dos carreras más baratas:
+
+```sql
+SELECT nombre, precio
+FROM carrera
+ORDER BY precio
+LIMIT 2;
+```
+
+Sin `ORDER BY`, `LIMIT` da dos filas cualesquiera. Y si hay un empate, corta igualmente: puede dejar fuera una fila con el mismo precio que otra que sí sale.
+
+En el estándar se escribe `FETCH FIRST 2 ROWS ONLY`. PostgreSQL admite las dos.
+
+</Explica>
+
+## Calcular
+
+<Explica concepto="expresiones-y-alias">
+
+En `SELECT` se pueden escribir cálculos, y con `AS` se les pone nombre:
+
+```sql
+SELECT nombre, precio / distancia AS por_km
+FROM carrera
+WHERE plazas > 100;
+```
+
+Ese nombre es un **alias**. Se puede usar en `ORDER BY`, pero no en `WHERE`: la condición se mira antes de calcular las columnas.
+
+Cuidado con dividir enteros: en PostgreSQL, `7 / 2` da 3. Con `7 / 2.0` sale 3,5.
+
+</Explica>
+
+<Explica concepto="funciones-de-sql">
+
+Hay funciones para lo más habitual:
+
+| Función | Qué da |
+|---|---|
+| `round(x, 2)` | El número con 2 decimales |
+| `upper(t)`, `lower(t)` | El texto en mayúsculas o en minúsculas |
+| `length(t)` | Cuántas letras tiene |
+| `a \|\| b` | Los dos textos seguidos |
+| `extract(year FROM dia)` | El año de una fecha; también `month` y `day` |
+| `dia + 7` | La fecha siete días después |
+| `coalesce(x, y)` | x o, si es nulo, y |
+
+Un cálculo con un nulo da nulo. `coalesce` sirve para poner algo en su lugar: `coalesce(club, 'sin club')`.
+
+</Explica>
+
+<Explica concepto="case">
+
+`CASE` elige un valor según una condición. Se queda con la primera que se cumple:
+
+```sql
+SELECT nombre,
+       CASE WHEN distancia < 15 THEN 'corta'
+            WHEN distancia < 30 THEN 'media'
+            ELSE 'larga'
+       END AS tipo
+FROM carrera;
+```
+
+La nocturna es corta y no media, aunque también mida menos de 30 km. Sin `ELSE`, las que no cumplen ninguna condición tienen un nulo.
+
+</Explica>
+
+<Explica concepto="orden-de-las-partes">
+
+Las partes se escriben en un orden y se hacen en otro:
+
+1. `FROM`: se toma la tabla.
+2. `WHERE`: se eligen las filas.
+3. `SELECT`: se calculan las columnas.
+4. `DISTINCT`: se quitan las repetidas.
+5. `ORDER BY`: se ordena.
+6. `LIMIT`: se corta.
+
+Explica por qué un alias se puede usar al ordenar y no en la condición. Es el orden en que se entiende la consulta; el SGBD puede hacerlo de otra forma si el resultado es el mismo.
+
+</Explica>
+
+## Para practicar
+
+Escribe las consultas:
+
+1. El nombre y la fecha de las carreras de más de 100 plazas, de la más próxima a la más lejana.
+2. Los corredores que nacieron en los años ochenta.
+3. Los corredores cuyo nombre acaba en "a" o tiene cinco letras.
+4. Las inscripciones de la vuelta al puente que todavía no tienen tiempo.
+5. El nombre de cada corredor y la edad que cumple en 2026, de mayor a menor.

@@ -1,0 +1,6 @@
+nombre: { es: "En qué orden se hace una consulta", en: "In which order a query is done" }
+tipo: regla
+definicion:
+  es: "`FROM`, `WHERE`, `SELECT`, `DISTINCT`, `ORDER BY` y `LIMIT`. Se escribe en otro orden."
+  en: "`FROM`, `WHERE`, `SELECT`, `DISTINCT`, `ORDER BY` and `LIMIT`. It is written in another order."
+relacionados: [select-from-where, expresiones-y-alias]

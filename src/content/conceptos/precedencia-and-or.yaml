@@ -1,0 +1,9 @@
+nombre: { es: "AND antes que OR", en: "AND before OR" }
+tipo: regla
+definicion:
+  es: "Sin paréntesis, `A OR B AND C` significa `A OR (B AND C)`."
+  en: "Without brackets, `A OR B AND C` means `A OR (B AND C)`."
+relacionados: [operadores-de-comparacion, logica-de-tres-valores]
+errores:
+  - es: "Escribir `ciudad = 'Soria' OR 'Zamora'`: a la derecha de `OR` hace falta otra comparación."
+    en: "Writing `city = 'Soria' OR 'Zamora'`: another comparison is needed on the right of `OR`."

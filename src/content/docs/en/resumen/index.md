@@ -18,7 +18,7 @@ A condensed version of each topic, for revision.
 ## SQL
 
 5. [Creating tables and changing data](tema-5/)
-6. Querying one table
+6. [Querying one table](tema-6/)
 7. Grouping and summarising
 8. Joining tables
 9. Subqueries, and from algebra to SQL

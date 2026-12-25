@@ -1,0 +1,260 @@
+---
+title: 'Topic 6. Querying one table'
+description: "Queries on one table: choosing columns and rows, sorting, avoiding repeats, handling nulls and calculating with expressions."
+sidebar:
+  label: '6. Querying one table'
+  order: 6
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The tables are now created and filled. Next comes what is done most with a database: asking it things. All SQL questions start with the same word, `SELECT`.
+
+In this topic one table at a time is enough. We mostly use `race`:
+
+| code | name | city | day | distance | places | price |
+|---|---|---|---|---|---|---|
+| PUE | Vuelta al puente | Zamora | 2026-03-08 | 10.0 | 300 | 12.00 |
+| PIN | Entre pinos | Soria | 2026-04-19 | 21.1 | 150 | 20.00 |
+| NOC | Nocturna | Zamora | 2026-06-20 | 5.0 | 500 | 8.00 |
+| LAG | Cinco lagunas | Soria | 2026-09-13 | 42.2 | 80 | 35.00 |
+
+## The shape of a query
+
+<Explica concepto="select-from-where">
+
+A query says which columns are wanted, from which table and with which condition:
+
+```sql
+SELECT name, price
+FROM race
+WHERE city = 'Soria';
+```
+
+| name | price |
+|---|---|
+| Entre pinos | 20.00 |
+| Cinco lagunas | 35.00 |
+
+`SELECT` does the projection of the algebra, and `WHERE`, the selection. The name is misleading: `SELECT` chooses **columns**.
+
+With `SELECT *` all the columns come out. It is fine for a quick look; in a program it is best to name them.
+
+</Explica>
+
+<Explica concepto="distinct">
+
+There is a difference from the algebra: **SQL does not remove repeated rows**. `SELECT city FROM race` gives four rows, with each city twice. To remove them you ask with `DISTINCT`:
+
+```sql
+SELECT DISTINCT city
+FROM race;
+```
+
+`DISTINCT` applies to the whole row. `SELECT DISTINCT city, price` gives four rows, because no pair is repeated.
+
+</Explica>
+
+## Conditions
+
+<Explica concepto="operadores-de-comparacion">
+
+`WHERE` compares with `=`, `<>` (not equal), `<`, `>`, `<=` and `>=`, and comparisons are joined with `AND`, `OR` and `NOT`. There are short forms for the most frequent ones:
+
+| You write | It is the same as |
+|---|---|
+| `price BETWEEN 10 AND 20` | `price >= 10 AND price <= 20` |
+| `city IN ('Soria', 'Zamora')` | `city = 'Soria' OR city = 'Zamora'` |
+
+`BETWEEN` includes both ends.
+
+</Explica>
+
+<Explica concepto="precedencia-and-or">
+
+**`AND` is done before `OR`**, just as multiplication comes before addition. This query seems to look for cheap races in both cities:
+
+```sql
+SELECT name
+FROM race
+WHERE city = 'Soria' OR city = 'Zamora' AND price < 10;
+```
+
+But it gives "Entre pinos", "Cinco lagunas" and "Nocturna". The price is only required of those in Zamora. With brackets it says what was meant:
+
+```sql
+WHERE (city = 'Soria' OR city = 'Zamora') AND price < 10
+```
+
+If you mix `AND` and `OR`, always use brackets.
+
+</Explica>
+
+<Explica concepto="like">
+
+`LIKE` compares a text with a pattern. `%` stands for any piece, even an empty one, and `_`, for exactly one letter:
+
+| Pattern | Matches |
+|---|---|
+| `'V%'` | What starts with V |
+| `'%pinos'` | What ends in "pinos" |
+| `'%lag%'` | What has "lag" somewhere |
+| `'_o%'` | What has an "o" as its second letter: Nocturna |
+
+It is case-sensitive. PostgreSQL also has `ILIKE`, which is not, but it is not in the standard.
+
+</Explica>
+
+## Nulls
+
+<Explica concepto="is-null">
+
+Which runners have no club? This does **not** work:
+
+```sql
+SELECT name FROM runner WHERE club = NULL;
+```
+
+It gives no rows, even though Carla and Fidel have no club. A null is not equal to anything, not even another null. To ask for it there is `IS NULL`, and for the opposite, `IS NOT NULL`:
+
+```sql
+SELECT name FROM runner WHERE club IS NULL;
+```
+
+</Explica>
+
+<Explica concepto="logica-de-tres-valores">
+
+When comparing with a null, the result is neither true nor false, but **unknown**. With it, the operations are as follows:
+
+| Operation | Result |
+|---|---|
+| true `AND` unknown | unknown |
+| false `AND` unknown | false |
+| true `OR` unknown | true |
+| false `OR` unknown | unknown |
+| `NOT` unknown | unknown |
+
+Just think whether the missing data could change the answer. **`WHERE` only lets through what is true.**
+
+That is why `WHERE club <> 'TRO'` does not give Carla: it is not known whether her club is another one. If she is wanted, you have to say so: `WHERE club <> 'TRO' OR club IS NULL`.
+
+</Explica>
+
+## Sorting
+
+<Explica concepto="order-by">
+
+A table has no order, so the rows can come out in any. If it matters, you ask for it with `ORDER BY`:
+
+```sql
+SELECT name, city, price
+FROM race
+ORDER BY city, price DESC;
+```
+
+| name | city | price |
+|---|---|---|
+| Cinco lagunas | Soria | 35.00 |
+| Entre pinos | Soria | 20.00 |
+| Vuelta al puente | Zamora | 12.00 |
+| Nocturna | Zamora | 8.00 |
+
+It sorts first by city and, within the same one, by price. `DESC` is from largest to smallest and only affects the column that has it; without it, from smallest to largest. In PostgreSQL nulls come last in ascending order.
+
+</Explica>
+
+<Explica concepto="limit">
+
+To keep just the first rows, add `LIMIT`. The two cheapest races:
+
+```sql
+SELECT name, price
+FROM race
+ORDER BY price
+LIMIT 2;
+```
+
+Without `ORDER BY`, `LIMIT` gives any two rows. And if there is a tie, it cuts anyway: it can leave out a row with the same price as another that does come out.
+
+In the standard it is written `FETCH FIRST 2 ROWS ONLY`. PostgreSQL accepts both.
+
+</Explica>
+
+## Calculating
+
+<Explica concepto="expresiones-y-alias">
+
+`SELECT` can contain calculations, and `AS` gives them a name:
+
+```sql
+SELECT name, price / distance AS per_km
+FROM race
+WHERE places > 100;
+```
+
+That name is an **alias**. It can be used in `ORDER BY`, but not in `WHERE`: the condition is checked before the columns are calculated.
+
+Beware of dividing whole numbers: in PostgreSQL, `7 / 2` gives 3. With `7 / 2.0` you get 3,5.
+
+</Explica>
+
+<Explica concepto="funciones-de-sql">
+
+There are functions for the most common tasks:
+
+| Function | What it gives |
+|---|---|
+| `round(x, 2)` | The number with 2 decimals |
+| `upper(t)`, `lower(t)` | The text in capitals or in lower case |
+| `length(t)` | How many letters it has |
+| `a \|\| b` | Both texts one after the other |
+| `extract(year FROM day)` | The year of a date; also `month` and `day` |
+| `day + 7` | The date seven days later |
+| `coalesce(x, y)` | x or, if it is null, y |
+
+A calculation with a null gives null. `coalesce` is for putting something in its place: `coalesce(club, 'no club')`.
+
+</Explica>
+
+<Explica concepto="case">
+
+`CASE` chooses a value depending on a condition. It keeps the first one that is met:
+
+```sql
+SELECT name,
+       CASE WHEN distance < 15 THEN 'short'
+            WHEN distance < 30 THEN 'medium'
+            ELSE 'long'
+       END AS type
+FROM race;
+```
+
+The night race is short and not medium, even though it is also under 30 km. Without `ELSE`, the ones that meet no condition have a null.
+
+</Explica>
+
+<Explica concepto="orden-de-las-partes">
+
+The parts are written in one order and done in another:
+
+1. `FROM`: the table is taken.
+2. `WHERE`: the rows are chosen.
+3. `SELECT`: the columns are calculated.
+4. `DISTINCT`: the repeats are removed.
+5. `ORDER BY`: it is sorted.
+6. `LIMIT`: it is cut.
+
+This explains why an alias can be used when sorting and not in the condition. It is the order in which the query is understood; the DBMS can do it another way if the result is the same.
+
+</Explica>
+
+## To practise
+
+Write the queries:
+
+1. The name and the date of the races with more than 100 places, from the soonest to the furthest away.
+2. The runners who were born in the eighties.
+3. The runners whose name ends in "a" or has five letters.
+4. The entries in the bridge race that have no time yet.
+5. The name of each runner and the age they reach in 2026, from oldest to youngest.
