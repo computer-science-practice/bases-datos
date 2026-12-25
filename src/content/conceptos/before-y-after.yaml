@@ -1,0 +1,9 @@
+nombre: { es: "BEFORE y AFTER", en: "BEFORE and AFTER" }
+tipo: teorema
+definicion:
+  es: "`BEFORE` salta antes de guardar y puede rechazar o corregir la fila. `AFTER` salta después y sirve para lo que viene a continuación."
+  en: "`BEFORE` fires before saving and can reject or correct the row. `AFTER` fires afterwards and is for what comes next."
+relacionados: [new-y-old, guardar-un-historial]
+errores:
+  - es: "Cambiar `NEW` en un `AFTER`: ya no sirve de nada."
+    en: "Changing `NEW` in an `AFTER`: it no longer has any effect."

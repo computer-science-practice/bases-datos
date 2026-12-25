@@ -1,0 +1,6 @@
+nombre: { es: "FOR EACH ROW y FOR EACH STATEMENT", en: "FOR EACH ROW and FOR EACH STATEMENT" }
+tipo: teorema
+definicion:
+  es: "El primero salta una vez por cada fila cambiada; el segundo, una vez por instrucción."
+  en: "The first fires once for each changed row; the second, once per statement."
+relacionados: [create-trigger]

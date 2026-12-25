@@ -1,0 +1,6 @@
+nombre: { es: "Función de un disparador", en: "Trigger function" }
+tipo: teorema
+definicion:
+  es: "En PostgreSQL, función sin parámetros que devuelve `trigger` y contiene lo que hace el disparador."
+  en: "In PostgreSQL, a function without parameters that returns `trigger` and contains what the trigger does."
+relacionados: [create-trigger, new-y-old]

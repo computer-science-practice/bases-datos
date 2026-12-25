@@ -28,3 +28,4 @@ you press "Run" it is downloaded.
 ## Programming in the database
 
 10. [Stored procedures](tema-10/) · [exam](tema-10/examen/)
+11. [Triggers](tema-11/) · [exam](tema-11/examen/)

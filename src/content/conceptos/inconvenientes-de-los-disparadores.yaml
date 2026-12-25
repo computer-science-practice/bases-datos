@@ -1,0 +1,6 @@
+nombre: { es: "Inconvenientes de los disparadores", en: "Drawbacks of triggers" }
+tipo: regla
+definicion:
+  es: "No se ven al leer una instrucción, cargan cada cambio y son difíciles de seguir. Se reservan para lo que tiene que cumplirse siempre."
+  en: "They are not visible when reading a statement, they burden each change and are hard to follow. They are kept for what must always be met."
+relacionados: [disparador, restriccion-check]

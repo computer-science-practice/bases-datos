@@ -26,7 +26,7 @@ Explicación completa de cada tema de la asignatura.
 ## Programar en la base de datos
 
 10. [Procedimientos almacenados](tema-10/)
-11. Disparadores
+11. [Disparadores](tema-11/)
 12. ¿Restricción, disparador o procedimiento?
 
 ## Transacciones

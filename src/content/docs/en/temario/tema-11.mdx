@@ -1,0 +1,187 @@
+---
+title: 'Topic 11. Triggers'
+description: 'Code the DBMS runs on its own when the data changes: events, BEFORE and AFTER, NEW and OLD, and their dangers.'
+sidebar:
+  label: '11. Triggers'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The procedure `sign_up` checks whether there are places left. It works as long as everyone uses it. But nothing prevents someone in a hurry from writing an `INSERT` directly on the table. Then nobody checks the places.
+
+Something is needed that always runs, wherever the change comes from, without anyone having to remember to call it.
+
+## What a trigger is
+
+<Explica concepto="disparador">
+
+A **trigger** is code that the DBMS runs **on its own** when something happens in a table. Nobody calls it: it fires with the `INSERT`, the `UPDATE` or the `DELETE`.
+
+It is defined with three things: which **event** fires it, at which **moment** it fires and what it **does**. A condition, if it has one, decides whether it gets to do it.
+
+</Explica>
+
+## How it is written in PostgreSQL
+
+<Explica concepto="funcion-de-disparador">
+
+In PostgreSQL two pieces are needed. The first is a function without parameters that returns `trigger`. This one prevents entering someone if the race is full:
+
+```sql
+CREATE FUNCTION check_places() RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF (SELECT count(*) FROM entry WHERE race = NEW.race)
+     >= (SELECT places FROM race WHERE code = NEW.race)
+  THEN
+    RAISE EXCEPTION 'No places left';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+```
+
+</Explica>
+
+<Explica concepto="create-trigger">
+
+The second says when it runs:
+
+```sql
+CREATE TRIGGER places_ok
+BEFORE INSERT ON entry
+FOR EACH ROW
+EXECUTE FUNCTION check_places();
+```
+
+It reads almost like a sentence: before inserting into `entry`, for each row, execute that function. From now on, an `INSERT` in a full race gives an error, whoever writes it.
+
+In other DBMSs the code goes inside the `CREATE TRIGGER` itself. The ideas are the same. It is deleted with `DROP TRIGGER places_ok ON entry;`.
+
+</Explica>
+
+## The NEW and OLD rows
+
+<Explica concepto="new-y-old">
+
+Inside the function there are two special rows:
+
+- **`NEW`**: the row as it is going to be.
+- **`OLD`**: the row as it was.
+
+| Event | `NEW` | `OLD` |
+|---|---|---|
+| `INSERT` | The new row | There is none |
+| `UPDATE` | The changed row | The old row |
+| `DELETE` | There is none | The row being deleted |
+
+Their columns are asked for with a dot: `NEW.price`, `OLD.price`. With both you know what has changed: `NEW.price < OLD.price` is a reduction.
+
+</Explica>
+
+## Before or after
+
+<Explica concepto="before-y-after">
+
+**`BEFORE`** fires before the change is saved. It is still possible to act on it:
+
+- **Reject it**, with `RAISE EXCEPTION`.
+- **Correct it**, by changing `NEW`: `NEW.name := trim(NEW.name);`.
+
+What is saved is the row that **is returned** at the end, `RETURN NEW`. If a null is returned, that row is skipped without an error. When deleting there is no `NEW`: `OLD` is returned.
+
+**`AFTER`** fires when the change is already done and has passed the constraints. It is used for what comes **next**, such as writing something down in another table. It can no longer change the row, but if it raises an error everything is undone. What it returns is ignored.
+
+</Explica>
+
+<Explica concepto="guardar-un-historial">
+
+The classic example of `AFTER` is keeping a **history** of the changes:
+
+```sql
+CREATE FUNCTION record_change() RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  INSERT INTO history (race, old_value, new_value, moment)
+  VALUES (NEW.code, OLD.price, NEW.price, now());
+  RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER price_changed
+AFTER UPDATE ON race
+FOR EACH ROW
+WHEN (NEW.price <> OLD.price)
+EXECUTE FUNCTION record_change();
+```
+
+The condition in `WHEN` stops it from firing when the places are changed and not the price.
+
+</Explica>
+
+## Per row or per statement
+
+<Explica concepto="por-fila-o-por-instruccion">
+
+An `UPDATE` can change a thousand rows. With **`FOR EACH ROW`** the trigger fires a thousand times, once per row. With **`FOR EACH STATEMENT`** it fires **once** per statement, however many rows it changes, even none.
+
+`NEW` and `OLD` only make sense per row. Per statement you do things that are needed only once, such as writing down who has deleted data and when.
+
+</Explica>
+
+<Explica concepto="varios-sucesos">
+
+A trigger can fire with several events, `AFTER INSERT OR DELETE`, and also only with certain columns, `UPDATE OF price`. The variable `TG_OP` says which one it was. This one keeps a column `taken` in `race` up to date:
+
+```sql
+CREATE FUNCTION count_taken() RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF TG_OP = 'INSERT' THEN
+    UPDATE race SET taken = taken + 1 WHERE code = NEW.race;
+  ELSE
+    UPDATE race SET taken = taken - 1 WHERE code = OLD.race;
+  END IF;
+  RETURN NULL;
+END;
+$$;
+```
+
+That piece of data is redundant, because it can be counted. The trigger is what keeps it from ceasing to match. But **all** the events must be considered: if an `UPDATE` moves an entry to another race, this one does not notice.
+
+</Explica>
+
+## The dangers
+
+<Explica concepto="disparadores-en-cadena">
+
+What a trigger does can fire others. When a club is deleted in cascade, runners are deleted, and if `runner` has a trigger, it fires for each one. It is a **chain**.
+
+If a trigger on a table changes that same table, it fires again, and may never end. PostgreSQL cuts it off with an error when the chain is too long.
+
+If there are several for the same event and moment, in PostgreSQL they fire in alphabetical order of their name.
+
+</Explica>
+
+<Explica concepto="inconvenientes-de-los-disparadores">
+
+Triggers are not visible. Someone writes a simple `INSERT` and three more things happen that are not written anywhere they are looking. That is why:
+
+- Use them when something must **always** be met, not for the application's normal work.
+- Keep them short. Each row that changes pays for their time.
+- Do not repeat what a constraint already does.
+- Write them down where the tables are described.
+
+</Explica>
+
+## To practise
+
+1. Write a trigger that prevents lowering the price of a race.
+2. Write one that always saves the name of clubs without spaces at the beginning or the end.
+3. Which event is missing in `count_taken` and what would have to be done in it?
+4. `check_places` only fires when inserting. With which other change could a race be overfilled?
+5. A `DELETE` deletes five entries. How many times does a per-row trigger fire? And a per-statement one?

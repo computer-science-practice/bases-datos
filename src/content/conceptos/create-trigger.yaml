@@ -1,0 +1,6 @@
+nombre: { es: "CREATE TRIGGER", en: "CREATE TRIGGER" }
+tipo: teorema
+definicion:
+  es: "Une una función con un suceso: `BEFORE INSERT ON tabla FOR EACH ROW EXECUTE FUNCTION f()`."
+  en: "Links a function to an event: `BEFORE INSERT ON table FOR EACH ROW EXECUTE FUNCTION f()`."
+relacionados: [funcion-de-disparador, por-fila-o-por-instruccion]

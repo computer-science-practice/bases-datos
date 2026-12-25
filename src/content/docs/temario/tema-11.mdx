@@ -1,0 +1,187 @@
+---
+title: 'Tema 11. Disparadores'
+description: 'Código que el SGBD ejecuta solo cuando cambian los datos: sucesos, BEFORE y AFTER, NEW y OLD, y sus peligros.'
+sidebar:
+  label: '11. Disparadores'
+  order: 11
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+El procedimiento `apunta` mira si quedan plazas. Funciona mientras todo el mundo lo use. Pero nada impide que alguien, con prisa, escriba un `INSERT` directamente en la tabla. Entonces nadie mira las plazas.
+
+Hace falta algo que se ejecute siempre, venga el cambio de donde venga, sin que nadie se acuerde de llamarlo.
+
+## Qué es un disparador
+
+<Explica concepto="disparador">
+
+Un **disparador** (en inglés, *trigger*) es código que el SGBD ejecuta **solo**, cuando ocurre algo en una tabla. Nadie lo llama: salta con el `INSERT`, el `UPDATE` o el `DELETE`.
+
+Se define con tres datos: qué **suceso** lo dispara, en qué **momento** salta y qué **hace**. Una condición, si la lleva, decide si llega a hacerlo.
+
+</Explica>
+
+## Cómo se escribe en PostgreSQL
+
+<Explica concepto="funcion-de-disparador">
+
+En PostgreSQL hacen falta dos piezas. La primera es una función sin parámetros que devuelve `trigger`. Esta impide apuntar a alguien si la carrera está llena:
+
+```sql
+CREATE FUNCTION comprueba_plazas() RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF (SELECT count(*) FROM inscripcion WHERE carrera = NEW.carrera)
+     >= (SELECT plazas FROM carrera WHERE codigo = NEW.carrera)
+  THEN
+    RAISE EXCEPTION 'No quedan plazas';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+```
+
+</Explica>
+
+<Explica concepto="create-trigger">
+
+La segunda dice cuándo se ejecuta:
+
+```sql
+CREATE TRIGGER plazas_ok
+BEFORE INSERT ON inscripcion
+FOR EACH ROW
+EXECUTE FUNCTION comprueba_plazas();
+```
+
+Se lee casi como una frase: antes de insertar en `inscripcion`, por cada fila, ejecuta esa función. Desde ahora, un `INSERT` en una carrera llena da un error, lo escriba quien lo escriba.
+
+En otros SGBD el código va dentro del propio `CREATE TRIGGER`. Las ideas son las mismas. Se borra con `DROP TRIGGER plazas_ok ON inscripcion;`.
+
+</Explica>
+
+## Las filas NEW y OLD
+
+<Explica concepto="new-y-old">
+
+Dentro de la función hay dos filas especiales:
+
+- **`NEW`**: la fila como va a quedar.
+- **`OLD`**: la fila como estaba.
+
+| Suceso | `NEW` | `OLD` |
+|---|---|---|
+| `INSERT` | La fila nueva | No hay |
+| `UPDATE` | La fila cambiada | La fila antigua |
+| `DELETE` | No hay | La fila que se borra |
+
+Sus columnas se piden con un punto: `NEW.precio`, `OLD.precio`. Con las dos se sabe qué ha cambiado: `NEW.precio < OLD.precio` es una rebaja.
+
+</Explica>
+
+## Antes o después
+
+<Explica concepto="before-y-after">
+
+**`BEFORE`** salta antes de guardar el cambio. Todavía se puede actuar sobre él:
+
+- **Rechazarlo**, con `RAISE EXCEPTION`.
+- **Corregirlo**, cambiando `NEW`: `NEW.nombre := trim(NEW.nombre);`.
+
+Lo que se guarda es la fila que **se devuelve** al final, `RETURN NEW`. Si se devuelve un nulo, esa fila se salta sin dar error. Al borrar no hay `NEW`: se devuelve `OLD`.
+
+**`AFTER`** salta cuando el cambio ya está hecho y ha pasado las restricciones. Se usa para lo que viene **a continuación**, como anotar algo en otra tabla. Ya no puede cambiar la fila, pero si lanza un error se deshace todo. Lo que devuelve no se tiene en cuenta.
+
+</Explica>
+
+<Explica concepto="guardar-un-historial">
+
+El ejemplo clásico de `AFTER` es guardar un **historial** de los cambios:
+
+```sql
+CREATE FUNCTION apunta_cambio() RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  INSERT INTO historial (carrera, antiguo, nuevo, momento)
+  VALUES (NEW.codigo, OLD.precio, NEW.precio, now());
+  RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER precio_cambiado
+AFTER UPDATE ON carrera
+FOR EACH ROW
+WHEN (NEW.precio <> OLD.precio)
+EXECUTE FUNCTION apunta_cambio();
+```
+
+La condición de `WHEN` evita que salte cuando se cambian las plazas y no el precio.
+
+</Explica>
+
+## Por fila o por instrucción
+
+<Explica concepto="por-fila-o-por-instruccion">
+
+Un `UPDATE` puede cambiar mil filas. Con **`FOR EACH ROW`** el disparador salta mil veces, una por fila. Con **`FOR EACH STATEMENT`** salta **una vez** por instrucción, cambie las filas que cambie, incluso ninguna.
+
+`NEW` y `OLD` solo tienen sentido por fila. Por instrucción se hacen cosas que se necesitan una sola vez, como anotar quién ha borrado datos y cuándo.
+
+</Explica>
+
+<Explica concepto="varios-sucesos">
+
+Un disparador puede saltar con varios sucesos, `AFTER INSERT OR DELETE`, y también solo con ciertas columnas, `UPDATE OF precio`. La variable `TG_OP` dice cuál ha sido. Este mantiene al día una columna `ocupadas` en `carrera`:
+
+```sql
+CREATE FUNCTION cuenta_ocupadas() RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF TG_OP = 'INSERT' THEN
+    UPDATE carrera SET ocupadas = ocupadas + 1 WHERE codigo = NEW.carrera;
+  ELSE
+    UPDATE carrera SET ocupadas = ocupadas - 1 WHERE codigo = OLD.carrera;
+  END IF;
+  RETURN NULL;
+END;
+$$;
+```
+
+Ese dato es redundante, porque se puede contar. El disparador es lo que evita que deje de coincidir. Pero hay que pensar en **todos** los sucesos: si un `UPDATE` cambia una inscripción de carrera, este no se entera.
+
+</Explica>
+
+## Los peligros
+
+<Explica concepto="disparadores-en-cadena">
+
+Lo que hace un disparador puede disparar otros. Al borrar un club en cascada se borran corredores, y si `corredor` tiene un disparador, salta por cada uno. Es una **cadena**.
+
+Si un disparador de una tabla cambia esa misma tabla, vuelve a saltar, y puede no acabar nunca. PostgreSQL lo corta con un error cuando la cadena es demasiado larga.
+
+Si hay varios para el mismo suceso y momento, en PostgreSQL saltan por orden alfabético de su nombre.
+
+</Explica>
+
+<Explica concepto="inconvenientes-de-los-disparadores">
+
+Los disparadores no se ven. Alguien escribe un `INSERT` sencillo y pasan tres cosas más que no están escritas en ningún sitio que esté mirando. Por eso:
+
+- Úsalos cuando algo tenga que cumplirse **siempre**, no para el trabajo normal de la aplicación.
+- Hazlos cortos. Cada fila que se cambia paga su tiempo.
+- No repitas lo que ya hace una restricción.
+- Déjalos anotados donde se describen las tablas.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe un disparador que impida bajar el precio de una carrera.
+2. Escribe uno que guarde siempre el nombre de los clubes sin espacios al principio ni al final.
+3. ¿Qué suceso falta en `cuenta_ocupadas` y qué habría que hacer en él?
+4. `comprueba_plazas` solo salta al insertar. ¿Con qué otro cambio se podría llenar de más una carrera?
+5. Un `DELETE` borra cinco inscripciones. ¿Cuántas veces salta un disparador por fila? ¿Y uno por instrucción?

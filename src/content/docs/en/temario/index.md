@@ -26,7 +26,7 @@ A full explanation of each topic in the subject.
 ## Programming in the database
 
 10. [Stored procedures](tema-10/)
-11. Triggers
+11. [Triggers](tema-11/)
 12. Constraint, trigger or procedure?
 
 ## Transactions

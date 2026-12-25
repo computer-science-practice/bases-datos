@@ -1,0 +1,9 @@
+nombre: { es: "Varios sucesos y TG_OP", en: "Several events and TG_OP" }
+tipo: teorema
+definicion:
+  es: "Un disparador puede saltar con `INSERT OR UPDATE OR DELETE`; `TG_OP` dice cuál ha sido."
+  en: "A trigger can fire with `INSERT OR UPDATE OR DELETE`; `TG_OP` says which one it was."
+relacionados: [create-trigger, redundancia]
+errores:
+  - es: "Mantener un dato derivado y olvidar alguno de los sucesos que lo cambian."
+    en: "Keeping derived data and forgetting one of the events that change it."

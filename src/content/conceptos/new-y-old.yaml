@@ -1,0 +1,6 @@
+nombre: { es: "NEW y OLD", en: "NEW and OLD" }
+tipo: teorema
+definicion:
+  es: "`NEW` es la fila como va a quedar y `OLD`, como estaba. Al insertar no hay `OLD`; al borrar, no hay `NEW`."
+  en: "`NEW` is the row as it is going to be and `OLD`, as it was. When inserting there is no `OLD`; when deleting, there is no `NEW`."
+relacionados: [funcion-de-disparador, before-y-after]

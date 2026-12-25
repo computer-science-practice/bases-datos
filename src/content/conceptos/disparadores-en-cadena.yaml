@@ -1,0 +1,6 @@
+nombre: { es: "Disparadores en cadena", en: "Triggers in a chain" }
+tipo: regla
+definicion:
+  es: "Un disparador que cambia datos puede disparar otros, o volver a dispararse a sí mismo."
+  en: "A trigger that changes data can fire others, or fire itself again."
+relacionados: [disparador, on-delete]

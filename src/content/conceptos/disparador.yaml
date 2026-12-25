@@ -1,0 +1,10 @@
+nombre: { es: "Disparador", en: "Trigger" }
+tipo: definicion
+definicion:
+  es: "Código que el SGBD ejecuta solo cuando se inserta, se cambia o se borra algo en una tabla."
+  en: "Code the DBMS runs on its own when something is inserted, changed or deleted in a table."
+alias: { es: ["trigger"], en: ["trigger"] }
+relacionados: [create-trigger, before-y-after, procedimiento-almacenado, { id: diseno-bases-datos/disparador, nombre: { es: "Disparador en el diseño", en: "Trigger in design" } }]
+errores:
+  - es: "Creer que hay que llamarlo, como a un procedimiento."
+    en: "Believing that it has to be called, like a procedure."

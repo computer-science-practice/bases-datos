@@ -1,0 +1,7 @@
+nombre: { es: "Guardar un historial", en: "Keeping a history" }
+tipo: metodo
+definicion:
+  es: "Un disparador `AFTER` anota en otra tabla el valor antiguo, el nuevo y el momento del cambio."
+  en: "An `AFTER` trigger writes the old value, the new one and the moment of the change in another table."
+alias: { es: ["auditoría"], en: ["audit"] }
+relacionados: [before-y-after, new-y-old]
