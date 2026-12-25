@@ -1,0 +1,147 @@
+tipo: test
+dificultad: alta
+conceptos:
+- filas-multiplicadas
+enunciado:
+  es: '¿Qué valor da esta consulta para Soria?
+
+
+    `carrera`:
+
+
+    | codigo | ciudad | plazas |
+
+    |---|---|---|
+
+    | PUE | Zamora | 300 |
+
+    | PIN | Soria | 150 |
+
+    | NOC | Zamora | 500 |
+
+    | LAG | Soria | 80 |
+
+
+    `inscripcion`:
+
+
+    | carrera | corredor |
+
+    |---|---|
+
+    | PUE | 1 |
+
+    | PUE | 2 |
+
+    | PUE | 3 |
+
+    | PUE | 5 |
+
+    | PIN | 1 |
+
+    | PIN | 4 |
+
+    | PIN | 5 |
+
+    | NOC | 2 |
+
+    | NOC | 3 |
+
+    | NOC | 1 |'
+  en: 'Which value does this query give for Soria?
+
+
+    `race`:
+
+
+    | code | city | places |
+
+    |---|---|---|
+
+    | PUE | Zamora | 300 |
+
+    | PIN | Soria | 150 |
+
+    | NOC | Zamora | 500 |
+
+    | LAG | Soria | 80 |
+
+
+    `entry`:
+
+
+    | race | runner |
+
+    |---|---|
+
+    | PUE | 1 |
+
+    | PUE | 2 |
+
+    | PUE | 3 |
+
+    | PUE | 5 |
+
+    | PIN | 1 |
+
+    | PIN | 4 |
+
+    | PIN | 5 |
+
+    | NOC | 2 |
+
+    | NOC | 3 |
+
+    | NOC | 1 |'
+figura:
+  codigo:
+    es: 'SELECT c.ciudad, sum(c.plazas)
+
+      FROM carrera c
+
+      JOIN inscripcion i ON i.carrera = c.codigo
+
+      GROUP BY c.ciudad;
+
+      '
+    en: 'SELECT c.city, sum(c.places)
+
+      FROM race c
+
+      JOIN entry i ON i.race = c.code
+
+      GROUP BY c.city;'
+opciones:
+- texto:
+    es: '450'
+    en: '450'
+  correcta: true
+  porque:
+    es: 'PIN sale 3 veces, una por inscrito, y LAG, ninguna: 3 · 150.'
+    en: 'PIN comes out 3 times, once per entry, and LAG, none: 3 · 150.'
+- texto:
+    es: '150'
+    en: '150'
+  porque:
+    es: PIN sale una vez por cada inscripción.
+    en: PIN comes out once for each entry.
+- texto:
+    es: '530'
+    en: '530'
+  porque:
+    es: LAG no tiene inscripciones y no sale en un `JOIN`.
+    en: LAG has no entries and does not come out in a `JOIN`.
+- texto:
+    es: '230'
+    en: '230'
+  porque:
+    es: Son las plazas de verdad, pero al juntar las filas se repiten.
+    en: Those are the real places, but the rows are repeated when joining.
+pistas:
+- es: Escribe las filas que salen después de juntar.
+  en: Write the rows that come out after joining.
+explicacion:
+  es: Cada carrera [[filas-multiplicadas|se repite por cada inscrito]], y las que no tienen desaparecen.
+    Aquí sobraba la tabla `inscripcion`.
+  en: Each race [[filas-multiplicadas|is repeated for each entry]], and those with none disappear. Here
+    the table `entry` was not needed.

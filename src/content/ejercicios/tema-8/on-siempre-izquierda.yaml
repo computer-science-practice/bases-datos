@@ -1,0 +1,81 @@
+tipo: test
+dificultad: alta
+conceptos:
+- on-o-where
+- left-join
+enunciado:
+  es: '¿Cuántas filas da `… FROM corredor c LEFT JOIN club k ON c.club = k.codigo AND c.anio < 1980`?
+
+
+    `corredor`:
+
+
+    | numero | nombre | anio | club |
+
+    |---|---|---|---|
+
+    | 1 | Alba | 1990 | TRO |
+
+    | 2 | Bruno | 1985 | RIB |
+
+    | 3 | Carla | 2001 | NULL |
+
+    | 4 | Diego | 1990 | TRO |
+
+    | 5 | Elsa | 1978 | RIB |
+
+    | 6 | Fidel | 1996 | NULL |'
+  en: 'How many rows does `… FROM runner c LEFT JOIN club k ON c.club = k.code AND c.birth_year < 1980`
+    give?
+
+
+    `runner`:
+
+
+    | number | name | birth_year | club |
+
+    |---|---|---|---|
+
+    | 1 | Alba | 1990 | TRO |
+
+    | 2 | Bruno | 1985 | RIB |
+
+    | 3 | Carla | 2001 | NULL |
+
+    | 4 | Diego | 1990 | TRO |
+
+    | 5 | Elsa | 1978 | RIB |
+
+    | 6 | Fidel | 1996 | NULL |'
+opciones:
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: Eso pasaría con la condición en `WHERE`.
+    en: That would happen with the condition in `WHERE`.
+- texto:
+    es: '2'
+    en: '2'
+  porque:
+    es: Se conservan los seis corredores.
+    en: All six runners are kept.
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: Los que no tienen pareja también salen, con nulos.
+    en: Those without a partner come out too, with nulls.
+- texto:
+    es: '6'
+    en: '6'
+  correcta: true
+  porque:
+    es: Se conservan todos; solo Elsa encuentra pareja.
+    en: They are all kept; only Elsa finds a partner.
+pistas:
+- es: ¿Qué hace un `LEFT JOIN` con quien no cumple el `ON`?
+  en: What does a `LEFT JOIN` do with whoever does not meet the `ON`?
+explicacion:
+  es: En [[on-o-where|ON]] la condición nunca quita filas de la izquierda, aunque hable de ella.
+  en: In [[on-o-where|ON]] the condition never removes rows on the left, even if it is about them.

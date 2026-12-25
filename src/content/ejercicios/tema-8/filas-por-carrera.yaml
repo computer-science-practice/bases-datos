@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- filas-multiplicadas
+enunciado:
+  es: Al juntar `carrera` con `inscripcion`, ¿cuántas veces sale la fila de "Entre pinos", que tiene 3
+    inscritos?
+  en: When joining `race` with `entry`, how many times does the row for "Entre pinos", which has 3 entries,
+    come out?
+respuestas:
+  es:
+  - '3'
+  - tres
+  en:
+  - '3'
+  - three
+pistas:
+- es: Sale una vez por cada pareja.
+  en: It comes out once for each partner.
+explicacion:
+  es: Cada fila [[filas-multiplicadas|se repite]] tantas veces como parejas tiene.
+  en: Each row [[filas-multiplicadas|is repeated]] as many times as it has partners.

@@ -1,0 +1,125 @@
+tipo: test
+dificultad: media
+conceptos:
+- on-o-where
+enunciado:
+  es: '¿Cuántas filas da esta consulta?
+
+
+    `corredor`:
+
+
+    | nombre | club |
+
+    |---|---|
+
+    | Alba | TRO |
+
+    | Bruno | RIB |
+
+    | Carla | NULL |
+
+    | Diego | TRO |
+
+    | Elsa | RIB |
+
+    | Fidel | NULL |
+
+
+    `club`:
+
+
+    | codigo | ciudad |
+
+    |---|---|
+
+    | TRO | Soria |
+
+    | RIB | Zamora |
+
+    | LLA | Albacete |'
+  en: 'How many rows does this query give?
+
+
+    `runner`:
+
+
+    | name | club |
+
+    |---|---|
+
+    | Alba | TRO |
+
+    | Bruno | RIB |
+
+    | Carla | NULL |
+
+    | Diego | TRO |
+
+    | Elsa | RIB |
+
+    | Fidel | NULL |
+
+
+    `club`:
+
+
+    | code | city |
+
+    |---|---|
+
+    | TRO | Soria |
+
+    | RIB | Zamora |
+
+    | LLA | Albacete |'
+figura:
+  codigo:
+    es: 'SELECT c.nombre, k.ciudad
+
+      FROM corredor c
+
+      LEFT JOIN club k ON c.club = k.codigo
+
+      WHERE k.ciudad = ''Zamora'';
+
+      '
+    en: 'SELECT c.name, k.city
+
+      FROM runner c
+
+      LEFT JOIN club k ON c.club = k.code
+
+      WHERE k.city = ''Zamora'';'
+opciones:
+- texto:
+    es: '0'
+    en: '0'
+  porque:
+    es: Hay dos corredores en el club de Zamora.
+    en: There are two runners in Zamora's club.
+- texto:
+    es: '2'
+    en: '2'
+  correcta: true
+  porque:
+    es: Bruno y Elsa. El `WHERE` quita a los demás, también a los que tienen la ciudad nula.
+    en: Bruno and Elsa. The `WHERE` removes the rest, including those with a null city.
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: Un nulo no cumple `= 'Zamora'`.
+    en: A null does not meet `= 'Zamora'`.
+- texto:
+    es: '6'
+    en: '6'
+  porque:
+    es: El `LEFT JOIN` los conserva, pero el `WHERE` se mira después.
+    en: The `LEFT JOIN` keeps them, but the `WHERE` is checked afterwards.
+pistas:
+- es: Primero se juntan las seis filas. ¿Cuáles pasan después el `WHERE`?
+  en: First the six rows are joined. Which ones then pass the `WHERE`?
+explicacion:
+  es: Una condición sobre la tabla derecha en [[on-o-where|WHERE]] deja el `LEFT JOIN` en un `JOIN`.
+  en: A condition on the right-hand table in [[on-o-where|WHERE]] turns the `LEFT JOIN` into a `JOIN`.

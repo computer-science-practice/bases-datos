@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- join-y-group-by
+enunciado:
+  es: Se apunta otra corredora que se llama Alba, y tiene inscripciones. ¿Qué pasa si se cuentan con `GROUP
+    BY r.nombre`?
+  en: Another runner called Alba signs up, and she has entries. What happens if they are counted with
+    `GROUP BY r.name`?
+opciones:
+- texto:
+    es: Da un error, porque el nombre se repite
+    en: It gives an error, because the name is repeated
+  porque:
+    es: Agrupar consiste en juntar los repetidos.
+    en: Grouping consists in putting repeats together.
+- texto:
+    es: Las dos Albas se suman en una fila
+    en: Both Albas are added up in one row
+  correcta: true
+  porque:
+    es: El grupo se forma con el nombre, que es el mismo.
+    en: The group is formed with the name, which is the same.
+- texto:
+    es: Solo sale la primera Alba
+    en: Only the first Alba comes out
+  porque:
+    es: Cuenta las filas de las dos.
+    en: It counts the rows of both.
+- texto:
+    es: Sale una fila por cada Alba
+    en: One row comes out for each Alba
+  porque:
+    es: Eso pasa si se agrupa también por el número.
+    en: That happens if you also group by number.
+pistas:
+- es: ¿Con qué se forman los grupos?
+  en: What are the groups formed with?
+explicacion:
+  es: Se agrupa por [[join-y-group-by|la clave]], y el nombre se añade para poder enseñarlo.
+  en: You group by [[join-y-group-by|the key]], and the name is added so that it can be shown.

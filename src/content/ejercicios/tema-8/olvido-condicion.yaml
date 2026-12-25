@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- join-antiguo
+enunciado:
+  es: Una consulta con `FROM corredor c, inscripcion i` da 60 filas, aunque solo hay 10 inscripciones.
+    ¿Qué ha pasado?
+  en: A query with `FROM runner c, entry i` gives 60 rows, even though there are only 10 entries. What
+    has happened?
+opciones:
+- texto:
+    es: Tendría que ser un `LEFT JOIN`
+    en: It should be a `LEFT JOIN`
+  porque:
+    es: Conservaría a Fidel, pero no daría 60 filas.
+    en: It would keep Fidel, but not give 60 rows.
+- texto:
+    es: Falta un `DISTINCT` en el `SELECT`
+    en: A `DISTINCT` is missing in the `SELECT`
+  porque:
+    es: Taparía el problema sin arreglarlo.
+    en: It would hide the problem without fixing it.
+- texto:
+    es: Hay inscripciones repetidas en la tabla
+    en: There are repeated entries in the table
+  porque:
+    es: La clave primaria lo impide.
+    en: The primary key prevents it.
+- texto:
+    es: Falta la condición que las une en el `WHERE`
+    en: The condition that links them in the `WHERE` is missing
+  correcta: true
+  porque:
+    es: Han salido las 6 · 10 parejas.
+    en: All 6 · 10 pairs have come out.
+pistas:
+- es: Hay 6 corredores.
+  en: There are 6 runners.
+explicacion:
+  es: 'Con comas, olvidar la condición no da error: sale [[join-antiguo|el producto]].'
+  en: 'With commas, forgetting the condition gives no error: [[join-antiguo|the product]] comes out.'

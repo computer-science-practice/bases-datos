@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- filas-multiplicadas
+- join-de-varias-tablas
+enunciado:
+  es: Una consulta saca nombres repetidos al juntar corredores con sus inscripciones. ¿Cuándo es correcto
+    añadir `DISTINCT`?
+  en: A query gives repeated names when joining runners with their entries. When is it correct to add
+    `DISTINCT`?
+opciones:
+- texto:
+    es: Cuando se van a sumar sus tiempos, para no contarlos dos veces
+    en: When their times are to be added up, so as not to count them twice
+  porque:
+    es: Quitaría también dos tiempos iguales que son distintos.
+    en: It would also remove two equal times that are different ones.
+- texto:
+    es: 'Nunca: si salen repetidas, es que la consulta está mal escrita'
+    en: 'Never: if repeats come out, the query is badly written'
+  porque:
+    es: Al juntar es normal que se repitan.
+    en: Repeats are normal when joining.
+- texto:
+    es: Siempre que salgan filas repetidas, sin mirar por qué salen
+    en: Whenever repeated rows come out, without looking at why
+  porque:
+    es: Puede esconder una condición que falta.
+    en: It may hide a missing condition.
+- texto:
+    es: Cuando se quiere una lista de personas y las repeticiones son de la misma
+    en: When a list of people is wanted and the repeats are of the same person
+  correcta: true
+  porque:
+    es: Cada persona sale por cada una de sus inscripciones.
+    en: Each person comes out for each of their entries.
+pistas:
+- es: Pregúntate por qué se repiten.
+  en: Ask yourself why they are repeated.
+explicacion:
+  es: Antes de quitar repetidas hay que saber [[filas-multiplicadas|qué representa cada fila]].
+  en: Before removing repeats you must know [[filas-multiplicadas|what each row represents]].

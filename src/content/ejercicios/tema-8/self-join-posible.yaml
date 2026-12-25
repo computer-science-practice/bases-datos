@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- self-join
+enunciado:
+  es: ¿Verdadero o falso? Una tabla puede aparecer dos veces en la misma consulta.
+  en: True or false? A table can appear twice in the same query.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Cómo se distinguirían las dos copias?
+  en: How would the two copies be told apart?
+explicacion:
+  es: Con [[self-join|dos alias distintos]], como `corredor a` y `corredor b`.
+  en: With [[self-join|two different aliases]], such as `runner a` and `runner b`.

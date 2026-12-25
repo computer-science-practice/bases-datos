@@ -1,0 +1,74 @@
+tipo: test
+dificultad: alta
+conceptos:
+- self-join
+- filas-sin-pareja
+enunciado:
+  es: '¿Qué da `SELECT a.nombre FROM carrera a LEFT JOIN carrera b ON b.precio > a.precio WHERE b.codigo
+    IS NULL;`?
+
+
+    `carrera`:
+
+
+    | codigo | nombre | precio |
+
+    |---|---|---|
+
+    | PUE | Vuelta al puente | 12.00 |
+
+    | PIN | Entre pinos | 20.00 |
+
+    | NOC | Nocturna | 8.00 |
+
+    | LAG | Cinco lagunas | 35.00 |'
+  en: 'What does `SELECT a.name FROM race a LEFT JOIN race b ON b.price > a.price WHERE b.code IS NULL;`
+    give?
+
+
+    `race`:
+
+
+    | code | name | price |
+
+    |---|---|---|
+
+    | PUE | Vuelta al puente | 12.00 |
+
+    | PIN | Entre pinos | 20.00 |
+
+    | NOC | Nocturna | 8.00 |
+
+    | LAG | Cinco lagunas | 35.00 |'
+opciones:
+- texto:
+    es: Todas menos Cinco lagunas
+    en: All except Cinco lagunas
+  porque:
+    es: Esas encuentran pareja, y el `WHERE` las quita.
+    en: Those find a partner, and the `WHERE` removes them.
+- texto:
+    es: Cinco lagunas
+    en: Cinco lagunas
+  correcta: true
+  porque:
+    es: Es la única que no tiene ninguna más cara.
+    en: It is the only one with none more expensive.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: Para la más cara no hay pareja.
+    en: For the most expensive one there is no partner.
+- texto:
+    es: Nocturna
+    en: Nocturna
+  porque:
+    es: Esa tiene tres más caras.
+    en: That one has three more expensive ones.
+pistas:
+- es: Para cada carrera a, b son las más caras. ¿Quién se queda sin b?
+  en: For each race a, b are the more expensive ones. Who is left without b?
+explicacion:
+  es: 'Se queda [[filas-sin-pareja|sin pareja]] la que no tiene ninguna por encima: la más cara.'
+  en: 'The one left [[filas-sin-pareja|without a partner]] is the one with none above it: the most expensive.'

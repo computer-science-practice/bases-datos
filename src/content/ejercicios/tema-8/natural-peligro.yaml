@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- using-y-natural
+enunciado:
+  es: ¿Qué riesgo tiene `NATURAL JOIN`?
+  en: What is the risk of `NATURAL JOIN`?
+opciones:
+- texto:
+    es: Solo funciona si las dos tablas tienen las mismas filas
+    en: It only works if both tables have the same rows
+  porque:
+    es: Las filas pueden ser distintas.
+    en: The rows can be different.
+- texto:
+    es: Borra las columnas que se llaman igual en las dos tablas
+    en: It deletes the columns with the same name in both tables
+  porque:
+    es: Una consulta no borra nada.
+    en: A query deletes nothing.
+- texto:
+    es: Saca siempre las filas sin pareja, con nulos
+    en: It always outputs the rows without a partner, with nulls
+  porque:
+    es: Es una combinación interna.
+    en: It is an inner join.
+- texto:
+    es: Compara todas las columnas que se llaman igual, también por casualidad
+    en: It compares all the columns with the same name, even by chance
+  correcta: true
+  porque:
+    es: Una columna nueva puede cambiar el resultado sin avisar.
+    en: A new column can change the result without warning.
+pistas:
+- es: ¿De dónde saca la condición?
+  en: Where does it get the condition from?
+explicacion:
+  es: '[[using-y-natural|NATURAL JOIN]] depende de los nombres. Con `ON` o `USING` la condición queda
+    escrita.'
+  en: '[[using-y-natural|NATURAL JOIN]] depends on the names. With `ON` or `USING` the condition is written
+    down.'

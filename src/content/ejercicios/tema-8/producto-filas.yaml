@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- join-antiguo
+enunciado:
+  es: ¿Cuántas filas da `SELECT * FROM club, carrera;`, si hay 3 clubes y 4 carreras?
+  en: How many rows does `SELECT * FROM club, race;` give, if there are 3 clubs and 4 races?
+respuestas:
+  es:
+  - '12'
+  en:
+  - '12'
+pistas:
+- es: No hay ninguna condición.
+  en: There is no condition.
+explicacion:
+  es: 'Sin condición sale [[join-antiguo|el producto]]: 3 · 4 = 12.'
+  en: 'Without a condition [[join-antiguo|the product]] comes out: 3 · 4 = 12.'

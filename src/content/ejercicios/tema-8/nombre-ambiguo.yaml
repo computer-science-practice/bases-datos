@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- alias-de-tabla
+enunciado:
+  es: ¿Por qué falla `SELECT nombre FROM corredor c JOIN club k ON c.club = k.codigo;`?
+  en: Why does `SELECT name FROM runner c JOIN club k ON c.club = k.code;` fail?
+opciones:
+- texto:
+    es: Las tablas no pueden tener un alias de una letra
+    en: Tables cannot have a one-letter alias
+  porque:
+    es: El alias puede ser cualquier nombre.
+    en: The alias can be any name.
+- texto:
+    es: Falta un `WHERE` con la condición
+    en: A `WHERE` with the condition is missing
+  porque:
+    es: La condición ya está en `ON`.
+    en: The condition is already in `ON`.
+- texto:
+    es: '`club` es a la vez una tabla y una columna'
+    en: '`club` is both a table and a column'
+  porque:
+    es: Eso está permitido.
+    en: That is allowed.
+- texto:
+    es: Las dos tablas tienen `nombre` y no se dice cuál
+    en: Both tables have `name` and it does not say which
+  correcta: true
+  porque:
+    es: Hay que escribir `c.nombre` o `k.nombre`.
+    en: You must write `c.name` or `k.name`.
+pistas:
+- es: ¿Qué columnas tienen las dos tablas?
+  en: Which columns do both tables have?
+explicacion:
+  es: Con más de una tabla, conviene poner [[alias-de-tabla|el alias]] delante de cada columna.
+  en: With more than one table, it is best to put [[alias-de-tabla|the alias]] in front of each column.

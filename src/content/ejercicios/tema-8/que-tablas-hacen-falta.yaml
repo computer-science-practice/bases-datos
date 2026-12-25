@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- join-de-varias-tablas
+enunciado:
+  es: '"El nombre de los clubes con algún corredor apuntado a la nocturna (`NOC`)". ¿Qué tablas hacen
+    falta?'
+  en: '"The names of the clubs with some runner entered in the night race (`NOC`)". Which tables are needed?'
+opciones:
+- texto:
+    es: '`club`, `corredor`, `inscripcion`'
+    en: '`club`, `runner`, `entry`'
+  correcta: true
+  porque:
+    es: El código de la carrera ya está en `inscripcion`.
+    en: The race's code is already in `entry`.
+- texto:
+    es: '`club` y `carrera`'
+    en: '`club` and `race`'
+  porque:
+    es: 'Tampoco se relacionan: falta quién corre.'
+    en: 'They are not related either: who runs is missing.'
+- texto:
+    es: Las cuatro
+    en: All four
+  porque:
+    es: '`carrera` haría falta si se diera el nombre, pero se da el código.'
+    en: '`race` would be needed if the name were given, but the code is given.'
+- texto:
+    es: '`club` e `inscripcion`'
+    en: '`club` and `entry`'
+  porque:
+    es: No hay ninguna columna que las una directamente.
+    en: There is no column linking them directly.
+pistas:
+- es: Sigue las claves foráneas desde `inscripcion`.
+  en: Follow the foreign keys from `entry`.
+explicacion:
+  es: El camino es inscripción → corredor → club. [[join-de-varias-tablas|No añadas]] tablas que no aporten
+    nada.
+  en: The path is entry → runner → club. [[join-de-varias-tablas|Do not add]] tables that contribute nothing.

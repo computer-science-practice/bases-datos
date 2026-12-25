@@ -1,0 +1,87 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- left-join
+enunciado:
+  es: '¿Cuántas filas da `corredor c FULL JOIN club k ON c.club = k.codigo`?
+
+
+    `corredor`:
+
+
+    | numero | nombre | club |
+
+    |---|---|---|
+
+    | 1 | Alba | TRO |
+
+    | 2 | Bruno | RIB |
+
+    | 3 | Carla | NULL |
+
+    | 4 | Diego | TRO |
+
+    | 5 | Elsa | RIB |
+
+    | 6 | Fidel | NULL |
+
+
+    `club`:
+
+
+    | codigo | nombre |
+
+    |---|---|
+
+    | TRO | Trotamontes |
+
+    | RIB | Ribera |
+
+    | LLA | Llanura |'
+  en: 'How many rows does `runner c FULL JOIN club k ON c.club = k.code` give?
+
+
+    `runner`:
+
+
+    | number | name | club |
+
+    |---|---|---|
+
+    | 1 | Alba | TRO |
+
+    | 2 | Bruno | RIB |
+
+    | 3 | Carla | NULL |
+
+    | 4 | Diego | TRO |
+
+    | 5 | Elsa | RIB |
+
+    | 6 | Fidel | NULL |
+
+
+    `club`:
+
+
+    | code | name |
+
+    |---|---|
+
+    | TRO | Trotamontes |
+
+    | RIB | Ribera |
+
+    | LLA | Llanura |'
+respuestas:
+  es:
+  - '7'
+  en:
+  - '7'
+pistas:
+- es: Cuenta las parejas, los corredores sin club y los clubes sin corredores.
+  en: Count the pairs, the runners with no club and the clubs with no runners.
+explicacion:
+  es: 4 parejas, 2 corredores sin club y 1 club sin corredores. [[left-join|FULL JOIN]] conserva los dos
+    lados.
+  en: 4 pairs, 2 runners with no club and 1 club with no runners. [[left-join|FULL JOIN]] keeps both sides.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- left-join
+enunciado:
+  es: En `FROM club k LEFT JOIN corredor c ON …`, ¿qué filas se conservan todas?
+  en: In `FROM club k LEFT JOIN runner c ON …`, which rows are all kept?
+opciones:
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: '`LEFT` conserva un lado.'
+    en: '`LEFT` keeps one side.'
+- texto:
+    es: Las de `club`
+    en: Those of `club`
+  correcta: true
+  porque:
+    es: Es la tabla de la izquierda.
+    en: It is the table on the left.
+- texto:
+    es: Las de las dos
+    en: Those of both
+  porque:
+    es: Eso lo hace `FULL JOIN`.
+    en: That is what `FULL JOIN` does.
+- texto:
+    es: Las de `corredor`
+    en: Those of `runner`
+  porque:
+    es: Esa está a la derecha.
+    en: That one is on the right.
+pistas:
+- es: ¿Cuál se ha escrito primero?
+  en: Which one was written first?
+explicacion:
+  es: La izquierda es la que va [[left-join|antes]] de `LEFT JOIN`.
+  en: The left one is the one [[left-join|before]] `LEFT JOIN`.

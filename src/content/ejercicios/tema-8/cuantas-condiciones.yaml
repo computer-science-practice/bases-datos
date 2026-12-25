@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- join-de-varias-tablas
+enunciado:
+  es: ¿Cuántas condiciones hacen falta para juntar 4 tablas?
+  en: How many conditions are needed to join 4 tables?
+respuestas:
+  es:
+  - '3'
+  - tres
+  en:
+  - '3'
+  - three
+pistas:
+- es: Con 2 tablas hace falta una.
+  en: With 2 tables, one is needed.
+explicacion:
+  es: 'Cada tabla que se añade trae [[join-de-varias-tablas|su condición]]: 4 − 1 = 3.'
+  en: 'Each table added brings [[join-de-varias-tablas|its condition]]: 4 − 1 = 3.'

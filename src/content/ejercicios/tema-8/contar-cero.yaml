@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- contar-con-left-join
+enunciado:
+  es: Se quiere el número de corredores de cada club, y un 0 en los que no tienen. Con `FROM club k LEFT
+    JOIN corredor c ON c.club = k.codigo GROUP BY k.codigo`, ¿qué hay que contar?
+  en: The number of runners in each club is wanted, with a 0 for those with none. With `FROM club k LEFT
+    JOIN runner c ON c.club = k.code GROUP BY k.code`, what must be counted?
+opciones:
+- texto:
+    es: '`sum(c.numero)`'
+    en: '`sum(c.number)`'
+  porque:
+    es: Sumaría los números de los corredores.
+    en: It would add up the runners' numbers.
+- texto:
+    es: '`count(k.codigo)`'
+    en: '`count(k.code)`'
+  porque:
+    es: 'El código del club nunca es nulo: daría 1.'
+    en: 'The club''s code is never null: it would give 1.'
+- texto:
+    es: '`count(*)`'
+    en: '`count(*)`'
+  porque:
+    es: 'La fila del club vacío también cuenta: daría 1.'
+    en: 'The empty club''s row counts too: it would give 1.'
+- texto:
+    es: '`count(c.numero)`'
+    en: '`count(c.number)`'
+  correcta: true
+  porque:
+    es: En el club sin corredores es nulo y no se cuenta.
+    en: In the club with no runners it is null and is not counted.
+pistas:
+- es: ¿Qué columna es nula en la fila del club vacío?
+  en: Which column is null in the empty club's row?
+explicacion:
+  es: Se cuenta una columna [[contar-con-left-join|de la derecha]] que solo sea nula cuando no hay pareja.
+  en: You count a column [[contar-con-left-join|on the right]] that is only null when there is no partner.

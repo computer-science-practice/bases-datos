@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- join-on
+enunciado:
+  es: ¿Detrás de qué palabra se escribe la condición de un `JOIN`?
+  en: After which word is the condition of a `JOIN` written?
+respuestas:
+  es:
+  - 'ON'
+  en:
+  - 'ON'
+pistas:
+- es: Tiene dos letras.
+  en: It has two letters.
+explicacion:
+  es: '`JOIN club k ON c.club = k.codigo`: [[join-on|ON]] dice qué filas son pareja.'
+  en: '`JOIN club k ON c.club = k.code`: [[join-on|ON]] says which rows are partners.'

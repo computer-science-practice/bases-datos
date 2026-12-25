@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- join-on
+enunciado:
+  es: ¿Qué hace un `JOIN` con las filas que no tienen pareja?
+  en: What does a `JOIN` do with the rows that have no partner?
+opciones:
+- texto:
+    es: Las saca con nulos
+    en: It outputs them with nulls
+  porque:
+    es: Eso lo hace `LEFT JOIN` con las de la izquierda.
+    en: That is what `LEFT JOIN` does with those on the left.
+- texto:
+    es: Las junta con todas
+    en: It pairs them with all of them
+  porque:
+    es: Eso sería el producto.
+    en: That would be the product.
+- texto:
+    es: Da un error
+    en: It gives an error
+  porque:
+    es: Es una situación normal.
+    en: It is a normal situation.
+- texto:
+    es: No las saca
+    en: It leaves them out
+  correcta: true
+  porque:
+    es: Es la combinación interna.
+    en: It is the inner join.
+pistas:
+- es: Recuerda la combinación interna del álgebra.
+  en: Remember the algebra's inner join.
+explicacion:
+  es: '[[join-on|JOIN]] solo da parejas. Para conservar las demás está `LEFT JOIN`.'
+  en: '[[join-on|JOIN]] only gives pairs. To keep the rest there is `LEFT JOIN`.'
