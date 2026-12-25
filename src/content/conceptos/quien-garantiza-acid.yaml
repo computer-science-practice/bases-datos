@@ -1,0 +1,6 @@
+nombre: { es: "La consistencia es cosa de dos", en: "Consistency depends on two" }
+tipo: regla
+definicion:
+  es: "El SGBD comprueba las restricciones; quien programa tiene que meter en la transacción todos los pasos que van juntos."
+  en: "The DBMS checks the constraints; whoever programs must put in the transaction all the steps that go together."
+relacionados: [propiedades-acid, regla-de-negocio]

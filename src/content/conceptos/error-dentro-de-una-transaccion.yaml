@@ -1,0 +1,6 @@
+nombre: { es: "Error dentro de una transacción", en: "Error inside a transaction" }
+tipo: regla
+definicion:
+  es: "En PostgreSQL, un error anula la transacción entera: hay que hacer `ROLLBACK`. Otros SGBD deshacen solo esa instrucción."
+  en: "In PostgreSQL, an error cancels the whole transaction: `ROLLBACK` must be done. Other DBMSs undo only that statement."
+relacionados: [commit-y-rollback, capturar-errores]

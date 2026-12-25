@@ -1,0 +1,6 @@
+nombre: { es: "Actualización perdida", en: "Lost update" }
+tipo: definicion
+definicion:
+  es: "Dos transacciones leen el mismo valor y las dos escriben: la primera escritura se pierde."
+  en: "Two transactions read the same value and both write: the first write is lost."
+relacionados: [reconocer-la-interferencia, leer-y-escribir]

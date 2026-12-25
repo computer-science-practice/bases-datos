@@ -1,0 +1,7 @@
+nombre: { es: "Lectura no confirmada", en: "Dirty read" }
+tipo: definicion
+definicion:
+  es: "Se lee un valor escrito por una transacción que aún no ha confirmado y que después aborta."
+  en: "A value is read that was written by a transaction that has not committed yet and that later aborts."
+alias: { es: ["lectura sucia"], en: ["uncommitted read"] }
+relacionados: [reconocer-la-interferencia, commit-y-rollback]

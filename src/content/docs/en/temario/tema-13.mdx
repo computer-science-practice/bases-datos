@@ -1,0 +1,212 @@
+---
+title: 'Topic 13. Transactions and interference'
+description: 'What a transaction is, the ACID properties and the five kinds of interference between transactions that run at once.'
+sidebar:
+  label: '13. Transactions and interference'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+There is one place left in the night race. Diego and Elsa ask for it in the same second. Both programs look, both see a free place, and both enter their runner. There is one entry too many, and neither program has a mistake.
+
+Another day the power goes out halfway through a change: the entry in one race has been deleted and there was no time to create it in the other.
+
+They are two different problems, things happening at once and things left halfway. Databases solve them with the same idea: the transaction.
+
+## What a transaction is
+
+<Explica concepto="transaccion">
+
+A **transaction** is a group of statements that the DBMS treats as one: either **all** are done or **none**.
+
+Moving Bruno from `PUE` to `PIN` is two steps that make no sense separately:
+
+```sql
+BEGIN;
+DELETE FROM entry WHERE race = 'PUE' AND runner = 2;
+INSERT INTO entry VALUES ('PIN', 2, 24, NULL);
+COMMIT;
+```
+
+</Explica>
+
+<Explica concepto="commit-y-rollback">
+
+Three statements manage it:
+
+- **`BEGIN`** starts it. In the standard it is written `START TRANSACTION`, which also works in PostgreSQL.
+- **`COMMIT`** **commits** it: the changes are saved and the others can now see them.
+- **`ROLLBACK`** **aborts** it: everything done since the `BEGIN` is undone.
+
+If the connection is cut or the server goes down before the `COMMIT`, it is like a `ROLLBACK`.
+
+</Explica>
+
+<Explica concepto="una-instruccion-es-una-transaccion">
+
+If you do not write `BEGIN`, each statement is a transaction on its own and is committed when it ends. This is **autocommit**. That is why an `UPDATE` of a thousand rows that fails on the last one changes none.
+
+A procedure runs inside the transaction from which it is called. That is why, if it raises an error, it is undone entirely.
+
+</Explica>
+
+<Explica concepto="error-dentro-de-una-transaccion">
+
+In PostgreSQL, if a statement fails inside a transaction, the whole transaction is **cancelled**. The following ones give an error until `ROLLBACK` is done, and a `COMMIT` ends up undoing everything. Other DBMSs undo only the failing statement and let the program decide.
+
+</Explica>
+
+## The ACID properties
+
+<Explica concepto="propiedades-acid">
+
+A transaction meets four properties. Their initials form **ACID**:
+
+- **Atomicity**: all or nothing.
+- **Consistency**: it takes the database from a state that meets the rules to another that also meets them.
+- **Isolation**: even if there are others at once, each one works as if it were alone.
+- **Durability**: what is committed is not lost, even if the power goes out a second later.
+
+</Explica>
+
+<Explica concepto="quien-garantiza-acid">
+
+Consistency depends on **two**. The DBMS checks the constraints, but whoever writes the transaction must put in it all the steps that go together. If the `DELETE` and the `INSERT` are in separate transactions, the DBMS cannot know that they were a single thing.
+
+</Explica>
+
+## Several at once
+
+<Explica concepto="concurrencia">
+
+The simplest thing would be to run the transactions **one after another**. There would never be problems, but it would be very slow: while one waits for the disk, the others would do nothing.
+
+That is why the DBMS runs them **at once**, mixing their operations. That is **concurrency**. They nearly always touch different data and nothing happens. If they touch the same data, they can **interfere**: the result is not one that any execution in a row would have given.
+
+</Explica>
+
+<Explica concepto="leer-y-escribir">
+
+To study interference, two operations on a piece of data, which we will call A, are enough:
+
+- **`R(A)`**: read A.
+- **`W(A)`**: write A.
+
+A `SELECT` reads. An `UPDATE` reads and then writes. They are drawn in a table, with one column per transaction, and time goes downwards.
+
+</Explica>
+
+There are five kinds of interference with a name of their own. In the examples, A is the free places of the night race.
+
+## Lost update
+
+<Explica concepto="actualizacion-perdida">
+
+Two transactions read the same value and both write over it. **The first write is lost.** There are 5 places left and both subtract 1:
+
+| | T1 | T2 | A |
+|---|---|---|---|
+| 1 | `R(A)`: reads 5 | | 5 |
+| 2 | | `R(A)`: reads 5 | 5 |
+| 3 | `W(A)`: writes 4 | | 4 |
+| 4 | | `W(A)`: writes 4 | 4 |
+
+Two places have been sold and only one has been subtracted. There would be 3 left if they had gone in a row.
+
+</Explica>
+
+## Dirty read
+
+<Explica concepto="lectura-no-confirmada">
+
+A transaction reads what another has written **without committing**, and that other one aborts. It has used data that **never existed**:
+
+| | T1 | T2 | A |
+|---|---|---|---|
+| 1 | `W(A)`: writes 0 | | 0 |
+| 2 | | `R(A)`: reads 0 | 0 |
+| 3 | `ROLLBACK` | | 5 |
+
+T2 says "no places left", and there are 5. It is also called an **uncommitted read**.
+
+</Explica>
+
+## Non-repeatable read
+
+<Explica concepto="lectura-no-repetible">
+
+A transaction reads the same data **twice** and gets different values, because another has changed and committed it in between:
+
+| | T1 | T2 | A |
+|---|---|---|---|
+| 1 | `R(A)`: reads 5 | | 5 |
+| 2 | | `W(A)`: writes 4 | 4 |
+| 3 | | `COMMIT` | 4 |
+| 4 | `R(A)`: reads 4 | | 4 |
+
+T1 has shown one number at the beginning of a report, and another at the end.
+
+</Explica>
+
+## Inconsistent analysis
+
+<Explica concepto="analisis-inconsistente">
+
+A transaction reads **several related pieces of data** while another changes them. It reads some from before the change and others from after, and the whole makes no sense.
+
+A and B are the people entered in two races, 10 and 10. T2 moves one person from A to B, while T1 adds up:
+
+| | T1 | T2 | A | B |
+|---|---|---|---|---|
+| 1 | `R(A)`: reads 10 | | 10 | 10 |
+| 2 | | `W(A)`: writes 9 | 9 | 10 |
+| 3 | | `W(B)`: writes 11 | 9 | 11 |
+| 4 | | `COMMIT` | 9 | 11 |
+| 5 | `R(B)`: reads 11 | | 9 | 11 |
+
+T1 counts 21 people. There have never been 21: there have always been 20. Each piece of data on its own is correct and has been read only once.
+
+</Explica>
+
+## Phantoms
+
+<Explica concepto="fantasma">
+
+A transaction repeats a query and **new rows** appear that meet the condition, or some that were there are missing. They are **phantoms**.
+
+A report lists the people entered in `PUE` and then counts them. In between, another transaction inserts an entry and commits. The list has 4 people and the count says 5.
+
+It resembles the non-repeatable read, but here the rows read have not changed: what changes is **which** ones there are. That makes it harder to avoid, because a row that does not exist yet cannot be protected.
+
+</Explica>
+
+## How to recognise them
+
+<Explica concepto="reconocer-la-interferencia">
+
+| Interference | Clue |
+|---|---|
+| Lost update | Both **write** the same data after having read it |
+| Dirty read | Something is read from a transaction that **has not committed** |
+| Non-repeatable read | The **same data** read twice, with a write in between |
+| Inconsistent analysis | **Several related pieces of data**, some from before and others from after |
+| Phantom | The same **condition**, and rows appear or disappear |
+
+</Explica>
+
+<Explica concepto="transacciones-cortas">
+
+The longer a transaction lasts, the easier it is for it to interfere with others. That is why it is best to keep them **short**, and never to wait inside one for someone to answer a screen. But they must contain everything that has to go together.
+
+</Explica>
+
+In the following topics we will see how to know whether a mix is correct and how the DBMS prevents those that are not.
+
+## To practise
+
+1. Write the transaction that swaps the bibs of Alba and Carla in `PUE`. What problem does the `UNIQUE` cause and how do you get around it?
+2. Draw the table of a lost update in which T1 adds €10 to the price and T2 doubles it. With a price of €20, which results would be correct and which one comes out?
+3. T1 reads the places and the entries of a race, and T2 deletes an entry and adds one free place. What interference can there be?
+4. Which ACID property fails in each of the two problems at the beginning?
+5. A program opens a transaction, shows the price and waits for the person to press "Pay". What is wrong with that?

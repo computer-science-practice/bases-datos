@@ -1,0 +1,7 @@
+nombre: { es: "Confirmación automática", en: "Autocommit" }
+tipo: regla
+definicion:
+  es: "Sin `BEGIN`, cada instrucción es una transacción completa que se confirma al acabar."
+  en: "Without `BEGIN`, each statement is a complete transaction that is committed when it ends."
+alias: { es: ["autocommit"], en: ["autocommit"] }
+relacionados: [commit-y-rollback, transaccion]

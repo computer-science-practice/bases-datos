@@ -1,0 +1,6 @@
+nombre: { es: "Transacciones cortas", en: "Short transactions" }
+tipo: regla
+definicion:
+  es: "Una transacción contiene todo lo que va junto y nada más. Nunca espera a una persona."
+  en: "A transaction contains everything that goes together and nothing else. It never waits for a person."
+relacionados: [transaccion, concurrencia]

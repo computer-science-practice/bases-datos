@@ -1,0 +1,10 @@
+nombre: { es: "BEGIN, COMMIT y ROLLBACK", en: "BEGIN, COMMIT and ROLLBACK" }
+tipo: definicion
+definicion:
+  es: "`BEGIN` empieza la transacción, `COMMIT` la confirma y `ROLLBACK` la deshace."
+  en: "`BEGIN` starts the transaction, `COMMIT` commits it and `ROLLBACK` undoes it."
+alias: { es: ["confirmar", "abortar"], en: ["commit", "abort"] }
+relacionados: [transaccion, error-dentro-de-una-transaccion]
+errores:
+  - es: "Creer que los demás ven los cambios antes del `COMMIT`."
+    en: "Believing that others see the changes before the `COMMIT`."

@@ -53,7 +53,7 @@ Cada tema se apoya en los anteriores, así que lo mejor es seguir el orden.
 
 ### Transacciones
 
-13. Transacciones e interferencias
+13. [Transacciones e interferencias](temario/tema-13/) · [resumen](resumen/tema-13/) · [ejercicios](ejercicios/tema-13/) · [examen](ejercicios/tema-13/examen/)
 14. Seriabilidad y recuperabilidad
 15. Bloqueos e interbloqueos
 16. Niveles de aislamiento y recuperación

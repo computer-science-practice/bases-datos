@@ -54,7 +54,7 @@ Each topic builds on the previous ones, so it is best to follow the order.
 
 ### Transactions
 
-13. Transactions and interference
+13. [Transactions and interference](temario/tema-13/) · [summary](resumen/tema-13/) · [exercises](ejercicios/tema-13/) · [exam](ejercicios/tema-13/examen/)
 14. Serialisability and recoverability
 15. Locks and deadlocks
 16. Isolation levels and recovery

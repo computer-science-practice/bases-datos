@@ -1,0 +1,6 @@
+nombre: { es: "Concurrencia", en: "Concurrency" }
+tipo: definicion
+definicion:
+  es: "Ejecución de varias transacciones a la vez, con sus operaciones mezcladas."
+  en: "Running several transactions at once, with their operations mixed."
+relacionados: [leer-y-escribir, reconocer-la-interferencia]

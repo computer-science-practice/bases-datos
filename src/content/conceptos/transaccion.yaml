@@ -1,0 +1,6 @@
+nombre: { es: "Transacción", en: "Transaction" }
+tipo: definicion
+definicion:
+  es: "Grupo de instrucciones que el SGBD trata como una sola: se hacen todas o ninguna."
+  en: "Group of statements that the DBMS treats as one: all are done or none."
+relacionados: [commit-y-rollback, propiedades-acid, concurrencia]

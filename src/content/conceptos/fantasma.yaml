@@ -1,0 +1,7 @@
+nombre: { es: "Fantasma", en: "Phantom" }
+tipo: definicion
+definicion:
+  es: "Fila que aparece o desaparece al repetir una consulta con la misma condición."
+  en: "Row that appears or disappears when a query with the same condition is repeated."
+alias: { es: ["filas fantasma"], en: ["phantom rows"] }
+relacionados: [lectura-no-repetible, reconocer-la-interferencia]

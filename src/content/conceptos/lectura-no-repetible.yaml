@@ -1,0 +1,6 @@
+nombre: { es: "Lectura no repetible", en: "Non-repeatable read" }
+tipo: definicion
+definicion:
+  es: "Una transacción lee dos veces el mismo dato y obtiene valores distintos."
+  en: "A transaction reads the same data twice and gets different values."
+relacionados: [reconocer-la-interferencia, fantasma, analisis-inconsistente]

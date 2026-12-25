@@ -1,0 +1,6 @@
+nombre: { es: "Reconocer la interferencia", en: "Recognising the interference" }
+tipo: metodo
+definicion:
+  es: "Mira si se escribe encima, si se lee sin confirmar, si se repite el mismo dato, si son varios datos o si cambia qué filas hay."
+  en: "See whether something is written over, read uncommitted, the same data repeated, several pieces of data or which rows there are changes."
+relacionados: [actualizacion-perdida, lectura-no-confirmada, lectura-no-repetible, analisis-inconsistente, fantasma]

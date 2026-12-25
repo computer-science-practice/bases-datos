@@ -1,0 +1,6 @@
+nombre: { es: "R(A) y W(A)", en: "R(A) and W(A)" }
+tipo: definicion
+definicion:
+  es: "`R(A)` es leer el dato A y `W(A)`, escribirlo."
+  en: "`R(A)` is reading the data A and `W(A)`, writing it."
+relacionados: [concurrencia]

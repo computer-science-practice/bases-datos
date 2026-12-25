@@ -1,0 +1,212 @@
+---
+title: 'Tema 13. Transacciones e interferencias'
+description: 'Qué es una transacción, las propiedades ACID y las cinco interferencias entre transacciones que se ejecutan a la vez.'
+sidebar:
+  label: '13. Transacciones e interferencias'
+  order: 13
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+Queda una plaza en la nocturna. Diego y Elsa la piden en el mismo segundo. Los dos programas miran, los dos ven una plaza libre, y los dos apuntan a su corredor. Hay una inscripción de más, y ninguno de los dos programas tiene un fallo.
+
+Otro día se va la luz a mitad de un cambio: se ha borrado la inscripción de una carrera y no ha dado tiempo a crearla en la otra.
+
+Son dos problemas distintos, los que van a la vez y los que se quedan a medias. Las bases de datos los resuelven con la misma idea: la transacción.
+
+## Qué es una transacción
+
+<Explica concepto="transaccion">
+
+Una **transacción** es un grupo de instrucciones que el SGBD trata como una sola: o se hacen **todas** o **ninguna**.
+
+Pasar a Bruno de `PUE` a `PIN` son dos pasos que no tienen sentido por separado:
+
+```sql
+BEGIN;
+DELETE FROM inscripcion WHERE carrera = 'PUE' AND corredor = 2;
+INSERT INTO inscripcion VALUES ('PIN', 2, 24, NULL);
+COMMIT;
+```
+
+</Explica>
+
+<Explica concepto="commit-y-rollback">
+
+Tres instrucciones la manejan:
+
+- **`BEGIN`** la empieza. En el estándar se escribe `START TRANSACTION`, que también vale en PostgreSQL.
+- **`COMMIT`** la **confirma**: los cambios quedan guardados y los demás ya los ven.
+- **`ROLLBACK`** la **aborta**: se deshace todo lo hecho desde el `BEGIN`.
+
+Si la conexión se corta o el servidor se cae antes del `COMMIT`, es como un `ROLLBACK`.
+
+</Explica>
+
+<Explica concepto="una-instruccion-es-una-transaccion">
+
+Si no escribes `BEGIN`, cada instrucción es una transacción por sí sola y se confirma al acabar. Es la **confirmación automática** (en inglés, *autocommit*). Por eso un `UPDATE` de mil filas que falla en la última no cambia ninguna.
+
+Un procedimiento se ejecuta dentro de la transacción desde la que se llama. Por eso, si lanza un error, se deshace entero.
+
+</Explica>
+
+<Explica concepto="error-dentro-de-una-transaccion">
+
+En PostgreSQL, si una instrucción falla dentro de una transacción, la transacción entera queda **anulada**. Las siguientes dan error hasta que se haga `ROLLBACK`, y un `COMMIT` acaba deshaciéndolo todo. Otros SGBD deshacen solo la instrucción que falla y dejan decidir al programa.
+
+</Explica>
+
+## Las propiedades ACID
+
+<Explica concepto="propiedades-acid">
+
+Una transacción cumple cuatro propiedades. Con sus iniciales se forma **ACID**:
+
+- **Atomicidad**: todo o nada.
+- **Consistencia**: lleva la base de datos de un estado que cumple las reglas a otro que también las cumple.
+- **Aislamiento** (en inglés, *isolation*): aunque haya otras a la vez, cada una trabaja como si estuviera sola.
+- **Durabilidad**: lo confirmado no se pierde, aunque un segundo después se vaya la luz.
+
+</Explica>
+
+<Explica concepto="quien-garantiza-acid">
+
+La consistencia es cosa de **dos**. El SGBD comprueba las restricciones, pero quien escribe la transacción tiene que meter en ella todos los pasos que van juntos. Si el `DELETE` y el `INSERT` van en transacciones separadas, el SGBD no puede saber que eran una sola cosa.
+
+</Explica>
+
+## Varias a la vez
+
+<Explica concepto="concurrencia">
+
+Lo más sencillo sería ejecutar las transacciones **una detrás de otra**. Nunca habría problemas, pero sería muy lento: mientras una espera al disco, las demás no harían nada.
+
+Por eso el SGBD las ejecuta **a la vez**, mezclando sus operaciones. Eso es la **concurrencia**. Casi siempre tocan datos distintos y no pasa nada. Si tocan los mismos, pueden **interferir**: el resultado no es el que habría dado ninguna ejecución en fila.
+
+</Explica>
+
+<Explica concepto="leer-y-escribir">
+
+Para estudiar las interferencias basta con dos operaciones sobre un dato, que llamaremos A:
+
+- **`R(A)`**: leer A (del inglés, *read*).
+- **`W(A)`**: escribir A (*write*).
+
+Un `SELECT` lee. Un `UPDATE` lee y después escribe. Se dibujan en una tabla, con una columna por transacción, y el tiempo va hacia abajo.
+
+</Explica>
+
+Hay cinco interferencias con nombre propio. En los ejemplos, A son las plazas libres de la nocturna.
+
+## Actualización perdida
+
+<Explica concepto="actualizacion-perdida">
+
+Dos transacciones leen el mismo valor y las dos escriben encima. **La primera escritura se pierde.** Quedan 5 plazas y las dos restan 1:
+
+| | T1 | T2 | A |
+|---|---|---|---|
+| 1 | `R(A)`: lee 5 | | 5 |
+| 2 | | `R(A)`: lee 5 | 5 |
+| 3 | `W(A)`: escribe 4 | | 4 |
+| 4 | | `W(A)`: escribe 4 | 4 |
+
+Se han vendido dos plazas y solo se ha restado una. Quedarían 3 si hubieran ido en fila.
+
+</Explica>
+
+## Lectura no confirmada
+
+<Explica concepto="lectura-no-confirmada">
+
+Una transacción lee lo que otra ha escrito **sin confirmar**, y esa otra aborta. Ha usado un dato que **nunca existió**:
+
+| | T1 | T2 | A |
+|---|---|---|---|
+| 1 | `W(A)`: escribe 0 | | 0 |
+| 2 | | `R(A)`: lee 0 | 0 |
+| 3 | `ROLLBACK` | | 5 |
+
+T2 dice "no quedan plazas", y quedan 5. También se llama **lectura sucia**.
+
+</Explica>
+
+## Lectura no repetible
+
+<Explica concepto="lectura-no-repetible">
+
+Una transacción lee **dos veces** el mismo dato y obtiene valores distintos, porque otra lo ha cambiado y confirmado entre medias:
+
+| | T1 | T2 | A |
+|---|---|---|---|
+| 1 | `R(A)`: lee 5 | | 5 |
+| 2 | | `W(A)`: escribe 4 | 4 |
+| 3 | | `COMMIT` | 4 |
+| 4 | `R(A)`: lee 4 | | 4 |
+
+T1 ha enseñado al principio de un informe un número, y al final, otro.
+
+</Explica>
+
+## Análisis inconsistente
+
+<Explica concepto="analisis-inconsistente">
+
+Una transacción lee **varios datos** relacionados mientras otra los cambia. Lee unos de antes del cambio y otros de después, y el conjunto no tiene sentido.
+
+A y B son los inscritos de dos carreras, 10 y 10. T2 pasa a una persona de A a B, mientras T1 suma:
+
+| | T1 | T2 | A | B |
+|---|---|---|---|---|
+| 1 | `R(A)`: lee 10 | | 10 | 10 |
+| 2 | | `W(A)`: escribe 9 | 9 | 10 |
+| 3 | | `W(B)`: escribe 11 | 9 | 11 |
+| 4 | | `COMMIT` | 9 | 11 |
+| 5 | `R(B)`: lee 11 | | 9 | 11 |
+
+T1 cuenta 21 personas. Nunca ha habido 21: siempre han sido 20. Cada dato por separado es correcto y se ha leído una sola vez.
+
+</Explica>
+
+## Fantasmas
+
+<Explica concepto="fantasma">
+
+Una transacción repite una consulta y aparecen **filas nuevas** que cumplen la condición, o faltan algunas que estaban. Son **fantasmas**.
+
+Un informe lista los inscritos de `PUE` y después los cuenta. Entre medias, otra transacción inserta una inscripción y confirma. La lista tiene 4 personas y la cuenta dice 5.
+
+Se parece a la lectura no repetible, pero aquí las filas leídas no han cambiado: lo que cambia es **cuáles** hay. Eso la hace más difícil de evitar, porque no se puede proteger una fila que todavía no existe.
+
+</Explica>
+
+## Cómo reconocerlas
+
+<Explica concepto="reconocer-la-interferencia">
+
+| Interferencia | Pista |
+|---|---|
+| Actualización perdida | Las dos **escriben** el mismo dato después de haberlo leído |
+| Lectura no confirmada | Se lee algo de una transacción que **no ha confirmado** |
+| Lectura no repetible | El **mismo dato** leído dos veces, con una escritura en medio |
+| Análisis inconsistente | **Varios datos** relacionados, unos de antes y otros de después |
+| Fantasma | La misma **condición**, y aparecen o desaparecen filas |
+
+</Explica>
+
+<Explica concepto="transacciones-cortas">
+
+Cuanto más dura una transacción, más fácil es que interfiera con otras. Por eso conviene hacerlas **cortas**, y no esperar nunca dentro de una a que alguien conteste a una pantalla. Pero tienen que contener todo lo que debe ir junto.
+
+</Explica>
+
+En los temas siguientes veremos cómo saber si una mezcla es correcta y cómo hace el SGBD para impedir las que no lo son.
+
+## Para practicar
+
+1. Escribe la transacción que cambia entre sí los dorsales de Alba y Carla en `PUE`. ¿Qué problema da el `UNIQUE` y cómo lo rodeas?
+2. Dibuja la tabla de una actualización perdida en la que T1 suma 10 € al precio y T2 lo dobla. Con un precio de 20 €, ¿qué resultados serían correctos y cuál sale?
+3. T1 lee las plazas y las inscripciones de una carrera, y T2 borra una inscripción y suma una plaza libre. ¿Qué interferencia puede haber?
+4. ¿Qué propiedad ACID falla en cada uno de los dos problemas del principio?
+5. Un programa abre una transacción, enseña el precio y espera a que la persona pulse "Pagar". ¿Qué tiene de malo?

@@ -1,0 +1,9 @@
+nombre: { es: "Análisis inconsistente", en: "Inconsistent analysis" }
+tipo: definicion
+definicion:
+  es: "Una transacción lee varios datos relacionados, unos antes y otros después del cambio de otra."
+  en: "A transaction reads several related pieces of data, some before and others after another's change."
+relacionados: [lectura-no-repetible, reconocer-la-interferencia]
+errores:
+  - es: "Descartarlo porque ningún dato se ha leído dos veces."
+    en: "Ruling it out because no data has been read twice."

@@ -1,0 +1,7 @@
+nombre: { es: "ACID", en: "ACID" }
+tipo: definicion
+definicion:
+  es: "Las cuatro propiedades de una transacción: atomicidad, consistencia, aislamiento y durabilidad."
+  en: "The four properties of a transaction: atomicity, consistency, isolation and durability."
+alias: { es: ["atomicidad", "aislamiento", "durabilidad"], en: ["atomicity", "isolation", "durability"] }
+relacionados: [transaccion, quien-garantiza-acid]
