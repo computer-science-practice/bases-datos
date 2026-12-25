@@ -1,5 +1,5 @@
 nombre: { es: "CREATE PROCEDURE", en: "CREATE PROCEDURE" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Lleva el nombre, los parámetros con su tipo, el lenguaje y el cuerpo entre `BEGIN` y `END`."
   en: "It has the name, the parameters with their type, the language and the body between `BEGIN` and `END`."

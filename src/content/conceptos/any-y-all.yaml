@@ -1,5 +1,5 @@
 nombre: { es: "ANY y ALL", en: "ANY and ALL" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Comparan con una lista: `ALL` pide que se cumpla con todos los valores y `ANY`, con alguno."
   en: "They compare with a list: `ALL` requires it to be met with all the values and `ANY`, with some."

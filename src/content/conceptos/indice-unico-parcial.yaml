@@ -1,5 +1,5 @@
 nombre: { es: "Índice único parcial", en: "Partial unique index" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "`CREATE UNIQUE INDEX … WHERE condición`: no deja repetir, pero solo entre las filas que cumplen la condición."
   en: "`CREATE UNIQUE INDEX … WHERE condition`: it does not allow repetition, but only among the rows that meet the condition."

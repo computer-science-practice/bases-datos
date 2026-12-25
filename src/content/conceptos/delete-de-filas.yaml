@@ -1,5 +1,5 @@
 nombre: { es: "DELETE", en: "DELETE" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Borra las filas que cumplen el `WHERE`. Sin `WHERE`, vacía la tabla, que sigue existiendo."
   en: "Deletes the rows that meet the `WHERE`. Without `WHERE`, it empties the table, which still exists."

@@ -1,5 +1,5 @@
 nombre: { es: "PRIMARY KEY y UNIQUE", en: "PRIMARY KEY and UNIQUE" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "`PRIMARY KEY` es la clave primaria, sin repetidos ni nulos. `UNIQUE` es para las demás claves y admite nulos."
   en: "`PRIMARY KEY` is the primary key, with no repeats or nulls. `UNIQUE` is for the other keys and accepts nulls."

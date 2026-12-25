@@ -1,5 +1,5 @@
 nombre: { es: "REFERENCES", en: "REFERENCES" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Declara una clave foránea. Apunta a una columna que es `PRIMARY KEY` o `UNIQUE` de una tabla que ya existe."
   en: "Declares a foreign key. It points to a column that is `PRIMARY KEY` or `UNIQUE` in a table that already exists."

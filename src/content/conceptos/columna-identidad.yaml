@@ -1,5 +1,5 @@
 nombre: { es: "Columna de identidad", en: "Identity column" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Columna cuyo número pone el SGBD al insertar: `GENERATED ALWAYS AS IDENTITY`. Puede dejar huecos."
   en: "Column whose number is set by the DBMS when inserting: `GENERATED ALWAYS AS IDENTITY`. It can leave gaps."

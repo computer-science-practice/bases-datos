@@ -1,5 +1,5 @@
 nombre: { es: "NOT NULL y DEFAULT", en: "NOT NULL and DEFAULT" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "`NOT NULL` obliga a dar un valor; `DEFAULT` dice cuál se pone si no se da ninguno."
   en: "`NOT NULL` makes a value mandatory; `DEFAULT` says which one is used if none is given."

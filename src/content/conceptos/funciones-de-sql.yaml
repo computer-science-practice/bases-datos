@@ -1,5 +1,5 @@
 nombre: { es: "Funciones de SQL", en: "SQL functions" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "`round`, `upper`, `lower`, `length`, `extract`, `coalesce`… Un cálculo con un nulo da nulo, y `coalesce` pone otro valor en su lugar."
   en: "`round`, `upper`, `lower`, `length`, `extract`, `coalesce`… A calculation with a null gives null, and `coalesce` puts another value in its place."

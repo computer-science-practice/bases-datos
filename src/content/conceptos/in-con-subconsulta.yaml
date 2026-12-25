@@ -1,5 +1,5 @@
 nombre: { es: "IN con una subconsulta", en: "IN with a subquery" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Comprueba si un valor está en la lista que da la subconsulta. No repite filas como un `JOIN`."
   en: "Checks whether a value is in the list given by the subquery. It does not repeat rows as a `JOIN` does."

@@ -1,5 +1,5 @@
 nombre: { es: "Función almacenada", en: "Stored function" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Calcula un valor y lo devuelve con `RETURN`. Se usa dentro de una consulta."
   en: "Calculates a value and returns it with `RETURN`. It is used inside a query."

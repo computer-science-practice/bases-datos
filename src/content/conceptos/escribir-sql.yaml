@@ -1,5 +1,5 @@
 nombre: { es: "Cómo se escribe SQL", en: "How SQL is written" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Instrucciones terminadas en punto y coma, textos entre comillas simples, punto decimal y fechas como `'2026-03-08'`."
   en: "Statements ending with a semicolon, texts in single quotes, decimal point and dates such as `'2026-03-08'`."

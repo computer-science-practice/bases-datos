@@ -1,5 +1,5 @@
 nombre: { es: "GROUP BY", en: "GROUP BY" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Reparte las filas en grupos con el mismo valor y calcula las funciones en cada uno. Sale una fila por grupo."
   en: "Splits the rows into groups with the same value and calculates the functions in each one. One row per group comes out."

@@ -1,5 +1,5 @@
 nombre: { es: "Cálculos y alias", en: "Calculations and aliases" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "En `SELECT` se pueden calcular columnas y darles nombre con `AS`. Ese alias vale en `ORDER BY`, pero no en `WHERE`."
   en: "`SELECT` can calculate columns and name them with `AS`. That alias works in `ORDER BY`, but not in `WHERE`."

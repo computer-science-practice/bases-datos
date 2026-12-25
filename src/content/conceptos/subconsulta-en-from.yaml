@@ -1,5 +1,5 @@
 nombre: { es: "Subconsulta en FROM", en: "Subquery in FROM" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "El resultado de una consulta, con un alias, se usa como una tabla. Permite resumir dos veces."
   en: "The result of a query, with an alias, is used as a table. It makes it possible to summarise twice."

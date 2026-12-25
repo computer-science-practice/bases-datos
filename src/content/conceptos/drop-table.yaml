@@ -1,5 +1,5 @@
 nombre: { es: "DROP TABLE", en: "DROP TABLE" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Borra la tabla, sus filas y su descripción. Se niega si otra tabla apunta a ella, salvo con `CASCADE`."
   en: "Deletes the table, its rows and its description. It refuses if another table points to it, except with `CASCADE`."

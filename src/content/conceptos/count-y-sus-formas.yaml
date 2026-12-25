@@ -1,5 +1,5 @@
 nombre: { es: "count(*), count(x) y count(DISTINCT x)", en: "count(*), count(x) and count(DISTINCT x)" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "La primera cuenta filas; la segunda, las filas en las que x no es nulo; la tercera, los valores distintos de x."
   en: "The first counts rows; the second, the rows in which x is not null; the third, the different values of x."

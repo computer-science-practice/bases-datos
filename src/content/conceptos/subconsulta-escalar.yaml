@@ -1,5 +1,5 @@
 nombre: { es: "Subconsulta de un valor", en: "Single-value subquery" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Consulta entre paréntesis que da una fila y una columna. Se usa donde iría un valor."
   en: "Query in brackets that gives one row and one column. It is used where a value would go."

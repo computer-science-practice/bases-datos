@@ -1,5 +1,5 @@
 nombre: { es: "ORDER BY", en: "ORDER BY" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Ordena el resultado por una o varias columnas. `DESC` es de mayor a menor y solo afecta a la columna que lo lleva."
   en: "Sorts the result by one or several columns. `DESC` is from largest to smallest and only affects the column that has it."

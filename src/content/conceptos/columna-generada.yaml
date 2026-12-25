@@ -1,5 +1,5 @@
 nombre: { es: "Columna generada", en: "Generated column" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Columna que el SGBD calcula a partir de otras de la misma fila. No se puede escribir en ella."
   en: "Column the DBMS calculates from others in the same row. It cannot be written to."

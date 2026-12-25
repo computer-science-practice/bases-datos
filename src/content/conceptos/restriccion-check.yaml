@@ -1,5 +1,5 @@
 nombre: { es: "CHECK", en: "CHECK" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Condición que tiene que cumplir cada fila. Si con un nulo no se puede saber, la fila entra."
   en: "Condition each row must meet. If a null makes it impossible to tell, the row gets in."

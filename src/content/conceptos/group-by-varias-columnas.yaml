@@ -1,5 +1,5 @@
 nombre: { es: "Agrupar por varias columnas", en: "Grouping by several columns" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Hay un grupo por cada combinación distinta de valores. Los nulos se agrupan juntos."
   en: "There is one group for each different combination of values. Nulls are grouped together."

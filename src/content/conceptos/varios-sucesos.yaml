@@ -1,5 +1,5 @@
 nombre: { es: "Varios sucesos y TG_OP", en: "Several events and TG_OP" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Un disparador puede saltar con `INSERT OR UPDATE OR DELETE`; `TG_OP` dice cuál ha sido."
   en: "A trigger can fire with `INSERT OR UPDATE OR DELETE`; `TG_OP` says which one it was."

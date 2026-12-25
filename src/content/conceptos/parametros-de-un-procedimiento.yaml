@@ -1,5 +1,5 @@
 nombre: { es: "Parámetros de un procedimiento", en: "Parameters of a procedure" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Datos que recibe al llamarlo. Conviene ponerles un prefijo para que no se llamen como una columna."
   en: "Data it receives when called. It is best to give them a prefix so that they are not called the same as a column."

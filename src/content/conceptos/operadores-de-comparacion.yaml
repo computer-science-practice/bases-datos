@@ -1,5 +1,5 @@
 nombre: { es: "Comparaciones en WHERE", en: "Comparisons in WHERE" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "`=`, `<>`, `<`, `>`, `<=`, `>=`, `BETWEEN`, que incluye los extremos, e `IN`, que busca en una lista."
   en: "`=`, `<>`, `<`, `>`, `<=`, `>=`, `BETWEEN`, which includes the ends, and `IN`, which looks in a list."

@@ -1,5 +1,5 @@
 nombre: { es: "Variables y SELECT INTO", en: "Variables and SELECT INTO" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Se declaran en `DECLARE`. `SELECT … INTO` guarda en ellas una fila; si no hay ninguna, quedan a nulo y `FOUND` es falso."
   en: "They are declared in `DECLARE`. `SELECT … INTO` stores a row in them; if there is none, they are left as null and `FOUND` is false."

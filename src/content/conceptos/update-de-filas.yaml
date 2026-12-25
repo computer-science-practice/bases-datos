@@ -1,5 +1,5 @@
 nombre: { es: "UPDATE", en: "UPDATE" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Cambia valores en las filas que cumplen el `WHERE`. Sin `WHERE`, en todas."
   en: "Changes values in the rows that meet the `WHERE`. Without `WHERE`, in all of them."

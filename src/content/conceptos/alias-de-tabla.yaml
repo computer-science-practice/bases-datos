@@ -1,5 +1,5 @@
 nombre: { es: "Alias de una tabla", en: "Table alias" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Nombre corto para una tabla en una consulta: `corredor c`. Evita ambigüedades, y con dos se junta una tabla consigo misma."
   en: "Short name for a table in a query: `runner c`. It avoids ambiguity, and with two a table is joined with itself."

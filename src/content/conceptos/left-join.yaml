@@ -1,5 +1,5 @@
 nombre: { es: "LEFT JOIN", en: "LEFT JOIN" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Conserva todas las filas de la izquierda y pone nulos donde no hay pareja. `RIGHT JOIN` conserva la derecha y `FULL JOIN`, las dos."
   en: "Keeps all the rows on the left and puts nulls where there is no partner. `RIGHT JOIN` keeps the right and `FULL JOIN`, both."

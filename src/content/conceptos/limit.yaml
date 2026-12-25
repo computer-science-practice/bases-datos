@@ -1,5 +1,5 @@
 nombre: { es: "LIMIT", en: "LIMIT" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Se queda con las primeras filas. Sin `ORDER BY` no se sabe cuáles son."
   en: "Keeps the first rows. Without `ORDER BY` there is no knowing which they are."

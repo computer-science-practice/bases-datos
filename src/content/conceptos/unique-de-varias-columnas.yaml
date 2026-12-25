@@ -1,5 +1,5 @@
 nombre: { es: "UNIQUE de varias columnas", en: "UNIQUE over several columns" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "No deja repetir la combinación de valores, aunque cada uno se repita por separado."
   en: "It does not let the combination of values be repeated, even if each one is repeated separately."

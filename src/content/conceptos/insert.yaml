@@ -1,5 +1,5 @@
 nombre: { es: "INSERT", en: "INSERT" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Añade filas. Las columnas que no se nombran reciben su valor por defecto o un nulo."
   en: "Adds rows. The columns that are not named receive their default value or a null."

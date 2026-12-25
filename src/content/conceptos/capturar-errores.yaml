@@ -1,5 +1,5 @@
 nombre: { es: "EXCEPTION WHEN", en: "EXCEPTION WHEN" }
-tipo: teorema
+tipo: definicion
 definicion:
   es: "Al final de un bloque, captura un error y hace otra cosa. Lo que hizo el bloque se deshace."
   en: "At the end of a block, it catches an error and does something else. What the block did is undone."
