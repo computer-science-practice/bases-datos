@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- raise-exception
+- procedimiento-almacenado
+enunciado:
+  es: Un procedimiento añade una inscripción. ¿Qué comprobación tiene que hacer él, porque no la hacen
+    las tablas?
+  en: A procedure adds an entry. Which check must it do itself, because the tables do not?
+opciones:
+- texto:
+    es: Que queden plazas en la carrera
+    en: That there are places left in the race
+  correcta: true
+  porque:
+    es: 'Hay que contar otras filas: ninguna restricción de la tabla lo mira.'
+    en: 'Other rows must be counted: no table constraint looks at that.'
+- texto:
+    es: Que el corredor exista en la base de datos
+    en: That the runner exists in the database
+  porque:
+    es: Lo hace la clave foránea.
+    en: The foreign key does that.
+- texto:
+    es: Que no estuviera ya apuntado
+    en: That they were not already entered
+  porque:
+    es: Lo hace la clave primaria.
+    en: The primary key does that.
+- texto:
+    es: Que el dorsal no se repita en la carrera
+    en: That the bib number is not repeated in the race
+  porque:
+    es: Lo hace el `UNIQUE`.
+    en: The `UNIQUE` does that.
+pistas:
+- es: Repasa las reglas de la tabla `inscripcion`.
+  en: Go over the rules of the table `entry`.
+explicacion:
+  es: Lo que ya está en las tablas no se repite. El procedimiento añade [[raise-exception|lo que falta]].
+  en: What is already in the tables is not repeated. The procedure adds [[raise-exception|what is missing]].

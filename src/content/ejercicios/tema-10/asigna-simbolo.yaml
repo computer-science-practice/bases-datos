@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- variables-y-select-into
+enunciado:
+  es: ¿Con qué símbolo se da valor a una variable en PL/pgSQL?
+  en: Which symbol gives a value to a variable in PL/pgSQL?
+respuestas:
+  es:
+  - :=
+  en:
+  - :=
+pistas:
+- es: Son dos signos seguidos, y uno es el igual.
+  en: They are two signs together, and one is the equals sign.
+explicacion:
+  es: '`v_total := 0;`. Para guardar el resultado de una consulta se usa [[variables-y-select-into|SELECT
+    … INTO]].'
+  en: '`v_total := 0;`. To store the result of a query, [[variables-y-select-into|SELECT … INTO]] is used.'

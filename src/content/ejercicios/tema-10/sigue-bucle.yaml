@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- bucles-en-plpgsql
+enunciado:
+  es: ¿Qué devuelve `f(7)`?
+  en: What does `f(7)` return?
+figura:
+  codigo:
+    es: "CREATE FUNCTION f(p integer) RETURNS integer\nLANGUAGE plpgsql\nAS $$\nDECLARE\n  t  integer\
+      \ := 0;\nBEGIN\n  WHILE p > 1 LOOP\n    t := t + p;\n    p := p - 2;\n  END LOOP;\n  RETURN t;\n\
+      END;\n$$;\n"
+    en: "CREATE FUNCTION f(p integer) RETURNS integer\nLANGUAGE plpgsql\nAS $$\nDECLARE\n  t  integer\
+      \ := 0;\nBEGIN\n  WHILE p > 1 LOOP\n    t := t + p;\n    p := p - 2;\n  END LOOP;\n  RETURN t;\n\
+      END;\n$$;"
+respuestas:
+  es:
+  - '15'
+  en:
+  - '15'
+pistas:
+- es: Escribe los valores de `t` y de `p` en cada vuelta.
+  en: Write the values of `t` and `p` on each turn.
+explicacion:
+  es: Suma 7, 5 y 3; con `p` igual a 1 el [[bucles-en-plpgsql|bucle]] termina. 7 + 5 + 3 = 15.
+  en: It adds 7, 5 and 3; with `p` equal to 1 the [[bucles-en-plpgsql|loop]] ends. 7 + 5 + 3 = 15.

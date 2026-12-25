@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- parametros-de-un-procedimiento
+enunciado:
+  es: ¿Para qué se ponen nombres como `p_carrera` a los parámetros?
+  en: Why are parameters given names such as `p_race`?
+opciones:
+- texto:
+    es: Para que el procedimiento sea más rápido
+    en: To make the procedure faster
+  porque:
+    es: El nombre no cambia la velocidad.
+    en: The name does not change the speed.
+- texto:
+    es: Para no confundirlos con las columnas
+    en: So as not to confuse them with the columns
+  correcta: true
+  porque:
+    es: '`WHERE carrera = p_carrera` se entiende; `WHERE carrera = carrera`, no.'
+    en: '`WHERE race = p_race` can be understood; `WHERE race = race` cannot.'
+- texto:
+    es: Para que admitan valores nulos
+    en: So that they accept null values
+  porque:
+    es: Los admiten se llamen como se llamen.
+    en: They accept them whatever they are called.
+- texto:
+    es: Porque PL/pgSQL obliga a empezar por p
+    en: Because PL/pgSQL requires them to start with p
+  porque:
+    es: Es una costumbre, no una obligación.
+    en: It is a habit, not an obligation.
+pistas:
+- es: ¿Qué más se llama `carrera`?
+  en: What else is called `race`?
+explicacion:
+  es: Un [[parametros-de-un-procedimiento|parámetro]] que se llama como una columna es ambiguo, y PostgreSQL
+    da un error.
+  en: A [[parametros-de-un-procedimiento|parameter]] called the same as a column is ambiguous, and PostgreSQL
+    gives an error.

@@ -1,0 +1,40 @@
+tipo: test
+dificultad: alta
+conceptos:
+- funcion-almacenada
+- procedimiento-almacenado
+enunciado:
+  es: ¿Qué conviene escribir como función y no como procedimiento?
+  en: What is best written as a function rather than a procedure?
+opciones:
+- texto:
+    es: El cierre de una carrera, que cambia plazas y borra las inscripciones sin pagar
+    en: The closing of a race, which changes places and deletes unpaid entries
+  porque:
+    es: Hace varios cambios y no devuelve nada.
+    en: It makes several changes and returns nothing.
+- texto:
+    es: El reparto de los dorsales de una carrera el día antes
+    en: Handing out a race's bib numbers the day before
+  porque:
+    es: Cambia muchas filas y no devuelve nada.
+    en: It changes many rows and returns nothing.
+- texto:
+    es: El precio con descuento para un corredor, que se quiere ver en un listado
+    en: The discounted price for a runner, to be shown in a list
+  correcta: true
+  porque:
+    es: Calcula un valor y se usa en un `SELECT`.
+    en: It calculates a value and is used in a `SELECT`.
+- texto:
+    es: El alta de un club con todos los corredores que lo forman
+    en: Adding a club with all the runners in it
+  porque:
+    es: Cambia datos en dos tablas.
+    en: It changes data in two tables.
+pistas:
+- es: ¿Cuál se usaría dentro de una consulta?
+  en: Which one would be used inside a query?
+explicacion:
+  es: '[[funcion-almacenada|Función]] para calcular; [[procedimiento-almacenado|procedimiento]] para hacer.'
+  en: '[[funcion-almacenada|Function]] to calculate; [[procedimiento-almacenado|procedure]] to do.'

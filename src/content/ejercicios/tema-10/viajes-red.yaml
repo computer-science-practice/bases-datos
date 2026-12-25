@@ -1,0 +1,24 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- ventajas-de-los-procedimientos
+enunciado:
+  es: Cada petición al servidor tarda 20 ms en ir y volver. Apuntar a alguien son 4 instrucciones. ¿Cuántos
+    milisegundos de red se ahorran con un procedimiento que las haga todas?
+  en: Each request to the server takes 20 ms to go and come back. Entering someone takes 4 statements.
+    How many milliseconds of network time are saved with a procedure that does them all?
+respuestas:
+  es:
+  - '60'
+  - 60 ms
+  en:
+  - '60'
+  - 60 ms
+pistas:
+- es: ¿Cuántas peticiones hacen falta en cada caso?
+  en: How many requests are needed in each case?
+explicacion:
+  es: Sin él, 4 · 20 = 80 ms; con él, una sola petición, 20 ms. [[ventajas-de-los-procedimientos|Se ahorran]]
+    60.
+  en: Without it, 4 · 20 = 80 ms; with it, a single request, 20 ms. [[ventajas-de-los-procedimientos|60
+    are saved]].

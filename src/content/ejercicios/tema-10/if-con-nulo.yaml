@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- condicionales-en-plpgsql
+enunciado:
+  es: ¿Qué devuelve `x(NULL)`?
+  en: What does `x(NULL)` return?
+figura:
+  codigo:
+    es: "CREATE FUNCTION x(p integer) RETURNS text\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  IF p > 10 THEN\n\
+      \    RETURN 'A';\n  ELSIF p > 5 THEN\n    RETURN 'B';\n  ELSE\n    RETURN 'C';\n  END IF;\nEND;\n\
+      $$;\n"
+    en: "CREATE FUNCTION x(p integer) RETURNS text\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  IF p > 10 THEN\n\
+      \    RETURN 'A';\n  ELSIF p > 5 THEN\n    RETURN 'B';\n  ELSE\n    RETURN 'C';\n  END IF;\nEND;\n\
+      $$;"
+opciones:
+- texto:
+    es: C
+    en: C
+  correcta: true
+  porque:
+    es: Las dos comparaciones son desconocidas, y se va al `ELSE`.
+    en: Both comparisons are unknown, and it goes to the `ELSE`.
+- texto:
+    es: Un nulo
+    en: A null
+  porque:
+    es: Llega al `ELSE`, que devuelve un valor.
+    en: It gets to the `ELSE`, which returns a value.
+- texto:
+    es: B
+    en: B
+  porque:
+    es: Un nulo no es mayor que 5.
+    en: A null is not greater than 5.
+- texto:
+    es: A
+    en: A
+  porque:
+    es: Un nulo no es mayor que 10.
+    en: A null is not greater than 10.
+pistas:
+- es: ¿Qué hace `IF` con lo desconocido?
+  en: What does `IF` do with the unknown?
+explicacion:
+  es: Una condición [[condicionales-en-plpgsql|desconocida]] cuenta como falsa.
+  en: An [[condicionales-en-plpgsql|unknown]] condition counts as false.

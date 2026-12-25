@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- instruccion-o-bucle
+enunciado:
+  es: Un procedimiento recorre con un `FOR` todas las carreras de Soria y a cada una le hace un `UPDATE`
+    que suma 2 € al precio. ¿Qué es mejor?
+  en: A procedure goes through all the races in Soria with a `FOR` and does an `UPDATE` on each one that
+    adds €2 to the price. What is better?
+opciones:
+- texto:
+    es: Un procedimiento por cada carrera
+    en: One procedure per race
+  porque:
+    es: Habría que escribir uno nuevo con cada carrera.
+    en: A new one would have to be written with each race.
+- texto:
+    es: 'Dejarlo así: SQL no puede cambiar varias filas'
+    en: 'Leave it: SQL cannot change several rows'
+  porque:
+    es: Sí puede, y es lo que mejor hace.
+    en: It can, and it is what it does best.
+- texto:
+    es: Un `WHILE`, que es más rápido que un `FOR`
+    en: A `WHILE`, which is faster than a `FOR`
+  porque:
+    es: Seguiría yendo fila a fila.
+    en: It would still go row by row.
+- texto:
+    es: Un solo `UPDATE` con `WHERE ciudad = 'Soria'`
+    en: A single `UPDATE` with `WHERE city = 'Soria'`
+  correcta: true
+  porque:
+    es: Hace lo mismo de una vez, y más rápido.
+    en: It does the same in one go, and faster.
+pistas:
+- es: ¿Depende el cálculo de una fila de lo que se hizo con la anterior?
+  en: Does the calculation of one row depend on what was done with the previous one?
+explicacion:
+  es: Cuando a todas las filas se les hace lo mismo, [[instruccion-o-bucle|basta una instrucción]].
+  en: When the same is done to all the rows, [[instruccion-o-bucle|one statement is enough]].

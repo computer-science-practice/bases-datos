@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- variables-y-select-into
+enunciado:
+  es: Un procedimiento hace un `UPDATE` que cambia 0 filas y, después, un `INSERT` que va bien. ¿Cuánto
+    vale `FOUND` al final?
+  en: A procedure does an `UPDATE` that changes 0 rows and then an `INSERT` that goes well. What is `FOUND`
+    at the end?
+opciones:
+- texto:
+    es: Nulo
+    en: 'Null'
+  porque:
+    es: Siempre es verdadero o falso.
+    en: It is always true or false.
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: Habla de la última instrucción, el `INSERT`.
+    en: It is about the last statement, the `INSERT`.
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: Eso valía justo después del `UPDATE`.
+    en: That was its value right after the `UPDATE`.
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: No es un contador.
+    en: It is not a counter.
+pistas:
+- es: Cada instrucción lo cambia.
+  en: Each statement changes it.
+explicacion:
+  es: Hay que mirar [[variables-y-select-into|FOUND]] justo después de la instrucción que interesa.
+  en: You must check [[variables-y-select-into|FOUND]] right after the statement of interest.

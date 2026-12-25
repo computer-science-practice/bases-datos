@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- ventajas-de-los-procedimientos
+enunciado:
+  es: ¿Cuál es un inconveniente de los procedimientos almacenados?
+  en: Which is a drawback of stored procedures?
+opciones:
+- texto:
+    es: No se pueden usar variables ni condiciones
+    en: Variables and conditions cannot be used
+  porque:
+    es: Para eso existen.
+    en: That is what they exist for.
+- texto:
+    es: Hacen falta más viajes por la red
+    en: More trips over the network are needed
+  porque:
+    es: 'Al contrario: se hace todo con una llamada.'
+    en: 'On the contrary: everything is done with one call.'
+- texto:
+    es: Hay que reescribirlos si se cambia de SGBD
+    en: They must be rewritten if the DBMS is changed
+  correcta: true
+  porque:
+    es: Cada uno tiene su lenguaje.
+    en: Each one has its own language.
+- texto:
+    es: Cada programa hace las cosas a su manera
+    en: Each program does things its own way
+  porque:
+    es: 'Al contrario: todos usan la misma versión.'
+    en: 'On the contrary: they all use the same version.'
+pistas:
+- es: PL/pgSQL, PL/SQL, T-SQL…
+  en: PL/pgSQL, PL/SQL, T-SQL…
+explicacion:
+  es: Es el precio de tener [[ventajas-de-los-procedimientos|la lógica junto a los datos]].
+  en: It is the price of having [[ventajas-de-los-procedimientos|the logic next to the data]].

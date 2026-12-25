@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- raise-exception
+enunciado:
+  es: ¿Qué ocurre cuando un procedimiento llega a `RAISE EXCEPTION`?
+  en: What happens when a procedure reaches `RAISE EXCEPTION`?
+opciones:
+- texto:
+    es: Escribe un aviso y sigue con la siguiente línea
+    en: It writes a notice and carries on with the next line
+  porque:
+    es: Eso lo hace `RAISE NOTICE`.
+    en: That is what `RAISE NOTICE` does.
+- texto:
+    es: Se para, pero se quedan los cambios ya hechos
+    en: It stops, but the changes already made remain
+  porque:
+    es: Dejaría el trabajo a medias.
+    en: It would leave the work half done.
+- texto:
+    es: Se para, y lo que había cambiado se deshace
+    en: It stops, and what it had changed is undone
+  correcta: true
+  porque:
+    es: Y quien lo llamó recibe el mensaje.
+    en: And whoever called it receives the message.
+- texto:
+    es: Vuelve a empezar desde el `BEGIN`
+    en: It starts again from the `BEGIN`
+  porque:
+    es: No se repite nada.
+    en: Nothing is repeated.
+pistas:
+- es: ¿Interesa dejar el trabajo a medias?
+  en: Is it good to leave the work half done?
+explicacion:
+  es: '[[raise-exception|RAISE EXCEPTION]] lanza un error, y con él se deshace lo hecho.'
+  en: '[[raise-exception|RAISE EXCEPTION]] raises an error, and with it what was done is undone.'

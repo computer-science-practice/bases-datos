@@ -1,0 +1,81 @@
+tipo: sql
+dificultad: alta
+conceptos:
+- raise-exception
+- variables-y-select-into
+enunciado:
+  es: Crea el procedimiento `apunta(p_carrera char(3), p_corredor integer)`. Si la carrera ya tiene tantos
+    inscritos como plazas, lanza un error. Si no, añade la inscripción con el dorsal siguiente al mayor
+    de esa carrera, o el 1 si no hay ninguno.
+  en: Create the procedure `sign_up(p_race char(3), p_runner integer)`. If the race already has as many
+    entries as places, it raises an error. If not, it adds the entry with the bib number after the largest
+    in that race, or 1 if there are none.
+datos:
+  es: "CREATE TABLE club (\n  codigo  char(3) PRIMARY KEY,\n  nombre  varchar(40) NOT NULL UNIQUE,\n \
+    \ ciudad  varchar(30) NOT NULL\n);\nCREATE TABLE corredor (\n  numero  integer PRIMARY KEY,\n  nombre\
+    \  varchar(40) NOT NULL,\n  anio    integer NOT NULL,\n  club    char(3) REFERENCES club (codigo)\n\
+    );\nCREATE TABLE carrera (\n  codigo     char(3) PRIMARY KEY,\n  nombre     varchar(40) NOT NULL,\n\
+    \  ciudad     varchar(30) NOT NULL,\n  dia        date NOT NULL,\n  distancia  numeric(4, 1) NOT NULL\
+    \ CHECK (distancia > 0),\n  plazas     integer NOT NULL CHECK (plazas >= 0),\n  precio     numeric(5,\
+    \ 2) NOT NULL\n);\nCREATE TABLE inscripcion (\n  carrera   char(3) REFERENCES carrera (codigo),\n\
+    \  corredor  integer REFERENCES corredor (numero),\n  dorsal    integer NOT NULL,\n  minutos   numeric(5,\
+    \ 1),\n  PRIMARY KEY (carrera, corredor),\n  UNIQUE (carrera, dorsal)\n);\nINSERT INTO club VALUES\
+    \ ('TRO', 'Trotamontes', 'Soria'), ('RIB', 'Ribera', 'Zamora'), ('LLA', 'Llanura', 'Albacete');\n\
+    INSERT INTO corredor VALUES\n  (1, 'Alba', 1990, 'TRO'), (2, 'Bruno', 1985, 'RIB'), (3, 'Carla', 2001,\
+    \ NULL),\n  (4, 'Diego', 1990, 'TRO'), (5, 'Elsa', 1978, 'RIB'), (6, 'Fidel', 1996, NULL);\nINSERT\
+    \ INTO carrera VALUES\n  ('PUE', 'Vuelta al puente', 'Zamora', '2026-03-08', 10, 300, 12.00),\n  ('PIN',\
+    \ 'Entre pinos', 'Soria', '2026-04-19', 21.1, 150, 20.00),\n  ('NOC', 'Nocturna', 'Zamora', '2026-06-20',\
+    \ 5, 500, 8.00),\n  ('LAG', 'Cinco lagunas', 'Soria', '2026-09-13', 42.2, 80, 35.00);\nINSERT INTO\
+    \ inscripcion VALUES\n  ('PUE', 1, 11, 48.5), ('PUE', 2, 12, 52.0), ('PUE', 3, 13, 45.2), ('PUE',\
+    \ 5, 14, NULL),\n  ('PIN', 1, 21, 104.0), ('PIN', 4, 22, 98.5), ('PIN', 5, 23, 121.3),\n  ('NOC',\
+    \ 2, 31, 24.1), ('NOC', 3, 32, 21.0), ('NOC', 1, 33, 23.4);"
+  en: "CREATE TABLE club (\n  code  char(3) PRIMARY KEY,\n  name  varchar(40) NOT NULL UNIQUE,\n  city\
+    \  varchar(30) NOT NULL\n);\nCREATE TABLE runner (\n  number      integer PRIMARY KEY,\n  name   \
+    \     varchar(40) NOT NULL,\n  birth_year  integer NOT NULL,\n  club        char(3) REFERENCES club\
+    \ (code)\n);\nCREATE TABLE race (\n  code      char(3) PRIMARY KEY,\n  name      varchar(40) NOT NULL,\n\
+    \  city      varchar(30) NOT NULL,\n  day       date NOT NULL,\n  distance  numeric(4, 1) NOT NULL\
+    \ CHECK (distance > 0),\n  places    integer NOT NULL CHECK (places >= 0),\n  price     numeric(5,\
+    \ 2) NOT NULL\n);\nCREATE TABLE entry (\n  race     char(3) REFERENCES race (code),\n  runner   integer\
+    \ REFERENCES runner (number),\n  bib      integer NOT NULL,\n  minutes  numeric(5, 1),\n  PRIMARY\
+    \ KEY (race, runner),\n  UNIQUE (race, bib)\n);\nINSERT INTO club VALUES ('TRO', 'Trotamontes', 'Soria'),\
+    \ ('RIB', 'Ribera', 'Zamora'), ('LLA', 'Llanura', 'Albacete');\nINSERT INTO runner VALUES\n  (1, 'Alba',\
+    \ 1990, 'TRO'), (2, 'Bruno', 1985, 'RIB'), (3, 'Carla', 2001, NULL),\n  (4, 'Diego', 1990, 'TRO'),\
+    \ (5, 'Elsa', 1978, 'RIB'), (6, 'Fidel', 1996, NULL);\nINSERT INTO race VALUES\n  ('PUE', 'Vuelta\
+    \ al puente', 'Zamora', '2026-03-08', 10, 300, 12.00),\n  ('PIN', 'Entre pinos', 'Soria', '2026-04-19',\
+    \ 21.1, 150, 20.00),\n  ('NOC', 'Nocturna', 'Zamora', '2026-06-20', 5, 500, 8.00),\n  ('LAG', 'Cinco\
+    \ lagunas', 'Soria', '2026-09-13', 42.2, 80, 35.00);\nINSERT INTO entry VALUES\n  ('PUE', 1, 11, 48.5),\
+    \ ('PUE', 2, 12, 52.0), ('PUE', 3, 13, 45.2), ('PUE', 5, 14, NULL),\n  ('PIN', 1, 21, 104.0), ('PIN',\
+    \ 4, 22, 98.5), ('PIN', 5, 23, 121.3),\n  ('NOC', 2, 31, 24.1), ('NOC', 3, 32, 21.0), ('NOC', 1, 33,\
+    \ 23.4);"
+solucion:
+  es: "CREATE PROCEDURE apunta(p_carrera char(3), p_corredor integer)\nLANGUAGE plpgsql\nAS $$\nDECLARE\n\
+    \  v_plazas     integer;\n  v_inscritas  integer;\n  v_dorsal     integer;\nBEGIN\n  SELECT plazas\
+    \ INTO v_plazas\n  FROM carrera\n  WHERE codigo = p_carrera;\n\n  SELECT count(*), coalesce(max(dorsal),\
+    \ 0) + 1 INTO v_inscritas, v_dorsal\n  FROM inscripcion\n  WHERE carrera = p_carrera;\n\n  IF v_inscritas\
+    \ >= v_plazas THEN\n    RAISE EXCEPTION 'No quedan plazas';\n  END IF;\n\n  INSERT INTO inscripcion\
+    \ (carrera, corredor, dorsal)\n  VALUES (p_carrera, p_corredor, v_dorsal);\nEND;\n$$;"
+  en: "CREATE PROCEDURE sign_up(p_race char(3), p_runner integer)\nLANGUAGE plpgsql\nAS $$\nDECLARE\n\
+    \  v_places   integer;\n  v_entered  integer;\n  v_bib      integer;\nBEGIN\n  SELECT places INTO\
+    \ v_places\n  FROM race\n  WHERE code = p_race;\n\n  SELECT count(*), coalesce(max(bib), 0) + 1 INTO\
+    \ v_entered, v_bib\n  FROM entry\n  WHERE race = p_race;\n\n  IF v_entered >= v_places THEN\n    RAISE\
+    \ EXCEPTION 'No places left';\n  END IF;\n\n  INSERT INTO entry (race, runner, bib)\n  VALUES (p_race,\
+    \ p_runner, v_bib);\nEND;\n$$;"
+comprueba:
+- es: CALL apunta('NOC', 4); CALL apunta('LAG', 6); SELECT * FROM inscripcion ORDER BY carrera, corredor;
+  en: CALL sign_up('NOC', 4); CALL sign_up('LAG', 6); SELECT * FROM entry ORDER BY race, runner;
+- es: UPDATE carrera SET plazas = 5 WHERE codigo = 'NOC'; CALL apunta('NOC', 5); SELECT count(*) FROM
+    inscripcion WHERE carrera = 'NOC';
+  en: UPDATE race SET places = 5 WHERE code = 'NOC'; CALL sign_up('NOC', 5); SELECT count(*) FROM entry
+    WHERE race = 'NOC';
+- es: CALL apunta('NOC', 6);
+  en: CALL sign_up('NOC', 6);
+pistas:
+- es: 'Necesitas tres datos: las plazas, cuántos hay y el dorsal mayor.'
+  en: 'You need three pieces of data: the places, how many there are and the largest bib number.'
+- es: Sin inscripciones, `max` da un nulo.
+  en: With no entries, `max` gives a null.
+explicacion:
+  es: Primero se consulta, después se decide y al final se cambia. Los demás errores [[raise-exception|ya
+    los dan las tablas]].
+  en: First you query, then you decide and finally you change. The other errors [[raise-exception|are
+    already given by the tables]].

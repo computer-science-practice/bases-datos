@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- capturar-errores
+enunciado:
+  es: Un bloque inserta una fila, después intenta insertar otra repetida y captura el error `unique_violation`.
+    ¿Qué queda?
+  en: A block inserts a row, then tries to insert a repeated one and catches the error `unique_violation`.
+    What is left?
+opciones:
+- texto:
+    es: Las dos filas
+    en: Both rows
+  porque:
+    es: La segunda rompe una regla.
+    en: The second breaks a rule.
+- texto:
+    es: Ninguna de las dos filas
+    en: Neither of the two rows
+  correcta: true
+  porque:
+    es: Al capturar un error se deshace todo lo que hizo el bloque.
+    en: Catching an error undoes everything the block did.
+- texto:
+    es: La primera fila
+    en: The first row
+  porque:
+    es: El bloque se deshace entero, no solo la instrucción que falló.
+    en: The whole block is undone, not only the statement that failed.
+- texto:
+    es: La segunda fila
+    en: The second row
+  porque:
+    es: Es justo la que falla.
+    en: That is precisely the one that fails.
+pistas:
+- es: ¿Hasta dónde se deshace?
+  en: How far back is it undone?
+explicacion:
+  es: '[[capturar-errores|EXCEPTION]] devuelve los datos a como estaban en el `BEGIN` de su bloque.'
+  en: '[[capturar-errores|EXCEPTION]] returns the data to how it was at the `BEGIN` of its block.'

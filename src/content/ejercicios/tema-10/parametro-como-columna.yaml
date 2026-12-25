@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- parametros-de-un-procedimiento
+enunciado:
+  es: Un procedimiento tiene un parámetro `precio` y dentro escribe `UPDATE carrera SET precio = precio
+    + 1;`. ¿Qué pasa al llamarlo en PostgreSQL?
+  en: A procedure has a parameter `price` and inside it writes `UPDATE race SET price = price + 1;`. What
+    happens when it is called in PostgreSQL?
+opciones:
+- texto:
+    es: Suma 1 al parámetro y no cambia la tabla
+    en: It adds 1 to the parameter and does not change the table
+  porque:
+    es: Un `UPDATE` siempre cambia columnas.
+    en: An `UPDATE` always changes columns.
+- texto:
+    es: Usa siempre el parámetro y pierde el precio
+    en: It always uses the parameter and loses the price
+  porque:
+    es: Otros SGBD tienen sus propias reglas; PostgreSQL se niega.
+    en: Other DBMSs have their own rules; PostgreSQL refuses.
+- texto:
+    es: Da un error, porque el nombre es ambiguo
+    en: It gives an error, because the name is ambiguous
+  correcta: true
+  porque:
+    es: No sabe si es la columna o el parámetro.
+    en: It does not know whether it is the column or the parameter.
+- texto:
+    es: Usa siempre la columna, y sube 1 el precio
+    en: It always uses the column, and raises the price by 1
+  porque:
+    es: No elige por ti.
+    en: It does not choose for you.
+pistas:
+- es: ¿Qué dos cosas se llaman `precio`?
+  en: Which two things are called `price`?
+explicacion:
+  es: Con el prefijo `p_` [[parametros-de-un-procedimiento|no hay duda]].
+  en: With the prefix `p_` [[parametros-de-un-procedimiento|there is no doubt]].

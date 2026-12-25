@@ -1,0 +1,19 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- procedimiento-almacenado
+enunciado:
+  es: ¿Con qué instrucción se ejecuta un procedimiento en PostgreSQL?
+  en: Which statement runs a procedure in PostgreSQL?
+respuestas:
+  es:
+  - CALL
+  en:
+  - CALL
+pistas:
+- es: En inglés, "llamar".
+  en: You "call" it.
+explicacion:
+  es: Los [[procedimiento-almacenado|procedimientos]] se llaman con `CALL`; las funciones se usan en un
+    `SELECT`.
+  en: '[[procedimiento-almacenado|Procedures]] are called with `CALL`; functions are used in a `SELECT`.'

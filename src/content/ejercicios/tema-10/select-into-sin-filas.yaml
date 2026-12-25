@@ -1,0 +1,47 @@
+tipo: test
+dificultad: media
+conceptos:
+- variables-y-select-into
+enunciado:
+  es: ¿Qué devuelve `ciudad_de('XYZ')` si no hay ninguna carrera con ese código?
+  en: What does `city_of('XYZ')` return if there is no race with that code?
+figura:
+  codigo:
+    es: "CREATE FUNCTION ciudad_de(p_carrera char(3)) RETURNS varchar\nLANGUAGE plpgsql\nAS $$\nDECLARE\n\
+      \  v_ciudad  varchar(30);\nBEGIN\n  SELECT ciudad INTO v_ciudad\n  FROM carrera\n  WHERE codigo\
+      \ = p_carrera;\n\n  RETURN v_ciudad;\nEND;\n$$;\n"
+    en: "CREATE FUNCTION city_of(p_race char(3)) RETURNS varchar\nLANGUAGE plpgsql\nAS $$\nDECLARE\n \
+      \ v_city  varchar(30);\nBEGIN\n  SELECT city INTO v_city\n  FROM race\n  WHERE code = p_race;\n\n\
+      \  RETURN v_city;\nEND;\n$$;"
+opciones:
+- texto:
+    es: La ciudad de otra carrera
+    en: Another race's city
+  porque:
+    es: El `WHERE` no deja pasar ninguna.
+    en: The `WHERE` lets none through.
+- texto:
+    es: Un nulo
+    en: A null
+  correcta: true
+  porque:
+    es: Sin filas, la variable se queda a nulo y no hay error.
+    en: With no rows, the variable is left as null and there is no error.
+- texto:
+    es: Un error
+    en: An error
+  porque:
+    es: '`SELECT … INTO` no se queja si no encuentra nada.'
+    en: '`SELECT … INTO` does not complain if it finds nothing.'
+- texto:
+    es: Un texto vacío
+    en: An empty text
+  porque:
+    es: Nadie ha dado ese valor.
+    en: Nobody has given that value.
+pistas:
+- es: ¿Qué valor tiene una variable a la que no se le ha dado ninguno?
+  en: What value does a variable have when it has been given none?
+explicacion:
+  es: Si no encontrar nada es un error, hay que comprobarlo con [[variables-y-select-into|FOUND]].
+  en: If finding nothing is an error, it must be checked with [[variables-y-select-into|FOUND]].

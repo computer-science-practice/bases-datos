@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- procedimiento-almacenado
+enunciado:
+  es: ¿Dónde se ejecuta un procedimiento almacenado?
+  en: Where does a stored procedure run?
+opciones:
+- texto:
+    es: En una copia de la base de datos
+    en: In a copy of the database
+  porque:
+    es: Trabaja sobre los datos de verdad.
+    en: It works on the real data.
+- texto:
+    es: En el navegador, dentro de la página
+    en: In the browser, inside the page
+  porque:
+    es: El navegador no habla con el SGBD.
+    en: The browser does not talk to the DBMS.
+- texto:
+    es: En el servidor, junto a los datos
+    en: On the server, next to the data
+  correcta: true
+  porque:
+    es: Por eso se ahorran viajes por la red.
+    en: That is why trips over the network are saved.
+- texto:
+    es: En el ordenador de quien lo llama
+    en: On the computer of whoever calls it
+  porque:
+    es: El cliente solo envía la llamada.
+    en: The client only sends the call.
+pistas:
+- es: ¿Dónde está guardado?
+  en: Where is it kept?
+explicacion:
+  es: Un [[procedimiento-almacenado|procedimiento almacenado]] se guarda y se ejecuta en el SGBD.
+  en: A [[procedimiento-almacenado|stored procedure]] is kept and run in the DBMS.

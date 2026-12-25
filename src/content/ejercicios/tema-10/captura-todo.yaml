@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- capturar-errores
+enunciado:
+  es: Un procedimiento termina con `EXCEPTION WHEN OTHERS THEN NULL;`, que captura cualquier error y no
+    hace nada. ¿Cuál es el problema?
+  en: A procedure ends with `EXCEPTION WHEN OTHERS THEN NULL;`, which catches any error and does nothing.
+    What is the problem?
+opciones:
+- texto:
+    es: Quien lo llama cree que ha ido bien, aunque no se haya guardado nada
+    en: Whoever calls it believes it went well, even if nothing was saved
+  correcta: true
+  porque:
+    es: El error se pierde, y lo hecho se deshace.
+    en: The error is lost, and what was done is undone.
+- texto:
+    es: Los errores se repiten hasta que el servidor se queda sin memoria
+    en: The errors are repeated until the server runs out of memory
+  porque:
+    es: Se capturan una vez y se acaba.
+    en: They are caught once and that is it.
+- texto:
+    es: El procedimiento no se puede volver a llamar en la misma conexión
+    en: The procedure cannot be called again on the same connection
+  porque:
+    es: Se puede llamar las veces que se quiera.
+    en: It can be called as many times as you like.
+- texto:
+    es: Las filas que fallan se guardan con todos sus valores a nulo
+    en: The rows that fail are saved with all their values as null
+  porque:
+    es: No se guarda ninguna.
+    en: None is saved.
+pistas:
+- es: ¿Qué mensaje recibe el programa?
+  en: Which message does the program receive?
+explicacion:
+  es: Hay que [[capturar-errores|capturar]] solo los errores que se saben arreglar y dejar pasar los demás.
+  en: You should [[capturar-errores|catch]] only the errors you know how to fix and let the rest through.

@@ -1,0 +1,32 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- raise-exception
+enunciado:
+  es: La cuenta 1 tiene 200 € y la cuenta 9 no existe. ¿Cuánto tiene la cuenta 1 después de `CALL traspaso(1,
+    9)`?
+  en: Account 1 has €200 and account 9 does not exist. How much does account 1 have after `CALL transfer(1,
+    9)`?
+figura:
+  codigo:
+    es: "CREATE PROCEDURE traspaso(p_origen integer, p_destino integer)\nLANGUAGE plpgsql\nAS $$\nBEGIN\n\
+      \  UPDATE cuenta SET saldo = saldo - 50 WHERE numero = p_origen;\n  UPDATE cuenta SET saldo = saldo\
+      \ + 50 WHERE numero = p_destino;\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'No existe la cuenta';\n\
+      \  END IF;\nEND;\n$$;\n"
+    en: "CREATE PROCEDURE transfer(p_from integer, p_to integer)\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  UPDATE\
+      \ account SET balance = balance - 50 WHERE number = p_from;\n  UPDATE account SET balance = balance\
+      \ + 50 WHERE number = p_to;\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'The account does not exist';\n\
+      \  END IF;\nEND;\n$$;"
+respuestas:
+  es:
+  - '200'
+  - 200 €
+  en:
+  - '200'
+  - €200
+pistas:
+- es: El primer `UPDATE` ya se había hecho cuando salta el error.
+  en: The first `UPDATE` had already been done when the error is raised.
+explicacion:
+  es: El error [[raise-exception|deshace]] todo lo que hizo el procedimiento, también la primera resta.
+  en: The error [[raise-exception|undoes]] everything the procedure did, including the first subtraction.

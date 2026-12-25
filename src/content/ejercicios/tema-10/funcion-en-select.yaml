@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- funcion-almacenada
+enunciado:
+  es: ¿Verdadero o falso? Una función almacenada se puede usar dentro de un `SELECT`, como `round`.
+  en: True or false? A stored function can be used inside a `SELECT`, like `round`.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Qué devuelve?
+  en: What does it return?
+explicacion:
+  es: Devuelve un valor, así que vale [[funcion-almacenada|donde iría un valor]].
+  en: It returns a value, so it works [[funcion-almacenada|where a value would go]].
