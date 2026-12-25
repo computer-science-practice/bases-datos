@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- disparadores-en-cadena
+enunciado:
+  es: Con este disparador, alguien cambia el precio de una carrera. ¿Qué pasa?
+  en: With this trigger, someone changes the price of a race. What happens?
+figura:
+  codigo:
+    es: "CREATE FUNCTION sube() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  UPDATE carrera SET\
+      \ precio = precio + 1 WHERE codigo = NEW.codigo;\n  RETURN NULL;\nEND;\n$$;\n\nCREATE TRIGGER sube\n\
+      AFTER UPDATE ON carrera\nFOR EACH ROW\nEXECUTE FUNCTION sube();\n"
+    en: "CREATE FUNCTION raise_price() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  UPDATE race\
+      \ SET price = price + 1 WHERE code = NEW.code;\n  RETURN NULL;\nEND;\n$$;\n\nCREATE TRIGGER raise_price\n\
+      AFTER UPDATE ON race\nFOR EACH ROW\nEXECUTE FUNCTION raise_price();"
+opciones:
+- texto:
+    es: El precio sube 1 € más en todas las carreras de la tabla
+    en: The price goes up €1 more in every race in the table
+  porque:
+    es: El `WHERE` lo limita a esa carrera.
+    en: The `WHERE` limits it to that race.
+- texto:
+    es: 'Nada: un disparador no puede cambiar su propia tabla'
+    en: 'Nothing: a trigger cannot change its own table'
+  porque:
+    es: En PostgreSQL sí puede, y ese es el peligro.
+    en: In PostgreSQL it can, and that is the danger.
+- texto:
+    es: Salta una y otra vez hasta que PostgreSQL da un error
+    en: It fires again and again until PostgreSQL gives an error
+  correcta: true
+  porque:
+    es: Su `UPDATE` vuelve a disparar el mismo disparador.
+    en: Its `UPDATE` fires the same trigger again.
+- texto:
+    es: El precio sube 1 € más de lo pedido y ahí termina
+    en: The price goes up €1 more than asked and it ends there
+  porque:
+    es: El segundo `UPDATE` también lo dispara.
+    en: The second `UPDATE` also fires it.
+pistas:
+- es: ¿Qué suceso provoca la función?
+  en: What event does the function cause?
+explicacion:
+  es: Es una [[disparadores-en-cadena|cadena sin fin]]. Aquí bastaba con un `BEFORE` que cambiara `NEW.precio`.
+  en: It is an [[disparadores-en-cadena|endless chain]]. Here a `BEFORE` that changed `NEW.price` was
+    enough.

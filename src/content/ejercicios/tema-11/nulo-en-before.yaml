@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- before-y-after
+enunciado:
+  es: Un disparador `BEFORE INSERT … FOR EACH ROW` termina con `RETURN NULL`. ¿Qué pasa con la fila?
+  en: A `BEFORE INSERT … FOR EACH ROW` trigger ends with `RETURN NULL`. What happens to the row?
+opciones:
+- texto:
+    es: No se inserta, y no hay ningún error
+    en: It is not inserted, and there is no error
+  correcta: true
+  porque:
+    es: Un nulo quiere decir "salta esta fila".
+    en: A null means "skip this row".
+- texto:
+    es: Se inserta con todas las columnas a nulo
+    en: It is inserted with all its columns null
+  porque:
+    es: 'El nulo no es la fila: indica que no hay fila.'
+    en: 'The null is not the row: it indicates there is no row.'
+- texto:
+    es: Se deshace la instrucción con un error
+    en: The statement is undone with an error
+  porque:
+    es: Para eso hace falta `RAISE EXCEPTION`.
+    en: That needs `RAISE EXCEPTION`.
+- texto:
+    es: Se inserta igual, porque el valor se ignora
+    en: It is inserted anyway, because the value is ignored
+  porque:
+    es: Eso pasa en un `AFTER`.
+    en: That happens in an `AFTER`.
+pistas:
+- es: En un `BEFORE` se guarda lo que se devuelve.
+  en: In a `BEFORE`, what is returned is saved.
+explicacion:
+  es: En un [[before-y-after|BEFORE]] se guarda la fila devuelta. Con un nulo no hay fila que guardar,
+    y es fácil no enterarse.
+  en: In a [[before-y-after|BEFORE]] the returned row is saved. With a null there is no row to save, and
+    it is easy not to notice.

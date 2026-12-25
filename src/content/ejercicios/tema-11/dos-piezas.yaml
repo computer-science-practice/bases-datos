@@ -1,0 +1,42 @@
+tipo: test
+dificultad: baja
+conceptos:
+- funcion-de-disparador
+- create-trigger
+enunciado:
+  es: En PostgreSQL, ¿qué dos piezas forman un disparador?
+  en: In PostgreSQL, which two pieces make up a trigger?
+opciones:
+- texto:
+    es: Una vista y una restricción que vigila sus filas
+    en: A view and a constraint that watches its rows
+  porque:
+    es: Ninguna de las dos ejecuta código propio.
+    en: Neither of them runs code of its own.
+- texto:
+    es: Una función y un CREATE TRIGGER que la une a un suceso
+    en: A function and a CREATE TRIGGER that links it to an event
+  correcta: true
+  porque:
+    es: Una dice qué se hace y la otra, cuándo.
+    en: One says what is done and the other, when.
+- texto:
+    es: Una tabla y una clave ajena que apunta a la vigilada
+    en: A table and a foreign key pointing to the watched one
+  porque:
+    es: Eso es una relación entre tablas.
+    en: That is a relationship between tables.
+- texto:
+    es: Un procedimiento y un CALL que lo pone en marcha cada vez
+    en: A procedure and a CALL that starts it each time
+  porque:
+    es: A un disparador no lo llama nadie.
+    en: Nobody calls a trigger.
+pistas:
+- es: Qué se hace y cuándo.
+  en: What is done and when.
+explicacion:
+  es: La [[funcion-de-disparador|función]] contiene el código y [[create-trigger|CREATE TRIGGER]] dice
+    con qué suceso y en qué momento se ejecuta.
+  en: The [[funcion-de-disparador|function]] contains the code and [[create-trigger|CREATE TRIGGER]] says
+    with which event and at which moment it runs.

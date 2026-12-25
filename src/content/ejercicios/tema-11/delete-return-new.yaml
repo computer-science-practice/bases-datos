@@ -1,0 +1,48 @@
+tipo: test
+dificultad: alta
+conceptos:
+- before-y-after
+- new-y-old
+enunciado:
+  es: Con este disparador, ¿qué hace `DELETE FROM club WHERE codigo = 'LLA';`? Ningún corredor es de ese
+    club.
+  en: With this trigger, what does `DELETE FROM club WHERE code = 'LLA';` do? No runner belongs to that
+    club.
+figura:
+  codigo:
+    es: "CREATE FUNCTION borra() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  RETURN NEW;\nEND;\n\
+      $$;\n\nCREATE TRIGGER borra\nBEFORE DELETE ON club\nFOR EACH ROW\nEXECUTE FUNCTION borra();\n"
+    en: "CREATE FUNCTION remove() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  RETURN NEW;\nEND;\n\
+      $$;\n\nCREATE TRIGGER remove\nBEFORE DELETE ON club\nFOR EACH ROW\nEXECUTE FUNCTION remove();"
+opciones:
+- texto:
+    es: Borra el club y lo vuelve a insertar
+    en: It deletes the club and inserts it again
+  porque:
+    es: Nadie inserta nada.
+    en: Nobody inserts anything.
+- texto:
+    es: No borra nada, y tampoco da error
+    en: It deletes nothing, and gives no error either
+  correcta: true
+  porque:
+    es: Al borrar, `NEW` es nulo, y devolver un nulo salta la fila.
+    en: When deleting, `NEW` is null, and returning a null skips the row.
+- texto:
+    es: Da un error, porque `NEW` no existe al borrar
+    en: It gives an error, because `NEW` does not exist when deleting
+  porque:
+    es: En PostgreSQL vale nulo, y no avisa.
+    en: In PostgreSQL it is null, and gives no warning.
+- texto:
+    es: Borra el club, como si no hubiera disparador
+    en: It deletes the club, as if there were no trigger
+  porque:
+    es: Para eso habría que devolver `OLD`.
+    en: For that, `OLD` would have to be returned.
+pistas:
+- es: ¿Qué vale `NEW` en un borrado?
+  en: What is `NEW` worth in a deletion?
+explicacion:
+  es: En un `BEFORE DELETE` se [[before-y-after|devuelve]] `OLD`. Con `NEW` se devuelve un nulo sin querer.
+  en: In a `BEFORE DELETE`, `OLD` is [[before-y-after|returned]]. With `NEW` a null is returned by accident.

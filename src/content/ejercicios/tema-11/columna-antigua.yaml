@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- new-y-old
+enunciado:
+  es: En un disparador de `UPDATE` sobre `carrera`, ¿cómo se escribe el precio que había antes del cambio?
+  en: In an `UPDATE` trigger on `race`, how do you write the price there was before the change?
+respuestas:
+  es:
+  - OLD.precio
+  - old.precio
+  en:
+  - OLD.price
+  - old.price
+pistas:
+- es: Es la fila como estaba, un punto y la columna.
+  en: It is the row as it was, a dot and the column.
+explicacion:
+  es: '[[new-y-old|OLD]] es la fila antigua y sus columnas se piden con un punto.'
+  en: '[[new-y-old|OLD]] is the old row and its columns are asked for with a dot.'

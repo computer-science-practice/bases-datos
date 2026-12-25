@@ -1,0 +1,73 @@
+tipo: sql
+dificultad: media
+conceptos:
+- before-y-after
+- new-y-old
+enunciado:
+  es: Crea un disparador que dé un error si un `UPDATE` baja el precio de una carrera. Subirlo o dejarlo
+    igual sí se puede.
+  en: Create a trigger that gives an error if an `UPDATE` lowers the price of a race. Raising it or leaving
+    it the same is allowed.
+datos:
+  es: "CREATE TABLE club (\n  codigo  char(3) PRIMARY KEY,\n  nombre  varchar(40) NOT NULL UNIQUE,\n \
+    \ ciudad  varchar(30) NOT NULL\n);\nCREATE TABLE corredor (\n  numero  integer PRIMARY KEY,\n  nombre\
+    \  varchar(40) NOT NULL,\n  anio    integer NOT NULL,\n  club    char(3) REFERENCES club (codigo)\n\
+    );\nCREATE TABLE carrera (\n  codigo     char(3) PRIMARY KEY,\n  nombre     varchar(40) NOT NULL,\n\
+    \  ciudad     varchar(30) NOT NULL,\n  dia        date NOT NULL,\n  distancia  numeric(4, 1) NOT NULL\
+    \ CHECK (distancia > 0),\n  plazas     integer NOT NULL CHECK (plazas >= 0),\n  precio     numeric(5,\
+    \ 2) NOT NULL\n);\nCREATE TABLE inscripcion (\n  carrera   char(3) REFERENCES carrera (codigo),\n\
+    \  corredor  integer REFERENCES corredor (numero),\n  dorsal    integer NOT NULL,\n  minutos   numeric(5,\
+    \ 1),\n  PRIMARY KEY (carrera, corredor),\n  UNIQUE (carrera, dorsal)\n);\nINSERT INTO club VALUES\
+    \ ('TRO', 'Trotamontes', 'Soria'), ('RIB', 'Ribera', 'Zamora'), ('LLA', 'Llanura', 'Albacete');\n\
+    INSERT INTO corredor VALUES\n  (1, 'Alba', 1990, 'TRO'), (2, 'Bruno', 1985, 'RIB'), (3, 'Carla', 2001,\
+    \ NULL),\n  (4, 'Diego', 1990, 'TRO'), (5, 'Elsa', 1978, 'RIB'), (6, 'Fidel', 1996, NULL);\nINSERT\
+    \ INTO carrera VALUES\n  ('PUE', 'Vuelta al puente', 'Zamora', '2026-03-08', 10, 300, 12.00),\n  ('PIN',\
+    \ 'Entre pinos', 'Soria', '2026-04-19', 21.1, 150, 20.00),\n  ('NOC', 'Nocturna', 'Zamora', '2026-06-20',\
+    \ 5, 500, 8.00),\n  ('LAG', 'Cinco lagunas', 'Soria', '2026-09-13', 42.2, 80, 35.00);\nINSERT INTO\
+    \ inscripcion VALUES\n  ('PUE', 1, 11, 48.5), ('PUE', 2, 12, 52.0), ('PUE', 3, 13, 45.2), ('PUE',\
+    \ 5, 14, NULL),\n  ('PIN', 1, 21, 104.0), ('PIN', 4, 22, 98.5), ('PIN', 5, 23, 121.3),\n  ('NOC',\
+    \ 2, 31, 24.1), ('NOC', 3, 32, 21.0), ('NOC', 1, 33, 23.4);"
+  en: "CREATE TABLE club (\n  code  char(3) PRIMARY KEY,\n  name  varchar(40) NOT NULL UNIQUE,\n  city\
+    \  varchar(30) NOT NULL\n);\nCREATE TABLE runner (\n  number      integer PRIMARY KEY,\n  name   \
+    \     varchar(40) NOT NULL,\n  birth_year  integer NOT NULL,\n  club        char(3) REFERENCES club\
+    \ (code)\n);\nCREATE TABLE race (\n  code      char(3) PRIMARY KEY,\n  name      varchar(40) NOT NULL,\n\
+    \  city      varchar(30) NOT NULL,\n  day       date NOT NULL,\n  distance  numeric(4, 1) NOT NULL\
+    \ CHECK (distance > 0),\n  places    integer NOT NULL CHECK (places >= 0),\n  price     numeric(5,\
+    \ 2) NOT NULL\n);\nCREATE TABLE entry (\n  race     char(3) REFERENCES race (code),\n  runner   integer\
+    \ REFERENCES runner (number),\n  bib      integer NOT NULL,\n  minutes  numeric(5, 1),\n  PRIMARY\
+    \ KEY (race, runner),\n  UNIQUE (race, bib)\n);\nINSERT INTO club VALUES ('TRO', 'Trotamontes', 'Soria'),\
+    \ ('RIB', 'Ribera', 'Zamora'), ('LLA', 'Llanura', 'Albacete');\nINSERT INTO runner VALUES\n  (1, 'Alba',\
+    \ 1990, 'TRO'), (2, 'Bruno', 1985, 'RIB'), (3, 'Carla', 2001, NULL),\n  (4, 'Diego', 1990, 'TRO'),\
+    \ (5, 'Elsa', 1978, 'RIB'), (6, 'Fidel', 1996, NULL);\nINSERT INTO race VALUES\n  ('PUE', 'Vuelta\
+    \ al puente', 'Zamora', '2026-03-08', 10, 300, 12.00),\n  ('PIN', 'Entre pinos', 'Soria', '2026-04-19',\
+    \ 21.1, 150, 20.00),\n  ('NOC', 'Nocturna', 'Zamora', '2026-06-20', 5, 500, 8.00),\n  ('LAG', 'Cinco\
+    \ lagunas', 'Soria', '2026-09-13', 42.2, 80, 35.00);\nINSERT INTO entry VALUES\n  ('PUE', 1, 11, 48.5),\
+    \ ('PUE', 2, 12, 52.0), ('PUE', 3, 13, 45.2), ('PUE', 5, 14, NULL),\n  ('PIN', 1, 21, 104.0), ('PIN',\
+    \ 4, 22, 98.5), ('PIN', 5, 23, 121.3),\n  ('NOC', 2, 31, 24.1), ('NOC', 3, 32, 21.0), ('NOC', 1, 33,\
+    \ 23.4);"
+solucion:
+  es: "CREATE FUNCTION precio_sube() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  IF NEW.precio\
+    \ < OLD.precio THEN\n    RAISE EXCEPTION 'El precio solo puede subir';\n  END IF;\n  RETURN NEW;\n\
+    END;\n$$;\n\nCREATE TRIGGER precio_sube\nBEFORE UPDATE ON carrera\nFOR EACH ROW\nEXECUTE FUNCTION\
+    \ precio_sube();"
+  en: "CREATE FUNCTION price_up() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  IF NEW.price < OLD.price\
+    \ THEN\n    RAISE EXCEPTION 'The price can only go up';\n  END IF;\n  RETURN NEW;\nEND;\n$$;\n\nCREATE\
+    \ TRIGGER price_up\nBEFORE UPDATE ON race\nFOR EACH ROW\nEXECUTE FUNCTION price_up();"
+comprueba:
+- es: UPDATE carrera SET precio = 5 WHERE codigo = 'NOC';
+  en: UPDATE race SET price = 5 WHERE code = 'NOC';
+- es: UPDATE carrera SET precio = 9 WHERE codigo = 'NOC'; SELECT codigo, precio, plazas FROM carrera ORDER
+    BY codigo;
+  en: UPDATE race SET price = 9 WHERE code = 'NOC'; SELECT code, price, places FROM race ORDER BY code;
+- es: UPDATE carrera SET plazas = 90 WHERE codigo = 'LAG'; SELECT codigo, precio, plazas FROM carrera
+    ORDER BY codigo;
+  en: UPDATE race SET places = 90 WHERE code = 'LAG'; SELECT code, price, places FROM race ORDER BY code;
+pistas:
+- es: Compara `NEW.precio` con `OLD.precio`.
+  en: Compare `NEW.price` with `OLD.price`.
+- es: '`RAISE EXCEPTION` rechaza el cambio; si todo va bien, `RETURN NEW`.'
+  en: '`RAISE EXCEPTION` rejects the change; if all is well, `RETURN NEW`.'
+explicacion:
+  es: Con [[new-y-old|NEW y OLD]] se comparan el antes y el después, algo que un `CHECK` no puede hacer.
+  en: With [[new-y-old|NEW and OLD]] the before and the after are compared, something a `CHECK` cannot
+    do.

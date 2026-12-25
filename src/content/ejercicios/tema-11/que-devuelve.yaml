@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- funcion-de-disparador
+enunciado:
+  es: ¿Qué tipo se escribe en `RETURNS` en la función de un disparador de PostgreSQL?
+  en: Which type is written in `RETURNS` in the function of a PostgreSQL trigger?
+respuestas:
+  es:
+  - trigger
+  en:
+  - trigger
+pistas:
+- es: Es el nombre de lo que estamos haciendo, en inglés.
+  en: It is the name of what we are making.
+explicacion:
+  es: La [[funcion-de-disparador|función]] no tiene parámetros y devuelve `trigger`.
+  en: The [[funcion-de-disparador|function]] has no parameters and returns `trigger`.

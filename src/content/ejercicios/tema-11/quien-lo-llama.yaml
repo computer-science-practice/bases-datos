@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- disparador
+enunciado:
+  es: ¿Quién llama a un disparador?
+  en: Who calls a trigger?
+opciones:
+- texto:
+    es: 'Nadie: salta solo con el suceso'
+    en: 'Nobody: it fires on its own with the event'
+  correcta: true
+  porque:
+    es: Por eso no se puede olvidar.
+    en: That is why it cannot be forgotten.
+- texto:
+    es: El programa, con CALL
+    en: The program, with CALL
+  porque:
+    es: Así se llama a un procedimiento.
+    en: That is how a procedure is called.
+- texto:
+    es: La consulta, dentro de un SELECT
+    en: The query, inside a SELECT
+  porque:
+    es: Un `SELECT` no cambia datos, y los disparadores vigilan los cambios.
+    en: A `SELECT` does not change data, and triggers watch for changes.
+- texto:
+    es: El administrador, cada cierto tiempo
+    en: The administrator, every so often
+  porque:
+    es: Salta en el momento del cambio, no por horario.
+    en: It fires at the moment of the change, not on a schedule.
+pistas:
+- es: ¿Hay que acordarse de él?
+  en: Do you have to remember it?
+explicacion:
+  es: El SGBD ejecuta el [[disparador|disparador]] cuando ocurre el suceso, venga de donde venga.
+  en: The DBMS runs the [[disparador|trigger]] when the event occurs, wherever it comes from.

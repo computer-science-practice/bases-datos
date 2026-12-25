@@ -1,0 +1,42 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inconvenientes-de-los-disparadores
+- por-fila-o-por-instruccion
+enunciado:
+  es: Cargar un millón de inscripciones tarda 20 veces más que antes, y nadie ha cambiado la tabla ni
+    los índices. ¿Qué conviene mirar primero?
+  en: Loading a million entries takes 20 times longer than before, and nobody has changed the table or
+    the indexes. What should be looked at first?
+opciones:
+- texto:
+    es: Si hay un disparador nuevo por instrucción en esa tabla
+    en: Whether there is a new per-statement trigger on that table
+  porque:
+    es: Saltaría una sola vez; no explicaría tanto.
+    en: It would fire just once; it would not explain so much.
+- texto:
+    es: Si hay un disparador nuevo por fila en esa tabla
+    en: Whether there is a new per-row trigger on that table
+  correcta: true
+  porque:
+    es: Saltaría un millón de veces.
+    en: It would fire a million times.
+- texto:
+    es: Si alguien ha creado un procedimiento nuevo
+    en: Whether someone has created a new procedure
+  porque:
+    es: Un procedimiento no hace nada mientras nadie lo llame.
+    en: A procedure does nothing while nobody calls it.
+- texto:
+    es: Si alguien ha creado una vista sobre la tabla
+    en: Whether someone has created a view on the table
+  porque:
+    es: Una vista no se ejecuta al insertar.
+    en: A view is not executed when inserting.
+pistas:
+- es: ¿Qué se ejecuta un millón de veces sin que se vea en el INSERT?
+  en: What runs a million times without being visible in the INSERT?
+explicacion:
+  es: Un disparador [[inconvenientes-de-los-disparadores|no se ve]] y su tiempo se paga por cada fila.
+  en: A trigger [[inconvenientes-de-los-disparadores|is not visible]] and its time is paid for each row.

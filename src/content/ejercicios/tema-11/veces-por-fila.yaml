@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- por-fila-o-por-instruccion
+enunciado:
+  es: Un `UPDATE` cambia el precio de 4 carreras. ¿Cuántas veces salta un disparador `FOR EACH ROW` de
+    ese suceso?
+  en: An `UPDATE` changes the price of 4 races. How many times does a `FOR EACH ROW` trigger for that
+    event fire?
+respuestas:
+  es:
+  - '4'
+  en:
+  - '4'
+pistas:
+- es: 'Lo dice su nombre: por cada fila.'
+  en: 'Its name says it: for each row.'
+explicacion:
+  es: Con [[por-fila-o-por-instruccion|FOR EACH ROW]], una vez por fila; con `FOR EACH STATEMENT` sería
+    una sola.
+  en: With [[por-fila-o-por-instruccion|FOR EACH ROW]], once per row; with `FOR EACH STATEMENT` it would
+    be just one.

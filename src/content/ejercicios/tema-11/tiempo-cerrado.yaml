@@ -1,0 +1,81 @@
+tipo: sql
+dificultad: alta
+conceptos:
+- new-y-old
+- before-y-after
+enunciado:
+  es: Crea un disparador que impida cambiar los `minutos` de una inscripción que ya los tenía. Anotar
+    el tiempo por primera vez, cuando era nulo, sí se puede; también dejarlo igual.
+  en: Create a trigger that prevents changing the `minutes` of an entry that already had them. Writing
+    the time for the first time, when it was null, is allowed; so is leaving it the same.
+datos:
+  es: "CREATE TABLE club (\n  codigo  char(3) PRIMARY KEY,\n  nombre  varchar(40) NOT NULL UNIQUE,\n \
+    \ ciudad  varchar(30) NOT NULL\n);\nCREATE TABLE corredor (\n  numero  integer PRIMARY KEY,\n  nombre\
+    \  varchar(40) NOT NULL,\n  anio    integer NOT NULL,\n  club    char(3) REFERENCES club (codigo)\n\
+    );\nCREATE TABLE carrera (\n  codigo     char(3) PRIMARY KEY,\n  nombre     varchar(40) NOT NULL,\n\
+    \  ciudad     varchar(30) NOT NULL,\n  dia        date NOT NULL,\n  distancia  numeric(4, 1) NOT NULL\
+    \ CHECK (distancia > 0),\n  plazas     integer NOT NULL CHECK (plazas >= 0),\n  precio     numeric(5,\
+    \ 2) NOT NULL\n);\nCREATE TABLE inscripcion (\n  carrera   char(3) REFERENCES carrera (codigo),\n\
+    \  corredor  integer REFERENCES corredor (numero),\n  dorsal    integer NOT NULL,\n  minutos   numeric(5,\
+    \ 1),\n  PRIMARY KEY (carrera, corredor),\n  UNIQUE (carrera, dorsal)\n);\nINSERT INTO club VALUES\
+    \ ('TRO', 'Trotamontes', 'Soria'), ('RIB', 'Ribera', 'Zamora'), ('LLA', 'Llanura', 'Albacete');\n\
+    INSERT INTO corredor VALUES\n  (1, 'Alba', 1990, 'TRO'), (2, 'Bruno', 1985, 'RIB'), (3, 'Carla', 2001,\
+    \ NULL),\n  (4, 'Diego', 1990, 'TRO'), (5, 'Elsa', 1978, 'RIB'), (6, 'Fidel', 1996, NULL);\nINSERT\
+    \ INTO carrera VALUES\n  ('PUE', 'Vuelta al puente', 'Zamora', '2026-03-08', 10, 300, 12.00),\n  ('PIN',\
+    \ 'Entre pinos', 'Soria', '2026-04-19', 21.1, 150, 20.00),\n  ('NOC', 'Nocturna', 'Zamora', '2026-06-20',\
+    \ 5, 500, 8.00),\n  ('LAG', 'Cinco lagunas', 'Soria', '2026-09-13', 42.2, 80, 35.00);\nINSERT INTO\
+    \ inscripcion VALUES\n  ('PUE', 1, 11, 48.5), ('PUE', 2, 12, 52.0), ('PUE', 3, 13, 45.2), ('PUE',\
+    \ 5, 14, NULL),\n  ('PIN', 1, 21, 104.0), ('PIN', 4, 22, 98.5), ('PIN', 5, 23, 121.3),\n  ('NOC',\
+    \ 2, 31, 24.1), ('NOC', 3, 32, 21.0), ('NOC', 1, 33, 23.4);"
+  en: "CREATE TABLE club (\n  code  char(3) PRIMARY KEY,\n  name  varchar(40) NOT NULL UNIQUE,\n  city\
+    \  varchar(30) NOT NULL\n);\nCREATE TABLE runner (\n  number      integer PRIMARY KEY,\n  name   \
+    \     varchar(40) NOT NULL,\n  birth_year  integer NOT NULL,\n  club        char(3) REFERENCES club\
+    \ (code)\n);\nCREATE TABLE race (\n  code      char(3) PRIMARY KEY,\n  name      varchar(40) NOT NULL,\n\
+    \  city      varchar(30) NOT NULL,\n  day       date NOT NULL,\n  distance  numeric(4, 1) NOT NULL\
+    \ CHECK (distance > 0),\n  places    integer NOT NULL CHECK (places >= 0),\n  price     numeric(5,\
+    \ 2) NOT NULL\n);\nCREATE TABLE entry (\n  race     char(3) REFERENCES race (code),\n  runner   integer\
+    \ REFERENCES runner (number),\n  bib      integer NOT NULL,\n  minutes  numeric(5, 1),\n  PRIMARY\
+    \ KEY (race, runner),\n  UNIQUE (race, bib)\n);\nINSERT INTO club VALUES ('TRO', 'Trotamontes', 'Soria'),\
+    \ ('RIB', 'Ribera', 'Zamora'), ('LLA', 'Llanura', 'Albacete');\nINSERT INTO runner VALUES\n  (1, 'Alba',\
+    \ 1990, 'TRO'), (2, 'Bruno', 1985, 'RIB'), (3, 'Carla', 2001, NULL),\n  (4, 'Diego', 1990, 'TRO'),\
+    \ (5, 'Elsa', 1978, 'RIB'), (6, 'Fidel', 1996, NULL);\nINSERT INTO race VALUES\n  ('PUE', 'Vuelta\
+    \ al puente', 'Zamora', '2026-03-08', 10, 300, 12.00),\n  ('PIN', 'Entre pinos', 'Soria', '2026-04-19',\
+    \ 21.1, 150, 20.00),\n  ('NOC', 'Nocturna', 'Zamora', '2026-06-20', 5, 500, 8.00),\n  ('LAG', 'Cinco\
+    \ lagunas', 'Soria', '2026-09-13', 42.2, 80, 35.00);\nINSERT INTO entry VALUES\n  ('PUE', 1, 11, 48.5),\
+    \ ('PUE', 2, 12, 52.0), ('PUE', 3, 13, 45.2), ('PUE', 5, 14, NULL),\n  ('PIN', 1, 21, 104.0), ('PIN',\
+    \ 4, 22, 98.5), ('PIN', 5, 23, 121.3),\n  ('NOC', 2, 31, 24.1), ('NOC', 3, 32, 21.0), ('NOC', 1, 33,\
+    \ 23.4);"
+solucion:
+  es: "CREATE FUNCTION impide() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  IF OLD.minutos IS NOT\
+    \ NULL AND NEW.minutos IS DISTINCT FROM OLD.minutos THEN\n    RAISE EXCEPTION 'El tiempo ya no se\
+    \ puede cambiar';\n  END IF;\n  RETURN NEW;\nEND;\n$$;\n\nCREATE TRIGGER impide\nBEFORE UPDATE ON\
+    \ inscripcion\nFOR EACH ROW\nEXECUTE FUNCTION impide();"
+  en: "CREATE FUNCTION prevent() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  IF OLD.minutes IS\
+    \ NOT NULL AND NEW.minutes IS DISTINCT FROM OLD.minutes THEN\n    RAISE EXCEPTION 'The time can no\
+    \ longer be changed';\n  END IF;\n  RETURN NEW;\nEND;\n$$;\n\nCREATE TRIGGER prevent\nBEFORE UPDATE\
+    \ ON entry\nFOR EACH ROW\nEXECUTE FUNCTION prevent();"
+comprueba:
+- es: UPDATE inscripcion SET minutos = 40 WHERE carrera = 'PUE' AND corredor = 1;
+  en: UPDATE entry SET minutes = 40 WHERE race = 'PUE' AND runner = 1;
+- es: UPDATE inscripcion SET minutos = NULL WHERE carrera = 'PUE' AND corredor = 1;
+  en: UPDATE entry SET minutes = NULL WHERE race = 'PUE' AND runner = 1;
+- es: UPDATE inscripcion SET minutos = 60 WHERE carrera = 'PUE' AND corredor = 5; SELECT * FROM inscripcion
+    ORDER BY carrera, corredor;
+  en: UPDATE entry SET minutes = 60 WHERE race = 'PUE' AND runner = 5; SELECT * FROM entry ORDER BY race,
+    runner;
+- es: UPDATE inscripcion SET dorsal = 99 WHERE carrera = 'PUE' AND corredor = 2; SELECT * FROM inscripcion
+    ORDER BY carrera, corredor;
+  en: UPDATE entry SET bib = 99 WHERE race = 'PUE' AND runner = 2; SELECT * FROM entry ORDER BY race,
+    runner;
+pistas:
+- es: 'Hay dos condiciones: que hubiera tiempo y que cambie.'
+  en: 'There are two conditions: that there was a time and that it changes.'
+- es: Poner un nulo también es cambiarlo, y con un nulo `<>` da desconocido. Usa `IS DISTINCT FROM` o
+    mira también si `NEW.minutos IS NULL`.
+  en: Setting a null is also changing it, and with a null `<>` gives unknown. Use `IS DISTINCT FROM` or
+    also check whether `NEW.minutes IS NULL`.
+explicacion:
+  es: Con [[new-y-old|OLD]] se sabe si ya había tiempo. El caso difícil es quien lo borra poniendo un
+    nulo.
+  en: With [[new-y-old|OLD]] you know whether there was already a time. The hard case is someone erasing
+    it by setting a null.

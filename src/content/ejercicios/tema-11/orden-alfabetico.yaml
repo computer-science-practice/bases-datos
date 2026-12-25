@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- disparadores-en-cadena
+enunciado:
+  es: 'En PostgreSQL hay dos disparadores `BEFORE INSERT … FOR EACH ROW` en la misma tabla: `limpia` y
+    `avisa`. Se creó antes `limpia`. ¿Cuál salta primero?'
+  en: 'In PostgreSQL there are two `BEFORE INSERT … FOR EACH ROW` triggers on the same table: `tidy` and
+    `alert`. `tidy` was created first. Which one fires first?'
+opciones:
+- texto:
+    es: '`avisa`, por orden alfabético'
+    en: '`alert`, in alphabetical order'
+  correcta: true
+  porque:
+    es: La "a" va antes que la "l".
+    en: '"a" comes before "t".'
+- texto:
+    es: '`limpia`, porque se creó antes'
+    en: '`tidy`, because it was created first'
+  porque:
+    es: La fecha de creación no cuenta en PostgreSQL.
+    en: The creation date does not count in PostgreSQL.
+- texto:
+    es: Uno al azar cada vez
+    en: A random one each time
+  porque:
+    es: El orden está fijado.
+    en: The order is fixed.
+- texto:
+    es: Los dos a la vez
+    en: Both at once
+  porque:
+    es: Van uno detrás de otro.
+    en: They go one after the other.
+pistas:
+- es: No depende de cuándo se crearon.
+  en: It does not depend on when they were created.
+explicacion:
+  es: A igual suceso y momento, saltan [[disparadores-en-cadena|por orden alfabético]]. Si el orden importa,
+    los nombres también.
+  en: With the same event and moment, they fire [[disparadores-en-cadena|in alphabetical order]]. If the
+    order matters, so do the names.

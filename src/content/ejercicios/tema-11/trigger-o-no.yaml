@@ -1,0 +1,28 @@
+tipo: test
+dificultad: baja
+conceptos:
+- disparador
+- guardar-un-historial
+enunciado:
+  es: ¿Verdadero o falso? Un disparador puede escribir en una tabla distinta de la que ha cambiado.
+  en: True or false? A trigger can write to a table other than the one that changed.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Piensa en el historial de precios.
+  en: Think of the price history.
+explicacion:
+  es: Es lo que se hace para [[guardar-un-historial|guardar un historial]].
+  en: It is what is done for [[guardar-un-historial|keeping a history]].

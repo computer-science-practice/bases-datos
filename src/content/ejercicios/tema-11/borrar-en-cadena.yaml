@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- disparadores-en-cadena
+enunciado:
+  es: '`inscripcion` tiene una clave ajena a `carrera` con `ON DELETE CASCADE` y un disparador `AFTER
+    DELETE … FOR EACH ROW`. Se borra una carrera con 40 inscripciones. ¿Cuántas veces salta el disparador?'
+  en: '`entry` has a foreign key to `race` with `ON DELETE CASCADE` and an `AFTER DELETE … FOR EACH ROW`
+    trigger. A race with 40 entries is deleted. How many times does the trigger fire?'
+respuestas:
+  es:
+  - '40'
+  en:
+  - '40'
+pistas:
+- es: El borrado en cascada también es un borrado.
+  en: Deleting in cascade is also deleting.
+explicacion:
+  es: 'La cascada borra 40 filas de `inscripcion`, y el disparador salta por cada una: es una [[disparadores-en-cadena|cadena]].'
+  en: 'The cascade deletes 40 rows from `entry`, and the trigger fires for each: it is a [[disparadores-en-cadena|chain]].'

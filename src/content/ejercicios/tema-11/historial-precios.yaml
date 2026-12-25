@@ -1,0 +1,73 @@
+tipo: sql
+dificultad: media
+conceptos:
+- guardar-un-historial
+enunciado:
+  es: La tabla `historial(carrera, antiguo, nuevo)` está vacía. Crea un disparador que anote en ella el
+    precio antiguo y el nuevo cada vez que cambie el precio de una carrera. Si el precio queda igual,
+    no se anota nada.
+  en: The table `history(race, old_value, new_value)` is empty. Create a trigger that writes the old and
+    the new price in it each time the price of a race changes. If the price stays the same, nothing is
+    written.
+datos:
+  es: "CREATE TABLE club (\n  codigo  char(3) PRIMARY KEY,\n  nombre  varchar(40) NOT NULL UNIQUE,\n \
+    \ ciudad  varchar(30) NOT NULL\n);\nCREATE TABLE corredor (\n  numero  integer PRIMARY KEY,\n  nombre\
+    \  varchar(40) NOT NULL,\n  anio    integer NOT NULL,\n  club    char(3) REFERENCES club (codigo)\n\
+    );\nCREATE TABLE carrera (\n  codigo     char(3) PRIMARY KEY,\n  nombre     varchar(40) NOT NULL,\n\
+    \  ciudad     varchar(30) NOT NULL,\n  dia        date NOT NULL,\n  distancia  numeric(4, 1) NOT NULL\
+    \ CHECK (distancia > 0),\n  plazas     integer NOT NULL CHECK (plazas >= 0),\n  precio     numeric(5,\
+    \ 2) NOT NULL\n);\nCREATE TABLE inscripcion (\n  carrera   char(3) REFERENCES carrera (codigo),\n\
+    \  corredor  integer REFERENCES corredor (numero),\n  dorsal    integer NOT NULL,\n  minutos   numeric(5,\
+    \ 1),\n  PRIMARY KEY (carrera, corredor),\n  UNIQUE (carrera, dorsal)\n);\nINSERT INTO club VALUES\
+    \ ('TRO', 'Trotamontes', 'Soria'), ('RIB', 'Ribera', 'Zamora'), ('LLA', 'Llanura', 'Albacete');\n\
+    INSERT INTO corredor VALUES\n  (1, 'Alba', 1990, 'TRO'), (2, 'Bruno', 1985, 'RIB'), (3, 'Carla', 2001,\
+    \ NULL),\n  (4, 'Diego', 1990, 'TRO'), (5, 'Elsa', 1978, 'RIB'), (6, 'Fidel', 1996, NULL);\nINSERT\
+    \ INTO carrera VALUES\n  ('PUE', 'Vuelta al puente', 'Zamora', '2026-03-08', 10, 300, 12.00),\n  ('PIN',\
+    \ 'Entre pinos', 'Soria', '2026-04-19', 21.1, 150, 20.00),\n  ('NOC', 'Nocturna', 'Zamora', '2026-06-20',\
+    \ 5, 500, 8.00),\n  ('LAG', 'Cinco lagunas', 'Soria', '2026-09-13', 42.2, 80, 35.00);\nINSERT INTO\
+    \ inscripcion VALUES\n  ('PUE', 1, 11, 48.5), ('PUE', 2, 12, 52.0), ('PUE', 3, 13, 45.2), ('PUE',\
+    \ 5, 14, NULL),\n  ('PIN', 1, 21, 104.0), ('PIN', 4, 22, 98.5), ('PIN', 5, 23, 121.3),\n  ('NOC',\
+    \ 2, 31, 24.1), ('NOC', 3, 32, 21.0), ('NOC', 1, 33, 23.4);\nCREATE TABLE historial (\n  carrera \
+    \ char(3),\n  antiguo  numeric(5, 2),\n  nuevo    numeric(5, 2)\n);"
+  en: "CREATE TABLE club (\n  code  char(3) PRIMARY KEY,\n  name  varchar(40) NOT NULL UNIQUE,\n  city\
+    \  varchar(30) NOT NULL\n);\nCREATE TABLE runner (\n  number      integer PRIMARY KEY,\n  name   \
+    \     varchar(40) NOT NULL,\n  birth_year  integer NOT NULL,\n  club        char(3) REFERENCES club\
+    \ (code)\n);\nCREATE TABLE race (\n  code      char(3) PRIMARY KEY,\n  name      varchar(40) NOT NULL,\n\
+    \  city      varchar(30) NOT NULL,\n  day       date NOT NULL,\n  distance  numeric(4, 1) NOT NULL\
+    \ CHECK (distance > 0),\n  places    integer NOT NULL CHECK (places >= 0),\n  price     numeric(5,\
+    \ 2) NOT NULL\n);\nCREATE TABLE entry (\n  race     char(3) REFERENCES race (code),\n  runner   integer\
+    \ REFERENCES runner (number),\n  bib      integer NOT NULL,\n  minutes  numeric(5, 1),\n  PRIMARY\
+    \ KEY (race, runner),\n  UNIQUE (race, bib)\n);\nINSERT INTO club VALUES ('TRO', 'Trotamontes', 'Soria'),\
+    \ ('RIB', 'Ribera', 'Zamora'), ('LLA', 'Llanura', 'Albacete');\nINSERT INTO runner VALUES\n  (1, 'Alba',\
+    \ 1990, 'TRO'), (2, 'Bruno', 1985, 'RIB'), (3, 'Carla', 2001, NULL),\n  (4, 'Diego', 1990, 'TRO'),\
+    \ (5, 'Elsa', 1978, 'RIB'), (6, 'Fidel', 1996, NULL);\nINSERT INTO race VALUES\n  ('PUE', 'Vuelta\
+    \ al puente', 'Zamora', '2026-03-08', 10, 300, 12.00),\n  ('PIN', 'Entre pinos', 'Soria', '2026-04-19',\
+    \ 21.1, 150, 20.00),\n  ('NOC', 'Nocturna', 'Zamora', '2026-06-20', 5, 500, 8.00),\n  ('LAG', 'Cinco\
+    \ lagunas', 'Soria', '2026-09-13', 42.2, 80, 35.00);\nINSERT INTO entry VALUES\n  ('PUE', 1, 11, 48.5),\
+    \ ('PUE', 2, 12, 52.0), ('PUE', 3, 13, 45.2), ('PUE', 5, 14, NULL),\n  ('PIN', 1, 21, 104.0), ('PIN',\
+    \ 4, 22, 98.5), ('PIN', 5, 23, 121.3),\n  ('NOC', 2, 31, 24.1), ('NOC', 3, 32, 21.0), ('NOC', 1, 33,\
+    \ 23.4);\nCREATE TABLE history (\n  race       char(3),\n  old_value  numeric(5, 2),\n  new_value\
+    \  numeric(5, 2)\n);"
+solucion:
+  es: "CREATE FUNCTION apunta_cambio() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  INSERT INTO\
+    \ historial (carrera, antiguo, nuevo)\n  VALUES (NEW.codigo, OLD.precio, NEW.precio);\n  RETURN NEW;\n\
+    END;\n$$;\n\nCREATE TRIGGER apunta_cambio\nAFTER UPDATE ON carrera\nFOR EACH ROW\nWHEN (NEW.precio\
+    \ <> OLD.precio)\nEXECUTE FUNCTION apunta_cambio();"
+  en: "CREATE FUNCTION record_change() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  INSERT INTO\
+    \ history (race, old_value, new_value)\n  VALUES (NEW.code, OLD.price, NEW.price);\n  RETURN NEW;\n\
+    END;\n$$;\n\nCREATE TRIGGER record_change\nAFTER UPDATE ON race\nFOR EACH ROW\nWHEN (NEW.price <>\
+    \ OLD.price)\nEXECUTE FUNCTION record_change();"
+comprueba:
+- es: UPDATE carrera SET precio = precio + 1 WHERE ciudad = 'Zamora'; SELECT * FROM historial ORDER BY
+    carrera, nuevo;
+  en: UPDATE race SET price = price + 1 WHERE city = 'Zamora'; SELECT * FROM history ORDER BY race, new_value;
+- es: UPDATE carrera SET plazas = 90 WHERE codigo = 'LAG'; SELECT * FROM historial ORDER BY carrera, nuevo;
+  en: UPDATE race SET places = 90 WHERE code = 'LAG'; SELECT * FROM history ORDER BY race, new_value;
+pistas:
+- es: 'El cambio ya está hecho: `AFTER UPDATE`.'
+  en: 'The change is already done: `AFTER UPDATE`.'
+- es: Usa `WHEN (NEW.precio <> OLD.precio)` o un `IF` dentro de la función.
+  en: Use `WHEN (NEW.price <> OLD.price)` or an `IF` inside the function.
+explicacion:
+  es: Anotar es lo que viene después del cambio, así que va en un [[before-y-after|AFTER]].
+  en: Writing it down is what comes after the change, so it goes in an [[before-y-after|AFTER]].

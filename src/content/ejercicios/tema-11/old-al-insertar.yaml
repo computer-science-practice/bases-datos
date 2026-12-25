@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- new-y-old
+enunciado:
+  es: Un disparador salta con un `INSERT`. ¿Qué hay en `OLD`?
+  en: A trigger fires with an `INSERT`. What is in `OLD`?
+opciones:
+- texto:
+    es: La última fila que se insertó
+    en: The last row that was inserted
+  porque:
+    es: '`OLD` es siempre la misma fila, como estaba antes del cambio.'
+    en: '`OLD` is always the same row, as it was before the change.'
+- texto:
+    es: 'Nada: antes no había fila'
+    en: 'Nothing: there was no row before'
+  correcta: true
+  porque:
+    es: Solo existe `NEW`.
+    en: Only `NEW` exists.
+- texto:
+    es: Toda la tabla antes del cambio
+    en: The whole table before the change
+  porque:
+    es: '`OLD` es una fila, no la tabla.'
+    en: '`OLD` is one row, not the table.'
+- texto:
+    es: La fila que se inserta
+    en: The row being inserted
+  porque:
+    es: Esa es `NEW`.
+    en: That one is `NEW`.
+pistas:
+- es: ¿Cómo estaba esa fila antes de insertarla?
+  en: How was that row before being inserted?
+explicacion:
+  es: Al insertar no hay [[new-y-old|OLD]] y al borrar no hay `NEW`.
+  en: When inserting there is no [[new-y-old|OLD]] and when deleting there is no `NEW`.

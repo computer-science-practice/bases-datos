@@ -1,0 +1,83 @@
+tipo: sql
+dificultad: alta
+conceptos:
+- before-y-after
+- varios-sucesos
+enunciado:
+  es: Crea un disparador que dé un error si se deja una carrera con **más inscripciones que plazas**,
+    tanto al insertar una inscripción como al pasarla a otra carrera con un `UPDATE`.
+  en: Create a trigger that gives an error if a race is left with **more entries than places**, both when
+    an entry is inserted and when it is moved to another race with an `UPDATE`.
+datos:
+  es: "CREATE TABLE club (\n  codigo  char(3) PRIMARY KEY,\n  nombre  varchar(40) NOT NULL UNIQUE,\n \
+    \ ciudad  varchar(30) NOT NULL\n);\nCREATE TABLE corredor (\n  numero  integer PRIMARY KEY,\n  nombre\
+    \  varchar(40) NOT NULL,\n  anio    integer NOT NULL,\n  club    char(3) REFERENCES club (codigo)\n\
+    );\nCREATE TABLE carrera (\n  codigo     char(3) PRIMARY KEY,\n  nombre     varchar(40) NOT NULL,\n\
+    \  ciudad     varchar(30) NOT NULL,\n  dia        date NOT NULL,\n  distancia  numeric(4, 1) NOT NULL\
+    \ CHECK (distancia > 0),\n  plazas     integer NOT NULL CHECK (plazas >= 0),\n  precio     numeric(5,\
+    \ 2) NOT NULL\n);\nCREATE TABLE inscripcion (\n  carrera   char(3) REFERENCES carrera (codigo),\n\
+    \  corredor  integer REFERENCES corredor (numero),\n  dorsal    integer NOT NULL,\n  minutos   numeric(5,\
+    \ 1),\n  PRIMARY KEY (carrera, corredor),\n  UNIQUE (carrera, dorsal)\n);\nINSERT INTO club VALUES\
+    \ ('TRO', 'Trotamontes', 'Soria'), ('RIB', 'Ribera', 'Zamora'), ('LLA', 'Llanura', 'Albacete');\n\
+    INSERT INTO corredor VALUES\n  (1, 'Alba', 1990, 'TRO'), (2, 'Bruno', 1985, 'RIB'), (3, 'Carla', 2001,\
+    \ NULL),\n  (4, 'Diego', 1990, 'TRO'), (5, 'Elsa', 1978, 'RIB'), (6, 'Fidel', 1996, NULL);\nINSERT\
+    \ INTO carrera VALUES\n  ('PUE', 'Vuelta al puente', 'Zamora', '2026-03-08', 10, 300, 12.00),\n  ('PIN',\
+    \ 'Entre pinos', 'Soria', '2026-04-19', 21.1, 150, 20.00),\n  ('NOC', 'Nocturna', 'Zamora', '2026-06-20',\
+    \ 5, 500, 8.00),\n  ('LAG', 'Cinco lagunas', 'Soria', '2026-09-13', 42.2, 80, 35.00);\nINSERT INTO\
+    \ inscripcion VALUES\n  ('PUE', 1, 11, 48.5), ('PUE', 2, 12, 52.0), ('PUE', 3, 13, 45.2), ('PUE',\
+    \ 5, 14, NULL),\n  ('PIN', 1, 21, 104.0), ('PIN', 4, 22, 98.5), ('PIN', 5, 23, 121.3),\n  ('NOC',\
+    \ 2, 31, 24.1), ('NOC', 3, 32, 21.0), ('NOC', 1, 33, 23.4);"
+  en: "CREATE TABLE club (\n  code  char(3) PRIMARY KEY,\n  name  varchar(40) NOT NULL UNIQUE,\n  city\
+    \  varchar(30) NOT NULL\n);\nCREATE TABLE runner (\n  number      integer PRIMARY KEY,\n  name   \
+    \     varchar(40) NOT NULL,\n  birth_year  integer NOT NULL,\n  club        char(3) REFERENCES club\
+    \ (code)\n);\nCREATE TABLE race (\n  code      char(3) PRIMARY KEY,\n  name      varchar(40) NOT NULL,\n\
+    \  city      varchar(30) NOT NULL,\n  day       date NOT NULL,\n  distance  numeric(4, 1) NOT NULL\
+    \ CHECK (distance > 0),\n  places    integer NOT NULL CHECK (places >= 0),\n  price     numeric(5,\
+    \ 2) NOT NULL\n);\nCREATE TABLE entry (\n  race     char(3) REFERENCES race (code),\n  runner   integer\
+    \ REFERENCES runner (number),\n  bib      integer NOT NULL,\n  minutes  numeric(5, 1),\n  PRIMARY\
+    \ KEY (race, runner),\n  UNIQUE (race, bib)\n);\nINSERT INTO club VALUES ('TRO', 'Trotamontes', 'Soria'),\
+    \ ('RIB', 'Ribera', 'Zamora'), ('LLA', 'Llanura', 'Albacete');\nINSERT INTO runner VALUES\n  (1, 'Alba',\
+    \ 1990, 'TRO'), (2, 'Bruno', 1985, 'RIB'), (3, 'Carla', 2001, NULL),\n  (4, 'Diego', 1990, 'TRO'),\
+    \ (5, 'Elsa', 1978, 'RIB'), (6, 'Fidel', 1996, NULL);\nINSERT INTO race VALUES\n  ('PUE', 'Vuelta\
+    \ al puente', 'Zamora', '2026-03-08', 10, 300, 12.00),\n  ('PIN', 'Entre pinos', 'Soria', '2026-04-19',\
+    \ 21.1, 150, 20.00),\n  ('NOC', 'Nocturna', 'Zamora', '2026-06-20', 5, 500, 8.00),\n  ('LAG', 'Cinco\
+    \ lagunas', 'Soria', '2026-09-13', 42.2, 80, 35.00);\nINSERT INTO entry VALUES\n  ('PUE', 1, 11, 48.5),\
+    \ ('PUE', 2, 12, 52.0), ('PUE', 3, 13, 45.2), ('PUE', 5, 14, NULL),\n  ('PIN', 1, 21, 104.0), ('PIN',\
+    \ 4, 22, 98.5), ('PIN', 5, 23, 121.3),\n  ('NOC', 2, 31, 24.1), ('NOC', 3, 32, 21.0), ('NOC', 1, 33,\
+    \ 23.4);"
+solucion:
+  es: "CREATE FUNCTION comprueba_plazas() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  IF (SELECT\
+    \ count(*) FROM inscripcion WHERE carrera = NEW.carrera)\n     > (SELECT plazas FROM carrera WHERE\
+    \ codigo = NEW.carrera)\n  THEN\n    RAISE EXCEPTION 'No quedan plazas';\n  END IF;\n  RETURN NULL;\n\
+    END;\n$$;\n\nCREATE TRIGGER comprueba_plazas\nAFTER INSERT OR UPDATE ON inscripcion\nFOR EACH ROW\n\
+    EXECUTE FUNCTION comprueba_plazas();"
+  en: "CREATE FUNCTION check_places() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  IF (SELECT count(*)\
+    \ FROM entry WHERE race = NEW.race)\n     > (SELECT places FROM race WHERE code = NEW.race)\n  THEN\n\
+    \    RAISE EXCEPTION 'No places left';\n  END IF;\n  RETURN NULL;\nEND;\n$$;\n\nCREATE TRIGGER check_places\n\
+    AFTER INSERT OR UPDATE ON entry\nFOR EACH ROW\nEXECUTE FUNCTION check_places();"
+comprueba:
+- es: UPDATE carrera SET plazas = 3 WHERE codigo = 'PIN';
+  en: UPDATE race SET places = 3 WHERE code = 'PIN';
+- es: INSERT INTO inscripcion VALUES ('PIN', 6, 50, NULL);
+  en: INSERT INTO entry VALUES ('PIN', 6, 50, NULL);
+- es: UPDATE inscripcion SET carrera = 'PIN', dorsal = 50 WHERE carrera = 'PUE' AND corredor = 2;
+  en: UPDATE entry SET race = 'PIN', bib = 50 WHERE race = 'PUE' AND runner = 2;
+- es: UPDATE inscripcion SET minutos = 100 WHERE carrera = 'PIN' AND corredor = 4; SELECT * FROM inscripcion
+    ORDER BY carrera, corredor;
+  en: UPDATE entry SET minutes = 100 WHERE race = 'PIN' AND runner = 4; SELECT * FROM entry ORDER BY race,
+    runner;
+- es: INSERT INTO inscripcion VALUES ('LAG', 6, 50, NULL); SELECT * FROM inscripcion ORDER BY carrera,
+    corredor;
+  en: INSERT INTO entry VALUES ('LAG', 6, 50, NULL); SELECT * FROM entry ORDER BY race, runner;
+pistas:
+- es: 'Con `AFTER`, la fila nueva ya cuenta entre las inscripciones: compara con `>`.'
+  en: 'With `AFTER`, the new row already counts among the entries: compare with `>`.'
+- es: 'Hacen falta los dos sucesos: `INSERT OR UPDATE`.'
+  en: 'Both events are needed: `INSERT OR UPDATE`.'
+- es: Cambiar solo el tiempo en una carrera llena no debe dar error.
+  en: Changing only the time in a full race must not give an error.
+explicacion:
+  es: Con `BEFORE` y `>=`, cambiar el tiempo en una carrera llena daría un error sin motivo. En un [[before-y-after|AFTER]]
+    la cuenta ya es la definitiva y basta con `>`.
+  en: With `BEFORE` and `>=`, changing the time in a full race would give an error for no reason. In an
+    [[before-y-after|AFTER]] the count is already the final one and `>` is enough.

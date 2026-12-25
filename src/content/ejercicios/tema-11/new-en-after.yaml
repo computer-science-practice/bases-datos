@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- before-y-after
+enunciado:
+  es: Un disparador `AFTER INSERT` sobre `club` hace `NEW.nombre := trim(NEW.nombre);`. ¿Qué queda guardado?
+  en: An `AFTER INSERT` trigger on `club` does `NEW.name := trim(NEW.name);`. What is saved?
+opciones:
+- texto:
+    es: El nombre con los espacios que traía
+    en: The name with the spaces it came with
+  correcta: true
+  porque:
+    es: La fila ya estaba guardada cuando saltó.
+    en: The row was already saved when it fired.
+- texto:
+    es: 'Nada: la fila se rechaza'
+    en: 'Nothing: the row is rejected'
+  porque:
+    es: No hay ningún error.
+    en: There is no error.
+- texto:
+    es: Un nulo en lugar del nombre
+    en: A null instead of the name
+  porque:
+    es: Nadie ha puesto un nulo.
+    en: Nobody has set a null.
+- texto:
+    es: El nombre ya limpio, sin espacios
+    en: The name already clean, without spaces
+  porque:
+    es: Para eso tendría que ser `BEFORE`.
+    en: It would have to be `BEFORE` for that.
+pistas:
+- es: ¿Cuándo salta respecto a guardar?
+  en: When does it fire with respect to saving?
+explicacion:
+  es: 'En un [[before-y-after|AFTER]] cambiar `NEW` no sirve: la fila ya está en la tabla.'
+  en: 'In an [[before-y-after|AFTER]] changing `NEW` is useless: the row is already in the table.'

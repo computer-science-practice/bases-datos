@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- inconvenientes-de-los-disparadores
+enunciado:
+  es: ¿Cuál de estos disparadores sobra?
+  en: Which of these triggers is unnecessary?
+opciones:
+- texto:
+    es: Uno que da un error si `distancia` no es mayor que 0
+    en: One that gives an error if `distance` is not greater than 0
+  correcta: true
+  porque:
+    es: Eso ya lo hace un `CHECK`, más claro y más rápido.
+    en: A `CHECK` already does that, more clearly and faster.
+- texto:
+    es: Uno que impide pasar del número de plazas
+    en: One that prevents exceeding the number of places
+  porque:
+    es: Hay que mirar otras filas, y un `CHECK` no puede.
+    en: Other rows must be looked at, and a `CHECK` cannot.
+- texto:
+    es: Uno que anota cada cambio de precio con su fecha
+    en: One that writes down each price change with its date
+  porque:
+    es: Ninguna restricción guarda un historial.
+    en: No constraint keeps a history.
+- texto:
+    es: Uno que impide bajar un precio
+    en: One that prevents lowering a price
+  porque:
+    es: Hay que comparar con el valor antiguo, y un `CHECK` no lo ve.
+    en: It must be compared with the old value, and a `CHECK` does not see it.
+pistas:
+- es: ¿Cuál se puede decir con una restricción?
+  en: Which one can be stated with a constraint?
+explicacion:
+  es: '[[inconvenientes-de-los-disparadores|No repitas]] con un disparador lo que ya hace una restricción.'
+  en: '[[inconvenientes-de-los-disparadores|Do not repeat]] with a trigger what a constraint already does.'

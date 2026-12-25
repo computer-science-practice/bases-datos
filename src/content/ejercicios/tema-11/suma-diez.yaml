@@ -1,0 +1,31 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- before-y-after
+enunciado:
+  es: La carrera `LAG` tiene 80 plazas. Con este disparador se ejecuta `UPDATE carrera SET precio = 30
+    WHERE codigo = 'LAG';`. ¿Cuántas plazas tiene después?
+  en: The race `LAG` has 80 places. With this trigger, `UPDATE race SET price = 30 WHERE code = 'LAG';`
+    is executed. How many places does it have afterwards?
+figura:
+  codigo:
+    es: "CREATE FUNCTION comprueba() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  NEW.plazas :=\
+      \ NEW.plazas + 10;\n  RETURN NEW;\nEND;\n$$;\n\nCREATE TRIGGER comprueba\nBEFORE UPDATE ON carrera\n\
+      FOR EACH ROW\nEXECUTE FUNCTION comprueba();\n"
+    en: "CREATE FUNCTION check() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  NEW.places := NEW.places\
+      \ + 10;\n  RETURN NEW;\nEND;\n$$;\n\nCREATE TRIGGER check\nBEFORE UPDATE ON race\nFOR EACH ROW\n\
+      EXECUTE FUNCTION check();"
+respuestas:
+  es:
+  - '90'
+  en:
+  - '90'
+pistas:
+- es: El disparador salta con cualquier `UPDATE`, no solo con el de las plazas.
+  en: The trigger fires with any `UPDATE`, not only one on the places.
+explicacion:
+  es: 'Salta con cualquier `UPDATE` de la fila y suma 10 a las plazas que iba a dejar: 80 + 10. Con `UPDATE
+    OF plazas` no habría saltado, porque [[varios-sucesos|se puede limitar a unas columnas]].'
+  en: 'It fires with any `UPDATE` of the row and adds 10 to the places it was going to leave: 80 + 10.
+    With `UPDATE OF places` it would not have fired, because [[varios-sucesos|it can be limited to certain
+    columns]].'

@@ -1,0 +1,51 @@
+tipo: test
+dificultad: alta
+conceptos:
+- varios-sucesos
+enunciado:
+  es: Este disparador mantiene `ocupadas`, y es el único. ¿Con cuál de estos cambios deja de coincidir
+    con las inscripciones reales?
+  en: This trigger keeps `taken`, and it is the only one. With which of these changes does it stop matching
+    the real entries?
+figura:
+  codigo:
+    es: "CREATE FUNCTION cuenta() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  UPDATE carrera SET\
+      \ ocupadas = ocupadas + 1 WHERE codigo = NEW.carrera;\n  RETURN NULL;\nEND;\n$$;\n\nCREATE TRIGGER\
+      \ cuenta\nAFTER INSERT ON inscripcion\nFOR EACH ROW\nEXECUTE FUNCTION cuenta();\n"
+    en: "CREATE FUNCTION count_up() RETURNS trigger\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  UPDATE race SET\
+      \ taken = taken + 1 WHERE code = NEW.race;\n  RETURN NULL;\nEND;\n$$;\n\nCREATE TRIGGER count_up\n\
+      AFTER INSERT ON entry\nFOR EACH ROW\nEXECUTE FUNCTION count_up();"
+opciones:
+- texto:
+    es: Al borrar una inscripción
+    en: When an entry is deleted
+  correcta: true
+  porque:
+    es: Nadie resta 1.
+    en: Nobody subtracts 1.
+- texto:
+    es: Al insertar dos inscripciones en una sola instrucción
+    en: When two entries are inserted in a single statement
+  porque:
+    es: Salta por cada fila y suma 2.
+    en: It fires for each row and adds 2.
+- texto:
+    es: Al apuntar a alguien con el procedimiento `apunta`
+    en: When someone is entered with the procedure `sign_up`
+  porque:
+    es: Dentro hay un `INSERT`, y también lo dispara.
+    en: There is an `INSERT` inside, and it fires too.
+- texto:
+    es: Al cambiar el dorsal de una inscripción
+    en: When the bib of an entry is changed
+  porque:
+    es: El número de inscripciones no cambia.
+    en: The number of entries does not change.
+pistas:
+- es: ¿Qué sucesos vigila y cuáles cambian la cuenta?
+  en: Which events does it watch and which change the count?
+explicacion:
+  es: 'Para un dato derivado hay que cubrir [[varios-sucesos|todos los sucesos]]: también borrar y pasar
+    una inscripción a otra carrera.'
+  en: 'For derived data [[varios-sucesos|all the events]] must be covered: also deleting and moving an
+    entry to another race.'

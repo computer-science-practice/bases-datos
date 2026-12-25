@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- varios-sucesos
+enunciado:
+  es: Un disparador salta con `INSERT OR DELETE`. ¿Qué variable dice cuál de los dos ha sido?
+  en: A trigger fires with `INSERT OR DELETE`. Which variable says which of the two it was?
+respuestas:
+  es:
+  - TG_OP
+  en:
+  - TG_OP
+pistas:
+- es: Empieza por TG, de *trigger*.
+  en: It starts with TG, from *trigger*.
+explicacion:
+  es: '[[varios-sucesos|TG_OP]] vale `''INSERT''`, `''UPDATE''` o `''DELETE''`.'
+  en: '[[varios-sucesos|TG_OP]] is `''INSERT''`, `''UPDATE''` or `''DELETE''`.'

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- before-y-after
+enunciado:
+  es: Queremos impedir que se borren carreras ya celebradas. ¿Qué disparador encaja mejor?
+  en: We want to prevent races already held from being deleted. Which trigger fits best?
+opciones:
+- texto:
+    es: BEFORE UPDATE ON carrera
+    en: BEFORE UPDATE ON race
+  porque:
+    es: Borrar no es un `UPDATE`.
+    en: Deleting is not an `UPDATE`.
+- texto:
+    es: BEFORE DELETE ON carrera
+    en: BEFORE DELETE ON race
+  correcta: true
+  porque:
+    es: Salta antes de borrar y puede dar un error.
+    en: It fires before deleting and can give an error.
+- texto:
+    es: AFTER INSERT ON carrera
+    en: AFTER INSERT ON race
+  porque:
+    es: Ese salta al añadir carreras.
+    en: That one fires when races are added.
+- texto:
+    es: BEFORE DELETE ON inscripcion
+    en: BEFORE DELETE ON entry
+  porque:
+    es: Vigila otra tabla.
+    en: It watches another table.
+pistas:
+- es: Suceso, momento y tabla.
+  en: Event, moment and table.
+explicacion:
+  es: Para rechazar un cambio, lo natural es [[before-y-after|BEFORE]] con `RAISE EXCEPTION`.
+  en: To reject a change, the natural choice is [[before-y-after|BEFORE]] with `RAISE EXCEPTION`.

@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- por-fila-o-por-instruccion
+enunciado:
+  es: '`club` tiene un disparador `AFTER DELETE` por fila y otro por instrucción. Se ejecutan dos `DELETE`:
+    el primero borra 3 clubes y el segundo, ninguno. ¿Cuántas veces salta en total alguno de los dos?'
+  en: '`club` has an `AFTER DELETE` trigger per row and another per statement. Two `DELETE`s are executed:
+    the first deletes 3 clubs and the second, none. How many times in total does either of them fire?'
+respuestas:
+  es:
+  - '5'
+  en:
+  - '5'
+pistas:
+- es: 'Cuenta por separado: filas borradas e instrucciones.'
+  en: 'Count separately: rows deleted and statements.'
+explicacion:
+  es: Por [[por-fila-o-por-instruccion|fila]], 3 + 0; por instrucción, 1 + 1. En total, 5.
+  en: Per [[por-fila-o-por-instruccion|row]], 3 + 0; per statement, 1 + 1. In total, 5.

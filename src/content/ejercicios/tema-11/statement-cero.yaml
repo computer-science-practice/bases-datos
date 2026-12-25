@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- por-fila-o-por-instruccion
+enunciado:
+  es: Un `DELETE` no encuentra ninguna fila que borrar. ¿Cuántas veces salta un disparador `AFTER DELETE
+    … FOR EACH STATEMENT`?
+  en: A `DELETE` finds no rows to delete. How many times does an `AFTER DELETE … FOR EACH STATEMENT` trigger
+    fire?
+respuestas:
+  es:
+  - '1'
+  en:
+  - '1'
+pistas:
+- es: Cuenta instrucciones, no filas.
+  en: Count statements, not rows.
+explicacion:
+  es: '[[por-fila-o-por-instruccion|FOR EACH STATEMENT]] salta una vez por instrucción, aunque no cambie
+    nada. Por fila no habría saltado.'
+  en: '[[por-fila-o-por-instruccion|FOR EACH STATEMENT]] fires once per statement, even if nothing changes.
+    Per row it would not have fired.'
