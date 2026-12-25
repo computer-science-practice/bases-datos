@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- with
+enunciado:
+  es: ¿Para qué sirve `WITH recuento AS (…)`?
+  en: What is `WITH tally AS (…)` for?
+opciones:
+- texto:
+    es: Para ponerle nombre a una consulta y usarla en la siguiente
+    en: To name a query and use it in the next one
+  correcta: true
+  porque:
+    es: Solo existe mientras dura esa consulta.
+    en: It only exists for the duration of that query.
+- texto:
+    es: Para añadir filas al resultado de otra consulta anterior
+    en: To add rows to the result of an earlier query
+  porque:
+    es: Eso lo hace `UNION`.
+    en: That is what `UNION` does.
+- texto:
+    es: Para dar un alias a una columna que ya existe en la tabla
+    en: To give an alias to a column that already exists in the table
+  porque:
+    es: Eso se hace con `AS` en `SELECT`.
+    en: That is done with `AS` in `SELECT`.
+- texto:
+    es: Para crear una tabla que se queda guardada en el disco
+    en: To create a table that is kept on disk
+  porque:
+    es: Eso lo hace `CREATE TABLE`.
+    en: That is what `CREATE TABLE` does.
+pistas:
+- es: Es como un resultado intermedio.
+  en: It is like an intermediate result.
+explicacion:
+  es: '[[with|WITH]] nombra un resultado intermedio y hace la consulta más fácil de leer.'
+  en: '[[with|WITH]] names an intermediate result and makes the query easier to read.'

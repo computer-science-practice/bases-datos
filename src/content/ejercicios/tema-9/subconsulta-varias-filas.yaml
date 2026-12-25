@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- subconsulta-escalar
+enunciado:
+  es: ¿Qué pasa con `SELECT nombre FROM corredor WHERE numero = (SELECT corredor FROM inscripcion WHERE
+    carrera = 'PIN');`, si en PIN hay tres inscritos?
+  en: What happens with `SELECT name FROM runner WHERE number = (SELECT runner FROM entry WHERE race =
+    'PIN');`, if there are three entries in PIN?
+opciones:
+- texto:
+    es: Da los tres nombres
+    en: It gives the three names
+  porque:
+    es: Eso pasaría con `IN`.
+    en: That would happen with `IN`.
+- texto:
+    es: Da el nombre del primero
+    en: It gives the first one's name
+  porque:
+    es: No hay un "primero".
+    en: There is no "first one".
+- texto:
+    es: Da un error
+    en: It gives an error
+  correcta: true
+  porque:
+    es: Con `=` la subconsulta solo puede dar una fila.
+    en: With `=` the subquery can only give one row.
+- texto:
+    es: No da ninguna fila
+    en: It gives no rows
+  porque:
+    es: No llega a dar un resultado.
+    en: It does not get to give a result.
+pistas:
+- es: ¿Puede un número ser igual a tres a la vez?
+  en: Can a number be equal to three at once?
+explicacion:
+  es: Si la subconsulta puede dar varias filas, hace falta [[in-con-subconsulta|IN]] en vez de `=`.
+  en: If the subquery can give several rows, [[in-con-subconsulta|IN]] is needed instead of `=`.

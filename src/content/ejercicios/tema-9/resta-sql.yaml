@@ -1,0 +1,18 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- union-intersect-except
+enunciado:
+  es: ¿Con qué palabra se escribe la diferencia R − S en SQL?
+  en: Which word writes the difference R − S in SQL?
+respuestas:
+  es:
+  - EXCEPT
+  en:
+  - EXCEPT
+pistas:
+- es: En inglés, "excepto".
+  en: It is close to "exception".
+explicacion:
+  es: La diferencia es [[union-intersect-except|EXCEPT]]. En Oracle se llama `MINUS`.
+  en: The difference is [[union-intersect-except|EXCEPT]]. In Oracle it is called `MINUS`.

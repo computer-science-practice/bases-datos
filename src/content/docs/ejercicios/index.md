@@ -23,3 +23,4 @@ la primera vez que pulses "Ejecutar" se descarga.
 6. [Consultar una tabla](tema-6/) · [examen](tema-6/examen/)
 7. [Agrupar y resumir](tema-7/) · [examen](tema-7/examen/)
 8. [Combinar tablas](tema-8/) · [examen](tema-8/examen/)
+9. [Subconsultas, y del álgebra a SQL](tema-9/) · [examen](tema-9/examen/)

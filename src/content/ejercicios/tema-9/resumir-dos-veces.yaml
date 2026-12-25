@@ -1,0 +1,41 @@
+tipo: test
+dificultad: alta
+conceptos:
+- subconsulta-en-from
+enunciado:
+  es: ¿Qué se consigue con una subconsulta en `FROM` que no se puede con un solo `GROUP BY`?
+  en: What does a subquery in `FROM` achieve that a single `GROUP BY` cannot?
+opciones:
+- texto:
+    es: El número de filas de una tabla
+    en: The number of rows in a table
+  porque:
+    es: Basta con `count(*)`.
+    en: '`count(*)` is enough.'
+- texto:
+    es: Las ciudades con más de tres carreras
+    en: The cities with more than three races
+  porque:
+    es: Basta con `HAVING`.
+    en: '`HAVING` is enough.'
+- texto:
+    es: La suma de los precios de cada ciudad
+    en: The sum of the prices in each city
+  porque:
+    es: Basta con `GROUP BY ciudad`.
+    en: '`GROUP BY city` is enough.'
+- texto:
+    es: La media de unos recuentos
+    en: The average of some counts
+  correcta: true
+  porque:
+    es: Hay que resumir dos veces.
+    en: It has to be summarised twice.
+pistas:
+- es: ¿En cuál se usa una función sobre el resultado de otra?
+  en: In which one is a function used on the result of another?
+explicacion:
+  es: '`avg(count(*))` da un error; con una [[subconsulta-en-from|subconsulta en FROM]] primero se cuenta
+    y después se hace la media.'
+  en: '`avg(count(*))` gives an error; with a [[subconsulta-en-from|subquery in FROM]] you first count
+    and then average.'

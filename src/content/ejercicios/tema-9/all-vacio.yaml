@@ -1,0 +1,27 @@
+tipo: test
+dificultad: baja
+conceptos:
+- any-y-all
+enunciado:
+  es: ¿Verdadero o falso? `precio > ALL (…)` pide que el precio sea mayor que todos los de la lista.
+  en: True or false? `price > ALL (…)` requires the price to be greater than all those in the list.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: '*All* significa "todos".'
+  en: Think about what the word itself says.
+explicacion:
+  es: '[[any-y-all|ALL]] exige que se cumpla con cada valor; a `ANY` le basta uno.'
+  en: '[[any-y-all|ALL]] requires it to be met with each value; for `ANY` one is enough.'

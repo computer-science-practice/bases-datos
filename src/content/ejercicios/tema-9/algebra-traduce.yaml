@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- del-algebra-a-sql
+enunciado:
+  es: ¿Qué consulta equivale a `π[codigo](carrera) − π[carrera](inscripcion)`?
+  en: Which query is equivalent to `π[code](race) − π[race](entry)`?
+opciones:
+- texto:
+    es: '`SELECT codigo FROM carrera JOIN inscripcion ON codigo = carrera`'
+    en: '`SELECT code FROM race JOIN entry ON code = race`'
+  porque:
+    es: Da las que sí tienen inscripciones.
+    en: It gives those that do have entries.
+- texto:
+    es: '`SELECT codigo FROM carrera EXCEPT SELECT carrera FROM inscripcion`'
+    en: '`SELECT code FROM race EXCEPT SELECT race FROM entry`'
+  correcta: true
+  porque:
+    es: '`EXCEPT` es la diferencia y ya quita las repetidas.'
+    en: '`EXCEPT` is the difference and already removes repeats.'
+- texto:
+    es: '`SELECT carrera FROM inscripcion EXCEPT SELECT codigo FROM carrera`'
+    en: '`SELECT race FROM entry EXCEPT SELECT code FROM race`'
+  porque:
+    es: 'Está al revés: no da nada.'
+    en: 'It is the other way round: it gives nothing.'
+- texto:
+    es: '`SELECT codigo FROM carrera INTERSECT SELECT carrera FROM inscripcion`'
+    en: '`SELECT code FROM race INTERSECT SELECT race FROM entry`'
+  porque:
+    es: Eso es la intersección.
+    en: That is the intersection.
+pistas:
+- es: La diferencia tiene su palabra en SQL.
+  en: Difference has its own word in SQL.
+explicacion:
+  es: 'Es la tabla de [[del-algebra-a-sql|traducción]]: − es `EXCEPT`. Da las carreras sin inscritos.'
+  en: 'It is the [[del-algebra-a-sql|translation]] table: − is `EXCEPT`. It gives the races with no entries.'

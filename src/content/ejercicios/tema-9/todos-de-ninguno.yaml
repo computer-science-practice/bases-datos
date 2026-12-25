@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- division-en-sql
+- any-y-all
+enunciado:
+  es: Una ciudad no tiene ninguna carrera. ¿A quién da la consulta "corredores apuntados a todas las carreras
+    de esa ciudad", escrita con dos `NOT EXISTS`?
+  en: A city has no races. Whom does the query "runners entered in all the races in that city", written
+    with two `NOT EXISTS`, give?
+opciones:
+- texto:
+    es: A los que no tienen inscripciones
+    en: Those with no entries
+  porque:
+    es: Las inscripciones en otras ciudades no influyen.
+    en: Entries in other cities have no influence.
+- texto:
+    es: Da un error
+    en: It gives an error
+  porque:
+    es: Una subconsulta puede no dar filas.
+    en: A subquery can give no rows.
+- texto:
+    es: A ninguno
+    en: None
+  porque:
+    es: Eso daría la forma que cuenta.
+    en: That is what the counting form would give.
+- texto:
+    es: A todos los corredores
+    en: All the runners
+  correcta: true
+  porque:
+    es: No existe ninguna carrera que les falte.
+    en: There is no race that they are missing.
+pistas:
+- es: ¿Existe alguna que les falte?
+  en: Is there any they are missing?
+explicacion:
+  es: '"Todas" sobre un conjunto vacío [[division-en-sql|se cumple siempre]]. En la práctica conviene
+    decidir si eso es lo que se quiere.'
+  en: '"All" over an empty set [[division-en-sql|is always met]]. In practice, it is best to decide whether
+    that is what is wanted.'

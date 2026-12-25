@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- del-algebra-a-sql
+enunciado:
+  es: ¿Cómo se escribe en SQL la proyección `π[ciudad](carrera)`?
+  en: How is the projection `π[city](race)` written in SQL?
+opciones:
+- texto:
+    es: '`SELECT ciudad FROM carrera`'
+    en: '`SELECT city FROM race`'
+  porque:
+    es: Daría cada ciudad tantas veces como carreras tiene.
+    en: It would give each city as many times as it has races.
+- texto:
+    es: '`SELECT * FROM carrera WHERE ciudad`'
+    en: '`SELECT * FROM race WHERE city`'
+  porque:
+    es: '`WHERE` elige filas, no columnas.'
+    en: '`WHERE` chooses rows, not columns.'
+- texto:
+    es: '`SELECT ciudad FROM carrera GROUP BY nombre`'
+    en: '`SELECT city FROM race GROUP BY name`'
+  porque:
+    es: '`ciudad` no está agrupada: da error.'
+    en: '`city` is not grouped: it gives an error.'
+- texto:
+    es: '`SELECT DISTINCT ciudad FROM carrera`'
+    en: '`SELECT DISTINCT city FROM race`'
+  correcta: true
+  porque:
+    es: En álgebra no hay repetidas.
+    en: In algebra there are no repeats.
+pistas:
+- es: ¿Qué hace la proyección con las tuplas iguales?
+  en: What does projection do with equal tuples?
+explicacion:
+  es: SQL conserva las repetidas, así que hace falta [[del-algebra-a-sql|DISTINCT]].
+  en: SQL keeps repeats, so [[del-algebra-a-sql|DISTINCT]] is needed.

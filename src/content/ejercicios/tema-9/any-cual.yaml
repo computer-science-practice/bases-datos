@@ -1,0 +1,71 @@
+tipo: test
+dificultad: media
+conceptos:
+- any-y-all
+enunciado:
+  es: '¿Qué carreras da `SELECT codigo FROM carrera WHERE precio < ANY (SELECT precio FROM carrera);`?
+
+
+    `carrera`:
+
+
+    | codigo | precio |
+
+    |---|---|
+
+    | PUE | 12.00 |
+
+    | PIN | 20.00 |
+
+    | NOC | 8.00 |
+
+    | LAG | 35.00 |'
+  en: 'Which races does `SELECT code FROM race WHERE price < ANY (SELECT price FROM race);` give?
+
+
+    `race`:
+
+
+    | code | price |
+
+    |---|---|
+
+    | PUE | 12.00 |
+
+    | PIN | 20.00 |
+
+    | NOC | 8.00 |
+
+    | LAG | 35.00 |'
+opciones:
+- texto:
+    es: Solo NOC
+    en: Only NOC
+  porque:
+    es: Esa es la más barata que todas las demás.
+    en: That one is cheaper than all the others.
+- texto:
+    es: Las cuatro
+    en: All four
+  porque:
+    es: LAG no es más barata que ninguna.
+    en: LAG is not cheaper than any.
+- texto:
+    es: Todas menos LAG
+    en: All except LAG
+  correcta: true
+  porque:
+    es: Cada una es más barata que alguna, salvo la más cara.
+    en: Each is cheaper than some other, except the most expensive.
+- texto:
+    es: Ninguna
+    en: None
+  porque:
+    es: NOC cuesta menos que PUE, por ejemplo.
+    en: NOC costs less than PUE, for example.
+pistas:
+- es: Basta con que haya una más cara.
+  en: It is enough for there to be one more expensive.
+explicacion:
+  es: A [[any-y-all|ANY]] le basta con un valor de la lista.
+  en: One value in the list is enough for [[any-y-all|ANY]].

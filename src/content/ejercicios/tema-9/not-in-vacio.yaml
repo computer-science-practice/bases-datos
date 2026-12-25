@@ -1,0 +1,121 @@
+tipo: test
+dificultad: media
+conceptos:
+- not-in-y-nulos
+enunciado:
+  es: '¿Qué da esta consulta?
+
+
+    `club`:
+
+
+    | codigo | nombre |
+
+    |---|---|
+
+    | TRO | Trotamontes |
+
+    | RIB | Ribera |
+
+    | LLA | Llanura |
+
+
+    `corredor`:
+
+
+    | nombre | club |
+
+    |---|---|
+
+    | Alba | TRO |
+
+    | Bruno | RIB |
+
+    | Carla | NULL |
+
+    | Diego | TRO |
+
+    | Elsa | RIB |
+
+    | Fidel | NULL |'
+  en: 'What does this query give?
+
+
+    `club`:
+
+
+    | code | name |
+
+    |---|---|
+
+    | TRO | Trotamontes |
+
+    | RIB | Ribera |
+
+    | LLA | Llanura |
+
+
+    `runner`:
+
+
+    | name | club |
+
+    |---|---|
+
+    | Alba | TRO |
+
+    | Bruno | RIB |
+
+    | Carla | NULL |
+
+    | Diego | TRO |
+
+    | Elsa | RIB |
+
+    | Fidel | NULL |'
+figura:
+  codigo:
+    es: 'SELECT nombre
+
+      FROM club
+
+      WHERE codigo NOT IN (SELECT club FROM corredor);
+
+      '
+    en: 'SELECT name
+
+      FROM club
+
+      WHERE code NOT IN (SELECT club FROM runner);'
+opciones:
+- texto:
+    es: Llanura
+    en: Llanura
+  porque:
+    es: Es lo que se quería, pero los nulos lo impiden.
+    en: That is what was wanted, but the nulls prevent it.
+- texto:
+    es: Los tres clubes
+    en: All three clubs
+  porque:
+    es: TRO y RIB están en la lista.
+    en: TRO and RIB are in the list.
+- texto:
+    es: Trotamontes y Ribera
+    en: Trotamontes and Ribera
+  porque:
+    es: Esos sí están en la lista.
+    en: Those are in the list.
+- texto:
+    es: Ninguna fila
+    en: No rows
+  correcta: true
+  porque:
+    es: En la lista hay nulos, y no se puede asegurar que LLA no esté.
+    en: There are nulls in the list, and it cannot be certain that LLA is not there.
+pistas:
+- es: ¿Es LLA distinto de un valor que no se conoce?
+  en: Is LLA different from a value that is not known?
+explicacion:
+  es: Con un nulo en la lista, [[not-in-y-nulos|NOT IN]] nunca es verdadero. Se arregla con `NOT EXISTS`.
+  en: With a null in the list, [[not-in-y-nulos|NOT IN]] is never true. `NOT EXISTS` fixes it.

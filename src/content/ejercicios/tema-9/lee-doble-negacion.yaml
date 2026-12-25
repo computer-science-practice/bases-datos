@@ -1,0 +1,47 @@
+tipo: test
+dificultad: alta
+conceptos:
+- division-en-sql
+enunciado:
+  es: ¿Qué pregunta responde esta consulta?
+  en: Which question does this query answer?
+figura:
+  codigo:
+    es: "SELECT c.nombre\nFROM carrera c\nWHERE NOT EXISTS (\n  SELECT * FROM corredor r\n  WHERE r.club\
+      \ = 'TRO'\n    AND NOT EXISTS (\n      SELECT * FROM inscripcion i\n      WHERE i.carrera = c.codigo\n\
+      \        AND i.corredor = r.numero));\n"
+    en: "SELECT c.name\nFROM race c\nWHERE NOT EXISTS (\n  SELECT * FROM runner r\n  WHERE r.club = 'TRO'\n\
+      \    AND NOT EXISTS (\n      SELECT * FROM entry i\n      WHERE i.race = c.code\n        AND i.runner\
+      \ = r.number));"
+opciones:
+- texto:
+    es: ¿Qué carreras corre alguno del club TRO?
+    en: Which races does some member of club TRO run?
+  porque:
+    es: Eso se escribe con un solo `EXISTS`.
+    en: That is written with a single `EXISTS`.
+- texto:
+    es: ¿Qué carreras corren todos los del club TRO?
+    en: Which races do all the members of club TRO run?
+  correcta: true
+  porque:
+    es: No existe ninguno del TRO que falte.
+    en: There is none from TRO missing.
+- texto:
+    es: ¿Qué carreras corren solo los del club TRO?
+    en: Which races do only members of club TRO run?
+  porque:
+    es: Los de otros clubes no se miran.
+    en: Those from other clubs are not looked at.
+- texto:
+    es: ¿Qué carreras no corre nadie del club TRO?
+    en: Which races does nobody from club TRO run?
+  porque:
+    es: Eso llevaría un solo `NOT EXISTS`.
+    en: That would have a single `NOT EXISTS`.
+pistas:
+- es: '"No existe uno del TRO que no la corra".'
+  en: '"There is none from TRO who does not run it".'
+explicacion:
+  es: Dos `NOT EXISTS`, uno dentro de otro, dicen "[[division-en-sql|todos]]".
+  en: Two `NOT EXISTS`, one inside the other, say "[[division-en-sql|all]]".

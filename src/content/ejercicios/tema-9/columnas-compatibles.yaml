@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- union-intersect-except
+enunciado:
+  es: ¿Cuál de estas uniones da un error?
+  en: Which of these unions gives an error?
+opciones:
+- texto:
+    es: '`SELECT nombre FROM club UNION SELECT nombre FROM corredor`'
+    en: '`SELECT name FROM club UNION SELECT name FROM runner`'
+  porque:
+    es: Las dos tienen una columna de texto.
+    en: Both have one text column.
+- texto:
+    es: '`SELECT ciudad FROM club UNION SELECT nombre FROM carrera`'
+    en: '`SELECT city FROM club UNION SELECT name FROM race`'
+  porque:
+    es: No tiene mucho sentido, pero los tipos coinciden.
+    en: It makes little sense, but the types match.
+- texto:
+    es: '`SELECT numero FROM corredor UNION SELECT dorsal FROM inscripcion`'
+    en: '`SELECT number FROM runner UNION SELECT bib FROM entry`'
+  porque:
+    es: Son dos enteros.
+    en: They are two integers.
+- texto:
+    es: '`SELECT nombre, ciudad FROM club UNION SELECT nombre FROM corredor`'
+    en: '`SELECT name, city FROM club UNION SELECT name FROM runner`'
+  correcta: true
+  porque:
+    es: Una tiene dos columnas y la otra, una.
+    en: One has two columns and the other, one.
+pistas:
+- es: Cuenta las columnas de cada lado.
+  en: Count the columns on each side.
+explicacion:
+  es: 'Como en el álgebra, tienen que ser [[union-intersect-except|compatibles]]: mismo número de columnas
+    y tipos compatibles.'
+  en: 'As in algebra, they must be [[union-intersect-except|compatible]]: same number of columns and compatible
+    types.'

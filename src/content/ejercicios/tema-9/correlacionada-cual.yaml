@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- subconsulta-correlacionada
+enunciado:
+  es: ¿Cuál de estas subconsultas, dentro de `SELECT nombre FROM carrera c WHERE …`, es correlacionada?
+  en: Which of these subqueries, inside `SELECT name FROM race c WHERE …`, is correlated?
+opciones:
+- texto:
+    es: '`precio > (SELECT avg(precio) FROM carrera)`'
+    en: '`price > (SELECT avg(price) FROM race)`'
+  porque:
+    es: 'Se puede ejecutar sola: no usa nada de fuera.'
+    en: 'It can run on its own: it uses nothing from outside.'
+- texto:
+    es: '`ciudad IN (SELECT ciudad FROM club)`'
+    en: '`city IN (SELECT city FROM club)`'
+  porque:
+    es: Tampoco depende de la carrera que se mira.
+    en: It does not depend on the race being looked at either.
+- texto:
+    es: '`EXISTS (SELECT * FROM inscripcion i WHERE i.carrera = c.codigo)`'
+    en: '`EXISTS (SELECT * FROM entry i WHERE i.race = c.code)`'
+  correcta: true
+  porque:
+    es: Usa `c.codigo`, de la consulta de fuera.
+    en: It uses `c.code`, from the outer query.
+- texto:
+    es: '`codigo IN (SELECT carrera FROM inscripcion WHERE minutos < 30)`'
+    en: '`code IN (SELECT race FROM entry WHERE minutes < 30)`'
+  porque:
+    es: La lista es la misma para todas las filas.
+    en: The list is the same for all the rows.
+pistas:
+- es: ¿Cuál no se podría ejecutar por separado?
+  en: Which one could not be run separately?
+explicacion:
+  es: Una [[subconsulta-correlacionada|subconsulta correlacionada]] nombra algo de la fila de fuera.
+  en: A [[subconsulta-correlacionada|correlated subquery]] names something from the outer row.

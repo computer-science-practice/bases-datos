@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- union-intersect-except
+enunciado:
+  es: ¿En qué se diferencia `UNION ALL` de `UNION`?
+  en: How does `UNION ALL` differ from `UNION`?
+opciones:
+- texto:
+    es: No quita las filas repetidas
+    en: It does not remove repeated rows
+  correcta: true
+  porque:
+    es: Pone los dos resultados seguidos.
+    en: It puts both results one after the other.
+- texto:
+    es: Une más de dos consultas
+    en: It unites more than two queries
+  porque:
+    es: Las dos pueden encadenar varias.
+    en: Both can chain several.
+- texto:
+    es: Ordena el resultado
+    en: It sorts the result
+  porque:
+    es: Para eso está `ORDER BY`.
+    en: That is what `ORDER BY` is for.
+- texto:
+    es: Une tablas con distintas columnas
+    en: It unites tables with different columns
+  porque:
+    es: El número de columnas tiene que ser el mismo en las dos.
+    en: The number of columns must be the same in both.
+pistas:
+- es: ¿Qué hace `UNION` con las repetidas?
+  en: What does `UNION` do with repeats?
+explicacion:
+  es: '[[union-intersect-except|UNION ALL]] conserva todas las filas y es más rápido.'
+  en: '[[union-intersect-except|UNION ALL]] keeps all the rows and is faster.'

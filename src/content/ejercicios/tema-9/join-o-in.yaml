@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- elegir-la-forma-de-la-consulta
+enunciado:
+  es: Se quieren los nombres de los corredores apuntados a alguna carrera y no hay que enseñar nada más.
+    ¿Por qué `IN` da menos trabajo que `JOIN`?
+  en: The names of the runners entered in some race are wanted and nothing else has to be shown. Why is
+    `IN` less work than `JOIN`?
+opciones:
+- texto:
+    es: '`IN` permite enseñar columnas de las dos tablas'
+    en: '`IN` lets you show columns from both tables'
+  porque:
+    es: 'Al contrario: solo las de fuera.'
+    en: 'On the contrary: only the outer ones.'
+- texto:
+    es: '`IN` también saca a los que no tienen ninguna inscripción'
+    en: '`IN` also gets those who have no entries'
+  porque:
+    es: Esos no están en la lista.
+    en: Those are not in the list.
+- texto:
+    es: '`JOIN` no se puede usar con la tabla `inscripcion`'
+    en: '`JOIN` cannot be used with the table `entry`'
+  porque:
+    es: Sí se puede.
+    en: It can.
+- texto:
+    es: Cada corredor sale una vez, aunque tenga varias inscripciones
+    en: Each runner comes out once, even with several entries
+  correcta: true
+  porque:
+    es: Con `JOIN` habría que quitar las repetidas.
+    en: With `JOIN` the repeats would have to be removed.
+pistas:
+- es: ¿Cuántas veces saldría Alba con cada una?
+  en: How many times would Alba come out with each one?
+explicacion:
+  es: '[[elegir-la-forma-de-la-consulta|Para comprobar]] si está, `IN` o `EXISTS`; para enseñar datos
+    de las dos tablas, `JOIN`.'
+  en: '[[elegir-la-forma-de-la-consulta|To check]] whether it is there, `IN` or `EXISTS`; to show data
+    from both tables, `JOIN`.'

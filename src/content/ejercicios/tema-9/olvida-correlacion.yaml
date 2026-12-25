@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- el-mejor-de-cada-grupo
+enunciado:
+  es: Se quería el ganador de cada carrera, y esta consulta da una sola fila. ¿Qué falta?
+  en: The winner of each race was wanted, and this query gives a single row. What is missing?
+figura:
+  codigo:
+    es: 'SELECT carrera, corredor
+
+      FROM inscripcion
+
+      WHERE minutos = (SELECT min(minutos) FROM inscripcion);
+
+      '
+    en: 'SELECT race, runner
+
+      FROM entry
+
+      WHERE minutes = (SELECT min(minutes) FROM entry);'
+opciones:
+- texto:
+    es: Un `GROUP BY carrera` en la consulta de fuera
+    en: A `GROUP BY race` in the outer query
+  porque:
+    es: '`corredor` no estaría agrupada: daría un error.'
+    en: '`runner` would not be grouped: it would give an error.'
+- texto:
+    es: Que la subconsulta mire solo la carrera de la fila de fuera
+    en: For the subquery to look only at the race of the outer row
+  correcta: true
+  porque:
+    es: Sin eso, compara con el mejor tiempo de todas las carreras.
+    en: Without that, it compares with the best time of all the races.
+- texto:
+    es: Un `DISTINCT` detrás del primer `SELECT`
+    en: A `DISTINCT` after the first `SELECT`
+  porque:
+    es: Quita repetidas; no añade filas.
+    en: It removes repeats; it does not add rows.
+- texto:
+    es: Cambiar `=` por `IN` delante de la subconsulta
+    en: Changing `=` to `IN` before the subquery
+  porque:
+    es: Con un solo valor, dan lo mismo.
+    en: With a single value, they give the same.
+pistas:
+- es: ¿El mínimo de qué filas se calcula?
+  en: The minimum of which rows is calculated?
+explicacion:
+  es: Hace falta un alias en cada copia y [[el-mejor-de-cada-grupo|la condición]] `x.carrera = i.carrera`.
+  en: An alias is needed for each copy, and [[el-mejor-de-cada-grupo|the condition]] `x.race = i.race`.

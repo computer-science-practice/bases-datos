@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- division-contando
+enunciado:
+  es: 'Se busca quién ha leído todos los libros de un club de lectura contando sus préstamos: `HAVING
+    count(*) = (SELECT count(*) FROM libro)`. Un socio puede pedir el mismo libro varias veces. ¿Qué hay
+    que cambiar?'
+  en: 'Someone looks for who has read all the books of a reading club by counting their loans: `HAVING
+    count(*) = (SELECT count(*) FROM book)`. A member can borrow the same book several times. What must
+    be changed?'
+opciones:
+- texto:
+    es: '`count(*)` por `count(DISTINCT libro)`'
+    en: '`count(*)` to `count(DISTINCT book)`'
+  correcta: true
+  porque:
+    es: Así cada libro cuenta una vez.
+    en: That way each book counts once.
+- texto:
+    es: '`HAVING` por `WHERE`'
+    en: '`HAVING` to `WHERE`'
+  porque:
+    es: '`count` no puede ir en `WHERE`.'
+    en: '`count` cannot go in `WHERE`.'
+- texto:
+    es: '`=` por `>=`'
+    en: '`=` to `>=`'
+  porque:
+    es: Quien pida cinco veces el mismo pasaría sin leer los demás.
+    en: Whoever borrows the same one five times would pass without reading the rest.
+- texto:
+    es: 'Nada: el recuento ya es correcto'
+    en: 'Nothing: the count is already correct'
+  porque:
+    es: Dos préstamos del mismo libro contarían como dos.
+    en: Two loans of the same book would count as two.
+pistas:
+- es: ¿Qué cuenta `count(*)` en los préstamos?
+  en: What does `count(*)` count in the loans?
+explicacion:
+  es: Al [[division-contando|dividir contando]] hay que contar cada elemento una sola vez.
+  en: When [[division-contando|dividing by counting]], each element must be counted only once.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- exists
+enunciado:
+  es: ¿Cuándo se cumple `EXISTS (subconsulta)`?
+  en: When is `EXISTS (subquery)` met?
+opciones:
+- texto:
+    es: Cuando la subconsulta no da ningún nulo
+    en: When the subquery gives no nulls
+  porque:
+    es: Los valores no se miran.
+    en: The values are not looked at.
+- texto:
+    es: Cuando la subconsulta da exactamente una fila
+    en: When the subquery gives exactly one row
+  porque:
+    es: Pueden ser muchas.
+    en: There can be many.
+- texto:
+    es: Cuando la subconsulta da al menos una fila
+    en: When the subquery gives at least one row
+  correcta: true
+  porque:
+    es: No importa qué valores tenga.
+    en: It does not matter which values it has.
+- texto:
+    es: Cuando la tabla de la subconsulta existe
+    en: When the subquery's table exists
+  porque:
+    es: Si no existiera, daría un error.
+    en: If it did not exist, it would give an error.
+pistas:
+- es: '"Existe" alguna.'
+  en: Some "exists".
+explicacion:
+  es: '[[exists|EXISTS]] solo mira si hay filas.'
+  en: '[[exists|EXISTS]] only looks at whether there are rows.'
