@@ -1,0 +1,6 @@
+nombre: { es: "De dónde sale una clave", en: "Where a key comes from" }
+tipo: regla
+definicion:
+  es: "Las claves salen de las reglas del negocio. Las filas de hoy sirven para descartar una clave, nunca para demostrarla."
+  en: "Keys come from the rules of the business. Today's rows can rule out a key, but never prove one."
+relacionados: [clave-candidata]

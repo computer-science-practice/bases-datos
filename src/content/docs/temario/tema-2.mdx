@@ -1,0 +1,202 @@
+---
+title: 'Tema 2. Relaciones, claves e integridad'
+description: "Qué es una relación, sus propiedades, los valores nulos, las claves y las reglas que mantienen los datos correctos."
+sidebar:
+  label: '2. Relaciones, claves e integridad'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+En la base de datos de las carreras hay dos corredores que nacieron en 1990. Si mañana se apunta otro Diego, también de 1990 y también del Trotamontes, ¿cómo se sabrá quién es quién? Hace falta algo que los distinga siempre. Y si alguien inscribe al corredor 99, que no existe, hace falta que el SGBD se niegue.
+
+De eso se ocupan las claves y las reglas de integridad. Antes hay que saber qué es, con precisión, una tabla.
+
+## La relación
+
+<Explica concepto="relacion">
+
+En el modelo relacional, los datos se guardan en **relaciones**. Una relación tiene un nombre, unos **atributos** y un conjunto de **tuplas**. En la práctica se ve como una tabla:
+
+| numero | nombre | anio | club |
+|---|---|---|---|
+| 1 | Alba | 1990 | TRO |
+| 2 | Bruno | 1985 | RIB |
+| 3 | Carla | 2001 | NULL |
+
+Es la relación `corredor`, con algunas de sus filas. Los dos vocabularios se usan a la vez:
+
+| Teoría | SQL |
+|---|---|
+| relación | tabla |
+| atributo | columna |
+| tupla | fila |
+
+El nombre viene de las matemáticas. Una relación es un subconjunto de un [producto cartesiano](https://computer-science-practice.github.io/grafos/conceptos/producto-cartesiano/). No significa "relación entre dos tablas".
+
+</Explica>
+
+<Explica concepto="dominio">
+
+Cada atributo toma sus valores de un **dominio**, el conjunto de los valores que tienen sentido para él. El de `anio` son los números enteros; el de `club`, los códigos de tres letras.
+
+Dos atributos se pueden comparar si sus dominios son compatibles. Comparar un dorsal con un año no da error, porque los dos son enteros, pero no significa nada.
+
+</Explica>
+
+<Explica concepto="grado-y-cardinalidad">
+
+Una relación se mide con dos números:
+
+- El **grado** es cuántos atributos tiene.
+- La **cardinalidad** es cuántas tuplas tiene.
+
+La tabla de arriba tiene grado 4 y cardinalidad 3. Al apuntarse alguien crece la cardinalidad. El grado solo cambia si se cambia el esquema.
+
+</Explica>
+
+<Explica concepto="esquema-de-relacion">
+
+Para describir una relación sin dibujarla se escribe su **esquema**: el nombre y, entre paréntesis, los atributos. Estas son las cuatro de las carreras, que usaremos en todos los temas:
+
+```texto
+club(codigo, nombre, ciudad)
+corredor(numero, nombre, anio, club)
+carrera(codigo, nombre, ciudad, dia, distancia, plazas, precio)
+inscripcion(carrera, corredor, dorsal, minutos)
+```
+
+En `corredor`, `anio` es el año de nacimiento y `club` es el código de su club. En `inscripcion`, `minutos` es el tiempo que tardó.
+
+</Explica>
+
+## Qué cumple una relación
+
+<Explica concepto="propiedades-de-una-relacion">
+
+Una relación es un conjunto de tuplas, y eso tiene consecuencias:
+
+- **No hay tuplas repetidas.** Un elemento está o no está en un conjunto.
+- **Las tuplas no tienen orden.** No existe "la primera"; se distinguen por sus valores.
+- **Los atributos no tienen orden**: se piden por su nombre, no por su posición.
+- **Cada valor es atómico**: en cada casilla hay un solo valor, no una lista.
+
+Las tablas de SQL no son tan estrictas. Admiten filas repetidas si no se les pone una clave, y sus columnas sí tienen un orden. Por eso conviene poner siempre una clave.
+
+</Explica>
+
+<Explica concepto="valor-nulo">
+
+Carla no tiene club. Su casilla no contiene un cero ni un texto vacío, sino un **valor nulo**, que se escribe `NULL` y significa "no hay valor".
+
+Puede faltar por motivos distintos: que no exista (Carla corre por libre), que no se sepa o que todavía no haya llegado. En `inscripcion`, `minutos` es nulo mientras el corredor no termina.
+
+Como no se sabe qué hay detrás, un nulo **no es igual a nada, ni a otro nulo**. Las consultas lo tratan de una forma especial, que veremos al llegar a SQL.
+
+</Explica>
+
+## Las claves
+
+<Explica concepto="superclave">
+
+Una **superclave** es un conjunto de atributos cuyos valores no se pueden repetir juntos en dos tuplas. Con ellos se identifica cualquier tupla.
+
+En `corredor` cada número es de una sola persona, así que \{numero\} es superclave. También lo es \{numero, nombre\}: si el número ya no se repite, la pareja tampoco.
+
+</Explica>
+
+<Explica concepto="clave-candidata">
+
+Una superclave a la que no le sobra nada es una **clave candidata**: si se le quita cualquier atributo, deja de identificar.
+
+\{numero, nombre\} no lo es, porque le sobra el nombre. \{numero\} sí.
+
+Una relación puede tener varias. En `inscripcion` hay dos, y las dos con dos atributos:
+
+- \{carrera, corredor\}: nadie se apunta dos veces a la misma carrera.
+- \{carrera, dorsal\}: en una carrera no se repite un dorsal.
+
+El dorsal solo no vale, porque el 11 puede salir en dos carreras.
+
+</Explica>
+
+<Explica concepto="clave-depende-de-las-reglas">
+
+¿Cómo se sabe qué es clave? **Con las reglas del negocio, no mirando las filas.** En nuestros datos no hay dos corredores con el mismo nombre, pero nada impide que mañana los haya. `nombre` no es clave.
+
+Las filas solo sirven para descartar: si hay dos corredores de 1990, seguro que \{anio\} no es clave.
+
+</Explica>
+
+<Explica concepto="clave-primaria">
+
+De las claves candidatas se elige una como **clave primaria**. Es la que se usa para identificar las tuplas desde otras tablas. Las demás son **claves alternativas**, y siguen sin poder repetirse.
+
+Conviene elegir una corta y que no cambie. Por eso los corredores tienen un número, en vez de identificarse por el correo, que cualquiera puede cambiar.
+
+</Explica>
+
+<Explica concepto="clave-foranea">
+
+Una **clave foránea**, o **clave ajena**, es un atributo, o varios, cuyos valores apuntan a la clave de una tabla. Así se relacionan las tablas.
+
+```texto
+corredor.club        → club.codigo
+inscripcion.carrera  → carrera.codigo
+inscripcion.corredor → corredor.numero
+```
+
+La fila de Alba guarda `TRO`, y con ese código se llega al nombre y a la ciudad de su club. Los nombres no tienen que coincidir, pero los dominios sí. También puede apuntar a la misma tabla: si cada corredor tuviera un padrino que también corre, `padrino` apuntaría a `corredor.numero`.
+
+</Explica>
+
+## Las reglas de integridad
+
+<Explica concepto="integridad-de-entidad">
+
+**Integridad de entidad**: ningún atributo de la clave primaria puede ser nulo. Una tupla sin clave no se podría identificar.
+
+En `inscripcion` la clave primaria es \{carrera, corredor\}. No puede faltar ni la carrera ni el corredor.
+
+</Explica>
+
+<Explica concepto="integridad-referencial">
+
+**Integridad referencial**: todo valor de una clave foránea tiene que existir en la clave a la que apunta, o ser nulo.
+
+Alba puede tener el club `TRO`, que existe. Carla puede tener `NULL`. Nadie puede tener `XYZ`, porque no hay ningún club con ese código: sería una **referencia colgante**.
+
+Que se admita el nulo depende de la tabla. En `corredor.club` se admite. En `inscripcion.corredor` no, porque además es parte de la clave primaria.
+
+</Explica>
+
+<Explica concepto="acciones-referenciales">
+
+La regla se puede romper por dos lados. Al insertar o cambiar una fila que apunta, el SGBD comprueba que el destino existe y, si no, la rechaza. Al borrar o cambiar el **destino** hay que decidir. Si se borra el club `TRO`, ¿qué pasa con Alba y Diego? Se elige al crear la clave foránea:
+
+| Acción | Qué ocurre al borrar el club |
+|---|---|
+| **Rechazar** | No se deja borrar mientras tenga corredores |
+| **En cascada** | Se borran también sus corredores |
+| **Poner nulo** | Sus corredores se quedan con `club` a `NULL` |
+| **Poner el valor por defecto** | Pasan a un valor fijado de antemano, que también tiene que existir |
+
+Para los clubes, poner nulo es razonable: la persona sigue corriendo. Al borrar una carrera que se ha anulado se puede borrar en cascada sus inscripciones, que sin ella no significan nada. Ante la duda, lo prudente es rechazar.
+
+</Explica>
+
+<Explica concepto="restriccion-de-dominio">
+
+Además de las claves, hay reglas propias de cada caso. Las más sencillas limitan los valores de un atributo: la distancia es mayor que cero, el nombre no puede faltar. Son **restricciones de dominio**, y el SGBD las comprueba en cada cambio.
+
+En el tema 5 escribiremos todas estas reglas en SQL.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe el esquema de una relación `voluntario` con cuatro atributos. ¿Qué dominio tiene cada uno?
+2. ¿Cuáles son las claves candidatas de `club` si no puede haber dos clubes con el mismo nombre? ¿Cuál elegirías como primaria?
+3. Escribe tres superclaves de `inscripcion` que no sean claves candidatas.
+4. Un libro puede tener varios autores. ¿Por qué no se puede guardar "Ana, Luis" en un atributo `autores`?
+5. Elige qué debe pasar con las inscripciones al borrar a un corredor, y explica por qué.

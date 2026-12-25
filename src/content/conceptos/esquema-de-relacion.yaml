@@ -1,0 +1,6 @@
+nombre: { es: "Esquema de una relación", en: "Schema of a relation" }
+tipo: definicion
+definicion:
+  es: "El nombre de la relación y sus atributos: `club(codigo, nombre, ciudad)`."
+  en: "The name of the relation and its attributes: `club(code, name, city)`."
+relacionados: [relacion, esquema-y-datos]

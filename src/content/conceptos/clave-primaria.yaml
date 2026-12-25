@@ -1,0 +1,7 @@
+nombre: { es: "Clave primaria", en: "Primary key" }
+tipo: definicion
+definicion:
+  es: "La clave candidata elegida para identificar las tuplas. Las otras candidatas son claves alternativas."
+  en: "The candidate key chosen to identify the tuples. The other candidates are alternate keys."
+alias: { es: ["PRIMARY KEY", "clave alternativa"], en: ["PRIMARY KEY", "alternate key"] }
+relacionados: [clave-candidata, integridad-de-entidad, clave-foranea]

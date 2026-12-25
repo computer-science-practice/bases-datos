@@ -11,7 +11,7 @@ Versión condensada de cada tema, pensada para repasar.
 ## El modelo relacional
 
 1. [Bases de datos y SGBD](tema-1/)
-2. Relaciones, claves e integridad
+2. [Relaciones, claves e integridad](tema-2/)
 3. Álgebra relacional: conjuntos, selección y proyección
 4. Álgebra relacional: combinaciones
 

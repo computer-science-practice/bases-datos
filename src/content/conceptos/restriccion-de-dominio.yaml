@@ -1,0 +1,6 @@
+nombre: { es: "Restricción de dominio", en: "Domain constraint" }
+tipo: regla
+definicion:
+  es: "Regla que limita los valores de un atributo, como que la distancia sea mayor que cero o que el nombre no falte."
+  en: "Rule that limits the values of an attribute, such as the distance being greater than zero or the name not being missing."
+relacionados: [dominio, valor-nulo]

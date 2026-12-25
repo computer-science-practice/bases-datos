@@ -1,0 +1,10 @@
+nombre: { es: "Relación", en: "Relation" }
+tipo: definicion
+definicion:
+  es: "Conjunto de tuplas con los mismos atributos. En SQL se llama tabla; los atributos, columnas, y las tuplas, filas."
+  en: "Set of tuples with the same attributes. In SQL it is called a table; attributes are columns, and tuples are rows."
+alias: { es: ["tabla", "atributo", "tupla", "columna", "fila"], en: ["table", "attribute", "tuple", "column", "row"] }
+relacionados: [propiedades-de-una-relacion, esquema-de-relacion, { id: grafos/producto-cartesiano, nombre: { es: "Producto cartesiano", en: "Cartesian product" } }]
+errores:
+  - es: "Creer que \"relación\" significa conexión entre dos tablas: es la propia tabla."
+    en: "Believing that \"relation\" means a connection between two tables: it is the table itself."

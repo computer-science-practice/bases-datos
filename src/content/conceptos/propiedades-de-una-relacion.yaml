@@ -1,0 +1,10 @@
+nombre: { es: "Propiedades de una relación", en: "Properties of a relation" }
+tipo: regla
+definicion:
+  es: "No hay tuplas repetidas, ni las tuplas ni los atributos tienen orden, y cada valor es atómico."
+  en: "There are no repeated tuples, neither tuples nor attributes have an order, and each value is atomic."
+alias: { es: ["valor atómico", "tuplas repetidas"], en: ["atomic value", "repeated tuples"] }
+relacionados: [relacion, clave-primaria]
+errores:
+  - es: "Pensar que una tabla de SQL las cumple siempre: sin clave, admite filas repetidas."
+    en: "Thinking that an SQL table always satisfies them: without a key, it allows repeated rows."

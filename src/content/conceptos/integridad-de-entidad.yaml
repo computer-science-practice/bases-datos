@@ -1,0 +1,6 @@
+nombre: { es: "Integridad de entidad", en: "Entity integrity" }
+tipo: regla
+definicion:
+  es: "Ningún atributo de la clave primaria puede ser nulo."
+  en: "No attribute of the primary key can be null."
+relacionados: [clave-primaria, valor-nulo]

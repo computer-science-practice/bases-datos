@@ -1,0 +1,202 @@
+---
+title: 'Topic 2. Relations, keys and integrity'
+description: "What a relation is, its properties, null values, keys and the rules that keep the data correct."
+sidebar:
+  label: '2. Relations, keys and integrity'
+  order: 2
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+In the races database there are two runners who were born in 1990. If another Diego signs up tomorrow, also born in 1990 and also from Trotamontes, how will we know who is who? Something that always tells them apart is needed. And if someone enters runner 99, who does not exist, the DBMS must refuse.
+
+Keys and integrity rules take care of that. First we need to know precisely what a table is.
+
+## The relation
+
+<Explica concepto="relacion">
+
+In the relational model, data is kept in **relations**. A relation has a name, some **attributes** and a set of **tuples**. In practice it looks like a table:
+
+| number | name | birth_year | club |
+|---|---|---|---|
+| 1 | Alba | 1990 | TRO |
+| 2 | Bruno | 1985 | RIB |
+| 3 | Carla | 2001 | NULL |
+
+It is the relation `runner`, with some of its rows. Both vocabularies are used side by side:
+
+| Theory | SQL |
+|---|---|
+| relation | table |
+| attribute | column |
+| tuple | row |
+
+The name comes from mathematics. A relation is a subset of a [Cartesian product](https://computer-science-practice.github.io/grafos/en/conceptos/producto-cartesiano/). It does not mean "relationship between two tables".
+
+</Explica>
+
+<Explica concepto="dominio">
+
+Each attribute takes its values from a **domain**, the set of values that make sense for it. That of `birth_year` is the integers; that of `club`, the three-letter codes.
+
+Two attributes can be compared if their domains are compatible. Comparing a bib number with a year gives no error, because both are integers, but it means nothing.
+
+</Explica>
+
+<Explica concepto="grado-y-cardinalidad">
+
+A relation is measured with two numbers:
+
+- The **degree** is how many attributes it has.
+- The **cardinality** is how many tuples it has.
+
+The table above has degree 4 and cardinality 3. When someone signs up, the cardinality grows. The degree only changes if the schema is changed.
+
+</Explica>
+
+<Explica concepto="esquema-de-relacion">
+
+To describe a relation without drawing it, you write its **schema**: the name and, in brackets, the attributes. These are the four for the races, which we will use in every topic:
+
+```texto
+club(code, name, city)
+runner(number, name, birth_year, club)
+race(code, name, city, day, distance, places, price)
+entry(race, runner, bib, minutes)
+```
+
+In `runner`, `club` is the code of their club. In `entry`, `bib` is the number worn on the shirt and `minutes` is the time they took.
+
+</Explica>
+
+## What a relation satisfies
+
+<Explica concepto="propiedades-de-una-relacion">
+
+A relation is a set of tuples, and that has consequences:
+
+- **There are no repeated tuples.** An element is either in a set or not.
+- **The tuples have no order.** There is no "first one"; they are told apart by their values.
+- **The attributes have no order**: they are asked for by name, not by position.
+- **Each value is atomic**: each cell holds a single value, not a list.
+
+SQL tables are not so strict. They allow repeated rows if they are given no key, and their columns do have an order. That is why it is best always to define a key.
+
+</Explica>
+
+<Explica concepto="valor-nulo">
+
+Carla has no club. Her cell does not contain a zero or an empty text, but a **null value**, written `NULL`, which means "there is no value".
+
+It can be missing for different reasons: it does not exist (Carla runs on her own), it is not known, or it has not arrived yet. In `entry`, `minutes` is null until the runner finishes.
+
+As we do not know what is behind it, a null **is not equal to anything, not even another null**. Queries treat it in a special way, which we will see when we get to SQL.
+
+</Explica>
+
+## Keys
+
+<Explica concepto="superclave">
+
+A **superkey** is a set of attributes whose values cannot be repeated together in two tuples. They identify any tuple.
+
+In `runner` each number belongs to a single person, so \{number\} is a superkey. So is \{number, name\}: if the number is already never repeated, neither is the pair.
+
+</Explica>
+
+<Explica concepto="clave-candidata">
+
+A superkey with nothing to spare is a **candidate key**: if any attribute is removed, it no longer identifies.
+
+\{number, name\} is not one, because the name is not needed. \{number\} is.
+
+A relation can have several. In `entry` there are two, both with two attributes:
+
+- \{race, runner\}: nobody enters the same race twice.
+- \{race, bib\}: a bib number is not repeated within a race.
+
+The bib number alone is not enough, because 11 may appear in two races.
+
+</Explica>
+
+<Explica concepto="clave-depende-de-las-reglas">
+
+How do we know what a key is? **From the rules of the business, not by looking at the rows.** In our data no two runners have the same name, but nothing prevents it from happening tomorrow. `name` is not a key.
+
+The rows are only useful for ruling things out: if there are two runners from 1990, \{birth_year\} is certainly not a key.
+
+</Explica>
+
+<Explica concepto="clave-primaria">
+
+One of the candidate keys is chosen as the **primary key**. It is the one used to identify the tuples from other tables. The rest are **alternate keys**, and still cannot be repeated.
+
+It is best to choose one that is short and does not change. That is why runners have a number, instead of being identified by their email, which anyone can change.
+
+</Explica>
+
+<Explica concepto="clave-foranea">
+
+A **foreign key** is one or more attributes whose values point to the key of a table. This is how tables are related.
+
+```texto
+runner.club  → club.code
+entry.race   → race.code
+entry.runner → runner.number
+```
+
+Alba's row stores `TRO`, and that code leads to the name and city of her club. The names do not have to match, but the domains do. It can also point to the same table: if each runner had a mentor who also runs, `mentor` would point to `runner.number`.
+
+</Explica>
+
+## The integrity rules
+
+<Explica concepto="integridad-de-entidad">
+
+**Entity integrity**: no attribute of the primary key can be null. A tuple without a key could not be identified.
+
+In `entry` the primary key is \{race, runner\}. Neither the race nor the runner can be missing.
+
+</Explica>
+
+<Explica concepto="integridad-referencial">
+
+**Referential integrity**: every value of a foreign key must exist in the key it points to, or be null.
+
+Alba can have the club `TRO`, which exists. Carla can have `NULL`. Nobody can have `XYZ`, because there is no club with that code: it would be a **dangling reference**.
+
+Whether null is allowed depends on the table. In `runner.club` it is. In `entry.runner` it is not, because it is also part of the primary key.
+
+</Explica>
+
+<Explica concepto="acciones-referenciales">
+
+The rule can be broken from two sides. When inserting or changing a row that points, the DBMS checks that the target exists and, if not, rejects it. When deleting or changing the **target**, a decision is needed. If club `TRO` is deleted, what happens to Alba and Diego? It is chosen when the foreign key is created:
+
+| Action | What happens when the club is deleted |
+|---|---|
+| **Reject** | It cannot be deleted while it has runners |
+| **Cascade** | Its runners are deleted too |
+| **Set null** | Its runners are left with `club` as `NULL` |
+| **Set the default value** | They move to a value set beforehand, which must exist too |
+
+For clubs, setting null is reasonable: the person keeps running. When deleting a race that has been called off, its entries can be deleted in cascade, as they mean nothing without it. When in doubt, the prudent choice is to reject.
+
+</Explica>
+
+<Explica concepto="restriccion-de-dominio">
+
+Besides keys, there are rules specific to each case. The simplest ones limit the values of an attribute: the distance is greater than zero, the name cannot be missing. They are **domain constraints**, and the DBMS checks them on every change.
+
+In topic 5 we will write all these rules in SQL.
+
+</Explica>
+
+## To practise
+
+1. Write the schema of a relation `volunteer` with four attributes. What is the domain of each one?
+2. What are the candidate keys of `club` if no two clubs can have the same name? Which would you choose as primary?
+3. Write three superkeys of `entry` that are not candidate keys.
+4. A book can have several authors. Why can "Ana, Luis" not be stored in an attribute `authors`?
+5. Choose what should happen to the entries when a runner is deleted, and explain why.

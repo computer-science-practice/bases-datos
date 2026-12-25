@@ -1,0 +1,12 @@
+nombre: { es: "Grado y cardinalidad", en: "Degree and cardinality" }
+tipo: definicion
+definicion:
+  es: "El grado es el número de atributos de una relación; la cardinalidad, el número de tuplas."
+  en: "The degree is the number of attributes of a relation; the cardinality, the number of tuples."
+ejemplo:
+  es: "`corredor` tiene grado 4: `numero`, `nombre`, `anio` y `club`."
+  en: "`runner` has degree 4: `number`, `name`, `birth_year` and `club`."
+relacionados: [relacion]
+errores:
+  - es: "Cambiarlos: el grado cuenta columnas y la cardinalidad, filas."
+    en: "Swapping them: the degree counts columns and the cardinality, rows."

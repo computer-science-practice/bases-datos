@@ -1,0 +1,12 @@
+nombre: { es: "Clave candidata", en: "Candidate key" }
+tipo: definicion
+definicion:
+  es: "Superclave mínima: si se le quita cualquier atributo, deja de identificar las tuplas."
+  en: "Minimal superkey: if any attribute is removed, it no longer identifies the tuples."
+ejemplo:
+  es: "En `inscripcion`, {carrera, corredor} y {carrera, dorsal}."
+  en: "In `entry`, {race, runner} and {race, bib}."
+relacionados: [superclave, clave-primaria, clave-depende-de-las-reglas]
+errores:
+  - es: "Creer que mínima significa de un solo atributo: puede tener varios si hacen falta todos."
+    en: "Believing that minimal means a single attribute: it can have several if all are needed."

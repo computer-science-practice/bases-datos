@@ -1,0 +1,9 @@
+nombre: { es: "Superclave", en: "Superkey" }
+tipo: definicion
+definicion:
+  es: "Conjunto de atributos cuyos valores juntos no se pueden repetir en dos tuplas."
+  en: "Set of attributes whose values together cannot be repeated in two tuples."
+ejemplo:
+  es: "En `corredor`, {numero} y {numero, nombre}."
+  en: "In `runner`, {number} and {number, name}."
+relacionados: [clave-candidata]

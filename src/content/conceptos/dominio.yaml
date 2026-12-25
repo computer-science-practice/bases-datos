@@ -1,0 +1,6 @@
+nombre: { es: "Dominio de un atributo", en: "Domain of an attribute" }
+tipo: definicion
+definicion:
+  es: "Conjunto de los valores que puede tomar un atributo."
+  en: "Set of values an attribute can take."
+relacionados: [relacion, restriccion-de-dominio]

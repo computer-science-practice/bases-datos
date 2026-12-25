@@ -1,0 +1,10 @@
+nombre: { es: "Valor nulo", en: "Null value" }
+tipo: definicion
+definicion:
+  es: "`NULL` indica que en esa casilla no hay valor: no existe, no se sabe o aún no ha llegado."
+  en: "`NULL` shows that there is no value in that cell: it does not exist, is not known or has not arrived yet."
+alias: { es: ["NULL", "nulo"], en: ["NULL", "null"] }
+relacionados: [integridad-de-entidad, integridad-referencial]
+errores:
+  - es: "Tratarlo como un cero o un texto vacío, o creer que dos nulos son iguales."
+    en: "Treating it as a zero or an empty text, or believing that two nulls are equal."

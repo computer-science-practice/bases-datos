@@ -1,0 +1,7 @@
+nombre: { es: "Integridad referencial", en: "Referential integrity" }
+tipo: regla
+definicion:
+  es: "Todo valor de una clave foránea existe en la clave a la que apunta, o es nulo."
+  en: "Every value of a foreign key exists in the key it points to, or is null."
+alias: { es: ["referencia colgante"], en: ["dangling reference"] }
+relacionados: [clave-foranea, acciones-referenciales]

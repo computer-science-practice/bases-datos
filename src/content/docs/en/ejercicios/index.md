@@ -13,3 +13,4 @@ you press "Run" it is downloaded.
 ## The relational model
 
 1. [Databases and DBMSs](tema-1/) · [exam](tema-1/examen/)
+2. [Relations, keys and integrity](tema-2/) · [exam](tema-2/examen/)

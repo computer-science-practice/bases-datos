@@ -1,0 +1,13 @@
+nombre: { es: "Clave foránea o ajena", en: "Foreign key" }
+tipo: definicion
+definicion:
+  es: "Atributo, o varios, cuyos valores apuntan a la clave de una tabla, que puede ser la misma."
+  en: "One or more attributes whose values point to the key of a table, which can be the same one."
+ejemplo:
+  es: "`corredor.club` apunta a `club.codigo`."
+  en: "`runner.club` points to `club.code`."
+alias: { es: ["clave ajena", "clave externa", "FOREIGN KEY"], en: ["FOREIGN KEY", "reference"] }
+relacionados: [clave-primaria, integridad-referencial]
+errores:
+  - es: "Creer que no puede repetirse: muchos corredores tienen el mismo club."
+    en: "Believing that it cannot be repeated: many runners have the same club."

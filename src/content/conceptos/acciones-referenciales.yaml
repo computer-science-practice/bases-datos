@@ -1,0 +1,10 @@
+nombre: { es: "Acciones al borrar el destino", en: "Actions when the target is deleted" }
+tipo: regla
+definicion:
+  es: "Al borrar o cambiar la fila a la que apunta una clave foránea se puede rechazar, propagar en cascada, poner nulo o poner el valor por defecto."
+  en: "When the row a foreign key points to is deleted or changed, it can be rejected, cascaded, set to null or set to the default value."
+alias: { es: ["borrado en cascada", "CASCADE", "SET NULL"], en: ["cascade delete", "CASCADE", "SET NULL"] }
+relacionados: [integridad-referencial, clave-foranea]
+errores:
+  - es: "Creer que la cascada va hacia el otro lado: al borrar un corredor no se borra su club."
+    en: "Believing that the cascade goes the other way: deleting a runner does not delete their club."
