@@ -1,0 +1,6 @@
+nombre: { es: "Inyección SQL", en: "SQL injection" }
+tipo: definicion
+definicion:
+  es: "Ataque en el que un dato escrito por alguien pasa a formar parte de la instrucción SQL."
+  en: "Attack in which data typed by someone becomes part of the SQL statement."
+relacionados: [prepared-statement, por-que-evita-la-inyeccion, minimo-privilegio]

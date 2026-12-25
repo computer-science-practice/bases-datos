@@ -1,0 +1,6 @@
+nombre: { es: "Lo que no puede ser parámetro", en: "What cannot be a parameter" }
+tipo: regla
+definicion:
+  es: "Un `?` ocupa el sitio de un valor, no el de una tabla, una columna o `ASC`. Para eso, una lista de valores permitidos."
+  en: "A `?` takes the place of a value, not that of a table, a column or `ASC`. For that, a list of allowed values."
+relacionados: [prepared-statement, inyeccion-sql]

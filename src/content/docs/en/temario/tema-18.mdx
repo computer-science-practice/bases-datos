@@ -1,0 +1,251 @@
+---
+title: 'Topic 18. JDBC: parameters, SQL injection, errors and transactions'
+description: 'PreparedStatement and its parameters, what an SQL injection is and how it is avoided, errors with SQLException and transactions from Java.'
+sidebar:
+  label: '18. JDBC: parameters, SQL injection, errors and transactions'
+  order: 18
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+The race website has a search box by city. The program takes what the person types and pastes it into the query. It works with Soria and with Zamora. One day someone types L'Hospitalet and the page gives an error. Another day, someone who knows SQL types something worse.
+
+This topic is about what separates a program that works at home from one that can be published: passing the data properly, understanding errors and leaving nothing halfway.
+
+## Pasting text is dangerous
+
+<Explica concepto="inyeccion-sql">
+
+This code builds the query by joining strings:
+
+```java
+String sql = "SELECT * FROM runner WHERE name = '" + text + "'";
+```
+
+If someone types `Alba`, the DBMS receives what was expected. But if they type `x' OR 'a' = 'a`, it receives this:
+
+```sql
+SELECT * FROM runner WHERE name = 'x' OR 'a' = 'a'
+```
+
+The condition is always true and **all** the runners come out. What had to be **data** has become **part of the statement**. It is an **SQL injection**: with it, other people's data can be read, a password bypassed or tables deleted.
+
+It has been among the most serious security flaws of web applications for decades, and avoiding it is easy.
+
+</Explica>
+
+## Parameters
+
+<Explica concepto="prepared-statement">
+
+A **`PreparedStatement`** separates the statement from the data. In the SQL a `?` is put in each gap, and the values are given separately:
+
+```java
+String sql = "SELECT number, name FROM runner WHERE name = ?";
+
+try (PreparedStatement statement = connection.prepareStatement(sql)) {
+    statement.setString(1, text);
+    try (ResultSet rows = statement.executeQuery()) {
+        while (rows.next()) {
+            System.out.println(rows.getInt("number"));
+        }
+    }
+}
+```
+
+The gaps are numbered from **1**. Notice two details: the `?` go **without quotes**, even if they are strings, and `executeQuery` is called **without parameters**, because the SQL was already given when preparing.
+
+</Explica>
+
+<Explica concepto="por-que-evita-la-inyeccion">
+
+Injection is no longer possible. The DBMS receives the statement on one side and the values on the other. Whatever the person types, it looks for a runner called **exactly that**. The apostrophe in L'Hospitalet is no trouble either.
+
+The rule is simple: **all data coming from outside goes in a `?`**. Removing the quotes by hand is not enough: some case always slips through.
+
+</Explica>
+
+<Explica concepto="lo-que-no-puede-ser-parametro">
+
+A `?` can only take the place of a **value**. It does not work for a table name, a column or `ASC` and `DESC`. If the person chooses which column to sort by, the program compares with a **list of allowed values** and writes the name itself:
+
+```java
+String order = switch (text) {
+    case "price" -> "price";
+    case "distance" -> "distance";
+    default -> "day";
+};
+String sql = "SELECT name FROM race ORDER BY " + order;
+```
+
+</Explica>
+
+<Explica concepto="parametros-nulos">
+
+To save a null there is `setNull(position, type)`, for example `setNull(4, Types.NUMERIC)`. The methods that receive objects, such as `setBigDecimal` or `setString`, also accept `null`.
+
+In a `WHERE`, beware: `club = ?` with a null finds nothing, just like `club = NULL`. `IS NULL` is needed.
+
+</Explica>
+
+<Explica concepto="llamar-a-un-procedimiento">
+
+A procedure is called in the same way, with `CALL` and its gaps:
+
+```java
+String sql = "CALL sign_up(?, ?, ?)";
+
+try (PreparedStatement statement = connection.prepareStatement(sql)) {
+    statement.setString(1, "NOC");
+    statement.setInt(2, 4);
+    statement.setInt(3, 34);
+    statement.executeUpdate();
+}
+```
+
+JDBC also has `CallableStatement`, meant for procedures that return values in their parameters.
+
+</Explica>
+
+## Errors
+
+<Explica concepto="sqlexception">
+
+When something fails, JDBC throws an **`SQLException`**. It carries a message, for whoever programs, and a five-character code, the **`SQLState`**, for the program:
+
+```java
+try (PreparedStatement statement = connection.prepareStatement(sql)) {
+    statement.setString(1, "NOC");
+    statement.setInt(2, 1);
+    statement.setInt(3, 40);
+    statement.executeUpdate();
+} catch (SQLException e) {
+    if ("23505".equals(e.getSQLState())) {
+        System.out.println("Already entered");
+    } else {
+        throw e;
+    }
+}
+```
+
+</Explica>
+
+<Explica concepto="codigos-de-error">
+
+| Code | What has happened |
+|---|---|
+| `23505` | A key or a `UNIQUE` is repeated |
+| `23503` | The row a foreign key points to does not exist, or someone points to the one being deleted |
+| `23502` | A mandatory value is missing |
+| `23514` | A `CHECK` is not met |
+| `P0001` | A `RAISE EXCEPTION`, in PostgreSQL |
+| `40001`, `40P01` | The transaction must be repeated |
+
+Those starting with `23` are always constraints that are not met. You look at the code, not the message: the message changes with the version and with the language.
+
+</Explica>
+
+<Explica concepto="no-tragarse-los-errores">
+
+Two bad habits:
+
+- **An empty `catch`**. The error disappears, the program goes on, and nobody knows that nothing has been saved.
+- **Showing the DBMS's message to the person**. They do not understand it, and it gives clues about the tables to anyone who wants to attack. It is saved in a log and one of your own is shown.
+
+</Explica>
+
+## Transactions from Java
+
+<Explica concepto="autocommit-en-jdbc">
+
+A JDBC connection starts in **autocommit**: each statement is a transaction. To group several, it is turned off:
+
+```java
+connection.setAutoCommit(false);
+```
+
+From there, everything that runs goes in the same transaction until `connection.commit()` or `connection.rollback()`. `BEGIN` is not written: the next statement starts the new one.
+
+</Explica>
+
+<Explica concepto="patron-de-transaccion">
+
+The pattern is always the same: `commit` at the end of the good path, and `rollback` if something fails.
+
+```java
+connection.setAutoCommit(false);
+try {
+    try (PreparedStatement delete = connection.prepareStatement(
+            "DELETE FROM entry WHERE race = ? AND runner = ?")) {
+        delete.setString(1, "PUE");
+        delete.setInt(2, 2);
+        delete.executeUpdate();
+    }
+    try (PreparedStatement create = connection.prepareStatement(
+            "INSERT INTO entry (race, runner, bib) VALUES (?, ?, ?)")) {
+        create.setString(1, "PIN");
+        create.setInt(2, 2);
+        create.setInt(3, 24);
+        create.executeUpdate();
+    }
+    connection.commit();
+} catch (SQLException e) {
+    connection.rollback();
+    throw e;
+}
+```
+
+If the `INSERT` fails, the `DELETE` is undone too. The two statements must use **the same connection**: the transaction belongs to it.
+
+</Explica>
+
+<Explica concepto="reintentar-en-java">
+
+With `REPEATABLE READ` or `SERIALIZABLE`, and with deadlocks, the program must be ready to repeat. The level is chosen with `setTransactionIsolation`, and the whole transaction goes inside a loop with **a maximum number of attempts**:
+
+```java
+connection.setTransactionIsolation(Connection.TRANSACTION_SERIALIZABLE);
+connection.setAutoCommit(false);
+int attempts = 0;
+boolean done = false;
+while (!done) {
+    try {
+        move(connection);
+        connection.commit();
+        done = true;
+    } catch (SQLException e) {
+        connection.rollback();
+        attempts = attempts + 1;
+        boolean repeat = "40001".equals(e.getSQLState()) || "40P01".equals(e.getSQLState());
+        if (!repeat || attempts == 3) {
+            throw e;
+        }
+    }
+}
+```
+
+</Explica>
+
+## More protection
+
+<Explica concepto="minimo-privilegio">
+
+The program connects with a DBMS user. If that user can delete tables, any mistake in the program can too. Give it only what it needs: reading and writing in its tables, and no creating or deleting. It is **least privilege**, and is achieved with `GRANT`, which is explained in [Database Design](https://computer-science-practice.github.io/diseno-bases-datos/en/).
+
+It does not replace parameters. It is a second barrier in case the first fails.
+
+</Explica>
+
+<Explica concepto="capas-por-encima-de-jdbc">
+
+Many applications do not use JDBC directly, but a library that turns rows into objects (*object-relational mapping* or ORM). They write the simple SQL for you. Underneath there is still JDBC: transactions, errors and parameters are the same, and if strings are pasted into a query, injection returns.
+
+</Explica>
+
+## To practise
+
+1. Write a method that receives a city and a maximum distance and shows the races that meet both.
+2. A program does `"... WHERE number = " + number`, and `number` is an `int`. Can anything be injected? Why is it still best to use `?`?
+3. Write a method that enters a runner and returns a different message if they were already entered, if the bib is taken or if the race does not exist. Which two cases have the same `SQLState`?
+4. What remains in the database if autocommit is turned off and the connection is closed without `commit`? Try it.
+5. What fails in the transaction pattern if the two `PreparedStatement`s use different connections?

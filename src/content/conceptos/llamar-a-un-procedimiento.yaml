@@ -1,0 +1,7 @@
+nombre: { es: "Llamar a un procedimiento desde Java", en: "Calling a procedure from Java" }
+tipo: metodo
+definicion:
+  es: "Con un `PreparedStatement` y `CALL nombre(?, ?)`."
+  en: "With a `PreparedStatement` and `CALL name(?, ?)`."
+alias: { es: ["CallableStatement"], en: ["CallableStatement"] }
+relacionados: [procedimiento-almacenado, prepared-statement]

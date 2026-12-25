@@ -1,0 +1,7 @@
+nombre: { es: "SQLException", en: "SQLException" }
+tipo: definicion
+definicion:
+  es: "Excepción que lanza JDBC. Lleva un mensaje y un código de cinco caracteres, el `SQLState`."
+  en: "Exception thrown by JDBC. It carries a message and a five-character code, the `SQLState`."
+alias: { es: ["SQLState"], en: ["SQLState"] }
+relacionados: [codigos-de-error, no-tragarse-los-errores, error-de-restriccion]

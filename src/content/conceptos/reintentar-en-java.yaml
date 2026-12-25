@@ -1,0 +1,6 @@
+nombre: { es: "Repetir desde Java", en: "Repeating from Java" }
+tipo: metodo
+definicion:
+  es: "Un bucle con un máximo de intentos que repite la transacción entera si el error es `40001` o `40P01`."
+  en: "A loop with a maximum number of attempts that repeats the whole transaction if the error is `40001` or `40P01`."
+relacionados: [reintentar-la-transaccion, patron-de-transaccion]

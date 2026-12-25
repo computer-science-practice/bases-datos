@@ -41,3 +41,4 @@ you press "Run" it is downloaded.
 ## From a program and beyond
 
 17. [JDBC: connecting and querying](tema-17/) · [exam](tema-17/examen/)
+18. [JDBC: parameters, SQL injection, errors and transactions](tema-18/) · [exam](tema-18/examen/)

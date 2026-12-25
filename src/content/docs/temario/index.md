@@ -39,5 +39,5 @@ Explicación completa de cada tema de la asignatura.
 ## Desde un programa y más allá
 
 17. [JDBC: conectar y consultar](tema-17/)
-18. JDBC: parámetros, inyección SQL, errores y transacciones
+18. [JDBC: parámetros, inyección SQL, errores y transacciones](tema-18/)
 19. Más allá del modelo relacional

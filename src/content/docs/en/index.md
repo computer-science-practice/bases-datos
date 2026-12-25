@@ -62,6 +62,6 @@ Each topic builds on the previous ones, so it is best to follow the order.
 ### From a program and beyond
 
 17. [JDBC: connecting and querying](temario/tema-17/) · [summary](resumen/tema-17/) · [exercises](ejercicios/tema-17/) · [exam](ejercicios/tema-17/examen/)
-18. JDBC: parameters, SQL injection, errors and transactions
+18. [JDBC: parameters, SQL injection, errors and transactions](temario/tema-18/) · [summary](resumen/tema-18/) · [exercises](ejercicios/tema-18/) · [exam](ejercicios/tema-18/examen/)
 19. Beyond the relational model
 

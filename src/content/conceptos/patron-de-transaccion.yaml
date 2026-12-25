@@ -1,0 +1,9 @@
+nombre: { es: "Patrón de una transacción", en: "Transaction pattern" }
+tipo: metodo
+definicion:
+  es: "Desactivar la confirmación automática, hacer los pasos con la misma conexión, `commit` al final y `rollback` en el `catch`."
+  en: "Turn off autocommit, do the steps with the same connection, `commit` at the end and `rollback` in the `catch`."
+relacionados: [autocommit-en-jdbc, transaccion, reintentar-en-java]
+errores:
+  - es: "Olvidar el `commit`: en PostgreSQL, al cerrar la conexión se pierden los cambios."
+    en: "Forgetting the `commit`: in PostgreSQL, when the connection closes the changes are lost."

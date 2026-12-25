@@ -1,0 +1,6 @@
+nombre: { es: "No tragarse los errores", en: "Not swallowing errors" }
+tipo: regla
+definicion:
+  es: "Nada de `catch` vacíos. El mensaje del SGBD va a un registro; a la persona se le enseña uno propio."
+  en: "No empty `catch`es. The DBMS's message goes to a log; the person is shown one of your own."
+relacionados: [sqlexception, patron-de-transaccion]

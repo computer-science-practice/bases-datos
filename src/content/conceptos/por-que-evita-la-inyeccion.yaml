@@ -1,0 +1,6 @@
+nombre: { es: "Por qué evita la inyección", en: "Why it avoids injection" }
+tipo: regla
+definicion:
+  es: "El SGBD recibe la instrucción y los valores por separado, así que un valor nunca se interpreta como SQL."
+  en: "The DBMS receives the statement and the values separately, so a value is never interpreted as SQL."
+relacionados: [inyeccion-sql, prepared-statement]

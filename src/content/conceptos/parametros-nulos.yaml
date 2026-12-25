@@ -1,0 +1,6 @@
+nombre: { es: "Parámetros nulos", en: "Null parameters" }
+tipo: metodo
+definicion:
+  es: "Se guardan con `setNull` o pasando `null`. En un `WHERE` hace falta `IS NULL`."
+  en: "They are saved with `setNull` or by passing `null`. In a `WHERE`, `IS NULL` is needed."
+relacionados: [nulos-en-jdbc, is-null, prepared-statement]

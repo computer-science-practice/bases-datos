@@ -1,0 +1,6 @@
+nombre: { es: "Códigos de error", en: "Error codes" }
+tipo: regla
+definicion:
+  es: "`23505`, valor repetido; `23503`, clave foránea; `23502`, falta un valor; `23514`, `CHECK`; `40001` y `40P01`, repetir la transacción."
+  en: "`23505`, repeated value; `23503`, foreign key; `23502`, missing value; `23514`, `CHECK`; `40001` and `40P01`, repeat the transaction."
+relacionados: [sqlexception, reintentar-en-java]

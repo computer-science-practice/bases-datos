@@ -1,0 +1,6 @@
+nombre: { es: "Confirmación automática en JDBC", en: "Autocommit in JDBC" }
+tipo: regla
+definicion:
+  es: "Está activada al empezar. Con `setAutoCommit(false)`, las instrucciones van en una transacción hasta `commit()` o `rollback()`."
+  en: "It is on at the start. With `setAutoCommit(false)`, the statements go in one transaction until `commit()` or `rollback()`."
+relacionados: [una-instruccion-es-una-transaccion, patron-de-transaccion]

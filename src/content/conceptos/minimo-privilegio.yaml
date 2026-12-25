@@ -1,0 +1,6 @@
+nombre: { es: "Mínimo privilegio", en: "Least privilege" }
+tipo: regla
+definicion:
+  es: "El usuario con el que se conecta el programa solo tiene los permisos que necesita."
+  en: "The user the program connects with only has the permissions it needs."
+relacionados: [inyeccion-sql, { id: diseno-bases-datos/grant-y-revoke, nombre: { es: "GRANT y REVOKE", en: "GRANT and REVOKE" } }]

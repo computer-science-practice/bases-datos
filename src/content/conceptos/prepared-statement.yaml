@@ -1,0 +1,10 @@
+nombre: { es: "PreparedStatement", en: "PreparedStatement" }
+tipo: definicion
+definicion:
+  es: "Instrucción con un `?` en cada hueco; los valores se dan aparte con `setString`, `setInt`…, desde la posición 1."
+  en: "Statement with a `?` in each gap; the values are given separately with `setString`, `setInt`…, from position 1."
+alias: { es: ["parámetro", "instrucción preparada"], en: ["parameter", "prepared statement"] }
+relacionados: [por-que-evita-la-inyeccion, execute-query]
+errores:
+  - es: "Poner comillas alrededor del `?`."
+    en: "Putting quotes around the `?`."

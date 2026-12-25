@@ -1,0 +1,251 @@
+---
+title: 'Tema 18. JDBC: parámetros, inyección SQL, errores y transacciones'
+description: 'PreparedStatement y sus parámetros, qué es una inyección SQL y cómo se evita, los errores con SQLException y las transacciones desde Java.'
+sidebar:
+  label: '18. JDBC: parámetros, inyección SQL, errores y transacciones'
+  order: 18
+---
+
+import Explica from '@computer-science-practice/toolkit/components/Explica.astro';
+
+La web de las carreras tiene un buscador por ciudad. El programa coge lo que escribe la persona y lo pega en la consulta. Funciona con Soria y con Zamora. Un día alguien escribe L'Hospitalet y la página da un error. Otro día, alguien que sabe SQL escribe algo peor.
+
+Este tema trata de lo que separa un programa que funciona en casa de uno que se puede publicar: pasar bien los datos, entender los errores y no dejar nada a medias.
+
+## Pegar textos es peligroso
+
+<Explica concepto="inyeccion-sql">
+
+Este código construye la consulta uniendo textos:
+
+```java
+String sql = "SELECT * FROM corredor WHERE nombre = '" + texto + "'";
+```
+
+Si alguien escribe `Alba`, el SGBD recibe lo esperado. Pero si escribe `x' OR 'a' = 'a`, recibe esto:
+
+```sql
+SELECT * FROM corredor WHERE nombre = 'x' OR 'a' = 'a'
+```
+
+La condición es siempre verdadera y salen **todos** los corredores. Lo que tenía que ser un **dato** se ha convertido en **parte de la instrucción**. Es una **inyección SQL**: con ella se pueden leer datos ajenos, saltarse una contraseña o borrar tablas.
+
+Lleva décadas entre los fallos de seguridad más graves de las aplicaciones web, y evitarla es fácil.
+
+</Explica>
+
+## Parámetros
+
+<Explica concepto="prepared-statement">
+
+Un **`PreparedStatement`** separa la instrucción de los datos. En el SQL se pone un `?` en cada hueco, y los valores se dan aparte:
+
+```java
+String sql = "SELECT numero, nombre FROM corredor WHERE nombre = ?";
+
+try (PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+    sentencia.setString(1, texto);
+    try (ResultSet filas = sentencia.executeQuery()) {
+        while (filas.next()) {
+            System.out.println(filas.getInt("numero"));
+        }
+    }
+}
+```
+
+Los huecos se numeran desde **1**. Fíjate en dos detalles: los `?` van **sin comillas**, aunque sean textos, y `executeQuery` se llama **sin parámetros**, porque el SQL ya se dio al preparar.
+
+</Explica>
+
+<Explica concepto="por-que-evita-la-inyeccion">
+
+La inyección ya no es posible. El SGBD recibe la instrucción por un lado y los valores por otro. Escriba lo que escriba la persona, se busca un corredor que se llame **exactamente así**. Las comillas de L'Hospitalet tampoco molestan.
+
+La regla es sencilla: **todo dato que venga de fuera va en un `?`**. No basta con quitar las comillas a mano: siempre se escapa algún caso.
+
+</Explica>
+
+<Explica concepto="lo-que-no-puede-ser-parametro">
+
+Un `?` solo puede ocupar el sitio de un **valor**. No sirve para un nombre de tabla, una columna o `ASC` y `DESC`. Si la persona elige por qué columna ordenar, el programa compara con una **lista de valores permitidos** y escribe él mismo el nombre:
+
+```java
+String orden = switch (texto) {
+    case "precio" -> "precio";
+    case "distancia" -> "distancia";
+    default -> "dia";
+};
+String sql = "SELECT nombre FROM carrera ORDER BY " + orden;
+```
+
+</Explica>
+
+<Explica concepto="parametros-nulos">
+
+Para guardar un nulo está `setNull(posición, tipo)`, por ejemplo `setNull(4, Types.NUMERIC)`. Los métodos que reciben objetos, como `setBigDecimal` o `setString`, también admiten `null`.
+
+En un `WHERE`, cuidado: `club = ?` con un nulo no encuentra nada, igual que `club = NULL`. Hace falta `IS NULL`.
+
+</Explica>
+
+<Explica concepto="llamar-a-un-procedimiento">
+
+Un procedimiento se llama igual, con `CALL` y sus huecos:
+
+```java
+String sql = "CALL apunta(?, ?, ?)";
+
+try (PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+    sentencia.setString(1, "NOC");
+    sentencia.setInt(2, 4);
+    sentencia.setInt(3, 34);
+    sentencia.executeUpdate();
+}
+```
+
+JDBC tiene además `CallableStatement`, pensado para procedimientos que devuelven valores en sus parámetros.
+
+</Explica>
+
+## Errores
+
+<Explica concepto="sqlexception">
+
+Cuando algo falla, JDBC lanza una **`SQLException`**. Lleva un mensaje, para quien programa, y un código de cinco caracteres, el **`SQLState`**, para el programa:
+
+```java
+try (PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+    sentencia.setString(1, "NOC");
+    sentencia.setInt(2, 1);
+    sentencia.setInt(3, 40);
+    sentencia.executeUpdate();
+} catch (SQLException e) {
+    if ("23505".equals(e.getSQLState())) {
+        System.out.println("Ya está apuntado");
+    } else {
+        throw e;
+    }
+}
+```
+
+</Explica>
+
+<Explica concepto="codigos-de-error">
+
+| Código | Qué ha pasado |
+|---|---|
+| `23505` | Se repite una clave o un `UNIQUE` |
+| `23503` | No existe la fila a la que apunta una clave foránea, o alguien apunta a la que se borra |
+| `23502` | Falta un valor obligatorio |
+| `23514` | No se cumple un `CHECK` |
+| `P0001` | Un `RAISE EXCEPTION`, en PostgreSQL |
+| `40001`, `40P01` | Hay que repetir la transacción |
+
+Los que empiezan por `23` son siempre restricciones que no se cumplen. Se mira el código, no el mensaje: el mensaje cambia con la versión y con el idioma.
+
+</Explica>
+
+<Explica concepto="no-tragarse-los-errores">
+
+Dos costumbres malas:
+
+- **Un `catch` vacío**. El error desaparece, el programa sigue, y nadie sabe que no se ha guardado nada.
+- **Enseñar el mensaje del SGBD a la persona**. No lo entiende, y da pistas sobre las tablas a quien quiera atacar. Se guarda en un registro y se enseña uno propio.
+
+</Explica>
+
+## Transacciones desde Java
+
+<Explica concepto="autocommit-en-jdbc">
+
+Una conexión de JDBC empieza en **confirmación automática**: cada instrucción es una transacción. Para agrupar varias se desactiva:
+
+```java
+conexion.setAutoCommit(false);
+```
+
+Desde ahí, todo lo que se ejecute va en la misma transacción hasta `conexion.commit()` o `conexion.rollback()`. No se escribe `BEGIN`: la siguiente instrucción empieza la nueva.
+
+</Explica>
+
+<Explica concepto="patron-de-transaccion">
+
+El patrón es siempre el mismo: `commit` al final del camino bueno, y `rollback` si algo falla.
+
+```java
+conexion.setAutoCommit(false);
+try {
+    try (PreparedStatement borrar = conexion.prepareStatement(
+            "DELETE FROM inscripcion WHERE carrera = ? AND corredor = ?")) {
+        borrar.setString(1, "PUE");
+        borrar.setInt(2, 2);
+        borrar.executeUpdate();
+    }
+    try (PreparedStatement crear = conexion.prepareStatement(
+            "INSERT INTO inscripcion (carrera, corredor, dorsal) VALUES (?, ?, ?)")) {
+        crear.setString(1, "PIN");
+        crear.setInt(2, 2);
+        crear.setInt(3, 24);
+        crear.executeUpdate();
+    }
+    conexion.commit();
+} catch (SQLException e) {
+    conexion.rollback();
+    throw e;
+}
+```
+
+Si falla el `INSERT`, el `DELETE` también se deshace. Las dos instrucciones tienen que usar **la misma conexión**: la transacción es suya.
+
+</Explica>
+
+<Explica concepto="reintentar-en-java">
+
+Con `REPEATABLE READ` o `SERIALIZABLE`, y con los interbloqueos, el programa tiene que estar preparado para repetir. El nivel se elige con `setTransactionIsolation`, y la transacción entera va dentro de un bucle con **un número máximo de intentos**:
+
+```java
+conexion.setTransactionIsolation(Connection.TRANSACTION_SERIALIZABLE);
+conexion.setAutoCommit(false);
+int intentos = 0;
+boolean hecho = false;
+while (!hecho) {
+    try {
+        mover(conexion);
+        conexion.commit();
+        hecho = true;
+    } catch (SQLException e) {
+        conexion.rollback();
+        intentos = intentos + 1;
+        boolean repetir = "40001".equals(e.getSQLState()) || "40P01".equals(e.getSQLState());
+        if (!repetir || intentos == 3) {
+            throw e;
+        }
+    }
+}
+```
+
+</Explica>
+
+## Más protección
+
+<Explica concepto="minimo-privilegio">
+
+El programa se conecta con un usuario del SGBD. Si ese usuario puede borrar tablas, cualquier fallo del programa también puede. Dale solo lo que necesita: leer y escribir en sus tablas, y nada de crear o borrar. Es el **mínimo privilegio**, y se consigue con `GRANT`, que se explica en [Diseño de Bases de Datos](https://computer-science-practice.github.io/diseno-bases-datos/).
+
+No sustituye a los parámetros. Es una segunda barrera por si falla la primera.
+
+</Explica>
+
+<Explica concepto="capas-por-encima-de-jdbc">
+
+Muchas aplicaciones no usan JDBC directamente, sino una biblioteca que convierte filas en objetos (en inglés, *object-relational mapping* u ORM). Escriben el SQL sencillo por ti. Por debajo sigue habiendo JDBC: las transacciones, los errores y los parámetros son los mismos, y si se pegan textos en una consulta, la inyección vuelve.
+
+</Explica>
+
+## Para practicar
+
+1. Escribe un método que reciba una ciudad y una distancia máxima y enseñe las carreras que cumplen las dos cosas.
+2. Un programa hace `"... WHERE numero = " + numero`, y `numero` es un `int`. ¿Se puede inyectar algo? ¿Por qué conviene usar `?` igual?
+3. Escribe un método que apunte a un corredor y devuelva un mensaje distinto si ya estaba, si el dorsal está ocupado o si no existe la carrera. ¿Qué dos casos tienen el mismo `SQLState`?
+4. ¿Qué queda en la base de datos si se desactiva la confirmación automática y se cierra la conexión sin `commit`? Pruébalo.
+5. ¿Qué falla en el patrón de la transacción si los dos `PreparedStatement` usan conexiones distintas?

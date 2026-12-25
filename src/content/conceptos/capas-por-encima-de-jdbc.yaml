@@ -1,0 +1,6 @@
+nombre: { es: "ORM", en: "ORM" }
+tipo: definicion
+definicion:
+  es: "Biblioteca que convierte filas en objetos y escribe el SQL sencillo. Por debajo usa JDBC."
+  en: "Library that turns rows into objects and writes the simple SQL. Underneath it uses JDBC."
+relacionados: [jdbc, patron-de-transaccion]
