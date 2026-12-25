@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clave-foranea
+enunciado:
+  es: ¿Verdadero o falso? Los valores de una clave foránea no se pueden repetir.
+  en: True or false? The values of a foreign key cannot be repeated.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: Alba y Diego son del mismo club.
+  en: Alba and Diego belong to the same club.
+explicacion:
+  es: Lo que no se repite es la clave a la que apunta. Muchos corredores pueden tener el mismo club, así
+    que una [[clave-foranea|clave foránea]] puede repetirse.
+  en: What is not repeated is the key it points to. Many runners can have the same club, so a [[clave-foranea|foreign
+    key]] can be repeated.

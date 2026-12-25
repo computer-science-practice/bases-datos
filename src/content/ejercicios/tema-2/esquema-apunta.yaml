@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- esquema-de-relacion
+- clave-foranea
+enunciado:
+  es: Un préstamo tiene un código, el libro que se presta, el socio que lo pide y la fecha. ¿Qué esquema
+    lo guarda sin repetir datos de los libros ni de los socios?
+  en: A loan has a code, the book that is lent, the member who asks for it and the date. Which schema
+    stores it without repeating data about the books or the members?
+opciones:
+- texto:
+    es: '`prestamo(codigo, fecha)`'
+    en: '`loan(code, date)`'
+  porque:
+    es: No dice qué libro es ni quién lo pide.
+    en: It does not say which book it is or who asks for it.
+- texto:
+    es: '`prestamo(codigo, titulo, autor, fecha)`'
+    en: '`loan(code, title, author, date)`'
+  porque:
+    es: Repite datos del libro y no dice quién lo pide.
+    en: It repeats data about the book and does not say who asks for it.
+- texto:
+    es: '`prestamo(codigo, libro, nombre_socio, telefono_socio, fecha)`'
+    en: '`loan(code, book, member_name, member_phone, date)`'
+  porque:
+    es: El nombre y el teléfono se repetirían en cada préstamo.
+    en: The name and the phone would be repeated in every loan.
+- texto:
+    es: '`prestamo(codigo, libro, socio, fecha)`'
+    en: '`loan(code, book, member, date)`'
+  correcta: true
+  porque:
+    es: '`libro` y `socio` son claves foráneas: los demás datos están en sus tablas.'
+    en: '`book` and `member` are foreign keys: the rest of the data is in their tables.'
+pistas:
+- es: ¿Con qué basta para llegar a los datos del libro?
+  en: What is enough to get to the book's data?
+explicacion:
+  es: Basta con las [[clave-foranea|claves foráneas]] del libro y del socio.
+  en: The [[clave-foranea|foreign keys]] of the book and the member are enough.

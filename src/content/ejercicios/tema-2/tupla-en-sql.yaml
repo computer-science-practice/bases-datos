@@ -1,0 +1,20 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- relacion
+enunciado:
+  es: ¿Cómo se llama en SQL una tupla? Escribe una palabra.
+  en: What is a tuple called in SQL? Write one word.
+respuestas:
+  es:
+  - fila
+  - una fila
+  en:
+  - row
+  - a row
+pistas:
+- es: La relación es la tabla y el atributo, la columna.
+  en: The relation is the table and the attribute, the column.
+explicacion:
+  es: Relación, atributo y tupla son [[relacion|tabla, columna y fila]] en SQL.
+  en: Relation, attribute and tuple are [[relacion|table, column and row]] in SQL.

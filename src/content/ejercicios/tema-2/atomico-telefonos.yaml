@@ -1,0 +1,43 @@
+tipo: test
+dificultad: baja
+conceptos:
+- propiedades-de-una-relacion
+enunciado:
+  es: Se quiere guardar "600 111 222, 600 333 444" en el atributo `telefono` de una tupla. ¿Qué propiedad
+    se incumple?
+  en: Someone wants to store "600 111 222, 600 333 444" in the attribute `phone` of a tuple. Which property
+    is broken?
+opciones:
+- texto:
+    es: Que las tuplas no tengan orden
+    en: That the tuples have no order
+  porque:
+    es: El orden no interviene.
+    en: Order has nothing to do with it.
+- texto:
+    es: Que cada valor sea atómico
+    en: That each value is atomic
+  correcta: true
+  porque:
+    es: Hay dos valores en una sola casilla.
+    en: There are two values in a single cell.
+- texto:
+    es: Que no haya tuplas repetidas
+    en: That there are no repeated tuples
+  porque:
+    es: No se ha repetido ninguna tupla.
+    en: No tuple has been repeated.
+- texto:
+    es: Que los atributos no tengan orden
+    en: That the attributes have no order
+  porque:
+    es: Tampoco se habla del orden de las columnas.
+    en: The order of the columns is not mentioned either.
+pistas:
+- es: ¿Cuántos teléfonos hay en la casilla?
+  en: How many phone numbers are in the cell?
+explicacion:
+  es: Una [[propiedades-de-una-relacion|relación]] tiene un solo valor en cada casilla. Los teléfonos
+    irían en otra tabla.
+  en: A [[propiedades-de-una-relacion|relation]] has a single value in each cell. The phone numbers would
+    go in another table.

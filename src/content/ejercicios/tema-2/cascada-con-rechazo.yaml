@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- acciones-referenciales
+enunciado:
+  es: Un `libro` apunta a su `editorial` en cascada, y un `prestamo` apunta a su `libro` con la acción
+    de rechazar. Se intenta borrar una editorial con libros prestados. ¿Qué pasa?
+  en: A `book` points to its `publisher` with cascade, and a `loan` points to its `book` with the reject
+    action. Someone tries to delete a publisher with books on loan. What happens?
+opciones:
+- texto:
+    es: Se borran la editorial y los libros sin préstamos
+    en: The publisher and the books without loans are deleted
+  porque:
+    es: Los libros prestados quedarían con una referencia colgante.
+    en: The books on loan would be left with a dangling reference.
+- texto:
+    es: Se borran la editorial, los libros y los préstamos
+    en: The publisher, the books and the loans are deleted
+  porque:
+    es: Los préstamos no están en cascada.
+    en: The loans are not in cascade.
+- texto:
+    es: Se rechaza todo y no se borra nada
+    en: Everything is rejected and nothing is deleted
+  correcta: true
+  porque:
+    es: Para borrar la editorial habría que borrar sus libros, y los préstamos lo impiden.
+    en: To delete the publisher its books would have to be deleted, and the loans prevent it.
+- texto:
+    es: Se borra la editorial y quedan los libros
+    en: The publisher is deleted and the books remain
+  porque:
+    es: Quedarían libros apuntando a una editorial que no existe.
+    en: There would be books pointing to a publisher that does not exist.
+pistas:
+- es: Sigue la cadena hasta el final.
+  en: Follow the chain to the end.
+explicacion:
+  es: El SGBD no deja un borrado a medias. Si un paso de la [[acciones-referenciales|cascada]] se rechaza,
+    se rechaza entero.
+  en: The DBMS does not leave a deletion half done. If one step of the [[acciones-referenciales|cascade]]
+    is rejected, all of it is.

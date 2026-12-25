@@ -1,0 +1,74 @@
+tipo: test
+dificultad: media
+conceptos:
+- clave-depende-de-las-reglas
+- clave-candidata
+enunciado:
+  es: 'Estas son las reservas de las salas de un centro. Mirando solo estas filas, ¿qué conjunto de atributos
+    todavía podría ser clave?
+
+
+    | sala | hora | dia | persona |
+
+    |---|---|---|---|
+
+    | A1 | 7 | mar | Ana |
+
+    | A1 | 8 | mar | Luis |
+
+    | B2 | 7 | mar | Ana |
+
+    | B2 | 8 | jue | Eva |
+
+    | A1 | 7 | jue | Luis |'
+  en: 'These are the bookings of the rooms of a centre. Looking only at these rows, which set of attributes
+    could still be a key?
+
+
+    | room | hour | day | person |
+
+    |---|---|---|---|
+
+    | A1 | 7 | mar | Ana |
+
+    | A1 | 8 | mar | Luis |
+
+    | B2 | 7 | mar | Ana |
+
+    | B2 | 8 | jue | Eva |
+
+    | A1 | 7 | jue | Luis |'
+opciones:
+- texto:
+    es: '{persona}'
+    en: '{person}'
+  porque:
+    es: Ana y Luis tienen dos reservas cada uno.
+    en: Ana and Luis have two bookings each.
+- texto:
+    es: '{sala, hora}'
+    en: '{room, hour}'
+  porque:
+    es: A1 y 7 sale dos veces.
+    en: A1 and 7 appears twice.
+- texto:
+    es: '{sala, hora, dia}'
+    en: '{room, hour, day}'
+  correcta: true
+  porque:
+    es: Ninguna combinación de los tres se repite.
+    en: No combination of the three is repeated.
+- texto:
+    es: '{hora, persona}'
+    en: '{hour, person}'
+  porque:
+    es: 7 y Ana sale dos veces.
+    en: 7 and Ana appears twice.
+pistas:
+- es: Busca en cada opción dos filas con los mismos valores.
+  en: For each option, look for two rows with the same values.
+explicacion:
+  es: Las filas sirven para descartar. {sala, hora, dia} no queda descartado, aunque para asegurar que
+    es clave hay que conocer [[clave-depende-de-las-reglas|las reglas]] del centro.
+  en: Rows are useful for ruling out. {room, hour, day} is not ruled out, although to be sure it is a
+    key we need to know [[clave-depende-de-las-reglas|the rules]] of the centre.

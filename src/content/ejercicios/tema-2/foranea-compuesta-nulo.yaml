@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- integridad-de-entidad
+- acciones-referenciales
+enunciado:
+  es: La clave primaria de `inscripcion` es {carrera, corredor}. ¿Por qué no se puede elegir "poner nulo"
+    al borrar un corredor?
+  en: The primary key of `entry` is {race, runner}. Why can "set null" not be chosen when a runner is
+    deleted?
+opciones:
+- texto:
+    es: Porque una clave foránea nunca puede ser nula
+    en: Because a foreign key can never be null
+  porque:
+    es: Sí puede, como el club de un corredor.
+    en: It can, like a runner's club.
+- texto:
+    es: Porque un corredor puede tener varias inscripciones
+    en: Because a runner can have several entries
+  porque:
+    es: Se podrían poner a nulo todas; ese no es el problema.
+    en: They could all be set to null; that is not the problem.
+- texto:
+    es: Porque `corredor` es parte de la clave primaria
+    en: Because `runner` is part of the primary key
+  correcta: true
+  porque:
+    es: La integridad de entidad prohíbe los nulos ahí.
+    en: Entity integrity forbids nulls there.
+- texto:
+    es: Porque el corredor también apunta a un club
+    en: Because the runner also points to a club
+  porque:
+    es: El club no tiene que ver con las inscripciones.
+    en: The club has nothing to do with the entries.
+pistas:
+- es: ¿Qué papel tiene ese atributo en su tabla?
+  en: What role does that attribute have in its table?
+explicacion:
+  es: 'Ningún atributo de la clave primaria puede ser nulo: es la [[integridad-de-entidad|integridad de
+    entidad]]. Quedan rechazar y borrar en cascada.'
+  en: 'No attribute of the primary key can be null: that is [[integridad-de-entidad|entity integrity]].
+    Rejecting and cascading remain.'

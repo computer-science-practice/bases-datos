@@ -1,0 +1,43 @@
+tipo: test
+dificultad: alta
+conceptos:
+- integridad-referencial
+enunciado:
+  es: Las tablas están vacías. Hay que meter a Alba, su club, una carrera y su inscripción en ella. ¿Qué
+    orden no viola nunca la integridad referencial?
+  en: The tables are empty. Alba, her club, a race and her entry in it must be added. Which order never
+    violates referential integrity?
+opciones:
+- texto:
+    es: Carrera, corredora, inscripción, club
+    en: Race, runner, entry, club
+  porque:
+    es: El club de Alba llega demasiado tarde.
+    en: Alba's club comes too late.
+- texto:
+    es: Club, corredora, carrera, inscripción
+    en: Club, runner, race, entry
+  correcta: true
+  porque:
+    es: Cada fila apunta a otras que ya están.
+    en: Each row points to others that are already there.
+- texto:
+    es: Club, inscripción, corredora, carrera
+    en: Club, entry, runner, race
+  porque:
+    es: La inscripción apunta a una corredora y a una carrera que faltan.
+    en: The entry points to a runner and a race that are missing.
+- texto:
+    es: Corredora, club, carrera, inscripción
+    en: Runner, club, race, entry
+  porque:
+    es: Alba apuntaría a un club que aún no existe.
+    en: Alba would point to a club that does not exist yet.
+pistas:
+- es: Primero lo que no apunta a nada.
+  en: First, whatever points to nothing.
+explicacion:
+  es: Con la [[integridad-referencial|integridad referencial]] hay que insertar antes el destino que la
+    fila que apunta.
+  en: With [[integridad-referencial|referential integrity]] the target must be inserted before the row
+    that points.

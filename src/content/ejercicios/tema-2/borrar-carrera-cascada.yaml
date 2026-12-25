@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- acciones-referenciales
+enunciado:
+  es: Las inscripciones apuntan a su carrera con borrado en cascada. Se borra la carrera `PIN`, que tiene
+    tres inscripciones. ¿Qué pasa?
+  en: Entries point to their race with cascade delete. Race `PIN`, which has three entries, is deleted.
+    What happens?
+opciones:
+- texto:
+    es: Se borran la carrera y sus tres inscripciones
+    en: The race and its three entries are deleted
+  correcta: true
+  porque:
+    es: La cascada borra las filas que apuntaban a ella.
+    en: The cascade deletes the rows that pointed to it.
+- texto:
+    es: Se rechaza el borrado
+    en: The deletion is rejected
+  porque:
+    es: Eso pasaría si la acción fuera rechazar.
+    en: That would happen if the action were to reject.
+- texto:
+    es: Se borran también los tres corredores
+    en: The three runners are deleted too
+  porque:
+    es: Los corredores no apuntan a la carrera; apuntan las inscripciones.
+    en: Runners do not point to the race; entries do.
+- texto:
+    es: Las inscripciones se quedan sin carrera
+    en: The entries are left without a race
+  porque:
+    es: 'Eso sería poner nulo, y aquí no se podría: es parte de la clave.'
+    en: 'That would be setting null, and it could not be done here: it is part of the key.'
+pistas:
+- es: ¿Qué filas apuntan a la carrera?
+  en: Which rows point to the race?
+explicacion:
+  es: En [[acciones-referenciales|cascada]] se borran las filas que apuntan a la borrada, y nada más.
+  en: In a [[acciones-referenciales|cascade]], the rows that point to the deleted one are deleted, and
+    nothing else.

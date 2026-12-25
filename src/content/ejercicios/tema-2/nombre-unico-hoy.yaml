@@ -1,0 +1,43 @@
+tipo: test
+dificultad: media
+conceptos:
+- clave-depende-de-las-reglas
+enunciado:
+  es: En la tabla `corredor` no hay ahora dos personas con el mismo nombre. ¿Se puede decir que `nombre`
+    es clave candidata?
+  en: In the table `runner` there are currently no two people with the same name. Can we say that `name`
+    is a candidate key?
+opciones:
+- texto:
+    es: 'No: mañana se puede apuntar otra Alba'
+    en: 'No: another Alba may sign up tomorrow'
+  correcta: true
+  porque:
+    es: Las reglas no prohíben que dos personas se llamen igual.
+    en: The rules do not forbid two people from having the same name.
+- texto:
+    es: Sí, pero solo si no es la primaria
+    en: Yes, but only if it is not the primary key
+  porque:
+    es: Una candidata tiene que identificar siempre, se elija o no.
+    en: A candidate must always identify, whether it is chosen or not.
+- texto:
+    es: 'Sí: no se repite en ninguna fila'
+    en: 'Yes: it is not repeated in any row'
+  porque:
+    es: Hoy no se repite, pero nada lo impide mañana.
+    en: It is not repeated today, but nothing prevents it tomorrow.
+- texto:
+    es: 'No: una clave tiene que ser un número'
+    en: 'No: a key must be a number'
+  porque:
+    es: Puede ser un texto, como el código de un club.
+    en: It can be a text, such as a club's code.
+pistas:
+- es: ¿Es una regla o una casualidad?
+  en: Is it a rule or a coincidence?
+explicacion:
+  es: 'Una clave tiene que identificar siempre, no solo con las filas de hoy: [[clave-depende-de-las-reglas|sale
+    de las reglas]].'
+  en: 'A key must always identify, not only with today''s rows: [[clave-depende-de-las-reglas|it comes
+    from the rules]].'

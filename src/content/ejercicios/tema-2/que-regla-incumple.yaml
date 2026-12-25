@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- integridad-de-entidad
+- integridad-referencial
+- restriccion-de-dominio
+enunciado:
+  es: Se intenta guardar una carrera con distancia −5. ¿Qué tipo de regla se incumple?
+  en: Someone tries to store a race with distance −5. Which kind of rule is broken?
+opciones:
+- texto:
+    es: Una restricción de dominio
+    en: A domain constraint
+  correcta: true
+  porque:
+    es: El valor no está entre los que se admiten para la distancia.
+    en: The value is not among those allowed for the distance.
+- texto:
+    es: La integridad referencial
+    en: Referential integrity
+  porque:
+    es: La distancia no apunta a ninguna tabla.
+    en: The distance does not point to any table.
+- texto:
+    es: 'Ninguna: −5 es un número'
+    en: 'None: −5 is a number'
+  porque:
+    es: Es un número, pero no tiene sentido como distancia.
+    en: It is a number, but it makes no sense as a distance.
+- texto:
+    es: La integridad de entidad
+    en: Entity integrity
+  porque:
+    es: La clave de la carrera no falta.
+    en: The race's key is not missing.
+pistas:
+- es: ¿El problema es la clave, a qué apunta o el propio valor?
+  en: Is the problem the key, what it points to, or the value itself?
+explicacion:
+  es: Limitar los valores de un atributo es una [[restriccion-de-dominio|restricción de dominio]].
+  en: Limiting the values of an attribute is a [[restriccion-de-dominio|domain constraint]].

@@ -1,0 +1,29 @@
+tipo: test
+dificultad: baja
+conceptos:
+- propiedades-de-una-relacion
+enunciado:
+  es: ¿Verdadero o falso? En una relación se puede pedir "la tercera tupla".
+  en: True or false? In a relation you can ask for "the third tuple".
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+pistas:
+- es: Una relación es un conjunto.
+  en: A relation is a set.
+explicacion:
+  es: 'Las tuplas de una [[propiedades-de-una-relacion|relación]] no tienen orden: se piden por sus valores,
+    por ejemplo por su clave.'
+  en: 'The tuples of a [[propiedades-de-una-relacion|relation]] have no order: they are asked for by their
+    values, for example by their key.'

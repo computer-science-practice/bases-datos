@@ -1,0 +1,53 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clave-candidata
+- clave-depende-de-las-reglas
+enunciado:
+  es: Una compañía guarda `vuelo(numero, dia, avion, hora, puerta)`. Cada número de vuelo sale como mucho
+    una vez al día, y un avión no puede salir dos veces el mismo día a la misma hora. ¿Cuáles son claves
+    candidatas? Marca todas.
+  en: An airline keeps `flight(number, day, plane, hour, gate)`. Each flight number departs at most once
+    a day, and a plane cannot depart twice on the same day at the same hour. Which are candidate keys?
+    Mark all of them.
+opciones:
+- texto:
+    es: '{avion, dia}'
+    en: '{plane, day}'
+  porque:
+    es: Un avión puede salir varias veces en un día.
+    en: A plane can depart several times in a day.
+- texto:
+    es: '{numero, dia}'
+    en: '{number, day}'
+  correcta: true
+  porque:
+    es: Un número sale una vez al día como mucho.
+    en: A number departs once a day at most.
+- texto:
+    es: '{avion, dia, hora}'
+    en: '{plane, day, hour}'
+  correcta: true
+  porque:
+    es: Lo dice la segunda regla, y hacen falta los tres.
+    en: The second rule says so, and all three are needed.
+- texto:
+    es: '{numero, dia, puerta}'
+    en: '{number, day, gate}'
+  porque:
+    es: Identifica, pero le sobra la puerta.
+    en: It identifies, but the gate is not needed.
+- texto:
+    es: '{numero}'
+    en: '{number}'
+  porque:
+    es: El mismo número sale en días distintos.
+    en: The same number departs on different days.
+pistas:
+- es: Convierte cada regla en "no se repiten juntos…".
+  en: Turn each rule into "are not repeated together…".
+- es: Comprueba si a alguna opción le sobra un atributo.
+  en: Check whether any option has an attribute to spare.
+explicacion:
+  es: 'Cada regla da una [[clave-candidata|clave candidata]]: {numero, dia} y {avion, dia, hora}.'
+  en: 'Each rule gives a [[clave-candidata|candidate key]]: {number, day} and {plane, day, hour}.'

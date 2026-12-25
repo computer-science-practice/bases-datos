@@ -1,0 +1,39 @@
+tipo: test
+dificultad: alta
+conceptos:
+- valor-nulo
+enunciado:
+  es: Carla y Fidel tienen `club` a `NULL`. ¿Qué se puede decir?
+  en: Carla and Fidel have `club` as `NULL`. What can be said?
+opciones:
+- texto:
+    es: Son del mismo club, porque el valor es el mismo
+    en: They are from the same club, because the value is the same
+  porque:
+    es: '`NULL` no es un valor, sino la falta de uno.'
+    en: '`NULL` is not a value, but the lack of one.'
+- texto:
+    es: 'Hay un error: solo puede haber un nulo por columna'
+    en: 'There is an error: there can only be one null per column'
+  porque:
+    es: Puede haber los que hagan falta.
+    en: There can be as many as needed.
+- texto:
+    es: No se puede decir que sean del mismo club
+    en: It cannot be said that they are from the same club
+  correcta: true
+  porque:
+    es: 'Un nulo no es igual a otro nulo: no hay valores que comparar.'
+    en: 'A null is not equal to another null: there are no values to compare.'
+- texto:
+    es: Son de clubes distintos, porque el nulo no se repite
+    en: They are from different clubs, because null is not repeated
+  porque:
+    es: Tampoco se sabe eso, y los nulos sí se pueden repetir.
+    en: That is not known either, and nulls can be repeated.
+pistas:
+- es: ¿Hay algo que comparar?
+  en: Is there anything to compare?
+explicacion:
+  es: Un [[valor-nulo|nulo]] no es igual a nada, ni a otro nulo.
+  en: A [[valor-nulo|null]] is not equal to anything, not even another null.

@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- clave-primaria
+enunciado:
+  es: De tres claves candidatas se elige una como primaria. ¿Qué son las otras dos?
+  en: One of three candidate keys is chosen as primary. What are the other two?
+opciones:
+- texto:
+    es: Claves foráneas
+    en: Foreign keys
+  porque:
+    es: Una foránea apunta a otra clave.
+    en: A foreign key points to another key.
+- texto:
+    es: Claves alternativas
+    en: Alternate keys
+  correcta: true
+  porque:
+    es: Siguen identificando las tuplas y no se pueden repetir.
+    en: They still identify the tuples and cannot be repeated.
+- texto:
+    es: Claves nulas
+    en: Null keys
+  porque:
+    es: No existe ese tipo de clave.
+    en: There is no such kind of key.
+- texto:
+    es: Atributos sin clave
+    en: Attributes with no key
+  porque:
+    es: No dejan de ser claves por no ser la elegida.
+    en: They do not stop being keys because they were not chosen.
+pistas:
+- es: Podrían haber sido la elegida.
+  en: They could have been the chosen one.
+explicacion:
+  es: Las candidatas que no son la [[clave-primaria|primaria]] se llaman claves alternativas.
+  en: The candidates that are not the [[clave-primaria|primary key]] are called alternate keys.

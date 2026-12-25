@@ -1,0 +1,29 @@
+tipo: test
+dificultad: media
+conceptos:
+- clave-foranea
+enunciado:
+  es: ¿Verdadero o falso? Una clave foránea puede apuntar a su propia tabla.
+  en: True or false? A foreign key can point to its own table.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: Piensa en una tabla de personas en la que se guarda quién es la madrina de cada una.
+  en: Think of a table of people that stores who each one's mentor is.
+explicacion:
+  es: Si cada corredor guarda el número de otro corredor, esa [[clave-foranea|clave foránea]] apunta a
+    la misma tabla.
+  en: If each runner stores the number of another runner, that [[clave-foranea|foreign key]] points to
+    the same table.

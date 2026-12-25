@@ -1,0 +1,22 @@
+tipo: respuesta-corta
+dificultad: baja
+conceptos:
+- clave-foranea
+enunciado:
+  es: En `corredor(numero, nombre, anio, club)`, ¿qué atributo es una clave foránea?
+  en: In `runner(number, name, birth_year, club)`, which attribute is a foreign key?
+respuestas:
+  es:
+  - club
+  - '`club`'
+  en:
+  - club
+  - '`club`'
+pistas:
+- es: Busca el que apunta a otra tabla.
+  en: Look for the one that points to another table.
+explicacion:
+  es: '`club` guarda el código de un club, que es la clave de la tabla `club`: es una [[clave-foranea|clave
+    foránea]].'
+  en: '`club` stores the code of a club, which is the key of table `club`: it is a [[clave-foranea|foreign
+    key]].'

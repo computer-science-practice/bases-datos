@@ -1,0 +1,46 @@
+tipo: test
+dificultad: alta
+conceptos:
+- superclave
+- clave-candidata
+enunciado:
+  es: En `inscripcion(carrera, corredor, dorsal, minutos)` las claves candidatas son {carrera, corredor}
+    y {carrera, dorsal}. ¿Cuántas superclaves tiene?
+  en: In `entry(race, runner, bib, minutes)` the candidate keys are {race, runner} and {race, bib}. How
+    many superkeys does it have?
+opciones:
+- texto:
+    es: '8'
+    en: '8'
+  porque:
+    es: Las que contienen las dos claves se han contado dos veces.
+    en: Those containing both keys have been counted twice.
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: Solo son las que contienen una de las dos claves.
+    en: Those are only the ones containing one of the two keys.
+- texto:
+    es: '2'
+    en: '2'
+  porque:
+    es: Esas son las candidatas; faltan las que tienen atributos de más.
+    en: Those are the candidates; the ones with extra attributes are missing.
+- texto:
+    es: '6'
+    en: '6'
+  correcta: true
+  porque:
+    es: 'Cuatro contienen la primera, cuatro la segunda y dos contienen las dos: 4 + 4 − 2.'
+    en: 'Four contain the first, four the second and two contain both: 4 + 4 − 2.'
+pistas:
+- es: Cuenta las que contienen cada clave.
+  en: Count the ones that contain each key.
+- es: ¿Has contado alguna dos veces?
+  en: Have you counted any twice?
+explicacion:
+  es: Contienen {carrera, corredor} 2² = 4; contienen {carrera, dorsal} otras 4, y 2 contienen las dos.
+    En total, 4 + 4 − 2 = 6 [[superclave|superclaves]].
+  en: 2² = 4 contain {race, runner}; another 4 contain {race, bib}, and 2 contain both. In total, 4 +
+    4 − 2 = 6 [[superclave|superkeys]].

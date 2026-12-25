@@ -1,0 +1,41 @@
+tipo: test
+dificultad: baja
+conceptos:
+- dominio
+enunciado:
+  es: ¿Cuál es el dominio más razonable para el dorsal de una inscripción?
+  en: What is the most reasonable domain for the bib number of an entry?
+opciones:
+- texto:
+    es: Los enteros mayores que cero
+    en: Integers greater than zero
+  correcta: true
+  porque:
+    es: Son los valores que tienen sentido como dorsal.
+    en: They are the values that make sense as a bib number.
+- texto:
+    es: Los códigos de las carreras
+    en: The codes of the races
+  porque:
+    es: Ese es el dominio de otro atributo.
+    en: That is the domain of another attribute.
+- texto:
+    es: Los números con decimales
+    en: Numbers with decimals
+  porque:
+    es: No hay dorsales como 11,5.
+    en: There are no bib numbers such as 11.5.
+- texto:
+    es: Los dorsales que hay hoy en la tabla
+    en: The bib numbers in the table today
+  porque:
+    es: El dominio son los valores posibles, no los que hay.
+    en: The domain is the possible values, not the ones there are.
+pistas:
+- es: Piensa en todos los que se podrían repartir.
+  en: Think of all the ones that could be handed out.
+explicacion:
+  es: El [[dominio|dominio]] es el conjunto de los valores que un atributo puede tomar, estén o no en
+    la tabla.
+  en: The [[dominio|domain]] is the set of values an attribute can take, whether or not they are in the
+    table.

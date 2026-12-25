@@ -13,3 +13,4 @@ la primera vez que pulses "Ejecutar" se descarga.
 ## El modelo relacional
 
 1. [Bases de datos y SGBD](tema-1/) · [examen](tema-1/examen/)
+2. [Relaciones, claves e integridad](tema-2/) · [examen](tema-2/examen/)

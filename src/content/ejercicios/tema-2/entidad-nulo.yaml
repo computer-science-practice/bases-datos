@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- integridad-de-entidad
+enunciado:
+  es: ¿Qué exige la integridad de entidad?
+  en: What does entity integrity require?
+opciones:
+- texto:
+    es: Que la clave primaria no tenga nulos
+    en: That the primary key has no nulls
+  correcta: true
+  porque:
+    es: Sin clave no se podría identificar la tupla.
+    en: Without a key the tuple could not be identified.
+- texto:
+    es: Que la clave foránea apunte a algo que existe
+    en: That the foreign key points to something that exists
+  porque:
+    es: Eso es la integridad referencial.
+    en: That is referential integrity.
+- texto:
+    es: Que ninguna columna tenga nulos
+    en: That no column has nulls
+  porque:
+    es: Solo afecta a la clave primaria.
+    en: It only affects the primary key.
+- texto:
+    es: Que cada tabla tenga al menos una fila
+    en: That each table has at least one row
+  porque:
+    es: Una tabla puede estar vacía.
+    en: A table can be empty.
+pistas:
+- es: Habla de identificar cada tupla.
+  en: It is about identifying each tuple.
+explicacion:
+  es: La [[integridad-de-entidad|integridad de entidad]] prohíbe los nulos en la clave primaria.
+  en: '[[integridad-de-entidad|Entity integrity]] forbids nulls in the primary key.'

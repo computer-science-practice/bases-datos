@@ -1,0 +1,39 @@
+tipo: test
+dificultad: baja
+conceptos:
+- valor-nulo
+enunciado:
+  es: En `inscripcion`, `minutos` es `NULL` en la fila de Elsa. ¿Qué significa?
+  en: In `entry`, `minutes` is `NULL` in Elsa's row. What does it mean?
+opciones:
+- texto:
+    es: Que la fila está borrada
+    en: That the row is deleted
+  porque:
+    es: La fila sigue ahí, con los demás valores.
+    en: The row is still there, with the other values.
+- texto:
+    es: Que tardó cero minutos en llegar
+    en: That she took zero minutes to arrive
+  porque:
+    es: Eso sería el valor 0, que es otro.
+    en: That would be the value 0, which is a different one.
+- texto:
+    es: Que el tiempo es un texto vacío
+    en: That the time is an empty text
+  porque:
+    es: Un texto vacío es un valor; un nulo es su ausencia.
+    en: An empty text is a value; a null is its absence.
+- texto:
+    es: Que no hay ningún tiempo anotado
+    en: That no time has been written down
+  correcta: true
+  porque:
+    es: Puede que no terminara o que aún no se sepa.
+    en: She may not have finished, or it may not be known yet.
+pistas:
+- es: ¿Hay un valor o falta?
+  en: Is there a value or is it missing?
+explicacion:
+  es: Un [[valor-nulo|nulo]] indica que no hay valor. No es cero ni un texto vacío.
+  en: A [[valor-nulo|null]] shows that there is no value. It is not zero or an empty text.

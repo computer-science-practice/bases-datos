@@ -1,0 +1,25 @@
+tipo: respuesta-corta
+dificultad: media
+conceptos:
+- acciones-referenciales
+- valor-nulo
+enunciado:
+  es: '`corredor.club` tiene la acción "poner nulo". Alba y Diego son del `TRO`. Se borra ese club. ¿Cuántas
+    filas de `corredor` quedan, si había seis?'
+  en: '`runner.club` has the action "set null". Alba and Diego belong to `TRO`. That club is deleted.
+    How many rows of `runner` are left, if there were six?'
+respuestas:
+  es:
+  - '6'
+  - seis
+  en:
+  - '6'
+  - six
+pistas:
+- es: La acción cambia un valor. ¿Borra filas de `corredor`?
+  en: The action changes a value. Does it delete rows of `runner`?
+explicacion:
+  es: 'Siguen las seis: Alba y Diego se quedan con `club` a `NULL`. Solo se borra la fila del club. Es
+    la acción de [[acciones-referenciales|poner nulo]].'
+  en: 'All six are still there: Alba and Diego are left with `club` as `NULL`. Only the row of the club
+    is deleted. This is the [[acciones-referenciales|set null]] action.'

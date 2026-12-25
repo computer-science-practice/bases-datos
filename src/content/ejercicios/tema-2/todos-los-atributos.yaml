@@ -1,0 +1,30 @@
+tipo: test
+dificultad: alta
+conceptos:
+- superclave
+- propiedades-de-una-relacion
+enunciado:
+  es: ¿Verdadero o falso? En cualquier relación, el conjunto de todos sus atributos es superclave.
+  en: True or false? In any relation, the set of all its attributes is a superkey.
+opciones:
+- texto:
+    es: Verdadero
+    en: 'True'
+  correcta: true
+  porque:
+    es: 'Así es: lee la explicación.'
+    en: 'That is right: read the explanation.'
+- texto:
+    es: Falso
+    en: 'False'
+  porque:
+    es: 'No: lee la explicación.'
+    en: 'No: read the explanation.'
+pistas:
+- es: ¿Qué pasaría si dos tuplas coincidieran en todos los atributos?
+  en: What would happen if two tuples matched in every attribute?
+explicacion:
+  es: Una relación no tiene tuplas repetidas, así que todos los atributos juntos identifican. Por eso
+    toda relación tiene al menos una clave. Es una [[superclave|superclave]], no siempre candidata.
+  en: A relation has no repeated tuples, so all the attributes together identify. That is why every relation
+    has at least one key. It is a [[superclave|superkey]], not always a candidate.

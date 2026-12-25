@@ -1,0 +1,45 @@
+tipo: test
+dificultad: alta
+conceptos:
+- superclave
+enunciado:
+  es: En `corredor(numero, nombre, anio, club)` la única clave candidata es {numero}. ¿Cuántas superclaves
+    tiene?
+  en: In `runner(number, name, birth_year, club)` the only candidate key is {number}. How many superkeys
+    does it have?
+opciones:
+- texto:
+    es: '8'
+    en: '8'
+  correcta: true
+  porque:
+    es: 'Al número se le puede añadir cualquier subconjunto de los otros tres: 2³.'
+    en: 'Any subset of the other three can be added to the number: 2³.'
+- texto:
+    es: '4'
+    en: '4'
+  porque:
+    es: No basta con añadir los atributos de uno en uno.
+    en: It is not enough to add the attributes one at a time.
+- texto:
+    es: '1'
+    en: '1'
+  porque:
+    es: Esa es la candidata; hay que contar también las que tienen atributos de más.
+    en: That is the candidate; those with extra attributes count too.
+- texto:
+    es: '15'
+    en: '15'
+  porque:
+    es: Son todos los subconjuntos no vacíos, y muchos no tienen el número.
+    en: Those are all the non-empty subsets, and many do not have the number.
+pistas:
+- es: Una superclave es la clave más lo que se quiera.
+  en: A superkey is the key plus anything you like.
+- es: ¿Cuántos subconjuntos tienen tres atributos?
+  en: How many subsets do three attributes have?
+explicacion:
+  es: Cada superclave es {numero} con un subconjunto de los otros tres atributos, y hay 2³ = 8, contando
+    el vacío. Es lo que distingue una [[superclave|superclave]] de una candidata.
+  en: Each superkey is {number} with a subset of the other three attributes, and there are 2³ = 8, counting
+    the empty one. That is the difference between a [[superclave|superkey]] and a candidate.

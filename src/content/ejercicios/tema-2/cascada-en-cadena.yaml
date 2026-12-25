@@ -1,0 +1,26 @@
+tipo: respuesta-corta
+dificultad: alta
+conceptos:
+- acciones-referenciales
+enunciado:
+  es: Un `libro` apunta a su `editorial` y un `prestamo` apunta a su `libro`, las dos cosas con borrado
+    en cascada. Una editorial tiene 3 libros, y cada libro, 4 préstamos. ¿Cuántas filas se borran en total
+    al borrar la editorial?
+  en: A `book` points to its `publisher` and a `loan` points to its `book`, both with cascade delete.
+    A publisher has 3 books, and each book has 4 loans. How many rows are deleted in total when the publisher
+    is deleted?
+respuestas:
+  es:
+  - '16'
+  en:
+  - '16'
+pistas:
+- es: 'La cascada sigue: al borrar un libro también se borra lo que apunta a él.'
+  en: 'The cascade goes on: when a book is deleted, what points to it is deleted too.'
+- es: Suma la editorial, los libros y los préstamos.
+  en: Add up the publisher, the books and the loans.
+explicacion:
+  es: 'Se borran 1 editorial, 3 libros y 3 · 4 = 12 préstamos: 16 filas. Por eso la [[acciones-referenciales|cascada]]
+    se usa con cuidado.'
+  en: '1 publisher, 3 books and 3 · 4 = 12 loans are deleted: 16 rows. That is why a [[acciones-referenciales|cascade]]
+    is used with care.'

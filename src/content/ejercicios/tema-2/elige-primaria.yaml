@@ -1,0 +1,39 @@
+tipo: test
+dificultad: media
+conceptos:
+- clave-primaria
+enunciado:
+  es: Una biblioteca guarda a sus socios. ¿Qué clave candidata conviene más como primaria?
+  en: A library keeps its members. Which candidate key is best as the primary key?
+opciones:
+- texto:
+    es: El nombre, los apellidos y la dirección
+    en: First name, surname and address
+  porque:
+    es: Es larga, cambia y dos personas podrían coincidir.
+    en: It is long, it changes and two people could match.
+- texto:
+    es: El correo electrónico de cada persona
+    en: Each person's email address
+  porque:
+    es: Se puede cambiar, y habría que cambiarlo en todos sitios.
+    en: It can change, and it would have to be changed everywhere.
+- texto:
+    es: El número de teléfono de cada persona
+    en: Each person's phone number
+  porque:
+    es: También cambia, y una familia puede compartirlo.
+    en: It changes too, and a family may share it.
+- texto:
+    es: El número de socio, que da la biblioteca
+    en: The member number, given by the library
+  correcta: true
+  porque:
+    es: Es corto, no cambia y lo tienen todos.
+    en: It is short, does not change and everyone has one.
+pistas:
+- es: Mejor corta y que no cambie nunca.
+  en: Better short and never changing.
+explicacion:
+  es: Una buena [[clave-primaria|clave primaria]] es corta, no cambia y nunca falta.
+  en: A good [[clave-primaria|primary key]] is short, does not change and is never missing.

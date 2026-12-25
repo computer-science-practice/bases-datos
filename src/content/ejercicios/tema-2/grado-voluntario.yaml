@@ -1,0 +1,71 @@
+tipo: test
+dificultad: baja
+conceptos:
+- grado-y-cardinalidad
+enunciado:
+  es: '¿Cuáles son el grado y la cardinalidad de esta relación?
+
+
+    | numero | nombre | ciudad | edad |
+
+    |---|---|---|---|
+
+    | 1 | Marta | Soria | 34 |
+
+    | 2 | Hugo | Soria | 51 |
+
+    | 3 | Inés | Zamora | 34 |
+
+    | 4 | Hugo | Zamora | 28 |
+
+    | 5 | Leo | Soria | 40 |'
+  en: 'What are the degree and the cardinality of this relation?
+
+
+    | number | name | city | age |
+
+    |---|---|---|---|
+
+    | 1 | Marta | Soria | 34 |
+
+    | 2 | Hugo | Soria | 51 |
+
+    | 3 | Inés | Zamora | 34 |
+
+    | 4 | Hugo | Zamora | 28 |
+
+    | 5 | Leo | Soria | 40 |'
+opciones:
+- texto:
+    es: Grado 5 y cardinalidad 4
+    en: Degree 5 and cardinality 4
+  porque:
+    es: 'Están cambiados: el grado cuenta atributos.'
+    en: 'They are swapped: the degree counts attributes.'
+- texto:
+    es: Grado 4 y cardinalidad 6
+    en: Degree 4 and cardinality 6
+  porque:
+    es: La fila de los nombres no es una tupla.
+    en: The row with the names is not a tuple.
+- texto:
+    es: Grado 4 y cardinalidad 5
+    en: Degree 4 and cardinality 5
+  correcta: true
+  porque:
+    es: Cuatro atributos y cinco tuplas.
+    en: Four attributes and five tuples.
+- texto:
+    es: Grado 3 y cardinalidad 5
+    en: Degree 3 and cardinality 5
+  porque:
+    es: La clave también es un atributo.
+    en: The key is an attribute too.
+pistas:
+- es: Cuenta las columnas para uno y las filas para el otro.
+  en: Count the columns for one and the rows for the other.
+explicacion:
+  es: El [[grado-y-cardinalidad|grado]] es el número de atributos (4) y la cardinalidad, el de tuplas
+    (5).
+  en: The [[grado-y-cardinalidad|degree]] is the number of attributes (4) and the cardinality, that of
+    tuples (5).

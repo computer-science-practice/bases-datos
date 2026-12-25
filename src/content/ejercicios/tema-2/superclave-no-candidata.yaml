@@ -1,0 +1,42 @@
+tipo: test
+dificultad: media
+conceptos:
+- superclave
+- clave-candidata
+enunciado:
+  es: En `inscripcion(carrera, corredor, dorsal, minutos)`, ¿cuál es superclave pero no clave candidata?
+  en: In `entry(race, runner, bib, minutes)`, which is a superkey but not a candidate key?
+opciones:
+- texto:
+    es: '{carrera, dorsal}'
+    en: '{race, bib}'
+  porque:
+    es: También es candidata.
+    en: It is a candidate too.
+- texto:
+    es: '{corredor, minutos}'
+    en: '{runner, minutes}'
+  porque:
+    es: 'No identifica: puede tardar lo mismo en dos carreras.'
+    en: 'It does not identify: they can take the same time in two races.'
+- texto:
+    es: '{carrera, corredor}'
+    en: '{race, runner}'
+  porque:
+    es: 'Es superclave y no le sobra nada: es candidata.'
+    en: 'It is a superkey with nothing to spare: it is a candidate.'
+- texto:
+    es: '{carrera, corredor, minutos}'
+    en: '{race, runner, minutes}'
+  correcta: true
+  porque:
+    es: Identifica, pero le sobra `minutos`.
+    en: It identifies, but `minutes` is not needed.
+pistas:
+- es: Tiene que identificar y, además, sobrarle algo.
+  en: It must identify and also have something to spare.
+explicacion:
+  es: Al quitar `minutos` sigue identificando, así que es [[superclave|superclave]] pero no [[clave-candidata|clave
+    candidata]].
+  en: When `minutes` is removed it still identifies, so it is a [[superclave|superkey]] but not a [[clave-candidata|candidate
+    key]].

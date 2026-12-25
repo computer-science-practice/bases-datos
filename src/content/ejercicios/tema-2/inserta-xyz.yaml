@@ -1,0 +1,41 @@
+tipo: test
+dificultad: media
+conceptos:
+- integridad-referencial
+enunciado:
+  es: Los clubes que hay son `TRO`, `RIB` y `LLA`. ¿Cuál de estas tuplas de `corredor` rechaza la integridad
+    referencial?
+  en: The clubs there are `TRO`, `RIB` and `LLA`. Which of these tuples of `runner` does referential integrity
+    reject?
+opciones:
+- texto:
+    es: (7, 'Gema', 1988, 'LLA')
+    en: (7, 'Gema', 1988, 'LLA')
+  porque:
+    es: El club LLA existe, aunque no tenga corredores.
+    en: Club LLA exists, even if it has no runners.
+- texto:
+    es: (7, 'Gema', 1988, NULL)
+    en: (7, 'Gema', 1988, NULL)
+  porque:
+    es: Se admite que un corredor no tenga club.
+    en: A runner is allowed to have no club.
+- texto:
+    es: (7, 'Gema', 1988, 'SOR')
+    en: (7, 'Gema', 1988, 'SOR')
+  correcta: true
+  porque:
+    es: No hay ningún club con el código SOR.
+    en: There is no club with the code SOR.
+- texto:
+    es: (7, 'Alba', 1990, 'TRO')
+    en: (7, 'Alba', 1990, 'TRO')
+  porque:
+    es: El club existe y el número es nuevo.
+    en: The club exists and the number is new.
+pistas:
+- es: Mira solo el último valor de cada tupla.
+  en: Look only at the last value of each tuple.
+explicacion:
+  es: La [[integridad-referencial|integridad referencial]] pide que el club exista o sea nulo.
+  en: '[[integridad-referencial|Referential integrity]] requires the club to exist or be null.'

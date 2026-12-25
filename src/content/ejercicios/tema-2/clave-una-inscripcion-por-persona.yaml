@@ -1,0 +1,44 @@
+tipo: test
+dificultad: alta
+conceptos:
+- clave-candidata
+- clave-depende-de-las-reglas
+enunciado:
+  es: En otra asociación, cada persona solo puede apuntarse a una carrera. En su tabla `inscripcion(carrera,
+    corredor, dorsal, minutos)`, ¿qué clave candidata sustituye a {carrera, corredor}?
+  en: In another association, each person can only enter one race. In its table `entry(race, runner, bib,
+    minutes)`, which candidate key replaces {race, runner}?
+opciones:
+- texto:
+    es: '{carrera}'
+    en: '{race}'
+  porque:
+    es: En una carrera se apunta mucha gente.
+    en: Many people enter a race.
+- texto:
+    es: 'Ninguna: sigue siendo {carrera, corredor}'
+    en: 'None: it is still {race, runner}'
+  porque:
+    es: Con la regla nueva le sobra la carrera.
+    en: With the new rule the race is not needed.
+- texto:
+    es: '{corredor, dorsal}'
+    en: '{runner, bib}'
+  porque:
+    es: Identifica, pero le sobra el dorsal.
+    en: It identifies, but the bib number is not needed.
+- texto:
+    es: '{corredor}'
+    en: '{runner}'
+  correcta: true
+  porque:
+    es: Cada corredor sale en una sola fila.
+    en: Each runner appears in a single row.
+pistas:
+- es: ¿Cuántas filas puede tener ahora un corredor?
+  en: How many rows can a runner have now?
+explicacion:
+  es: 'Al cambiar la regla cambia la clave: {carrera, corredor} pasa a ser solo superclave y la [[clave-candidata|candidata]]
+    es {corredor}.'
+  en: 'When the rule changes, the key changes: {race, runner} becomes just a superkey and the [[clave-candidata|candidate]]
+    is {runner}.'
